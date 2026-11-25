@@ -1,0 +1,22 @@
+# Sensibilidade do ensaio: três cópias do guia com um defeito cada; o ensaio deve reprovar as três.
+#   bash sensibilidade.sh.txt GUIA SCRATCH      (da raiz do Ox; SCRATCH é um diretório existente)
+set -u
+G="$1" S="$2" E="$(dirname "$0")"
+mutar() {  # mutar ARQ_SAIDA VELHO NOVO: troca única, ou para
+  python3 -I - "$G" "$1" "$2" "$3" <<'EOF'
+import sys
+g, saida, velho, novo = sys.argv[1:]
+t = open(g, encoding="utf-8").read()
+assert t.count(velho) == 1, velho
+open(saida, "w", encoding="utf-8").write(t.replace(velho, novo))
+EOF
+}
+echo "M1: título 'Permissões que exigem pedido explícito' renomeado no modelo de AGENTS.md"
+mutar "$S/m1.md" $'## Permissões que exigem pedido explícito\n\n- Commit' $'## Permissões\n\n- Commit'
+python3 -I "$E/ensaio.py.txt" "$S/m1.md" "$S/sens-m1" | grep -E "check-ox|resultado"; echo "M1 exit ${PIPESTATUS[0]}"
+echo "M2: ajuste do run-tests.py retirado do bloco 'ajustar'"
+mutar "$S/m2.md" 'troca("tools/governance/scripts/run-tests.py",' '(lambda *a: None)("tools/governance/scripts/run-tests.py",'
+python3 -I "$E/ensaio.py.txt" "$S/m2.md" "$S/sens-m2" | grep -E "run-tests|resultado"; echo "M2 exit ${PIPESTATUS[0]}"
+echo "M3: filtro da tabela de skills retirado (tabela do Ox inteira)"
+mutar "$S/m3.md" '    if na_secao and m and m.group(1) not in instaladas:' '    if False:'
+python3 -I "$E/ensaio.py.txt" "$S/m3.md" "$S/sens-m3" | grep -E "check-ox|resultado"; echo "M3 exit ${PIPESTATUS[0]}"

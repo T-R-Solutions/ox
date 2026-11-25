@@ -61,6 +61,7 @@ flowchart TD
 | [Skills](../sdd/workflow.md#skills) | Selecionar e registrar métodos sem ativação automática |
 | [Comandos](../sdd/project.md#comandos) | Checks do SDD e da governança, build e testes |
 | [Automação local](../scripts/README.md) | Escopos Bash, scanners, configurações, preparo explícito de bases e limites offline |
+| [Replicar a governança](development/replicar-governanca.md) | Levar SDD, `AGENTS.md`, perfis de agente e auditoria independente a outro projeto |
 
 ## Consultar decisões
 

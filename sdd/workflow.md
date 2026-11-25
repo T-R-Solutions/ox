@@ -139,7 +139,8 @@ atualiza a documentação afetada e `sdd/project.md`, ou registra o motivo de n�
    exit diferente de 0 impede a conclusão.
 3. Repetir `evidence --check --require-all` com exit 0.
 4. Marcar `Estado:` no cabeçalho e responder ao usuário com o resultado, os checks realmente
-   executados e as pendências.
+   executados e as pendências, incluindo a auditoria independente ainda pendente
+   ([Evidência e retomada](#evidência-e-retomada)).
 
 **Regra de conclusão:** a da divisão `5 - Entrega`. Se um AC obrigatório não está
 APPROVED/NOT APPLICABLE, a task é reportada como **incompleta** ou **bloqueada**, com a condição
@@ -158,8 +159,18 @@ que falta e o passo de retomada.
 - Retomada (GOV-03, GOV-05): `evidence --check` lista os ACs a reobservar, que ficam UNVERIFIED
   até a nova observação. Em task concluída, input alterado depois do fechamento é retomada, não
   falha do `validate.py`.
-- Revisão externa (ex.: Claude) grava `sdd/tasks/<ID>.review.md`; o dono responde com uma
-  revisão `rN` no registro.
+- Auditoria independente: toda task fechada aguarda o parecer externo, feito por outra IA sem
+  contato com o executor.
+  - O executor não prepara, não seleciona e não instrui o material do auditor; quem monta o
+    pacote é o mantenedor.
+  - O parecer chega pelo mantenedor como cópia em `sdd/tasks/<ID>.review.md`, regenerada das
+    rodadas congeladas; o executor não altera esse arquivo.
+  - O executor responde numa revisão `rN` do registro, com uma linha por correção `C<n>`:
+    **ACEITA** (correção mínima e o teste que falharia sem ela) ou **CONTESTADA** (evidência
+    técnica). A contestação é decidida pelo usuário, não pelo auditor.
+  - Cabem no máximo 2 reauditorias por task; o que restar depois disso é decidido pelo usuário.
+  - Commit ou tag da task só depois de parecer APROVADA ou APROVADA COM RESSALVAS, ou de
+    decisão registrada do usuário.
 
 ## Skills
 

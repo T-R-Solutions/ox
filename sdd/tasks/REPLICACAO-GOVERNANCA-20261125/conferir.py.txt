@@ -1,0 +1,91 @@
+"""Conferências do guia docs/development/replicar-governanca.md (task REPLICACAO-GOVERNANCA-20261125).
+
+    python3 -I conferir.py.txt titulos GUIA
+        Imprime os títulos `## ` fora de blocos cercados (parser sdd/tools/sddtask.py) e confere
+        a lista esperada, na ordem. Exit 0 se igual.
+    python3 -I conferir.py.txt kit GUIA KIT
+        Lista os arquivos do kit que fixam o Ox ou o Rust (mesma busca usada para escrever o guia)
+        e confere que cada um aparece na seção "Passo 9" do guia. Exit 0 se nenhum faltar.
+    python3 -I conferir.py.txt links ARQ...
+        Aplica a ARQ (relativos à raiz do Ox) as funções link_errors e external_errors de
+        tools/governance/scripts/check-ox.py, sem o resto do check (que lê os registros de task,
+        inclusive o desta). Exit 0 se nenhuma falha.
+"""
+from __future__ import annotations
+
+import importlib.util
+import re
+import sys
+from pathlib import Path
+
+OX = Path(__file__).resolve().parents[3]
+_spec = importlib.util.spec_from_file_location("sddtask", OX / "sdd/tools/sddtask.py")
+T = importlib.util.module_from_spec(_spec)
+sys.modules["sddtask"] = T  # dataclass exige o módulo registrado
+_spec.loader.exec_module(T)
+
+ESPERADOS = [
+    "O que é igual em todo projeto e o que muda",
+    "Visão geral",
+    "Pré-requisitos",
+    "Passo 1 — Copiar o núcleo invariante",
+    "Passo 2 — Escrever AGENTS.md",
+    "Passo 3 — Escrever a constituição",
+    "Passo 4 — Escrever sdd/project.md e o índice de specs",
+    "Passo 5 — Montar o catálogo de skills",
+    "Passo 6 — Ajustar o workflow e os checks",
+    "Passo 7 — Perfis de agente",
+    "Passo 8 — Conferir a replicação",
+    "Passo 9 — Auditoria independente: um kit por projeto",
+    "Passo 10 — Conferência do registro (terceira sessão)",
+    "Primeira task no projeto novo",
+    "Armadilhas conhecidas",
+    "Limites deste guia",
+]
+BUSCA = re.compile(r"OX_AUDITORIA_OX|RUST|[Cc]argo|application/|sdd/tools")
+LUGARES = ("bin", "imagem", "auditor")
+
+
+def titulos(guia: Path) -> int:
+    linhas = T.unfenced(guia.read_text(encoding="utf-8").splitlines())
+    achados = [l[3:].strip() for _, l in linhas if l.startswith("## ")]
+    for t in achados:
+        print(t)
+    ok = achados == ESPERADOS
+    print(f"{len(achados)} títulos; {'iguais' if ok else 'DIFERENTES'} à lista esperada ({len(ESPERADOS)})")
+    return 0 if ok else 1
+
+
+def kit(guia: Path, kit_dir: Path) -> int:
+    texto = guia.read_text(encoding="utf-8")
+    secao = texto.split("## Passo 9 —", 1)[1].split("\n## Passo 10 —", 1)[0]
+    acoplados = sorted(
+        p.relative_to(kit_dir).as_posix()
+        for d in LUGARES for p in (kit_dir / d).iterdir()
+        if p.is_file() and BUSCA.search(p.read_text(encoding="utf-8", errors="replace")))
+    ausentes = [a for a in acoplados if f"`{a}`" not in secao]
+    for a in acoplados:
+        print(("ausente " if a in ausentes else "citado  ") + a)
+    print(f"{len(acoplados)} arquivos acoplados; {len(ausentes)} ausentes")
+    return 1 if ausentes else 0
+
+
+def links(arquivos: list[str]) -> int:
+    spec = importlib.util.spec_from_file_location("check_ox", OX / "tools/governance/scripts/check-ox.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["check_ox"] = mod
+    spec.loader.exec_module(mod)
+    erros = mod.link_errors(OX, arquivos) + mod.external_errors(OX, arquivos)
+    for e in erros:
+        print("FAIL:", e)
+    print(f"{len(arquivos)} arquivo(s); {len(erros)} falha(s) de link ou de conteúdo externo")
+    return 1 if erros else 0
+
+
+if __name__ == "__main__":
+    modo, *resto = sys.argv[1:]
+    if modo == "titulos":
+        sys.exit(titulos(Path(resto[0])))
+    if modo == "links":
+        sys.exit(links(resto))
+    sys.exit(kit(Path(resto[0]), Path(resto[1])))

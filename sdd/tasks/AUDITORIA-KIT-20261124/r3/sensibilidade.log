@@ -1,0 +1,24 @@
+$ python3 -I sensibilidade.py (cópia: sdd/tasks/AUDITORIA-KIT-20261124/r3/sensibilidade.py.txt) ~/Projetos/ox-auditoria
+== M1 EXECUTAR decidido pelo texto da resposta (bin/analisar_stream.py; test_analisar.py): exit 1; 5 teste(s) derrubado(s) -> DETECTADA
+   FAIL: test_broker_rodou_outro_script_reprova
+   FAIL: test_exit_0_na_saida_do_teste_nao_aprova
+   FAIL: test_resposta_sem_cabecalho_reprova
+   FAIL: test_script_diferente_do_previsto_reprova
+   FAIL: test_sem_resultado_do_broker_reprova
+== M2 sem conferir o sha256 do script rodado (bin/analisar_stream.py; test_analisar.py): exit 1; 1 teste(s) derrubado(s) -> DETECTADA
+   FAIL: test_broker_rodou_outro_script_reprova
+== M3 decisão sem exigir o conjunto completo (bin/qualificacao.py; test_qualificacao.py): exit 1; 1 teste(s) derrubado(s) -> DETECTADA
+   FAIL: test_resultado_ausente_malformado_ou_invalido_nao_emite
+== M4 exit do analisador ignorado (bin/qualificacao.py; test_qualificacao.py): exit 1; 1 teste(s) derrubado(s) -> DETECTADA
+   FAIL: test_saida_do_analisador_invalida_reprova
+== M5 linha malformada aceita na saída do analisador (bin/qualificacao.py; test_qualificacao.py): exit 1; 1 teste(s) derrubado(s) -> DETECTADA
+   FAIL: test_saida_do_analisador_invalida_reprova
+== M6 bateria não suspende a qualificação anterior (bin/qualificacao.py; test_qualificacao.py): exit 1; 2 teste(s) derrubado(s) -> DETECTADA
+   FAIL: test_bateria_interrompida_deixa_o_kit_sem_qualificacao
+   FAIL: test_requalificacao_reprovada_derruba_a_anterior
+== M7 broker roda o pedido original, sem cópia privada (bin/broker.py; test_broker.py): exit 1; 1 teste(s) derrubado(s) -> DETECTADA
+   FAIL: test_roda_copia_privada_e_registra_o_hash_do_script
+== M8 MCP junta exit e saída num bloco (bin/mcp_executor.py; test_mcp.py): exit 1; 2 teste(s) derrubado(s) -> DETECTADA
+   ERROR: test_saida_longa_e_truncada_com_caminho_da_completa
+   FAIL: test_exit_do_broker_fica_separado_da_saida
+exit 0

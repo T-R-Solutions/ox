@@ -11,10 +11,15 @@ Estado atual apenas. Autorizações anteriores estão no histórico do Git e nã
 
 | Data | Task | Escopo | Exclusões |
 |---|---|---|---|
-| — | — | Nenhuma task aberta. [SDD-FLUXO-20261124](tasks/SDD-FLUXO-20261124.md) (fonte única das regras de execução e registro mais leve) foi fechada em 2026-11-24 | — |
+| 2026-11-24 | [AUDITORIA-KIT-20261124](tasks/AUDITORIA-KIT-20261124.md) | Kit de auditoria independente do Claude CLI em `~/Projetos/ox-auditoria/` (Docker efêmero), obrigações do executor no workflow e skill `codex-task-audit` como conferência do registro | Commit, push, verificação completa e qualquer download além dos pacotes Debian da imagem |
 
 Pedidos novos definem o próprio escopo no prompt da task; o pedido original é o
 limite de permissão.
+
+## Auditoria independente
+
+Kit do mantenedor fora deste checkout: `~/Projetos/ox-auditoria/` (uso, isolamento em Docker e
+limites no README do kit). Regra para o executor: [workflow](workflow.md#evidência-e-retomada).
 
 ## Stack e organização
 

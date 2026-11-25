@@ -1,0 +1,79 @@
+"""Ensaio do guia docs/development/replicar-governanca.md num repositório Git vazio.
+
+    python3 -I ensaio.py.txt GUIA DESTINO_NOVO
+
+Extrai do guia os blocos marcados com <!-- executar: NOME --> e <!-- arquivo: CAMINHO -->,
+aplica-os na ordem do guia (copiar-nucleo, arquivos, ajustar) com OX=checkout do Ox e
+PROJETO=Ensaio, e roda os comandos do bloco "conferir" um a um. Imprime o exit de cada passo.
+Exit 0 só se todos saírem com 0. Não escreve fora de DESTINO_NOVO, que não pode existir.
+"""
+from __future__ import annotations
+
+import os
+import re
+import subprocess  # nosec B404 - comandos vindos do próprio guia
+import sys
+from pathlib import Path
+
+MARCA = re.compile(r"^<!-- (executar|arquivo): (\S+) -->$")
+CERCA = re.compile(r"^(`{3,}|~{3,})")
+
+
+def blocos(guia: Path) -> list[tuple[str, str, str]]:
+    linhas = guia.read_text(encoding="utf-8").splitlines()
+    achados, i = [], 0
+    while i < len(linhas):
+        m = MARCA.match(linhas[i])
+        if m:
+            c = CERCA.match(linhas[i + 1])
+            if not c:
+                raise SystemExit(f"linha {i + 2}: marca sem bloco cercado logo abaixo")
+            fim = next(j for j in range(i + 2, len(linhas)) if linhas[j] == c.group(1))
+            achados.append((m.group(1), m.group(2), "\n".join(linhas[i + 2:fim]) + "\n"))
+            i = fim
+        i += 1
+    return achados
+
+
+def rodar(rotulo: str, cmd: list[str], cwd: Path, env: dict, entrada: str | None = None) -> int:
+    r = subprocess.run(cmd, cwd=cwd, env=env, input=entrada, text=True,  # nosec B603
+                       capture_output=True, check=False)
+    ultima = (r.stdout.strip().splitlines() or [""])[-1]
+    erro = (r.stderr.strip().splitlines() or [""])[-1]
+    print(f"{rotulo}: exit {r.returncode} | {ultima[:150]}" + (f" | stderr: {erro[:150]}" if r.returncode else ""))
+    return r.returncode
+
+
+def main(argv: list[str]) -> int:
+    guia, destino = Path(argv[0]).resolve(), Path(argv[1])
+    ox = Path(__file__).resolve().parents[3]
+    if destino.exists():
+        raise SystemExit(f"destino já existe: {destino}")
+    destino.mkdir(parents=True)
+    env = dict(os.environ, OX=str(ox), PROJETO="Ensaio")
+    achados = blocos(guia)
+    print("blocos:", ", ".join(f"{t}:{n}" for t, n, _ in achados))
+    falhas = rodar("git init", ["git", "init", "-q"], destino, env)
+    executar = {n: c for t, n, c in achados if t == "executar"}
+    falhas |= rodar("copiar-nucleo", ["bash", "-s"], destino, env, executar["copiar-nucleo"])
+    for t, n, c in achados:
+        if t == "arquivo":
+            alvo = destino / n
+            if alvo.exists():
+                print(f"arquivo {n}: já existe; recusado")
+                falhas = 1
+                continue
+            alvo.parent.mkdir(parents=True, exist_ok=True)
+            alvo.write_text(c, encoding="utf-8")
+            print(f"arquivo {n}: gravado")
+    falhas |= rodar("ajustar", ["bash", "-s"], destino, env, executar["ajustar"])
+    for linha in executar["conferir"].splitlines():
+        if linha.strip():
+            cmd = linha.replace("<AAAAMMDD>", "20261125")
+            falhas |= rodar(cmd, ["bash", "-c", cmd], destino, env)
+    print("resultado:", "PASS" if not falhas else "FAIL")
+    return 1 if falhas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

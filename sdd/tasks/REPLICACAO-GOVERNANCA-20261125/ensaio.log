@@ -1,0 +1,13 @@
+blocos: executar:copiar-nucleo, arquivo:AGENTS.md, arquivo:sdd/constitution.md, arquivo:sdd/project.md, arquivo:sdd/specs/README.md, executar:ajustar, executar:conferir
+git init: exit 0 | 
+copiar-nucleo: exit 0 | 
+arquivo AGENTS.md: gravado
+arquivo sdd/constitution.md: gravado
+arquivo sdd/project.md: gravado
+arquivo sdd/specs/README.md: gravado
+ajustar: exit 0 | workflow e run-tests.py ajustados; skills na tabela: 14
+python3 sdd/tools/validate.py --root .: exit 0 | PASS: estrutura, 0 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+python3 tools/governance/scripts/check-ox.py: exit 0 | PASS: SDD, normative IDs, skill map, local links and external-content inspection. No product acceptance.
+python3 tools/governance/scripts/run-tests.py: exit 0 | 0 problema(s) em 2 verificação(ões).
+resultado: PASS
+exit 0

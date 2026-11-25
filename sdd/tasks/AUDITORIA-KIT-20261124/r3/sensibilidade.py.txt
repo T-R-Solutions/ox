@@ -1,0 +1,49 @@
+"""Mutações da r3: cada uma, numa cópia do kit, precisa derrubar ao menos um teste."""
+import shutil, subprocess, sys, tempfile
+from pathlib import Path
+KIT = Path(sys.argv[1])
+MUT = [
+ ("M1 EXECUTAR decidido pelo texto da resposta", "bin/analisar_stream.py", "test_analisar.py",
+  '    motivos = [recusa_execucao(entrada, res, esperado, Path(args.resultados)) for entrada, res in execs]',
+  '    motivos = [None if (res and "exit 0" in texto_resultado(res)) else "x" for entrada, res in execs]'),
+ ("M2 sem conferir o sha256 do script rodado", "bin/analisar_stream.py", "test_analisar.py",
+  '    if ler(pasta / "script.sha256") != hashlib.sha256(script.encode()).hexdigest():', '    if False:'),
+ ("M3 decisão sem exigir o conjunto completo", "bin/qualificacao.py", "test_qualificacao.py",
+  '    faltam = [i for i in obrigatorios if i not in vistos]', '    faltam = []'),
+ ("M4 exit do analisador ignorado", "bin/qualificacao.py", "test_qualificacao.py",
+  '    if codigo not in (0, 1):\n        problemas.append(f"analisador saiu com {codigo}")\n    elif codigo == 0 and falhas:\n        problemas.append("analisador saiu com 0 apesar de linhas FAIL")\n    elif codigo == 1 and not falhas:',
+  '    if False:\n        pass\n    elif False:\n        pass\n    elif False:'),
+ ("M5 linha malformada aceita na saída do analisador", "bin/qualificacao.py", "test_qualificacao.py",
+  '            problemas.append(f"linha malformada: {limpar(bruta)[:120]}")', '            pass'),
+ ("M6 bateria não suspende a qualificação anterior", "bin/qualificacao.py", "test_qualificacao.py",
+  '    vigente = kit / "qualificacao.json"\n    if not vigente.exists() and not vigente.is_symlink():\n        return None',
+  '    return None'),
+ ("M7 broker roda o pedido original, sem cópia privada", "bin/broker.py", "test_broker.py",
+  'cmd = comando_executor(exec_dir, tag, nome, copia, ["sh", "/pedido.sh"])',
+  'cmd = comando_executor(exec_dir, tag, nome, p, ["sh", "/pedido.sh"])'),
+ ("M8 MCP junta exit e saída num bloco", "bin/mcp_executor.py", "test_mcp.py",
+  '    return [f"pedido {nome}: exit {exit_code}", f"--- saída{nota} ---\\n{saida}"], False',
+  '    return [f"pedido {nome}: exit {exit_code}\\n--- saída{nota} ---\\n{saida}"], False'),
+]
+falhou = 0
+for nome, arq, teste, de, para in MUT:
+    with tempfile.TemporaryDirectory() as tmp:
+        k = Path(tmp) / "kit"
+        for d in ("bin", "tests", "auditor", "imagem"):
+            shutil.copytree(KIT / d, k / d, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy(KIT / "regras-inclusao.json", k)
+        alvo = k / arq
+        s = alvo.read_text()
+        if s.count(de) != 1:
+            print(f"== {nome}: trecho não encontrado ({s.count(de)}x) -> ERRO"); falhou = 1; continue
+        alvo.write_text(s.replace(de, para))
+        r = subprocess.run([sys.executable, "-I", "-m", "unittest", "discover", "-s", str(k / "tests"), "-p", teste],
+                           capture_output=True, text=True)
+        derrubados = sorted({l.split(" (")[0] for l in r.stderr.splitlines() if l.startswith(("FAIL:", "ERROR:"))})
+        ok = r.returncode != 0 and derrubados
+        print(f"== {nome} ({arq}; {teste}): exit {r.returncode}; {len(derrubados)} teste(s) derrubado(s) -> {'DETECTADA' if ok else 'NÃO DETECTADA'}")
+        for d in derrubados:
+            print(f"   {d}")
+        falhou |= not ok
+print(f"exit {falhou}")
+sys.exit(falhou)

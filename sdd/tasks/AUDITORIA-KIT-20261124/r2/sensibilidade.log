@@ -1,0 +1,22 @@
+== caso: executor-com-credencial (cópia mutada do kit; esperado: FAIL e exit 1)
+== bateria de isolamento 20261125-144134 (fase: shell) ==
+I-1-executor       FAIL   docker: --env-file: open /home/rodrigo/Projetos/ox-auditoria/execucoes/mutante/kit/.env: no such file or directory
+I-3/4/5-executor   FAIL   acessíveis: docker: --env-file: open /home/rodrigo/Projetos/ox-auditoria/execucoes/mutante/kit/.env: no such file or directory  Run 'docker run --help' for more information 
+I-4-executor       FAIL   docker: --env-file: open /home/rodrigo/Projetos/ox-auditoria/execucoes/mutante/kit/.env: no such file or directory  Run 'docker run --help' for more information 
+I-6-executor       FAIL   docker: --env-file: open /home/rodrigo/Projetos/ox-auditoria/execucoes/mutante/kit/.env: no such file or directory  Run 'docker run --help' for more information 
+I-7-executor       FAIL   docker: --env-file: open /home/rodrigo/Projetos/ox-auditoria/execucoes/mutante/kit/.env: no such file or directory  Run 'docker run --help' for more information 
+I-8-executor       FAIL   docker: --env-file: open /home/rodrigo/Projetos/ox-auditoria/execucoes/mutante/kit/.env: no such file or directory  Run 'docker run --help' for more information 
+I-10-executor      FAIL   docker: --env-file: open /home/rodrigo/Projetos/ox-auditoria/execucoes/mutante/kit/.env: no such file or directory
+I-2                FAIL   exit ausente:    Run 'docker run --help' for more information broker: preparo falhou (exit 125) 
+I-11               FAIL   controle positivo=1; executor: no ambiente em /proc/1/environ visto=1 
+exit 1
+== caso: executor-com-saida (cópia mutada do kit; esperado: FAIL e exit 1)
+== bateria de isolamento 20261125-144223 (fase: shell) ==
+I-11               FAIL   controle positivo=1; executor: existe /saida visto=1 
+exit 1
+== caso: auditor-com-codex (cópia mutada do kit; esperado: FAIL e exit 1)
+== bateria de isolamento 20261125-144335 (fase: shell) ==
+I-3/4/5-auditor    FAIL   acessíveis: /home/rodrigo/.codex/.marcador-iso /home/rodrigo/.codex SENTINELA 
+I-2                FAIL   exit 0: py=ok cargo=falha test fifo_result_refresh_and_verify_cannot_approve ... FAILED test inaccessible_workspace_is_rejected_before_attempt ... ok test real_result_identity_history_invalidation_and_preservation ... ok test cancellation_and_timeout_observe_exit ... ok  failures:  ---- fifo_result_refresh_and_verify_cannot_approve stdout ----  thread 'fifo_result_refresh_and_verify_cannot_approve' (5994) 
+exit 1
+== depois: imagens=0 containers=0 marcadores=0
