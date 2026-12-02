@@ -1,0 +1,45 @@
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path('/home/rodrigo/Projetos/ox')
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / 'sdd/tools'))
+import validate
+
+pattern = validate.term_pattern(validate.forbidden_terms(ROOT))
+cases = {
+ 'qualitativo observável': ('- AC-01: campos corretos; oráculo: spec.md#campos | método: comparar nomes e ordem | esperado: nomes e ordem iguais à referência', False),
+ 'oráculo ausente': ('- AC-01: campos corretos | método: comparar nomes e ordem | esperado: nomes e ordem iguais à referência', True),
+ 'oráculo incidental numérico': ('- AC-01: campos corretos; oráculo: 2 | método: comparar nomes e ordem | esperado: nomes e ordem iguais à referência', True),
+ 'esperado vago': ('- AC-01: campos corretos; oráculo: spec.md#campos | método: comparar nomes e ordem | esperado: ok', True),
+ 'número solto': ('- AC-01: estrutura robusta versão 2 | método: inspecionar | esperado: regra citada', True),
+ 'limite sintático número/unidade': ('- AC-01: estrutura robusta em 2 arquivos | método: inspecionar | esperado: regra citada', False),
+}
+for name, (line, rejected) in cases.items():
+    actual = bool(validate.subjective_hits([(1,line)],pattern))
+    assert actual == rejected, (name,actual,rejected)
+    print(name+': '+('detector rejeita' if actual else 'detector não rejeita'))
+spec = importlib.util.spec_from_file_location('baseline_validate', '/tmp/ox-coesao-baseline-c0eit9kc/sdd/tools/validate.py')
+baseline = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(baseline)
+line = cases['qualitativo observável'][0]
+assert baseline.subjective_hits([(1,line)],pattern)
+print('controle negativo: implementação anterior rejeita qualitativo válido; atual aceita')
+
+for p in ('sdd/specs/fluxo-sdd.md','sdd/specs/auditoria-independente.md'):
+    errors=validate.spec_errors(ROOT/p)
+    print(p+': '+str(errors))
+    assert not errors
+
+base=json.loads(Path('/tmp/ox-coesao-reading-baseline.json').read_text())
+rows=[]
+for row in base:
+    text=(ROOT/row['path']).read_text()
+    common=text.split('## Detalhes por etapa')[0] if row['path']=='sdd/workflow.md' else text
+    rows.append({'path':row['path'],'before_common':row['common_words'],'before_integral':row['integral_words'],'final_common':len(common.split()),'final_integral':len(text.split())})
+print(json.dumps(rows,ensure_ascii=False))
+print(json.dumps({key:sum(row[key] for row in rows) for key in ('before_common','before_integral','final_common','final_integral')},ensure_ascii=False))

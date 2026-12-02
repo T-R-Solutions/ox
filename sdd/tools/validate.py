@@ -58,14 +58,14 @@ class UsageError(Exception):
 
 
 def forbidden_terms(root: Path) -> list[str]:
-    """Termos da coluna "Proibido" da tabela da etapa 1 de sdd/workflow.md."""
+    """Termos subjetivos da tabela da etapa 1; aceita o cabeçalho histórico."""
     workflow = root / "sdd" / "workflow.md"
     lines = T.unfenced(workflow.read_text(encoding="utf-8").splitlines())
     terms: list[str] = []
     for table in T.parse_tables(lines):
-        if table.header and table.header[0] == "Proibido":
+        if table.header and table.header[0] in ("Proibido", "Termo sem condição verificável"):
             for row in table.rows:
-                terms += [t.strip().lower() for t in row["Proibido"].split(",") if t.strip()]
+                terms += [t.strip().lower() for t in row[table.header[0]].split(",") if t.strip()]
     return terms
 
 
@@ -89,15 +89,19 @@ UNITS = (r"ms|s|seg|segundos?|min|minutos?|h|horas?|%|px|pt|dp|fps|b|kb|kib|mb|m
 # Métrica = comparador seguido de número, número seguido de unidade, ou percentil (p95).
 METRIC_RE = re.compile(rf"(?:[<>≤≥=]\s*=?\s*\d)|(?:\d[\d.,]*\s*(?:{UNITS})(?![\w]))|(?:\bp\d{{2}}\b)",
                        re.IGNORECASE)
+VAGUE_ORACLE = {"", "ok", "bom", "boa", "correto", "correta", "adequado", "adequada",
+                "sim", "nenhum", "teste", "—", "-"}
 
 
 def subjective_hits(lines: T.Lines, pattern: re.Pattern[str] | None) -> list[tuple[int, str]]:
-    """Termo proibido sem métrica na mesma parte da linha.
+    """Termo subjetivo sem métrica ou oráculo explícito na mesma parte da linha.
 
     A linha é dividida em partes por " | " (condição, método, esperado de um AC). Um
     termo só é aceito se a própria parte tiver uma métrica (METRIC_RE: comparador com
     número, número com unidade ou percentil), fora de crases e de IDs, ou se a linha for
-    um AC pendente (`PENDENTE: Q-n`). Número solto (ex.: "versão 2") não é métrica.
+    um AC pendente (`PENDENTE: Q-n`). Um AC qualitativo pode nomear `oráculo:`
+    com método e esperado definidos; isso verifica declaração, não a adequação do
+    oráculo. Número solto (ex.: "versão 2") não é métrica nem oráculo.
     """
     if pattern is None:
         return []
@@ -108,7 +112,16 @@ def subjective_hits(lines: T.Lines, pattern: re.Pattern[str] | None) -> list[tup
         for part in line.split(" | "):
             plain = ID_TOKEN_RE.sub("", re.sub(r"`[^`]*`", "", part))
             m = pattern.search(plain)
-            if m and not METRIC_RE.search(plain):
+            criterion = T.parse_criterion(line, n)
+            oracle = re.search(r"\boráculo:\s*(.+)", part, re.IGNORECASE)
+            oracle_name = T.strip_code(oracle.group(1)).strip() if oracle else ""
+            qualitative = (criterion is not None and criterion.method and criterion.expected
+                           and re.search(r"[^\W\d_]", oracle_name)
+                           and not T.PLACEHOLDER_RE.fullmatch(oracle_name)
+                           and oracle_name.lower() not in VAGUE_ORACLE
+                           and criterion.method.strip().lower() not in VAGUE_ORACLE
+                           and criterion.expected.strip().lower() not in VAGUE_ORACLE)
+            if m and not METRIC_RE.search(plain) and not qualitative:
                 hits.append((n, m.group(0)))
     return hits
 
@@ -153,6 +166,13 @@ def opened_dates(task: T.Task) -> list[str]:
     return dates
 
 
+def recorded_skill_name(cell: str) -> str | None:
+    """Identity in Skills lidas, including legacy records; never resolve evidence paths."""
+    match = re.fullmatch(r"\.(?:codex|agents)/skills/([a-z0-9]+(?:-[a-z0-9]+)*)/SKILL\.md",
+                         T.strip_code(cell))
+    return match.group(1) if match else None
+
+
 def item_skill_errors(root: Path, task: T.Task, items: T.Table, skills: T.Table | None) -> list[str]:
     """Etapa 5: cada item cita skill existente e lida, ou 'nenhuma: <motivo>'.
 
@@ -164,7 +184,7 @@ def item_skill_errors(root: Path, task: T.Task, items: T.Table, skills: T.Table 
         return []
     if "Skill" not in items.header:
         return ["etapa 5: tabela de itens sem a coluna 'Skill'"]
-    read = {T.strip_code(r.get("SKILL.md", "")) for r in (skills.rows if skills else [])}
+    read = {recorded_skill_name(r.get("SKILL.md", "")) for r in (skills.rows if skills else [])}
     errs = []
     for row in items.rows:
         tid = T.strip_code(row.get("Item", ""))
@@ -180,9 +200,9 @@ def item_skill_errors(root: Path, task: T.Task, items: T.Table, skills: T.Table 
         elif not re.fullmatch(r"(?:[\s,;]|\be\b)*", re.sub(r"`[^`]*`", "", cell)):
             errs.append(f"etapa 5: {tid} com texto fora de crases na coluna Skill")
         for name in names:
-            if not SKILL_NAME_RE.match(name) or not (root / ".codex/skills" / name / "SKILL.md").is_file():
+            if not SKILL_NAME_RE.fullmatch(name) or not (root / ".codex/skills" / name / "SKILL.md").is_file():
                 errs.append(f"etapa 5: {tid} cita skill inexistente '{name}'")
-            elif f".codex/skills/{name}/SKILL.md" not in read:
+            elif name not in read:
                 errs.append(f"etapa 5: {tid} usa '{name}', ausente de Skills lidas")
     return errs
 
@@ -257,7 +277,7 @@ def task_errors(root: Path, path: Path, pattern: re.Pattern[str] | None) -> list
             add(f"etapa 1: {c.id} (linha {c.lineno}) sem 'método:' e 'esperado:' nem 'PENDENTE: Q-n'")
     for div in (2, 4):
         for n, term in subjective_hits(task.divisions.get(div, []), pattern):
-            add(f"etapa 1: termo subjetivo sem métrica '{term}' (linha {n})")
+            add(f"etapa 1: termo subjetivo sem métrica '{term}' nem oráculo explícito (linha {n})")
 
     # Etapa 2 — perguntas dos ACs pendentes registradas
     q_text = task.section_text(2)
@@ -280,7 +300,8 @@ def task_errors(root: Path, path: Path, pattern: re.Pattern[str] | None) -> list
 
     # Etapa 4 — skills lidas (toda rota) e decisões (rota Completa)
     skills = task.table(4, "SKILL.md")
-    if skills is None or not any(PROMPT_SKILL in r.get("SKILL.md", "") for r in skills.rows):
+    if skills is None or not any(recorded_skill_name(r.get("SKILL.md", "")) == "prompt"
+                                 for r in skills.rows):
         add(f"etapa 4: tabela 'Skills lidas' sem a linha de `{PROMPT_SKILL}`")
     decisions = task.table(4, "Decisão")
     dec_ids = {T.strip_code(r["Decisão"]) for r in decisions.rows} if decisions else set()

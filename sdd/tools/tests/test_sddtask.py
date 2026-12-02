@@ -320,6 +320,56 @@ class EvidenceCommandTests(unittest.TestCase):
         self.assertEqual(statuses[("input", "I-02")], "unverifiable")
         self.assertEqual(self.run_cmd("--check"), 1)
 
+    def test_well_formed_derived_hash_does_not_claim_recomposition(self) -> None:
+        evidence = (inputs_table(f"| I-01 | saída de `comando-nao-executar` | material | `{'a' * 64}` |") + "\n"
+                    + ac_table(f"| AC-01 | `{sha(AC1)}` | inspeção independente | I-01 | "
+                               "saída observada; limite: geração não recomposta | APPROVED |"))
+        original = record(evidence, criteria=AC1)
+        self.path.write_text(original)
+        for flags in (("--check", "--require-all"), ("--write",)):
+            with self.subTest(flags=flags):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(self.run_cmd(*flags), 0, "compatibilidade: hash externo não é erro estrutural")
+                self.assertIn("unverifiable", out.getvalue())
+                self.assertIn("saída derivada não recomposta", out.getvalue())
+                self.assertIn("observação independente", out.getvalue())
+                self.assertEqual(self.path.read_text(), original, "não renova hashes, observação ou estado histórico")
+        rows = sddtask.freshness(sddtask.parse(self.path), self.root)
+        derived = next(r for r in rows if r["kind"] == "input")
+        self.assertEqual((derived["status"], derived["current"]), ("unverifiable", ""))
+
+    def test_file_hash_confirms_bytes_without_refreshing_derivation_or_observation(self) -> None:
+        digest = sha("a = 2\n")
+        evidence = (inputs_table(f"| I-01 | `src/a.py` | material | `{digest}` |") + "\n"
+                    + ac_table(f"| AC-01 | `{sha(AC1)}` | inspeção independente da saída gerada | I-01 | "
+                               "bytes observados; limite: comando não recomposto | APPROVED |"))
+        original = record(evidence, criteria=AC1)
+        self.path.write_text(original)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(self.run_cmd("--check", "--require-all"), 0)
+        self.assertIn("não recompõe saídas derivadas", out.getvalue())
+        rows = sddtask.freshness(sddtask.parse(self.path), self.root)
+        self.assertEqual(next(r["status"] for r in rows if r["kind"] == "input"), "fresh")
+        self.assertEqual(self.path.read_text(), original)
+        (self.root / "src/a.py").write_text("a = 3\n")
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.run_cmd("--write"), 1)
+            self.assertEqual(self.run_cmd("--check", "--require-all"), 1)
+        self.assertEqual(self.path.read_text(), original, "bytes novos não renovam observação antiga")
+
+    def test_large_output_exception_preserves_explicit_observation_and_limits(self) -> None:
+        evidence = (inputs_table(f"| I-01 | saída de `gerar-relatorio`; >1 MiB; retenção externa | material | `{'b' * 64}` |")
+                    + "\n" + ac_table(f"| AC-01 | `{sha(AC1)}` | inspeção independente do relatório externo | I-01 | "
+                                      "conteúdo observado; limite: sem retenção local por tamanho | APPROVED |"))
+        original = record(evidence, criteria=AC1)
+        self.path.write_text(original)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.run_cmd("--write"), 0)
+            self.assertEqual(self.run_cmd("--check", "--require-all"), 0)
+        self.assertEqual(self.path.read_text(), original)
+
     def test_escaped_pipe_and_unbalanced_backtick_rows_are_preserved(self) -> None:
         evidence = (inputs_table(f"| I-01 | `src/a.py` | material \\| extra | `{self.placeholder}` |") + "\n"
                     + ac_table(f"| AC-01 | `{self.placeholder}` | unit`test | I-01 | exit 0 | APPROVED |"))

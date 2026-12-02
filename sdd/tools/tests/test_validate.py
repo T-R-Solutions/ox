@@ -156,6 +156,11 @@ class ValidatorTests(unittest.TestCase):
         for term in ("rápido", "sem erros", "bonito", "completo", "simples"):
             self.assertIn(term, terms)
 
+    def test_subjective_table_keeps_historical_header_compatibility(self) -> None:
+        workflow = self.root / "sdd/workflow.md"
+        workflow.write_text("| Proibido | Alternativa |\n|---|---|\n| bonito, bom | referência |\n")
+        self.assertEqual(V.forbidden_terms(self.root), ["bonito", "bom"])
+
     def test_valid_task_passes(self) -> None:
         self.assertEqual(self.errors(task(self.src_sha, oracle_sha=self.t_sha)), [])
 
@@ -185,6 +190,31 @@ class ValidatorTests(unittest.TestCase):
         self.assertError(task(self.src_sha, oracle_sha=self.t_sha, ac2=ac), "termo subjetivo sem métrica 'bonita'")
         ok = "- AC-02: abre em menos de 2 s, rápido | método: `bench` | esperado: p95 < 2 s"
         self.assertFalse(any("termo subjetivo" in e for e in self.errors(task(self.src_sha, oracle_sha=self.t_sha, ac2=ok))))
+
+    def test_qualitative_criterion_accepts_explicit_oracle_without_numeric_metric(self) -> None:
+        ac = ("- AC-02: estrutura correta; oráculo: `spec.md#campos` | "
+              "método: comparar campos à seção citada | esperado: mesmos nomes e ordem da referência")
+        for method in ("comparar campos à seção citada", "leitura", "inspeção"):
+            with self.subTest(method=method):
+                self.assertEqual(self.errors(task(self.src_sha, oracle_sha=self.t_sha,
+                                                  ac2=ac.replace("comparar campos à seção citada", method))), [])
+
+    def test_qualitative_oracle_does_not_excuse_vague_method_or_expected(self) -> None:
+        for method, expected, oracle in (("leitura", "ok", "spec.md#campos"),
+                                         ("comparar campos", "mesmos nomes", ""),
+                                         ("comparar campos", "mesmos nomes", "teste"),
+                                         ("comparar campos", "mesmos nomes", "—"),
+                                         ("comparar campos", "mesmos nomes", "2"),
+                                         ("comparar campos", "mesmos nomes", "<referência>")):
+            with self.subTest(method=method, expected=expected, oracle=oracle):
+                ac = (f"- AC-02: estrutura correta; oráculo: {oracle} | "
+                      f"método: {method} | esperado: {expected}")
+                self.assertError(task(self.src_sha, oracle_sha=self.t_sha, ac2=ac), "termo subjetivo")
+
+    def test_qualitative_oracle_does_not_excuse_other_vague_parts(self) -> None:
+        ac = ("- AC-02: estrutura correta; oráculo: spec.md#campos | "
+              "método: inspeção adequada | esperado: mesmos nomes e ordem")
+        self.assertError(task(self.src_sha, oracle_sha=self.t_sha, ac2=ac), "'adequada'")
 
     def test_matrix_is_derived_from_sections_3_to_5(self) -> None:
         path = self.root / "sdd/tasks/FIX-20261124.md"
@@ -403,6 +433,68 @@ class ValidatorTests(unittest.TestCase):
         no_column = task(self.src_sha, oracle_sha=self.t_sha).replace(" Skill |", "").replace("|---|---|---|---|---|---|---|",
                                                                                          "|---|---|---|---|---|---|")
         self.assertError(no_column, "tabela de itens sem a coluna 'Skill'")
+
+    def test_current_legacy_and_mixed_skill_records_validate_in_both_routes(self) -> None:
+        legacy = SKILLS.replace(".codex/skills", ".agents/skills")
+        mixed = SKILLS.replace(".codex/skills/prompt", ".agents/skills/prompt")
+        for route in ("Local — reparo", "Completa — coordenação"):
+            for skills in (SKILLS, legacy, mixed):
+                with self.subTest(route=route, skills=skills):
+                    self.assertEqual(self.errors(task(self.src_sha, oracle_sha=self.t_sha,
+                                                      route=route, skills=skills)), [])
+        self.assertFalse((self.root / ".agents/skills").exists())
+
+    def test_revised_read_skills_accept_new_identity_without_rewriting_base(self) -> None:
+        text = task(self.src_sha, oracle_sha=self.t_sha,
+                    skills="| `.agents/skills/rust/SKILL.md` | x | y |")
+        revision = ("\n## Revisão r2 — 2026-11-30\n\n### 4. Plano\n\n"
+                    "| SKILL.md | Motivo | Contribuição |\n|---|---|---|\n"
+                    + SKILLS + "\n")
+        self.assertEqual(self.errors(text + revision), [])
+        self.assertIn(".agents/skills/rust/SKILL.md", text)
+
+    def test_skill_paths_require_full_identity_and_cannot_satisfy_prompt_by_substring(self) -> None:
+        for prefix in (".codex", ".agents"):
+            for bad in (f"x{prefix}/skills/prompt/SKILL.md", f"{prefix}/skills/prompt/SKILL.md.bak",
+                        f"{prefix}/skills/../skills/prompt/SKILL.md", f"{prefix}/skills/prompt_/SKILL.md",
+                        f"{prefix}/skills/prompt/SKILL.md extra", f"{prefix}/skills/prompt//SKILL.md"):
+                with self.subTest(path=bad):
+                    skills = SKILLS.replace(".codex/skills/prompt/SKILL.md", bad)
+                    self.assertError(task(self.src_sha, oracle_sha=self.t_sha, skills=skills), "Skills lidas")
+        self.assertIsNone(V.recorded_skill_name(".agents/skills/prompt/SKILL.md\nx"))
+        self.assertEqual(V.recorded_skill_name("`.agents/skills/software-testing/SKILL.md`"), "software-testing")
+
+    def test_only_new_physical_source_can_satisfy_item_skill(self) -> None:
+        current = self.root / ".codex/skills/software-testing/SKILL.md"
+        legacy = self.root / ".agents/skills/software-testing/SKILL.md"
+        legacy.parent.mkdir(parents=True)
+        current.rename(legacy)
+        self.assertError(task(self.src_sha, oracle_sha=self.t_sha), "skill inexistente 'software-testing'")
+
+    def test_legacy_evidence_path_is_missing_despite_identical_new_skill_bytes(self) -> None:
+        content = (self.root / ".codex/skills/prompt/SKILL.md").read_bytes()
+        text = task(sha(content), oracle_sha=self.t_sha).replace("`src/f.py` | material", "`.agents/skills/prompt/SKILL.md` | material")
+        path = self.root / "sdd/tasks/FIX-20261124.md"
+        path.write_text(text)
+        parsed = V.T.parse(path)
+        status = {(r["kind"], r["id"]): r["status"] for r in V.T.freshness(parsed, self.root)}
+        self.assertEqual(status[("input", "I-01")], "missing")
+        self.assertEqual(V.T.write_hashes(parsed, self.root), 0)
+        self.assertEqual(path.read_text(), text)
+        self.assertIn(".agents/skills/prompt/SKILL.md", path.read_text())
+
+    def test_existing_evidence_hash_is_not_renewed_after_new_skill_changes(self) -> None:
+        target = self.root / ".codex/skills/prompt/SKILL.md"
+        content = target.read_bytes()
+        text = task(sha(content), oracle_sha=self.t_sha).replace("`src/f.py` | material", "`.codex/skills/prompt/SKILL.md` | material")
+        path = self.root / "sdd/tasks/FIX-20261124.md"
+        path.write_text(text)
+        target.write_bytes(content + b"changed\n")
+        parsed = V.T.parse(path)
+        status = {(r["kind"], r["id"]): r["status"] for r in V.T.freshness(parsed, self.root)}
+        self.assertEqual(status[("input", "I-01")], "stale")
+        self.assertEqual(V.T.write_hashes(parsed, self.root), 0)
+        self.assertEqual(path.read_text(), text)
 
     def errors_as(self, text: str, task_id: str) -> list[str]:
         path = self.root / f"sdd/tasks/{task_id}.md"

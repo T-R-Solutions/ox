@@ -1,0 +1,434 @@
+{
+  "kind": "diagnostic-preservation-manifest",
+  "date": "2026-11-30",
+  "snapshot_retention": "Three full preliminary snapshots remain only in /tmp for this session; this compact manifest does not retain their contents in the repository.",
+  "limitation": "Current block hashes are reproducible from current sources and selectors. Historical extraction/full-snapshot hashes require the /tmp snapshots; once gone, historical bytes cannot be independently reconstructed from this manifest alone.",
+  "encoding": "Read raw bytes, strict UTF-8 decode, no newline normalization; hash UTF-8 bytes of the exact selected span.",
+  "section_function_source": "def section_bounds(text, heading):\n    level = len(heading.split()[0])\n    match = re.search(r'^' + re.escape(heading) + r'\\n.*?(?=^#{1,' + str(level) + r'} |\\Z)', text, re.M | re.S)\n    assert match is not None\n    return match.span()\n",
+  "selectors": {
+    "workflow": "stage headings ^### [1-9]\\. .*$; exact ## Identificação e revisões, ## Evidência e retomada, ## Skills; headings ^### (?:Delegação|Papel .*)$; apply section_bounds",
+    "template": "Entire file bytes",
+    "guide-step7": "[index(## Passo 7 — Perfis de agente), index(## Passo 8 — Conferir a replicação))",
+    "guide-step9-10": "[index(## Passo 9 — Auditoria independente: um kit por projeto), index(## Primeira task no projeto novo))",
+    "guide-overview": "[index(Auditoria:    ), index(next ``` after that position))",
+    "guide-former-model": "Baseline from ## Auditoria independente to ## Stack e organização, rstrip; current exact substring ## Auditoria independente to following ~~~ fence, rstrip"
+  },
+  "snapshots": [
+    {
+      "name": "workflow-before-T01",
+      "path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "sha256": "4bfaad4681fc9c26764af7b9b18d8d8f3a06945939177a365f43b953b52cbd6e",
+      "bytes": 22359
+    },
+    {
+      "name": "guide-before-T04",
+      "path": "/tmp/ox-t04-baseline-1bw4el4a/docs/development/replicar-governanca.md",
+      "sha256": "99339df344e7d79517fd88a1b531e744b9a9dd432737b8c0f3641c59e2ceedd3",
+      "bytes": 35119
+    },
+    {
+      "name": "template-during-T01",
+      "path": "/tmp/ox-t01-focused-so0wjpgs/sdd/templates/task.md",
+      "sha256": "45e0a0d7d3fbd3edcc4bcc8c26125a58fb1a528d4aa6b90b66487bd8c8191da9",
+      "bytes": 2447
+    }
+  ],
+  "blocks": [
+    {
+      "name": "### 1. Prompt",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "0fa0dea8d7bb0bacd8f7b3ad95517877507e78d8214c46f5bc1a455df177fdf4",
+      "current_sha256": "0fa0dea8d7bb0bacd8f7b3ad95517877507e78d8214c46f5bc1a455df177fdf4",
+      "equal_bytes": true,
+      "bytes": 1769,
+      "baseline_byte_range": [
+        3116,
+        4885
+      ],
+      "current_byte_range": [
+        4648,
+        6417
+      ]
+    },
+    {
+      "name": "### 2. Esclarecer",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "03bec1c482232fcc8c4d9a0d8cd8e9650d66fce1587992f2c28e9ba8b1c5e47f",
+      "current_sha256": "03bec1c482232fcc8c4d9a0d8cd8e9650d66fce1587992f2c28e9ba8b1c5e47f",
+      "equal_bytes": true,
+      "bytes": 305,
+      "baseline_byte_range": [
+        4885,
+        5190
+      ],
+      "current_byte_range": [
+        6417,
+        6722
+      ]
+    },
+    {
+      "name": "### 3. Especificar (o quê e por quê)",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "891678cd7cd3ea93edf04ee5296b52123d88bd7e705d3650c0fec99d31118b61",
+      "current_sha256": "891678cd7cd3ea93edf04ee5296b52123d88bd7e705d3650c0fec99d31118b61",
+      "equal_bytes": true,
+      "bytes": 337,
+      "baseline_byte_range": [
+        5190,
+        5527
+      ],
+      "current_byte_range": [
+        6722,
+        7059
+      ]
+    },
+    {
+      "name": "### 4. Planejar (decisões técnicas)",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "df6e2d5a1d0e6b54ad107a3f7ac8464fe02bfe4224e1a6e12e4b6820c3b77026",
+      "current_sha256": "df6e2d5a1d0e6b54ad107a3f7ac8464fe02bfe4224e1a6e12e4b6820c3b77026",
+      "equal_bytes": true,
+      "bytes": 194,
+      "baseline_byte_range": [
+        5527,
+        5721
+      ],
+      "current_byte_range": [
+        7059,
+        7253
+      ]
+    },
+    {
+      "name": "### 5. Quebrar em itens de trabalho",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "69d56e3c34731463e09930911048490be5e7203df38f1cf6af32a1744e0f89be",
+      "current_sha256": "69d56e3c34731463e09930911048490be5e7203df38f1cf6af32a1744e0f89be",
+      "equal_bytes": true,
+      "bytes": 299,
+      "baseline_byte_range": [
+        5721,
+        6020
+      ],
+      "current_byte_range": [
+        7253,
+        7552
+      ]
+    },
+    {
+      "name": "### 6. Verificar coerência",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "1512da4de1a7e70330e8ef2ec1e17d89606254f4d9f556a7dfc5d1f8d8ff446f",
+      "current_sha256": "1512da4de1a7e70330e8ef2ec1e17d89606254f4d9f556a7dfc5d1f8d8ff446f",
+      "equal_bytes": true,
+      "bytes": 330,
+      "baseline_byte_range": [
+        6020,
+        6350
+      ],
+      "current_byte_range": [
+        7552,
+        7882
+      ]
+    },
+    {
+      "name": "### 7. Executar",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "9361ce640433ea304df5038d01f94e24d489f754a22b83200ef4f5f4aa96f555",
+      "current_sha256": "9361ce640433ea304df5038d01f94e24d489f754a22b83200ef4f5f4aa96f555",
+      "equal_bytes": true,
+      "bytes": 300,
+      "baseline_byte_range": [
+        6350,
+        6650
+      ],
+      "current_byte_range": [
+        7882,
+        8182
+      ]
+    },
+    {
+      "name": "### 8. Validar",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "6067d9728775dbd32d764d60a7b64cde14efcd16346b5e0131e458d65e71baa6",
+      "current_sha256": "6067d9728775dbd32d764d60a7b64cde14efcd16346b5e0131e458d65e71baa6",
+      "equal_bytes": true,
+      "bytes": 1597,
+      "baseline_byte_range": [
+        6650,
+        8247
+      ],
+      "current_byte_range": [
+        8182,
+        9779
+      ]
+    },
+    {
+      "name": "### 9. Fechar",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "1df4eee9a2a987c53f0152e28f1ff0ac22bc389da09ae8fd5d4bd22fe380c6bf",
+      "current_sha256": "1df4eee9a2a987c53f0152e28f1ff0ac22bc389da09ae8fd5d4bd22fe380c6bf",
+      "equal_bytes": true,
+      "bytes": 933,
+      "baseline_byte_range": [
+        8247,
+        9180
+      ],
+      "current_byte_range": [
+        9779,
+        10712
+      ]
+    },
+    {
+      "name": "## Identificação e revisões",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "2a85abb4a30af8a04878f28881a0829373ce177385ff721d45728a7ef0f30883",
+      "current_sha256": "2a85abb4a30af8a04878f28881a0829373ce177385ff721d45728a7ef0f30883",
+      "equal_bytes": true,
+      "bytes": 509,
+      "baseline_byte_range": [
+        1325,
+        1834
+      ],
+      "current_byte_range": [
+        10712,
+        11221
+      ]
+    },
+    {
+      "name": "## Evidência e retomada",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "973e4f8f9e84f56dc44edb399e99709ad6e2f2b6baf9a448014e0b10873f358b",
+      "current_sha256": "973e4f8f9e84f56dc44edb399e99709ad6e2f2b6baf9a448014e0b10873f358b",
+      "equal_bytes": true,
+      "bytes": 2045,
+      "baseline_byte_range": [
+        9180,
+        11225
+      ],
+      "current_byte_range": [
+        11221,
+        13266
+      ]
+    },
+    {
+      "name": "## Skills",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "e1bb67566b11c1cf9de4dc482c00edc962329280e15f97b0a0c1d1cd6a696a8e",
+      "current_sha256": "e1bb67566b11c1cf9de4dc482c00edc962329280e15f97b0a0c1d1cd6a696a8e",
+      "equal_bytes": true,
+      "bytes": 2752,
+      "baseline_byte_range": [
+        11225,
+        13977
+      ],
+      "current_byte_range": [
+        13266,
+        16018
+      ]
+    },
+    {
+      "name": "### Delegação",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "8418e090857504fc5c33d945751842cc5228b15cbbc3e93b05da764fc7f0966a",
+      "current_sha256": "8418e090857504fc5c33d945751842cc5228b15cbbc3e93b05da764fc7f0966a",
+      "equal_bytes": true,
+      "bytes": 881,
+      "baseline_byte_range": [
+        15602,
+        16483
+      ],
+      "current_byte_range": [
+        16897,
+        17778
+      ]
+    },
+    {
+      "name": "### Papel orquestrador",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "85dfc29550516804e42cf128751c2ce7db96d0b4071978c0da23211de18e4c7b",
+      "current_sha256": "85dfc29550516804e42cf128751c2ce7db96d0b4071978c0da23211de18e4c7b",
+      "equal_bytes": true,
+      "bytes": 380,
+      "baseline_byte_range": [
+        16483,
+        16863
+      ],
+      "current_byte_range": [
+        17778,
+        18158
+      ]
+    },
+    {
+      "name": "### Papel planejador",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "dc74861c7dce645e9cb13a6b12575890664c0849c5a9e3c758ff8dd1742bbce0",
+      "current_sha256": "dc74861c7dce645e9cb13a6b12575890664c0849c5a9e3c758ff8dd1742bbce0",
+      "equal_bytes": true,
+      "bytes": 260,
+      "baseline_byte_range": [
+        16863,
+        17123
+      ],
+      "current_byte_range": [
+        18158,
+        18418
+      ]
+    },
+    {
+      "name": "### Papel implementador",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "e5d3798d1664457c705b422a99b5752e56e12a717a4640b5d2dce3eb21a61b6c",
+      "current_sha256": "e5d3798d1664457c705b422a99b5752e56e12a717a4640b5d2dce3eb21a61b6c",
+      "equal_bytes": true,
+      "bytes": 349,
+      "baseline_byte_range": [
+        17123,
+        17472
+      ],
+      "current_byte_range": [
+        18418,
+        18767
+      ]
+    },
+    {
+      "name": "### Papel verificador",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "a37f594c9ed0100fc3a77b70faf22efcd4740d88b19b892183dc3d9921cef0b3",
+      "current_sha256": "a37f594c9ed0100fc3a77b70faf22efcd4740d88b19b892183dc3d9921cef0b3",
+      "equal_bytes": true,
+      "bytes": 405,
+      "baseline_byte_range": [
+        17472,
+        17877
+      ],
+      "current_byte_range": [
+        18767,
+        19172
+      ]
+    },
+    {
+      "name": "### Papel revisor visual",
+      "baseline_path": "/tmp/ox-t01-baseline-z731sq_i/sdd/workflow.md",
+      "current_path": "sdd/workflow.md",
+      "baseline_sha256": "6edc651a78cdec672e03ec60408a14b0c0766dd041344731f381f9d05e6b82a6",
+      "current_sha256": "6edc651a78cdec672e03ec60408a14b0c0766dd041344731f381f9d05e6b82a6",
+      "equal_bytes": true,
+      "bytes": 4482,
+      "baseline_byte_range": [
+        17877,
+        22359
+      ],
+      "current_byte_range": [
+        19172,
+        23654
+      ]
+    },
+    {
+      "name": "task-template-entire-bytes",
+      "baseline_path": "/tmp/ox-t01-focused-so0wjpgs/sdd/templates/task.md",
+      "current_path": "sdd/templates/task.md",
+      "baseline_sha256": "45e0a0d7d3fbd3edcc4bcc8c26125a58fb1a528d4aa6b90b66487bd8c8191da9",
+      "current_sha256": "45e0a0d7d3fbd3edcc4bcc8c26125a58fb1a528d4aa6b90b66487bd8c8191da9",
+      "equal_bytes": true,
+      "bytes": 2447,
+      "baseline_byte_range": [
+        0,
+        2447
+      ],
+      "current_byte_range": [
+        0,
+        2447
+      ]
+    },
+    {
+      "name": "## Passo 7 — Perfis de agente",
+      "baseline_path": "/tmp/ox-t04-baseline-1bw4el4a/docs/development/replicar-governanca.md",
+      "current_path": "docs/development/replicar-governanca.md",
+      "baseline_sha256": "6c046d5726105c4cb1b4913885c5a96bef82e13514ca93d1c50172a83b88afc4",
+      "current_sha256": "6c046d5726105c4cb1b4913885c5a96bef82e13514ca93d1c50172a83b88afc4",
+      "equal_bytes": true,
+      "bytes": 656,
+      "baseline_byte_range": [
+        22443,
+        23099
+      ],
+      "current_byte_range": [
+        16356,
+        17012
+      ]
+    },
+    {
+      "name": "## Passo 9 — Auditoria independente: um kit por projeto",
+      "baseline_path": "/tmp/ox-t04-baseline-1bw4el4a/docs/development/replicar-governanca.md",
+      "current_path": "docs/development/replicar-governanca.md",
+      "baseline_sha256": "2864ca834f902ef15a6dad33aeca8b82e34a360118930f2f7ea0c7ae6ed0f0a1",
+      "current_sha256": "2864ca834f902ef15a6dad33aeca8b82e34a360118930f2f7ea0c7ae6ed0f0a1",
+      "equal_bytes": true,
+      "bytes": 6861,
+      "baseline_byte_range": [
+        23955,
+        30816
+      ],
+      "current_byte_range": [
+        18449,
+        25310
+      ]
+    },
+    {
+      "name": "guide-auditoria-overview",
+      "baseline_path": "/tmp/ox-t04-baseline-1bw4el4a/docs/development/replicar-governanca.md",
+      "current_path": "docs/development/replicar-governanca.md",
+      "baseline_sha256": "77db712e6403a0ea087c1ca1a0b29883e91b551a8f39be36f1864bf0fa918804",
+      "current_sha256": "77db712e6403a0ea087c1ca1a0b29883e91b551a8f39be36f1864bf0fa918804",
+      "equal_bytes": true,
+      "bytes": 644,
+      "baseline_byte_range": [
+        3355,
+        3999
+      ],
+      "current_byte_range": [
+        3159,
+        3803
+      ]
+    },
+    {
+      "name": "guide-former-project-auditoria-model",
+      "baseline_path": "/tmp/ox-t04-baseline-1bw4el4a/docs/development/replicar-governanca.md",
+      "current_path": "docs/development/replicar-governanca.md",
+      "baseline_sha256": "f9b31072262c34b9d46a1f84577db6628530bb02d1c2261d91354633e37111be",
+      "current_sha256": "f9b31072262c34b9d46a1f84577db6628530bb02d1c2261d91354633e37111be",
+      "equal_bytes": true,
+      "bytes": 272,
+      "baseline_byte_range": [
+        15801,
+        16073
+      ],
+      "current_byte_range": [
+        10593,
+        10865
+      ]
+    }
+  ],
+  "result": {
+    "block_count": 23,
+    "equal_count": 23,
+    "status": "PASS"
+  }
+}

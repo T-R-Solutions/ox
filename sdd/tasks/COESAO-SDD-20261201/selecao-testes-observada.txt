@@ -1,0 +1,35 @@
+import contextlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path('/home/rodrigo/Projetos/ox')
+sys.dont_write_bytecode = True
+
+def module(name, path):
+    spec = importlib.util.spec_from_file_location(name, ROOT / path)
+    obj = importlib.util.module_from_spec(spec)
+    sys.modules[name] = obj
+    spec.loader.exec_module(obj)
+    return obj
+
+tv = module('independent_test_validate', 'sdd/tools/tests/test_validate.py')
+ts = module('independent_test_sddtask', 'sdd/tools/tests/test_sddtask.py')
+tr = module('independent_instruction_routes', 'tools/governance/tests/test_instruction_routes.py')
+selected = {
+    tv.ValidatorTests: '''test_forbidden_terms_come_from_workflow test_subjective_table_keeps_historical_header_compatibility test_valid_task_passes test_rejects_subjective_term_without_metric test_term_with_metric_or_pending_is_accepted test_number_in_another_part_does_not_excuse_term test_qualitative_criterion_accepts_explicit_oracle_without_numeric_metric test_qualitative_oracle_does_not_excuse_vague_method_or_expected test_qualitative_oracle_does_not_excuse_other_vague_parts test_matrix_is_derived_from_sections_3_to_5'''.split(),
+    ts.ParserTests: '''test_happy_path test_revision_overrides_state_and_inputs test_revised_criterion_is_the_current_one test_obsolete_subsection_is_ignored'''.split(),
+    ts.EvidenceCommandTests: '''test_write_fills_hashes_from_real_bytes_and_check_passes test_write_never_renews_a_stale_observation test_missing_referenced_input_stays_a_problem test_obsolete_observations_are_not_rewritten test_write_keeps_any_recorded_hash_form test_derived_input_needs_full_sha256 test_well_formed_derived_hash_does_not_claim_recomposition test_file_hash_confirms_bytes_without_refreshing_derivation_or_observation test_large_output_exception_preserves_explicit_observation_and_limits test_require_all_needs_a_fresh_row_per_criterion'''.split(),
+    ts.NewCommandTests: '''test_local_record_has_only_the_local_sections_and_validates test_full_route_keeps_every_template_section'''.split(),
+    tr.InstructionRoutes: '''test_routes_separate_known_coordination_from_material_risk test_triage_assigns_all_four_cases_and_escalates_new_risk test_common_reading_precedes_details_and_links_conditional_sources test_replication_guide_rejects_fenced_and_unfenced_authority_copies test_commit_affirmative_resolves_current_complete_recipe test_commit_choice_safety_and_negative_route_preserved test_commit_method_checks_included_index_and_preserves_unrelated_staging test_focused_closure_declares_scope_and_keeps_acceptance_gate test_skill_catalog_preserves_inventory_and_selection_boundaries test_profiles_point_only_to_existing_workflow_roles test_workflow_names_exactly_the_installed_profiles test_model_and_effort_values_live_only_in_toml test_stage_8_writes_before_full_check_and_owns_the_sequence test_no_rule_text_repeated_across_normative_files test_template_keeps_the_tables_the_validator_reads'''.split(),
+}
+suite = unittest.TestSuite(cls(name) for cls, names in selected.items() for name in names)
+output = io.StringIO()
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    result = unittest.TextTestRunner(stream=output, verbosity=2).run(suite)
+print(output.getvalue())
+print(json.dumps({'executed': result.testsRun, 'failures': len(result.failures), 'errors': len(result.errors), 'selection': {cls.__name__: names for cls, names in selected.items()}}, ensure_ascii=False))
+sys.exit(not result.wasSuccessful())

@@ -32,9 +32,10 @@ inspect_bytes = _support.inspect_bytes
 
 WORKFLOW = "sdd/workflow.md"
 CONSTITUTION = "sdd/constitution.md"
+KIT_AUDITOR = "tools/auditor/"
 RULE_ID_RE = re.compile(r"^- ((?:POL|GOV|RQ)-\d+):", re.M)
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-INSPECTED_PREFIXES = ("sdd/", "docs/", ".codex/", ".claude/", "tools/governance/", "scripts/")
+INSPECTED_PREFIXES = ("sdd/", "docs/", ".codex/skills/", ".codex/", ".claude/", "tools/governance/", "scripts/")
 INSPECTED_ROOT = ("AGENTS.md", "DESIGN.md", "README.md", "NOTICE", "LICENSE")
 
 
@@ -142,7 +143,9 @@ def link_errors(root: Path, files: list[str]) -> list[str]:
     errors, cache = [], {}
     root_resolved = root.resolve()
     for rel in files:
-        if not rel.endswith(".md"):
+        # tools/auditor (POL-11) não existe na cópia do Codex e guarda documentos históricos com
+        # links da época; os testes do próprio kit cobrem o kit. O resultado fica igual nas duas árvores.
+        if not rel.endswith(".md") or rel.startswith(KIT_AUDITOR):
             continue
         path = root / rel
         if path.is_symlink():

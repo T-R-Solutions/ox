@@ -6,8 +6,10 @@ A task que altera uma capacidade atualiza a spec e cita a task na tabela **Estad
 | Spec | Capacidade |
 |---|---|
 | [agent-runtime](agent-runtime.md) | Runtime local de agentes (adaptador controlado, cancelamento, prazos) |
+| [auditoria-independente](auditoria-independente.md) | Kit de auditoria em `tools/auditor` e POL-11 |
 | [bootstrap](bootstrap.md) | Bootstrap do workspace Rust e janela inicial |
 | [f0-gate](f0-gate.md) | Fronteira e fechamento da fatia F0 |
+| [fluxo-sdd](fluxo-sdd.md) | Triagem, descoberta de skills e leitura canônica do fluxo |
 | [foundation](foundation.md) | Fundação do produto e transição de fase |
 | [ide-shell](ide-shell.md) | Casca de IDE desktop (menus, abas, dock) |
 | [local-persistence](local-persistence.md) | Histórico local durável de tasks (proposta, UNVERIFIED) |

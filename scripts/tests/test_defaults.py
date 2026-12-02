@@ -126,10 +126,13 @@ class DefaultParityTests(unittest.TestCase):
             root = Path(tmp) / 'root'
             root.mkdir()
             keep = ['.env.local', 'scripts/source.py', 'scripts/evidence.log',
-                    'scripts/.yarn/releases/tool.cjs', '.codex/skills/example/SKILL.md']
-            omit = ['scripts/node_modules/lib/main.js', 'scripts/.pytest_cache/data',
+                    'scripts/.yarn/releases/tool.cjs',
+                    '.codex/skills/example/SKILL.md']
+            omit = ['.agents/skills/example/SKILL.md', 'scripts/node_modules/lib/main.js', 'scripts/.pytest_cache/data',
                     'scripts/test-results/result.json', 'scripts/main.profraw',
-                    'scripts/editor.swp', 'scripts/coverage/index.html']
+                    'scripts/editor.swp', 'scripts/coverage/index.html',
+                    '.agents/config-alheia/settings.json', 'scripts/.agents/private/SKILL.md',
+                    '.agents/skills/example/.agents/private/SKILL.md']
             for rel in keep + omit:
                 path = root / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -138,6 +141,27 @@ class DefaultParityTests(unittest.TestCase):
             output.mkdir()
             _, manifest = S.source_copy(root, output)
             self.assertEqual(set(manifest), set(keep))
+
+    def test_skill_source_snapshot_rejects_symlinked_parent_and_root(self):
+        for parent_symlink in (True, False):
+            with self.subTest(parent_symlink=parent_symlink), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp) / 'root'
+                root.mkdir()
+                (root / 'scripts').mkdir()
+                (root / 'scripts/source.py').write_text('fixture\n')
+                foreign = Path(tmp) / 'foreign'
+                (foreign / 'skills/example').mkdir(parents=True)
+                (foreign / 'skills/example/SKILL.md').write_text('outside\n')
+                if parent_symlink:
+                    (root / '.codex').symlink_to(foreign, target_is_directory=True)
+                else:
+                    (root / '.codex').mkdir()
+                    (root / '.codex/skills').symlink_to(foreign / 'skills', target_is_directory=True)
+                output = Path(tmp) / 'output'
+                output.mkdir()
+                with S.rejected(self, message='Unscanned source symlink'):
+                    S.source_copy(root, output)
+                self.assertFalse((output / 'source/.codex/skills/example/SKILL.md').exists())
 
     def test_trivy_counts_all_scanners_and_redacts_before_retention(self):
         with tempfile.TemporaryDirectory() as tmp:

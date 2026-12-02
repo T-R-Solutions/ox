@@ -76,6 +76,8 @@ e propostas, respeitando seus estados e sucessores:
 - [Atualização de versões](decisions/version-update-policy.md): avaliação e promoção.
 - [Persistência local](decisions/local-persistence-proposal.md): proposta ainda sem implementação autorizada.
 - [Decisões abertas](decisions/open-questions.md): escolhas pendentes.
+- [Isolamento do auditor](decisions/isolamento-do-auditor.md): kit em `tools/auditor` e POL-11.
+- [Remoção do lançador](decisions/remocao-do-lancador.md): fim do lançador isolado do Codex e conflito aberto com a POL-11.
 - [Automação Bash](decisions/scripts-shell-refactor.md) e
   [segurança e qualidade](decisions/scripts-security-quality.md): organização,
   capacidades mantidas e limites dos checks.

@@ -57,6 +57,12 @@ class SkillMapTests(TempRoot):
     def test_inventory_equal_to_workflow_table_passes(self):
         self.assertEqual(OX.skill_errors(self.root), [])
 
+    def test_legacy_tree_is_not_an_inventory_fallback(self):
+        legacy = self.root / ".agents/skills/alpha/SKILL.md"
+        self.write(legacy.relative_to(self.root), "x")
+        (self.root / ".codex/skills/alpha/SKILL.md").unlink()
+        self.assertIn("Mapped skill not installed: alpha", OX.skill_errors(self.root))
+
     def test_unmapped_missing_and_excluded_skills_fail(self):
         self.write(".codex/skills/delta/SKILL.md", "x")
         self.write(".codex/skills/gamma/SKILL.md", "x")
@@ -132,6 +138,15 @@ class ExternalContentTests(TempRoot):
         errors = self.errors()
         self.assertIn("External document content: docs/copia.md: estudo.md", errors)
         self.assertIn("External document name: docs/Ox_Roadmap_Arquitetura_v0.2.md", errors)
+
+    def test_new_skill_source_and_codex_configuration_remain_inspected(self):
+        self.write(".codex/skills/alpha/references/copied.md", self.STUDY)
+        self.write(".codex/config.toml", self.STUDY)
+        self.write(".agents/config-alheia.txt", self.STUDY)
+        errors = self.errors()
+        for path in (".codex/skills/alpha/references/copied.md", ".codex/config.toml"):
+            self.assertIn(f"External document content: {path}: estudo.md", errors)
+        self.assertNotIn("External document content: .agents/config-alheia.txt: estudo.md", errors)
 
     def test_archive_content_and_unsafe_member(self):
         buf = io.BytesIO()

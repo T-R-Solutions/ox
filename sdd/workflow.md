@@ -1,36 +1,66 @@
 # Workflow do Ox
 
 Contrato de execução do Ox (GOV-02). Cada etapa diz **o que** entrega e **quando** está pronta; o
-**como** técnico vem da skill. Permissões: POL-10 e
-[AGENTS.md](../AGENTS.md#permissões-que-exigem-pedido-explícito).
+**como** técnico vem da skill. Autoridade: [constituição](constitution.md#governança-do-processo).
+Permissões: POL-10 e [operações Git e permissões](#operações-git-e-permissões).
+
+## Entrada e leitura comum
+
+### 0. Entrada
+
+Ler [constitution.md](constitution.md) e [project.md](project.md), identificar o pedido,
+seu escopo e a rota. Para edições, conferir bases e mudanças existentes somente nos caminhos
+permitidos (POL-05, POL-11), com status/diff delimitados; nunca usar varredura global seguida
+de exclusão. Outras fontes só quando o pedido as toca. Consulta termina com resposta
+fundamentada; não abre registro nem executa as etapas 1–9.
+
+Rotas, triagem e etapas abaixo formam o núcleo comum. Leia os detalhes por etapa,
+assunto ou papel quando aplicáveis. Proporcionalidade preserva autorização e evidência.
+
+| Quando precisar | Fonte canônica neste workflow |
+|---|---|
+| Abrir ou revisar um registro | [Identificação e revisões](#identificação-e-revisões) e [prompt](#1-prompt) |
+| Executar uma etapa | [Detalhes por etapa](#detalhes-por-etapa), conforme a tabela de gates |
+| Selecionar método técnico | [Skills](#skills), pelo assunto da etapa |
+| Delegar ou assumir um papel | [Agentes](#agentes), [delegação](#delegação) e o papel atribuído |
+| Validar, retomar ou responder a parecer | [Etapa 8](#8-validar) e [evidência e retomada](#evidência-e-retomada) |
+
+### Triagem
+
+Feita pela raiz, por ambiguidade, alcance, risco, reversibilidade, dependências e
+verificabilidade ([Rotas](#rotas)).
+
+| Situação | Quem executa |
+|---|---|
+| Rota Consulta | A raiz, diretamente, com fontes e limites |
+| Rota Local | A raiz, no escopo autorizado, com verificação focada |
+| Rota Completa por coordenação conhecida, sem risco material | `ec_orquestrador_normal` |
+| Rota Completa com risco material, inclusive risco novo | `ec_orquestrador_alta` |
+| Contexto independente indisponível | Concluir análise e plano; bloquear a execução dependente e registrar a condição de retomada |
+
+Em qualquer rota com criação ou alteração de layout, a raiz ou o orquestrador também delega
+a revisão ao [revisor visual](#papel-revisor-visual). A rota Local mantém essa exigência.
 
 ## Rotas
 
-Toda etapa é contabilizada; a rota muda o método, não a existência da etapa. Etapa que não se
-aplica aparece como `NOT APPLICABLE — <motivo em uma linha>`.
+Consulta é isenta de registro, skills obrigatórias e etapas 1–9. Local e Completa registram
+as etapas; dispensas da Local recebem `NOT APPLICABLE — <motivo em uma linha>`.
+Nenhum gate aplicável é dispensado silenciosamente.
 
 | Rota | Quando | Registro |
 |---|---|---|
-| **Consulta** | Pergunta, explicação, diagnóstico ou status, sem alterar arquivos do projeto | Nenhum arquivo e nenhuma skill obrigatória. A resposta cita fontes e limites |
-| **Local** | Objetivo e aceite claros, superfície e consumidores conhecidos, mudança reversível, sem risco material | Seções 1, 2, 7, 8 e 9; seções 3, 5 e 6 em `NOT APPLICABLE`; seção 4 só com **Skills lidas** |
-| **Completa** | Decisão material em aberto, mudança de contrato/autorização, dados persistidos, concorrência, migração, compatibilidade ou recuperação incerta | Todas as seções |
+| **Consulta** | Pergunta, explicação, diagnóstico ou status, sem alterar arquivos do projeto | Sem registro, etapas 1–9 ou skills obrigatórias; resposta com fontes e limites |
+| **Local** | Objetivo e aceite claros, superfície e consumidores conhecidos, mudança reversível, sem necessidade de coordenação entre componentes ou consumidores e sem risco material | Seções 1, 2, 7, 8 e 9; seções 3, 5 e 6 em `NOT APPLICABLE`; seção 4 só com **Skills lidas** |
+| **Completa** | Coordenação entre componentes/consumidores, execução e verificação conjunta; ou risco material/incerteza relevante | Todas as seções |
 
-Risco material é o que pode alterar autorização, evidência/gates, integridade, concorrência,
-migração, compatibilidade ou recuperação; tamanho do diff não classifica e incerteza relevante
-conta como risco. Risco novo reclassifica para a rota Completa (GOV-03).
-
-## Identificação e revisões
-
-`<ID>` = `<TEMA>-<AAAAMMDD>` em maiúsculas, ex.: `IDE-SHELL-20261123`; sufixo `-2`, `-3` se
-repetir no mesmo dia. Correção do usuário sobre o **mesmo escopo** é uma revisão `r2`, `r3` no
-mesmo arquivo. Escopo novo (objetivo ou requisito novo) é task nova, que cita a anterior.
-`python3 sdd/tools/sddtask.py new --task <ID> --route <Local|Completa> --title "<título>"` cria o
-registro da rota a partir do [template](templates/task.md) e nunca sobrescreve um existente.
+Risco material afeta autorização, evidência/gates, integridade, dados persistidos,
+concorrência, migração, compatibilidade ou recuperação. Tamanho do diff não classifica;
+incerteza relevante conta como risco. Risco novo exige Completa com perfil alto.
 
 ## Etapas
 
-Cada etapa preenche a seção de mesmo número do registro; não avance sem o gate. Os blocos agrupam
-a leitura; cada gate continua valendo sozinho.
+Nas rotas com registro, cada etapa preenche sua seção e exige seu gate aplicável.
+A tabela de rotas define dispensas; os blocos só agrupam a leitura.
 
 | Bloco (papel) | Etapa | Gate |
 |---|---|---|
@@ -45,34 +75,39 @@ a leitura; cada gate continua valendo sozinho.
 | D. Validar (verificador observa; escritor do registro grava) | 8. Validar | todo AC com estado; evidência atual para todos (exit 0) |
 | E. Fechar (raiz ou orquestrador) | 9. Fechar | regra de conclusão cumprida |
 
-### 0. Entrada
-
-Ler [constitution.md](constitution.md) e [project.md](project.md); conferir `git status` (POL-05).
-Outras fontes só quando a task as toca.
+## Detalhes por etapa
 
 ### 1. Prompt
 
-Converter o pedido, com a skill `prompt`, nas cinco divisões do template:
+Preencher as cinco divisões do [template](templates/task.md) com a skill `prompt`:
+objetivos, requisitos, restrições, critérios de aceitação e entrega. O template define os
+campos; a skill ensina a formular o pedido. Cada AC tem condição observável, método e
+esperado; avaliação qualitativa nomeia `oráculo: <referência>`. A entrega inclui regra
+de conclusão.
 
-1. `1 - Objetivos`: resultado pretendido, público e insumos.
-2. `2 - Requisitos`: comportamento e entregáveis concretos.
-3. `3 - Restrições`: guardrails — o que **não** fazer, escopo, permissões, o que preservar.
-4. `4 - Critérios de Aceitação`: uma linha por critério,
-   `- AC-01: <condição observável> | método: <comando ou inspeção> | esperado: <resultado>`.
-5. `5 - Entrega`: arquivos/saídas e a regra de conclusão do template.
+Toda task que cria ou altera layout inclui ao menos um AC visual obrigatório, vinculado às
+superfícies e estados afetados, à regra visual aplicável e ao método de observação do resultado
+renderizado pelo [revisor visual](#papel-revisor-visual). Se o impacto visual for descoberto
+durante a execução, atualizar os critérios antes da etapa 8.
 
-Substituições obrigatórias de termos subjetivos (GOV-09):
+Traduza termos subjetivos em condições verificáveis (GOV-09). Inspeção qualitativa com
+oráculo nomeado, método, esperado e limites é válida sem pontuação ou limiar artificial:
 
-| Proibido | Escreva em vez disso |
+| Termo sem condição verificável | Possível condição observável |
 |---|---|
 | bonito, elegante, moderno, limpo | aderência a seção nomeada de `DESIGN.md`/`surfaces.md`; contraste ≥ valor; tokens usados |
 | sem erros, robusto, estável | quais testes/checks, com exit 0; quais casos de erro são cobertos |
 | rápido, performático, leve | operação, cenário, métrica, unidade e limite (ex.: p95 < 200 ms em N itens) |
 | completo, tudo, exaustivo | lista enumerada do que entra |
-| simples, intuitivo, fácil | número de passos/cliques, atalho de teclado, estado vazio/erro definidos |
+| simples, intuitivo, fácil | percurso nomeado e resultado observável; revisão do fluxo por regra citada; passos ou cliques só se pertinentes |
 | adequado, correto, bom | o oráculo que decide (teste, spec, comando) |
 
-Não invente números. Métrica, método ou esperado essencial e desconhecido vira AC provisório,
+O validador de critérios é um detector sintático auxiliar: número com unidade não prova
+pertinência. O verificador confere a condição observável, o oráculo e a adequação do método
+e esperado ao critério.
+
+Não invente números nem imponha métrica a uma avaliação qualitativa. Condição, oráculo,
+método ou esperado essencial e desconhecido vira AC provisório,
 `- AC-02: <condição> | PENDENTE: Q-1`, com a pergunta na seção 2.
 
 ### 2. Esclarecer
@@ -115,14 +150,20 @@ atualiza a documentação afetada e `sdd/project.md`, ou registra o motivo de n�
 
 1. O verificador (na rota Local, a raiz) executa os métodos e devolve, por AC, método executado,
    inputs com papel, resultado observado e estado, sem hashes, além de comandos, exits e lacunas.
+   Toda task que cria ou altera layout também exige o parecer do
+   [revisor visual](#papel-revisor-visual) sobre o resultado renderizado antes do aceite.
 2. O escritor do registro grava as linhas, roda `python3 sdd/tools/sddtask.py evidence --task <ID>`
    com `--write` e depois com `--check --require-all`; exit 1 devolve os ACs indicados ao passo 1.
 
 - Inputs mínimos: registre só o que sustenta o AC — o `material` julgado, o `oráculo` que decide
   (teste, script ou referência) e `configuração` (lockfile, perfil, flags) apenas quando altera o
   resultado. Um `I-n` serve a vários ACs da mesma camada; a saída de `evidence` mostra o próximo
-  livre. Input derivado (lista gerada) registra o comando e o sha256 da saída. O próprio registro
-  da task não é input.
+  livre. Input derivado (lista gerada) registra comando e sha256 da saída. Conferir os bytes
+  arquivados não recompõe o comando: a observação independente registra se a saída foi
+  recomposta e comparada, ou somente inspecionada, com seus limites. Quando o formato só
+  permite conferir bytes, declarar explicitamente essa limitação; hash sozinho não prova
+  resultado atual do comando. Preservar aprovações históricas e a exceção acima de 1 MiB
+  de [Evidência e retomada](#evidência-e-retomada). O próprio registro da task não é input.
 - Célula de caminho com um único `caminho` entre crases (relativo à raiz) ou um link é conferida
   por bytes; outra forma não é verificável. Método e resultado nunca ficam vazios.
 - `--write` preenche só células vazias ou `<…>`, com o sha256 da linha do AC e dos bytes de cada
@@ -134,10 +175,19 @@ atualiza a documentação afetada e `sdd/project.md`, ou registra o motivo de n�
 ### 9. Fechar
 
 1. Registrar a documentação e o `sdd/project.md` atualizados na etapa 7.
-2. Se a task mudou `AGENTS.md`, `sdd/`, `.codex/` ou skills: rodar
-   `python3 sdd/tools/validate.py --root .` e `python3 tools/governance/scripts/run-tests.py`;
-   exit diferente de 0 impede a conclusão.
-3. Repetir `evidence --check --require-all` com exit 0.
+2. Se a task mudou `AGENTS.md`, `sdd/`, `.codex/` ou skills, verificar governança.
+   Antes de executar, inspecionar o alcance dos comandos e seus consumidores em caminhos
+   permitidos. Os comandos globais `python3 sdd/tools/validate.py --root .` e
+   `python3 tools/governance/scripts/run-tests.py` só cabem quando seu alcance inteiro é
+   permitido. Se puderem alcançar conteúdo vedado, usar o caminho focado: task nomeada
+   (`validate.py --root . --task <ID>`), testes selecionados e inspeções delimitadas cujo
+   alcance tenha sido conferido. Registrar comandos, exits, motivo, caminhos cobertos,
+   exclusões e limites; ligar a seleção aos ACs e registrar qualquer lacuna como pendência.
+   Não executar checks globais para descobrir o alcance, nem presumir que um filtro de
+   saída ou opção chamada `fast` restringe acessos. Falha de gate aplicável impede a
+   conclusão; o caminho focado não é dispensa silenciosa nem verificação completa.
+3. Conferir o parecer obrigatório do [revisor visual](#papel-revisor-visual) quando houver
+   criação ou alteração de layout. Repetir `evidence --check --require-all` com exit 0.
 4. Marcar `Estado:` no cabeçalho e responder ao usuário com o resultado, os checks realmente
    executados e as pendências, incluindo a auditoria independente ainda pendente
    ([Evidência e retomada](#evidência-e-retomada)).
@@ -145,6 +195,94 @@ atualiza a documentação afetada e `sdd/project.md`, ou registra o motivo de n�
 **Regra de conclusão:** a da divisão `5 - Entrega`. Se um AC obrigatório não está
 APPROVED/NOT APPLICABLE, a task é reportada como **incompleta** ou **bloqueada**, com a condição
 que falta e o passo de retomada.
+
+## Operações Git e permissões
+
+Esta é a política local; a skill `commit-governance` fornece o método Git reutilizável.
+Ler a skill antes de stage de um commit autorizado. Implementar, testar ou documentar
+não autoriza stage/commit, tag, push ou publicação. Downloads, manutenção central de
+ferramentas e verificação completa também exigem pedido explícito. Autorização vigente
+continua válida no seu escopo; não repetir confirmação já resolvida pelo usuário.
+
+### Commits, tags e publicação
+
+- Commit de task inclui só mudanças atribuíveis à task; commit de área inclui só a área
+  pedida. Pedido de todo o repositório cobre apenas material permitido: nunca amplia
+  POL-11 nem autoriza varredura do conteúdo vedado. Se a conferência integral não for
+  segura, delimitar material permitido e reportar a parte não conferida. Preservar
+  mudanças alheias, inclusive staged; usar paths explícitos, sem `git add -A` no Ox.
+- Commit ou tag da task só depois de parecer APROVADA ou APROVADA COM RESSALVAS da
+  auditoria independente, ou decisão registrada do usuário. Aceite SDD e validações
+  mantêm seus estados reais; commit não prova funcionamento do produto.
+- Conventional Commits: `<type>(<escopo opcional>): <assunto imperativo conciso em inglês
+  americano>`. Tipos: `fix`, `feat`, `docs`, `style`, `refactor`, `test`, `perf`, `build`,
+  `ci`, `chore`, `revert`. `bugfix` corresponde a `fix`, `feature` a `feat`; tipos não
+  são tags Git. `style` cobre formatação sem mudança de comportamento; `chore` só
+  quando categoria mais específica não cabe. Incompatibilidade tem `!` ou rodapé
+  `BREAKING CHANGE:` com impacto/migração. Revert identifica o commit revertido no corpo.
+- Escopos recomendados quando representativos: `app`, `ui`, `core`, `agent`, `plugin`,
+  `context`, `graph`, `verification`, `workspace`, `storage`, `sdd`, `skills`, `governance`,
+  `docs`, `ci`. Agrupar por propósito; feature atômica pode atravessar UI, core e SDD.
+- Labels GitHub não substituem tipos: `fix` corresponde semanticamente a `bug`, `feat`
+  a `enhancement` e `docs` a `documentation`. Aplicar labels somente quando autorizado,
+  conferindo os existentes; não criar ou alterar labels como efeito de commit local.
+- Tag de versão: `vMAJOR.MINOR.PATCH` (SemVer, com pré-release quando aplicável), anotada,
+  mensagem `Ox <tag>`, alvo e nome exatos autorizados. Outro padrão exige convenção ou
+  autorização explícita. Não substituir tags existentes. Assinatura só é declarada
+  após verificação com identidade aprovada. Tag local, push de commits, publicação da
+  tag e GitHub Release exigem autorizações distintas; sem publicação implícita de refs.
+- Não incluir segredos, estado local ignorado, build ou distribuição sem autorização
+  específica e revisão. Manter fontes, manifests/lockfile e evidência oficial pertinentes.
+  Reescrita destrutiva (amend, rebase, reset, force-push, remoção/substituição de tags)
+  exige pedido específico. O método nunca contorna hooks ou controles aplicáveis.
+
+### Escolha antes do stage
+
+Para cada pedido explícito de criar commits, preparar escopo e agrupamento. Se o usuário
+já decidiu a automação para esse pedido, aplicar a decisão sem perguntar novamente.
+Caso contrário, perguntar **“Deseja executar o script automate.sh antes de criar os
+commits?”**, com **Sim** e **Não**, sem opção recomendada, e aguardar resposta antes do
+stage ou commit. Silêncio, timeout e seleção prévia não são consentimento. Esta seção,
+não a skill, exige a pergunta; ao explicá-la, apontar para este contrato.
+
+- **Sim:** conferir CLI e pré-requisitos em [scripts/README.md](../scripts/README.md),
+  encaminhar ao mantenedor a execução da [receita completa](#verificação-completa) e
+  aguardar seu resultado. O Codex não aciona essa execução. Exigir exit 0 sem erro,
+  finding ou check falho/bloqueado. Falha, interrupção ou execução incompleta bloqueia
+  todos os commits desse pedido até a execução completa passar; não reduzir o escopo
+  silenciosamente. Se inputs mudarem, repetir sob a mesma autorização afirmativa.
+- **Não:** seguir o commit autorizado sem automação, registrar a recusa e não alegar
+  aprovação nem substituir a execução recusada por validadores automáticos avulsos.
+
+A escolha vale para os commits agrupados no pedido. Inspeção de commits ou criação de
+uma tag não a dispara. A automação observa o working tree, não o índice: ao atribuir
+resultado a commit parcial, conferir bytes/dependências staged contra inputs observados
+ou declarar a lacuna. Verificar árvore isolada só quando necessário, autorizado e seguro
+sob POL-11. A escolha não dispensa conferência de escopo, conflitos, segredos ou aceite.
+
+## Verificação completa
+
+Somente com autorização explícita, o mantenedor executa da raiz do Ox exatamente:
+
+```bash
+TOOLBOX_BIN=/home/rodrigo/Projetos/dev_audit/shared-toolbox/bin/toolbox \
+TOOLBOX_SELINUX_LABEL=shared \
+CARGO_HOME="$PWD/.cache/ox/cargo-home" \
+  ./scripts/automate.sh run --scope complete
+```
+
+Não omitir `TOOLBOX_BIN` nem presumir `toolbox` no PATH. Manter o contrato portátil de
+override/PATH do wrapper público. O Toolbox usa Docker, indisponível no sandbox do Codex;
+o mantenedor executa no checkout canônico, com `tools/auditor` fora das raízes varridas.
+Autorização para testes focados de governança não autoriza esta execução.
+
+## Identificação e revisões
+
+`<ID>` = `<TEMA>-<AAAAMMDD>` em maiúsculas, ex.: `IDE-SHELL-20261123`; sufixo `-2`, `-3` se
+repetir no mesmo dia. Correção do usuário sobre o **mesmo escopo** é uma revisão `r2`, `r3` no
+mesmo arquivo. Escopo novo (objetivo ou requisito novo) é task nova, que cita a anterior.
+`python3 sdd/tools/sddtask.py new --task <ID> --route <Local|Completa> --title "<título>"` cria o
+registro da rota a partir do [template](templates/task.md) e nunca sobrescreve um existente.
 
 ## Evidência e retomada
 
@@ -161,6 +299,10 @@ que falta e o passo de retomada.
   falha do `validate.py`.
 - Auditoria independente: toda task fechada aguarda o parecer externo, feito por outra IA sem
   contato com o executor.
+  - O kit e suas representações são vedados ao executor e a tudo que ele aciona
+    ([POL-11](constitution.md#integridade-evidência-e-autorização)). A separação vigente é
+    por instruções, com [limites explícitos](decisions/coesao-governanca-separacao-instrucoes.md),
+    sem lançador ou wrapper adicional. Isso não prova bloqueio técnico do ambiente (POL-10).
   - O executor não prepara, não seleciona e não instrui o material do auditor; quem monta o
     pacote é o mantenedor.
   - O parecer chega pelo mantenedor como cópia em `sdd/tasks/<ID>.review.md`, regenerada das
@@ -169,8 +311,7 @@ que falta e o passo de retomada.
     **ACEITA** (correção mínima e o teste que falharia sem ela) ou **CONTESTADA** (evidência
     técnica). A contestação é decidida pelo usuário, não pelo auditor.
   - Cabem no máximo 2 reauditorias por task; o que restar depois disso é decidido pelo usuário.
-  - Commit ou tag da task só depois de parecer APROVADA ou APROVADA COM RESSALVAS, ou de
-    decisão registrada do usuário.
+  - Condições de commit e tag: [operações Git e permissões](#operações-git-e-permissões).
 
 ## Skills
 
@@ -181,44 +322,45 @@ Catálogo e mapa etapa → skill da GOV-04, com as skills em `.codex/skills/<nom
 
 | Skill | Etapa | Usar quando |
 |---|---|---|
-| `prompt` | 1–2 | Toda task com registro; criar ou revisar um prompt |
-| `domain-modeling` | 3 | Conceitos, invariantes ou estados de domínio novos |
-| `software-architecture` | 4 | Alternativa estrutural, fronteira entre componentes, migração |
-| `software-design` | 4 | Responsabilidades, APIs internas, acoplamento |
-| `database-engineering` | 4 | Esquema, persistência, migração de dados |
-| `software-evolution` | 4 | Adicionar, atualizar ou remover dependência; depreciação |
-| `software-delivery` | 4, 7 | Build, pipeline, empacotamento e release |
-| `software-testing` | 5, 7, 8 | Caminho feliz e infeliz, oráculos, sensibilidade do teste |
-| `rust` | 4, 7 | Código Rust |
-| `iced-engineering` | 4, 7 | Interface Iced nativa |
-| `design-review` | 4, 8 | Crítica de fluxo e superfície visual (RQ-01) |
-| `design-system` | 4, 7 | Tokens e componentes compartilhados |
-| `application-security` | 4, 7, 8 | Segurança, permissões, entrada não confiável |
-| `api-testing` | 5, 8 | Contratos HTTP/IPC testáveis |
-| `performance-engineering` | 4, 8 | Desempenho medido |
-| `reliability-engineering` | 4 | Falhas, retomada, degradação |
-| `observability-and-diagnostics` | 4, 7 | Logs, métricas, diagnóstico |
-| `distributed-systems` | 4 | Processos com falhas independentes, ordenação, replay; IPC por si só não basta |
-| `plugin-protocol-engineering` | 4, 7 | Protocolo de plugins |
-| `agent-runtime-engineering` | 4, 7 | Runtime de agentes |
-| `autonomous-verification-engineering` | 4, 7 | Verificação autônoma |
-| `workspace-integrity-engineering` | 4, 7 | Integridade do workspace, concorrência de escrita |
-| `code-context-engineering` | 4, 7 | Contexto de código |
-| `code-knowledge-graph-engineering` | 4, 7 | Grafo de conhecimento de código |
-| `tool-output-engineering` | 4, 7 | Saída de ferramentas, parsers, compactação |
-| `agent-usage-accounting` | 4, 7 | Contabilidade de uso de agentes |
-| `ai-engineering` | 4, 7 | Aplicação de IA, RAG, avaliação de modelo |
-| `engineering-productivity` | 4, 8 | Avaliação de fluxo humano com baseline; não benchmark do binário |
-| `technical-documentation` | 7 | Documentação afetada além do registro |
-| `readme-lifecycle-engineering` | 7 | README de entrada |
-| `commit-governance` | fora do fluxo | Só com pedido explícito de commit ou tag |
+| `prompt` | 1–2 | Pedido com registro; criar ou revisar prompt; Consulta não exige skill |
+| `domain-modeling` | 3 | Regras de negócio, linguagem, invariantes ou estados de significado incerto; não mapeamento mecânico |
+| `software-architecture` | 4 | Escolher fronteiras, ownership e integrações ou mudar estrutura; não interface local sem questão estrutural |
+| `software-design` | 4 | Responsabilidades, coesão, acoplamento, interfaces e refatoração local; não cosmética isolada |
+| `database-engineering` | 4 | Persistência, esquema, transações, consultas ou migração com consequência de dados |
+| `software-evolution` | 4 | Substituição relevante, compatibilidade, coexistência ou migração de contrato/dados; não toda alteração de dependência |
+| `software-delivery` | 4, 7 | Build, verificação de entrega, empacotamento, pipeline e release; não edição comum |
+| `software-testing` | 5, 7, 8 | Estratégia, oráculos, casos de regressão ou suíte fraca/flaky; não toda edição |
+| `rust` | 4, 7 | Implementar, refatorar, depurar ou revisar Rust e suas APIs |
+| `iced-engineering` | 4, 7 | Estado, mensagens, tasks, subscriptions e widgets específicos de Iced |
+| `design-review` | 4, 8 | Jornadas, comportamento, hierarquia e usabilidade ou comunicação de decisão visual; não design backend |
+| `design-system` | 4, 7 | Tokens, componentes reutilizáveis, direção visual e composição entre telas; não cosmética isolada |
+| `application-security` | 4, 7, 8 | Decisão concreta sobre fronteiras de segurança, permissões, identidade, dados não confiáveis ou configuração |
+| `api-testing` | 5, 8 | Garantias testáveis de contrato, autorização, compatibilidade e efeitos de fronteira; não cálculo interno |
+| `performance-engineering` | 4, 8 | Objetivo explícito ou evidência de gargalo, com workload e medição; não otimização especulativa |
+| `reliability-engineering` | 4 | Contenção, retry/recursos limitados, degradação ou recuperação sob falha; não erro comum |
+| `observability-and-diagnostics` | 4, 7 | Investigação operacional ou instrumentação com questão diagnóstica; não mero logging |
+| `distributed-systems` | 4 | Garantias entre processos/stores que falham independentemente: consistência, ordem, replicação ou recuperação |
+| `plugin-protocol-engineering` | 4, 7 | Protocolo versionado host-plugin, negociação ou fronteira de falha; não cliente de SDK inalterado |
+| `agent-runtime-engineering` | 4, 7 | Supervisão CLI, sessões, ordem de eventos, cancelamento e recuperação; não prompt ou qualidade sem efeito de processo |
+| `autonomous-verification-engineering` | 4, 7 | Gates de aceite autônomo ligados a inputs e oráculos independentes; não teste unitário comum |
+| `workspace-integrity-engineering` | 4, 7 | Escrita concorrente, watchers ou worktrees com precondições e recuperação; não migração de esquema comum |
+| `code-context-engineering` | 4, 7 | Indexação/recuperação incremental de código com snapshots, símbolos e invalidação; não RAG genérico |
+| `code-knowledge-graph-engineering` | 4, 7 | Semântica tipada de relações de código, evidências, invalidação e impacto; não mera similaridade |
+| `tool-output-engineering` | 4, 7 | Transformar saída CLI preservando bruto, exit, falhas e perdas; não reescrita destrutiva de logs |
+| `agent-usage-accounting` | 4, 7 | Uso, cache e custo entre sessões com proveniência e idempotência; não CPU genérica nem progresso |
+| `ai-engineering` | 4, 7 | Implementar/avaliar aplicação de modelos, RAG, agentes e inferência; não prompt isolado nem software determinístico |
+| `engineering-productivity` | 4, 8 | Avaliar ferramentas, experiência e fluxo de engenharia com critérios/evidências; não profiling nem ranking individual |
+| `technical-documentation` | 7 | Tutoriais, how-to, referência e explicação técnica de fonte conferida; não comentário rotineiro ou ADR isolado |
+| `readme-lifecycle-engineering` | 7 | Entrada README, onboarding executável, navegação e drift; não toda documentação técnica |
+| `commit-governance` | fora do fluxo | Pedido explícito de criar, organizar, verificar ou inspecionar commits/tags; publicação só autorizada |
 
 Fora do perfil: `gleam`, `kotlin` e `postgresql` não são instaladas.
 
 ## Agentes
 
 Perfis em `.codex/config.toml` (raiz) e `.codex/agents/ec_*.toml`, separados do Agent Runtime do
-produto e carregados por sessão nova `codex --strict-config`. Modelo e esforço vivem só nos TOML;
+produto e carregados por sessão nova `codex --strict-config`. A sessão roda no checkout e não acessa
+`tools/auditor` (POL-11). Modelo e esforço vivem só nos TOML;
 cada perfil aponta para o seu papel abaixo.
 
 | Papel | Perfil | Alternativa e quando |
@@ -228,19 +370,7 @@ cada perfil aponta para o seu papel abaixo.
 | Planejador | `ec_planejador` | — |
 | Implementador | `ec_implementador` | `ec_implementador_extra_alto` ([Papel implementador](#papel-implementador)) |
 | Verificador | `ec_verificador` | — |
-
-### Triagem
-
-Feita pela raiz, por ambiguidade, alcance, risco, reversibilidade, dependências e
-verificabilidade ([Rotas](#rotas)).
-
-| Situação | Quem executa |
-|---|---|
-| Rota Consulta | A raiz, diretamente, com fontes e limites |
-| Rota Local | A raiz, no escopo autorizado, com verificação focada |
-| Rota Completa sem risco material | `ec_orquestrador_normal` |
-| Risco material | `ec_orquestrador_alta` |
-| Contexto independente indisponível | Concluir análise e plano; bloquear a execução dependente e registrar a condição de retomada |
+| Revisor visual | Subagente com separação por instruções ([papel](#papel-revisor-visual)) | Contexto novo sem histórico e somente insumos visuais permitidos; declarar limites |
 
 ### Delegação
 
@@ -249,7 +379,8 @@ verificabilidade ([Rotas](#rotas)).
   cada um em contexto novo.
 - Toda delegação recebe por escrito: ID da task, pedido e permissões, itens `T-n` com a skill,
   arquivos de que é dono, critérios, fatos e hipóteses, resultado esperado. Não depender de
-  histórico implícito.
+  histórico implícito. O revisor visual recebe os insumos permitidos pelo seu
+  [papel](#papel-revisor-visual), em contexto novo sem histórico da implementação.
 - Paralelizar só itens com escrita disjunta. O orquestrador (ou a raiz, na rota Local) é o único
   escritor de `sdd/tasks/<ID>.md`.
 - Especialistas não subdelegam. O mesmo perfil não torna independente um contexto que implementou.
@@ -281,3 +412,70 @@ Revisão, testes e etapa 8 (passo 1), em contexto independente do implementador:
 real contra os REQ (consumidores, invariantes, segurança, falhas) com `software-testing` e a skill
 do item, usa oráculos independentes e confronta cada AC com a evidência. Não
 edita implementação, critérios, entradas do gate nem o registro; rejeição volta ao orquestrador.
+
+### Papel revisor visual
+
+Subagente obrigatório na etapa 8 de toda task que cria ou altera layout, inclusive Local.
+Atua em contexto independente do implementador e julga exclusivamente o resultado visual
+com a skill `design-review`. A verificação técnica e a auditoria independente posterior
+seguem seus gates e evidências próprios.
+
+Antes da delegação, a raiz ou o orquestrador registra o protocolo de separação por instruções,
+os insumos autorizados e os limites reais do ambiente (POL-10). O contexto começa sem
+histórico herdado (`fork_turns="none"` quando disponível); o revisor não acessa checkout,
+código, diffs, decisões ou histórico de implementação por arquivos, ferramentas, rede,
+pontes ou mensagens. Contexto novo e instruções não constituem sandbox nem demonstram
+impossibilidade técnica de acesso. Se não for possível entregar somente os insumos
+permitidos ou surgir contato incidental, interromper a revisão dependente e registrar
+retomada em novo contexto, sem explorar nem reproduzir o material indevido. O protocolo
+entra como input de `configuração` dos ACs visuais na seção 8; o escritor calcula e confere
+os hashes com `sddtask.py evidence`. Não implantar lançador, wrapper ou camada adicional.
+
+O revisor recebe somente os seguintes insumos, identificados para a observação e armazenados
+conforme [Evidência e retomada](#evidência-e-retomada), inclusive a exceção para arquivos acima
+de 1 MiB.
+
+- Objetivo visual, ACs, superfícies e estados afetados, com as regras aplicáveis do SDD,
+  [DESIGN.md](../DESIGN.md) para composição e linguagem visual,
+  [surfaces](../docs/design/surfaces.md) para os contratos das superfícies e `design-review`
+  para o método de avaliação, com suas referências necessárias. Ao integrar fontes fornecidas, incluir
+  [reference coverage](../docs/design/reference-coverage.md). Trechos preservam origem e versão.
+- Capturas ou registros visuais nativos atuais, com estado, tamanho lógico, escala e tema,
+  cobrindo os critérios das superfícies afetadas. Sanitizar exposições de fontes e histórico
+  conservando a evidência visual necessária ao julgamento.
+- Quando necessária, navegação na instância com fixtures e ferramentas de alcance
+  previamente delimitado. O revisor não usa editor, terminal, diálogos de arquivo ou pontes
+  para acessar fontes do Ox; alcance incerto bloqueia a interação dependente. Registrar
+  restrições efetivas do ambiente sem presumir isolamento técnico. Evidência de uma captura
+  sustenta apenas os critérios observáveis nessa captura.
+
+O parecer identifica o implementador responsável por um identificador opaco fornecido pela
+coordenação como destinatário das correções, sem detalhes técnicos da implementação, e devolve,
+por AC, método, inputs, cobertura e limites, regra citada, resultado observado e estado do SDD.
+Cada achado inclui superfície/estado, evidência, impacto e severidade justificada. Usar a
+escala abaixo, vinculando o impacto à tarefa do usuário e aos critérios aplicáveis.
+
+| Severidade | Impacto observado |
+|---|---|
+| Crítica | Impede concluir a tarefa principal ou oculta informação essencial para uma decisão |
+| Alta | Compromete uma ação essencial ou a leitura de informação necessária, com recuperação restrita |
+| Média | Prejudica leitura, hierarquia ou operação de uma parte do fluxo, com recuperação disponível |
+| Baixa | Defeito localizado com impacto limitado no fluxo |
+
+Falha média ou superior, ou qualquer não conformidade com regra obrigatória aplicável,
+independentemente da severidade, produz `REJECTED` no AC afetado e pedido de refatoração ao
+implementador responsável. A raiz ou o orquestrador encaminha o parecer, mantém o aceite
+bloqueado e atribui a correção ao responsável. O revisor observa e emite parecer, sem editar
+a implementação, os critérios ou o registro.
+
+Evidência ausente deixa o AC `UNVERIFIED`. Evidência insuficiente ou conflitante resulta em
+`INCONCLUSIVE`. `NOT APPLICABLE` exige motivo vinculado ao escopo. `APPROVED` exige observação
+atual suficiente e ausência de achado bloqueante no critério. Todos os ACs visuais obrigatórios
+precisam de `APPROVED` ou `NOT APPLICABLE` justificado antes do fechamento.
+
+Após refatoração, o responsável produz nova evidência renderizada. A raiz ou o orquestrador
+reencaminha apenas os insumos visuais e critérios permitidos ao revisor, preservando sua
+restrição de acesso e a observação anterior. A etapa 8 é repetida para os ACs afetados até
+veredito aceito ou bloqueio documentado. Mudança nos inputs invalida o parecer dependente
+conforme GOV-05. O escritor do registro integra os pareceres e seus inputs e executa a
+sequência canônica de evidência da [etapa 8](#8-validar).

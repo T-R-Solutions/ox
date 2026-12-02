@@ -1,0 +1,455 @@
+{
+  "purpose": "Retenção autorizada de evidência e custódia temporária de tentativas superadas, sem destruição",
+  "custody": "/tmp/ox-fluxo-custodia-42z7s498",
+  "previous_observation_section": "## 8. Validação\n\n| Input | Caminho ou saída | Papel | SHA-256 |\n|---|---|---|---|\n| I-01 | `sdd/workflow.md` | material | `4cfa22ab8252ded0eea8abf24a0c782904b1bd39c9c540f9ab6e9ea64d6428ac` |\n| I-02 | `docs/development/replicar-governanca.md` | material | `04992c636296da138c09de472173c5ac47ccefa004076cc350bc3d2c07972a74` |\n| I-03 | `tools/governance/tests/test_instruction_routes.py` | oráculo | `69caed7fa7bba077c035977c2c7914c1e2ae6db4b740229d8843c569ccd44a27` |\n| I-04 | `sdd/tools/tests/test_sddtask.py` | oráculo | `25e4889c10eda060bcfd87ced1cead041b74f0d2783262feafa2b09b37d8d233` |\n| I-05 | `sdd/tools/tests/test_validate.py` | oráculo | `b3e4247d7772e06669535d88e4de0928d78b373f0b805ea4de8516f691dd6ecf` |\n| I-06 | `sdd/tasks/FLUXO-SDD-20261130/verification-report.md` | material | `a2e0e0f6c6e482060756843a8ceaa1c2107bcd715822492fd50bd2df4c12de14` |\n| I-07 | `sdd/tasks/FLUXO-SDD-20261130/verification-scenarios.md` | oráculo | `9db4a82a636b25eb853f2862094721a74a4cb68c69e53c1443a08db0a4783788` |\n| I-08 | `sdd/tasks/FLUXO-SDD-20261130/verification-focused-without-global-link-fixture.stderr.log` | material | `e1904fb435b75f6c356217e505cc59433131f58068e52d51e170efd8d31e1cb5` |\n| I-09 | `sdd/tasks/FLUXO-SDD-20261130/verification-changed-links.stdout.log` | material | `344b08e88ce7d3349dd2a163524c331fc4f085cc95f7430e1597e4586cf2ce8b` |\n| I-10 | `sdd/tasks/FLUXO-SDD-20261130/verification-gate-run-tests.stderr.log` | material | `28539d9741fd6c17fd7793e217cc219a6eda4bc951ea2e2bc32b7770bd133431` |\n| I-11 | `sdd/tasks/FLUXO-SDD-20261130/verification-allowlist.json` | configuração | `85a205977585441c3657b9e2da96cb88076e2fafa48aea668615995de87856ae` |\n| I-12 | `tools/governance/scripts/check-ox.py` | oráculo | `880fda29e73f24ba472fc759367f12f3b550917e19045633b324147b7e35fd95` |\n| I-13 | `sdd/tasks/FLUXO-SDD-20261130/baseline-workflow-t01.txt` | oráculo | `4bfaad4681fc9c26764af7b9b18d8d8f3a06945939177a365f43b953b52cbd6e` |\n| I-14 | `sdd/tasks/FLUXO-SDD-20261130/baseline-guide-t04.txt` | oráculo | `99339df344e7d79517fd88a1b531e744b9a9dd432737b8c0f3641c59e2ceedd3` |\n| I-15 | `sdd/tasks/FLUXO-SDD-20261130/baseline-task-template.txt` | oráculo | `45e0a0d7d3fbd3edcc4bcc8c26125a58fb1a528d4aa6b90b66487bd8c8191da9` |\n| I-16 | `sdd/tasks/FLUXO-SDD-20261130/verification-preservation.log` | material | `0ef8911e3abbc9996c920b0e9662ddda897e90417b568ae2c59f916d0c2a8eb1` |\n| I-17 | `sdd/tasks/FLUXO-SDD-20261130/verification-mutant-risk-routed-normal.stderr.log` | material | `5c8a34a3a5a22df3cc0e7e2cd885b11edab487d3be91eafd4f8431bb260f43a5` |\n| I-18 | `sdd/templates/task.md` | material | `45e0a0d7d3fbd3edcc4bcc8c26125a58fb1a528d4aa6b90b66487bd8c8191da9` |\n| I-19 | `tools/governance/scripts/run-tests.py` | oráculo | `cc6d9abfa079238390232253f7b6f839b100fa62eedeadd82a29241daaec2df0` |\n| I-20 | `sdd/tasks/FLUXO-SDD-20261130/verification-gate-validate.stdout.log` | material | `ba43b74d3de68b4f631b2919d53621ccebd7476d8ed63d5f57c730808cd42200` |\n\n| AC | Critério (SHA-256) | Método executado | Inputs | Resultado observado | Estado |\n|---|---|---|---|---|---|\n| AC-01 | `a17571a43322e4e5f8913c926265226aca0395c40ca9ebed293460bf5cc393b2` | Aplicação independente de seis cenários concretos; regressão Local/parser/evidência; mutante que manda risco material ao normal | I-01, I-03, I-04, I-05, I-07, I-08, I-11, I-17, I-18 | Consulta/raiz, Local/raiz, coordenação conhecida/normal, autorização/alta e risco novo a partir de Local ou normal/alta determináveis; 100 testes focados exit 0, mutante exit 1 esperado | APPROVED |\n| AC-02 | `c2e7becbcf7efbaf5ca30fa6f19a47ef43dcb3575b20c07b2d2625fdfa465898` | Conferência das observações disponíveis ao verificador e do gate que exige sessões novas dos dois clientes | I-06 | Não recebido resultado observável da sondagem CLI/IDE; catálogo da sessão ou leitura manual não substituem a prova; preflight de escrita informado pela raiz não demonstra descoberta | UNVERIFIED |\n| AC-03 | `b09093d2fef49ffb3fa12666a6951747e82a402967705bf7dc9ffc3e51590abd` | Inspeção da fonte e dos consumidores vigentes e confirmação de corte condicionado | I-01, I-06, I-12 | Fonte/consumidores seguem `.codex/skills`; corte `.agents/skills` e compatibilidade desse corte não executados | UNVERIFIED |\n| AC-04 | `c04fb667b4c9cd1fdd7a5108e4dc83f82cb7b5927c4ab829ea8c9518e3ce62de` | Inspeção de ordem/âncoras/consumidores; comparação literal; check existente de links; gates na cópia artificial allowlist sem Git original ou históricos | I-01, I-02, I-03, I-06, I-09, I-10, I-11, I-12, I-13, I-14, I-15, I-16, I-19, I-20 | Entrada comum antecipada e guia ligado às fontes; links alterados exit 0; 23 blocos preservados; validate da cópia exit 0. Suíte integral da cópia: 261 testes, exit 1, uma falha de links ausentes e um skip opt-in; não qualifica gate global original | INCONCLUSIVE |\n\nContexto do validador: independente, perfil `ec_verificador`, sem histórico de implementação e sem edição de fontes/critério/registro; parecer integrado pelo orquestrador. Métodos e limites em `verification-report.md`. Contexto separado não é apresentado como isolamento do item 1 nem como auditoria independente externa.\n\nEvidência: `sddtask.py evidence --write` preencheu 24 células; `--check --require-all` saiu 0 em 24 verificações. A matriz focada após integração saiu 0. Um exit 0 de atualidade não promove estados UNVERIFIED/INCONCLUSIVE a APPROVED. A sondagem dos clientes segue com a raiz; resultados posteriores serão integrados preservando estas observações.\n\n",
+  "limitations": [
+    "A custódia /tmp não é durável; os snapshots integrais e runners preliminares não são reconstruíveis após sua perda.",
+    "O manifesto de preservação retém hashes diagnósticos e seletores; as saídas completas da reobservação e do gate integral anterior são recuperáveis do JSON por UTF-8."
+  ],
+  "raw_gate_reconstruction_checked": true,
+  "artifacts": [
+    {
+      "name": "baseline-guide-t04.txt",
+      "sha256": "99339df344e7d79517fd88a1b531e744b9a9dd432737b8c0f3641c59e2ceedd3",
+      "bytes": 35119,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/baseline-guide-t04.txt"
+    },
+    {
+      "name": "baseline-task-template.txt",
+      "sha256": "45e0a0d7d3fbd3edcc4bcc8c26125a58fb1a528d4aa6b90b66487bd8c8191da9",
+      "bytes": 2447,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/baseline-task-template.txt"
+    },
+    {
+      "name": "baseline-workflow-t01.txt",
+      "sha256": "4bfaad4681fc9c26764af7b9b18d8d8f3a06945939177a365f43b953b52cbd6e",
+      "bytes": 22359,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/baseline-workflow-t01.txt"
+    },
+    {
+      "name": "discovery.md",
+      "sha256": "b474d06ff7eb0d0a8c392edf069c50ee1b8875ab83260426dfa85e333cef71f6",
+      "bytes": 2298,
+      "retention": "repository",
+      "path": "sdd/tasks/FLUXO-SDD-20261130/discovery.md"
+    },
+    {
+      "name": "t01-baseline-rejection.log",
+      "sha256": "c3ffa568b74f58d9a2ed22d024a3aa981c47e8d26b383a9cf2857c2e1b02dd02",
+      "bytes": 12171,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t01-baseline-rejection.log"
+    },
+    {
+      "name": "t01-command.json",
+      "sha256": "a84a04eba22da4a2f91b4a36c8e9cc9d21902bb84ce9edc9320be936855f8136",
+      "bytes": 754,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t01-command.json"
+    },
+    {
+      "name": "t01-focused.log",
+      "sha256": "fc3ebfcce1d3f653fc604b64899d8f4e5f2c467533770e8d822ec50ad817a2ec",
+      "bytes": 10680,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t01-focused.log"
+    },
+    {
+      "name": "t01-manifest.json",
+      "sha256": "9c3cb154e4015d0855147af23d270b679170a80dfdd93f956f02b3bd065c4bef",
+      "bytes": 1725,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t01-manifest.json"
+    },
+    {
+      "name": "t01-runner.py",
+      "sha256": "ac677dc714b8e98cbe9fada9629f561fc468e97d2b36b5026c6e15fd2e7a50b6",
+      "bytes": 2797,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t01-runner.py"
+    },
+    {
+      "name": "t04-baseline-guide-rejection.log",
+      "sha256": "8a8b58e1d5aeae626e2371753a752df7aabc0a5bf3f8c5b3675ac2a5540be104",
+      "bytes": 1115,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t04-baseline-guide-rejection.log"
+    },
+    {
+      "name": "t04-commands.json",
+      "sha256": "cf26269ea941aed6b1841e1d540687a3471ce3049fc1a48f30194df6d103327b",
+      "bytes": 1519,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t04-commands.json"
+    },
+    {
+      "name": "t04-focused.log",
+      "sha256": "585a18cf917a36cc0b9fc1b2aaceb0f22536320b11d76a7ecc79a2350ae532df",
+      "bytes": 12329,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t04-focused.log"
+    },
+    {
+      "name": "t04-focused.py",
+      "sha256": "be32fd5489f063307141236f891fe390fe5e6b350216d21fb73a68d8f03a03b1",
+      "bytes": 4455,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t04-focused.py"
+    },
+    {
+      "name": "t04-links.log",
+      "sha256": "5d4295579373717e96223bafa16c25b6a8ac6ebc5377fae09dbebd1732861329",
+      "bytes": 57,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t04-links.log"
+    },
+    {
+      "name": "t04-manifest.json",
+      "sha256": "80a12e8f5576f020d72b1b7637dc2a9dd26f7b13562a7409b930952b961dfa9a",
+      "bytes": 2899,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t04-manifest.json"
+    },
+    {
+      "name": "t04-preservation.log",
+      "sha256": "69fd8d2ca909eeebfb41b4e131ce2135e8affee3218511463dc181395a5f8982",
+      "bytes": 1294,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t04-preservation.log"
+    },
+    {
+      "name": "t04-preservation.py",
+      "sha256": "905bbd9e0e251768ad774db5803c61cbfb0e8d6a1298e1c13c3eb77c7d784ee3",
+      "bytes": 3139,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/t04-preservation.py"
+    },
+    {
+      "name": "verification-allowlist.json",
+      "sha256": "85a205977585441c3657b9e2da96cb88076e2fafa48aea668615995de87856ae",
+      "bytes": 44463,
+      "retention": "repository",
+      "path": "sdd/tasks/FLUXO-SDD-20261130/verification-allowlist.json"
+    },
+    {
+      "name": "verification-changed-links.command.json",
+      "sha256": "11edb19c54769d7880abb656f6ca71bffbe22ab87bb1e21feefd8ccf914a1f12",
+      "bytes": 570,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-changed-links.command.json"
+    },
+    {
+      "name": "verification-changed-links.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-changed-links.stderr.log"
+    },
+    {
+      "name": "verification-changed-links.stdout.log",
+      "sha256": "344b08e88ce7d3349dd2a163524c331fc4f085cc95f7430e1597e4586cf2ce8b",
+      "bytes": 33,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-changed-links.stdout.log"
+    },
+    {
+      "name": "verification-check-ox-after-active-readme.command.json",
+      "sha256": "fe47e4bea3dd6e3ee7f275ffc0a43a8c5ba428523a968d12f06bc6f8ca9f8e5e",
+      "bytes": 162,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-check-ox-after-active-readme.command.json"
+    },
+    {
+      "name": "verification-check-ox-after-active-readme.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-check-ox-after-active-readme.stderr.log"
+    },
+    {
+      "name": "verification-check-ox-after-active-readme.stdout.log",
+      "sha256": "c22d342fff26e8920e4ca3b3da2b01bf67bbf0e5ac07391101e8e646b4a23c50",
+      "bytes": 1160,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-check-ox-after-active-readme.stdout.log"
+    },
+    {
+      "name": "verification-detalhes.py",
+      "sha256": "c70dfc2e1d100c4cded783454086bbebb094b25985ecba7b2ace88d27e3246cb",
+      "bytes": 2868,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-detalhes.py"
+    },
+    {
+      "name": "verification-finalizar-ensaio.py",
+      "sha256": "6c6d3c6fe166b568d0a1d86e199429c1294129d32141bf3df80a2275abbe3c03",
+      "bytes": 1636,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-finalizar-ensaio.py"
+    },
+    {
+      "name": "verification-focused-without-global-link-fixture.command.json",
+      "sha256": "25bdf8c562dc596594b5d669c4bc214260223338ef8fcb86b56ccd0430fee613",
+      "bytes": 844,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-focused-without-global-link-fixture.command.json"
+    },
+    {
+      "name": "verification-focused-without-global-link-fixture.stderr.log",
+      "sha256": "e1904fb435b75f6c356217e505cc59433131f58068e52d51e170efd8d31e1cb5",
+      "bytes": 13075,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-focused-without-global-link-fixture.stderr.log"
+    },
+    {
+      "name": "verification-focused-without-global-link-fixture.stdout.log",
+      "sha256": "9950517aec175361e6382ccd16f97a4073efd14459394ea5d8bf0d161271883e",
+      "bytes": 5673,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-focused-without-global-link-fixture.stdout.log"
+    },
+    {
+      "name": "verification-focused.command.json",
+      "sha256": "c4241422be7653cbf149972a00f1afce59b70164e73c6ad133d318872f39335c",
+      "bytes": 496,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-focused.command.json"
+    },
+    {
+      "name": "verification-focused.stderr.log",
+      "sha256": "fe21edb10f5dcba5ccae86f6c2c8f3cd3b651f6e76dcb0cc980aa284e5111786",
+      "bytes": 15409,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-focused.stderr.log"
+    },
+    {
+      "name": "verification-focused.stdout.log",
+      "sha256": "06696d9442bea3b17062b25eecfdc68a79f543f3e388c5b35361a8d1d61ea6fa",
+      "bytes": 5561,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-focused.stdout.log"
+    },
+    {
+      "name": "verification-gate-run-tests.command.json",
+      "sha256": "1cb2946bbee8e77dffd86342e32070c57c1e182a1222ebf7cd58f844abd64d35",
+      "bytes": 163,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-gate-run-tests.command.json"
+    },
+    {
+      "name": "verification-gate-run-tests.stderr.log",
+      "sha256": "28539d9741fd6c17fd7793e217cc219a6eda4bc951ea2e2bc32b7770bd133431",
+      "bytes": 40268,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-gate-run-tests.stderr.log"
+    },
+    {
+      "name": "verification-gate-run-tests.stdout.log",
+      "sha256": "06696d9442bea3b17062b25eecfdc68a79f543f3e388c5b35361a8d1d61ea6fa",
+      "bytes": 5561,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-gate-run-tests.stdout.log"
+    },
+    {
+      "name": "verification-gate-validate.command.json",
+      "sha256": "ba463a54e0a80e847043689dacfb26f832c3bca6644bef9f9eac60b3830434a8",
+      "bytes": 170,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-gate-validate.command.json"
+    },
+    {
+      "name": "verification-gate-validate.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-gate-validate.stderr.log"
+    },
+    {
+      "name": "verification-gate-validate.stdout.log",
+      "sha256": "ba43b74d3de68b4f631b2919d53621ccebd7476d8ed63d5f57c730808cd42200",
+      "bytes": 109,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-gate-validate.stdout.log"
+    },
+    {
+      "name": "verification-gates.py",
+      "sha256": "8c60a547794af174e6bb87a6ec6df37eced1fa7768b04e3a7a8c3a34fa657386",
+      "bytes": 1034,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-gates.py"
+    },
+    {
+      "name": "verification-global-link-fixture-after-active-readme.command.json",
+      "sha256": "9e38de2514ed42b31b0a372a22f83cd619a4888338fad9d81aaf4eb52471cf72",
+      "bytes": 313,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-global-link-fixture-after-active-readme.command.json"
+    },
+    {
+      "name": "verification-global-link-fixture-after-active-readme.stderr.log",
+      "sha256": "3a5a9e0fb8edc47dbd309c476234e07afadb32211404c3789965f9c17c6e9283",
+      "bytes": 1970,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-global-link-fixture-after-active-readme.stderr.log"
+    },
+    {
+      "name": "verification-global-link-fixture-after-active-readme.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-global-link-fixture-after-active-readme.stdout.log"
+    },
+    {
+      "name": "verification-mutant-risk-routed-normal.command.json",
+      "sha256": "43785ed0f24138f79a0a654a72076de82a69bd5ac96a00cc0abc8ef4b7e5a186",
+      "bytes": 351,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-mutant-risk-routed-normal.command.json"
+    },
+    {
+      "name": "verification-mutant-risk-routed-normal.stderr.log",
+      "sha256": "5c8a34a3a5a22df3cc0e7e2cd885b11edab487d3be91eafd4f8431bb260f43a5",
+      "bytes": 1164,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-mutant-risk-routed-normal.stderr.log"
+    },
+    {
+      "name": "verification-mutant-risk-routed-normal.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-mutant-risk-routed-normal.stdout.log"
+    },
+    {
+      "name": "verification-preservation.log",
+      "sha256": "0ef8911e3abbc9996c920b0e9662ddda897e90417b568ae2c59f916d0c2a8eb1",
+      "bytes": 624,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-preservation.log"
+    },
+    {
+      "name": "verification-report.md",
+      "sha256": "a2e0e0f6c6e482060756843a8ceaa1c2107bcd715822492fd50bd2df4c12de14",
+      "bytes": 8181,
+      "retention": "repository",
+      "path": "sdd/tasks/FLUXO-SDD-20261130/verification-report.md"
+    },
+    {
+      "name": "verification-scenarios.md",
+      "sha256": "9db4a82a636b25eb853f2862094721a74a4cb68c69e53c1443a08db0a4783788",
+      "bytes": 2413,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-scenarios.md"
+    },
+    {
+      "name": "verification-verificacao.py",
+      "sha256": "5e25b0d51db14d6b2c1d7b3206a6f8e972da5a09b9b08664f6be011987858725",
+      "bytes": 6342,
+      "retention": "temporary-custody",
+      "path": "/tmp/ox-fluxo-custodia-42z7s498/verification-verificacao.py"
+    }
+  ],
+  "commands": {
+    "t01-command.json": {
+      "runner": "import sys, unittest; sys.path[:0] = [\"tools/governance/tests\", \"sdd/tools/tests\"]; unittest.main(module=None, argv=[\"unittest\", \"-v\", *sys.argv[1:]])",
+      "new_tests": [
+        "test_instruction_routes.InstructionRoutes.test_routes_separate_known_coordination_from_material_risk",
+        "test_instruction_routes.InstructionRoutes.test_triage_assigns_all_four_cases_and_escalates_new_risk"
+      ],
+      "regressions": [
+        "test_instruction_routes.InstructionRoutes.test_stage_8_writes_before_full_check_and_owns_the_sequence",
+        "test_instruction_routes.InstructionRoutes.test_template_keeps_the_tables_the_validator_reads",
+        "test_sddtask.ParserTests",
+        "test_sddtask.EvidenceCommandTests",
+        "test_sddtask.NewCommandTests"
+      ]
+    },
+    "t04-commands.json": {
+      "focused": "import sys, unittest\nsys.path[:0] = [\"tools/governance/tests\", \"sdd/tools/tests\"]\nimport test_instruction_routes as routes\nsuite = unittest.TestSuite()\nfor name in unittest.defaultTestLoader.getTestCaseNames(routes.InstructionRoutes):\n    if name != \"test_plan_only_selection_matches_catalog_without_running_checks\":\n        suite.addTest(routes.InstructionRoutes(name))\nfor name in (\"test_sddtask.ParserTests\", \"test_sddtask.EvidenceCommandTests\", \"test_sddtask.NewCommandTests\", \"test_check_ox.LinkTests\"):\n    suite.addTests(unittest.defaultTestLoader.loadTestsFromName(name))\nraise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())\n",
+      "links": "import sys, importlib.util\nfrom pathlib import Path\npath = Path(\"tools/governance/scripts/check-ox.py\").resolve()\nspec = importlib.util.spec_from_file_location(\"check_ox\", path)\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\nerrors = module.link_errors(Path.cwd(), [\"sdd/workflow.md\", \"docs/development/replicar-governanca.md\"])\nprint(\"Existing link checker:\", len(errors), \"errors on two changed documents\")\nfor error in errors: print(error)\nraise SystemExit(bool(errors))\n",
+      "baseline_guard": "import sys, unittest\nsys.path.insert(0, \"tools/governance/tests\")\nunittest.main(module=None, argv=[\"unittest\", \"-v\", \"test_instruction_routes.InstructionRoutes.test_replication_guide_rejects_fenced_and_unfenced_authority_copies\"])\n"
+    },
+    "verification-changed-links.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import importlib.util\nfrom pathlib import Path\nspec=importlib.util.spec_from_file_location('links',Path('tools/governance/scripts/check-ox.py'))\nm=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nerrors=m.link_errors(Path.cwd(),['sdd/workflow.md','docs/development/replicar-governanca.md'])\nprint('changed-document links:',len(errors),'errors')\nfor error in errors: print(error)\nraise SystemExit(bool(errors))\n"
+      ],
+      "cwd": "/tmp/ox-fluxo-verificacao-1yl33l6f/tree",
+      "exit": 0
+    },
+    "verification-check-ox-after-active-readme.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/governance/scripts/check-ox.py"
+      ],
+      "cwd": "/tmp/ox-fluxo-verificacao-1yl33l6f/tree",
+      "exit": 1
+    },
+    "verification-focused-without-global-link-fixture.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import sys,unittest\nsys.path[:0]=['tools/governance/tests','sdd/tools/tests']\ndef flatten(suite):\n    for test in suite:\n        if isinstance(test,unittest.TestSuite):yield from flatten(test)\n        else:yield test\ntests=[]\nfor module in ('test_instruction_routes','test_sddtask','test_validate','test_check_ox'):\n    tests.extend(flatten(unittest.defaultTestLoader.loadTestsFromName(module)))\nexcluded='test_check_ox.RealRepositoryTests.test_real_repository_passes'\nprint('Explicit exclusion for absent historical sources:',excluded)\nsuite=unittest.TestSuite(test for test in tests if test.id()!=excluded)\nraise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())\n"
+      ],
+      "cwd": "/tmp/ox-fluxo-verificacao-1yl33l6f/tree",
+      "exit": 0
+    },
+    "verification-focused.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import sys,unittest\nsys.path[:0]=['tools/governance/tests','sdd/tools/tests']\nsuite=unittest.TestSuite()\nfor module in ('test_instruction_routes','test_sddtask','test_validate','test_check_ox'):\n    suite.addTests(unittest.defaultTestLoader.loadTestsFromName(module))\nraise SystemExit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())\n"
+      ],
+      "cwd": "/tmp/ox-fluxo-verificacao-1yl33l6f/tree",
+      "exit": 1
+    },
+    "verification-gate-run-tests.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/governance/scripts/run-tests.py"
+      ],
+      "cwd": "/tmp/ox-fluxo-verificacao-1yl33l6f/tree",
+      "exit": 1
+    },
+    "verification-gate-validate.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "sdd/tools/validate.py",
+        "--root",
+        "."
+      ],
+      "cwd": "/tmp/ox-fluxo-verificacao-1yl33l6f/tree",
+      "exit": 0
+    },
+    "verification-global-link-fixture-after-active-readme.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import sys,unittest;sys.path.insert(0,'tools/governance/tests');unittest.main(module=None,argv=['unittest','-v','test_check_ox.RealRepositoryTests.test_real_repository_passes'])"
+      ],
+      "cwd": "/tmp/ox-fluxo-verificacao-1yl33l6f/tree",
+      "exit": 1
+    },
+    "verification-mutant-risk-routed-normal.command.json": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import sys,unittest\nsys.path.insert(0,'tools/governance/tests')\nunittest.main(module=None,argv=['unittest','-v','test_instruction_routes.InstructionRoutes.test_triage_assigns_all_four_cases_and_escalates_new_risk'])\n"
+      ],
+      "cwd": "/tmp/ox-fluxo-route-mutant-r005253q",
+      "exit": 1
+    }
+  }
+}

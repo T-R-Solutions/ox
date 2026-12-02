@@ -395,12 +395,15 @@ def contained(target: Path, root: Path) -> bool:
 
 
 def freshness(task: Task, root: Path) -> list[dict[str, str]]:
-    """Compara a evidência vigente com os bytes atuais.
+    """Compara hashes registrados com bytes atuais, sem executar comandos derivados.
 
     Uma linha por verificação: kind (criterion|input|reference), id, recorded,
     current, status. Status: fresh, stale, malformed, unverifiable, missing,
     unknown-criterion, no-inputs, unreferenced (input que nenhuma observação
-    vigente cita; não é verificado nem conta como problema).
+    vigente cita; não é verificado nem conta como problema). `fresh` para arquivo
+    confirma apenas seus bytes, não a atualidade da geração ou da observação.
+    `unverifiable` mantém compatibilidade com saídas registradas sem arquivo,
+    inclusive a exceção de retenção >1 MiB; não prova recomposição ou aceite.
     """
     results: list[dict[str, str]] = []
     by_id = {c.id: c for c in task.criteria}
@@ -435,7 +438,7 @@ def freshness(task: Task, root: Path) -> list[dict[str, str]]:
             continue
         target = single_path(inp["source"], task.path.parent, root)
         if target is None:
-            # Saída derivada: o hash é o da saída do comando registrado; precisa ser SHA-256 completo.
+            # Formato de hash válido não prova que a saída foi recomposta ou observada.
             status = "unverifiable" if SHA_RE.match(rec) else "malformed"
             results.append({"kind": "input", "id": iid, "recorded": rec, "current": "", "status": status,
                             "layer": inp["layer"]})
@@ -676,11 +679,18 @@ def main(argv: list[str] | None = None) -> int:
         fresh = {r["id"] for r in rows if r["kind"] == "criterion" and r["status"] == "fresh"}
         problems += [{"kind": "criterion", "id": c.id, "recorded": "", "current": c.sha256, "status": "unobserved"}
                      for c in task.criteria if c.id not in fresh]
-    for r in (problems if args.check else rows):
+    # --check não esconde uma saída não recomposta atrás de "0 problemas".
+    visible = [r for r in rows if r["status"] in PROBLEM_STATUSES | {"unverifiable"}] if args.check else rows
+    if args.require_all and args.check:
+        visible += [r for r in problems if r["status"] == "unobserved"]
+    for r in visible:
         print(f"{r['status']:<18} {r['kind']:<10} {r['id']:<12} registrado={r['recorded'][:12] or '—'} "
               f"atual={r['current'][:12] or '—'}")
+        if r["status"] == "unverifiable":
+            print("  limite: saída derivada não recomposta; registrar observação independente e seus limites.")
     print(f"próximo input livre: {free}")
     print(f"{len(problems)} problema(s) em {len(rows)} verificação(ões).")
+    print("Escopo: hashes de bytes; não recompõe saídas derivadas nem renova observações ou estados de aceite.")
     return 1 if problems else 0
 
 

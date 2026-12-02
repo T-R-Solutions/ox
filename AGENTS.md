@@ -1,36 +1,26 @@
 # Instruções operacionais — Ox
 
-Entrada operacional (GOV-03): as regras vivem em [sdd/](sdd/), na ordem de autoridade da
-[constituição](sdd/constitution.md#governança-do-processo).
+Entrada operacional (GOV-03): [sdd/](sdd/) contém as autoridades, na ordem da
+[constituição](sdd/constitution.md#governança-do-processo). Skills fornecem método.
 
 ## Para todo pedido
 
-Siga [sdd/workflow.md](sdd/workflow.md) a partir da etapa 0. Use subagentes nos casos definidos
-pela [triagem do Ox](sdd/workflow.md#triagem). Instruções de subdiretórios não podem contradizer
-o SDD.
+Comece pela [entrada e triagem](sdd/workflow.md#entrada-e-leitura-comum): Consulta,
+Local ou Completa, com os papéis e gates aplicáveis. Instruções de subdiretórios
+seguem o SDD. A vedação ao auditor e ao acesso indireto é absoluta
+([POL-11](sdd/constitution.md#integridade-evidência-e-autorização)); ferramentas
+recebem escopo permitido explícito antes de executar.
 
 ## Permissões que exigem pedido explícito
 
-- Commit, tag, push ou publicação; para commit, consulte
-  [commit-governance](.codex/skills/commit-governance/SKILL.md) antes do stage.
-- Downloads e manutenção central de ferramentas.
-- Verificação completa (seção abaixo).
+A política canônica está em [operações Git e permissões](sdd/workflow.md#operações-git-e-permissões).
+Para Git autorizado, o método está na [commit-governance](.codex/skills/commit-governance/SKILL.md).
 
 ## Local full-verification environment
 
-Quando a verificação completa for autorizada, use exatamente, da raiz do Ox:
-
-```bash
-TOOLBOX_BIN=/home/rodrigo/Projetos/dev_audit/shared-toolbox/bin/toolbox \
-TOOLBOX_SELINUX_LABEL=shared \
-CARGO_HOME="$PWD/.cache/ox/cargo-home" \
-  ./scripts/automate.sh run --scope complete
-```
-
-Não omita `TOOLBOX_BIN` nem presuma `toolbox` no PATH. Mantenha o contrato portátil de
-override/PATH do wrapper público.
+Receita e condições locais em [verificação completa](sdd/workflow.md#verificação-completa).
 
 ## Trabalho visual
 
-RQ-01: [DESIGN.md](DESIGN.md), [surfaces](docs/design/surfaces.md) e, ao integrar fontes
-fornecidas, [reference coverage](docs/design/reference-coverage.md).
+RQ-01 e fontes: [constituição](sdd/constitution.md#requisitos-inegociáveis-do-produto).
+Delegação e insumos permitidos: [revisor visual](sdd/workflow.md#papel-revisor-visual).
