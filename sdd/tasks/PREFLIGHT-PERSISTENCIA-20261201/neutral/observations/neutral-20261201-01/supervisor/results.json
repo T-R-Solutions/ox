@@ -1,0 +1,87 @@
+{
+  "scope": "neutral real-effect supervision; no backend or persistence acceptance",
+  "fixture_sha256": "b718a162e5bce9800ced3c762b7a1646cbe15ba0140c691f843e24e0f35e12b4",
+  "watchdog_seconds": 5.0,
+  "cases": [
+    {
+      "case": "success",
+      "exit": 0,
+      "effect_count": 1,
+      "effect_observed_ack_count": 1,
+      "candidate_commit_ack_count": 0,
+      "restarted": false,
+      "frames": [
+        "READY neutral_success 1",
+        "EFFECT neutral_success 2",
+        "RESULT neutral_success 3 0"
+      ]
+    },
+    {
+      "case": "failure",
+      "exit": 17,
+      "effect_count": 1,
+      "effect_observed_ack_count": 1,
+      "candidate_commit_ack_count": 0,
+      "restarted": false,
+      "frames": [
+        "READY neutral_failure 1",
+        "EFFECT neutral_failure 2",
+        "RESULT neutral_failure 3 17"
+      ]
+    },
+    {
+      "case": "cancel_before",
+      "exit": 130,
+      "effect_count": 0,
+      "effect_observed_ack_count": 0,
+      "candidate_commit_ack_count": 0,
+      "restarted": false,
+      "frames": [
+        "READY neutral_cancel_before 1",
+        "CANCELLED neutral_cancel_before 2"
+      ]
+    },
+    {
+      "case": "kill_before",
+      "exit": -9,
+      "effect_count": 0,
+      "effect_observed_ack_count": 0,
+      "candidate_commit_ack_count": 0,
+      "restarted": false,
+      "frames": [
+        "READY neutral_kill_before 1"
+      ]
+    },
+    {
+      "case": "cancel_after",
+      "exit": 130,
+      "effect_count": 1,
+      "effect_observed_ack_count": 1,
+      "candidate_commit_ack_count": 0,
+      "restarted": false,
+      "frames": [
+        "READY neutral_cancel_after 1",
+        "EFFECT neutral_cancel_after 2",
+        "WAIT neutral_cancel_after 3",
+        "CANCELLED neutral_cancel_after 4"
+      ]
+    },
+    {
+      "case": "kill_after",
+      "exit": -9,
+      "effect_count": 1,
+      "effect_observed_ack_count": 1,
+      "candidate_commit_ack_count": 0,
+      "restarted": false,
+      "frames": [
+        "READY neutral_kill_after 1",
+        "EFFECT neutral_kill_after 2"
+      ]
+    }
+  ],
+  "limits": [
+    "effect_observed acknowledgement is not a candidate commit acknowledgement",
+    "only owned fixture child is killed/reaped; no restart/replay",
+    "no crash/power-loss guarantee; no database operations"
+  ]
+}

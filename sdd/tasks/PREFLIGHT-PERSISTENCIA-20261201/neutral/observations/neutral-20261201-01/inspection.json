@@ -1,0 +1,278 @@
+{
+  "cases": [
+    {
+      "case": "success",
+      "exit": 0,
+      "effects": 1,
+      "reconciled_after_death": true,
+      "commit_acks": 0
+    },
+    {
+      "case": "failure",
+      "exit": 17,
+      "effects": 1,
+      "reconciled_after_death": true,
+      "commit_acks": 0
+    },
+    {
+      "case": "cancel_before",
+      "exit": 130,
+      "effects": 0,
+      "reconciled_after_death": true,
+      "commit_acks": 0
+    },
+    {
+      "case": "kill_before",
+      "exit": -9,
+      "effects": 0,
+      "reconciled_after_death": true,
+      "commit_acks": 0
+    },
+    {
+      "case": "cancel_after",
+      "exit": 130,
+      "effects": 1,
+      "reconciled_after_death": true,
+      "commit_acks": 0
+    },
+    {
+      "case": "kill_after",
+      "exit": -9,
+      "effects": 1,
+      "reconciled_after_death": true,
+      "commit_acks": 0
+    }
+  ],
+  "admission": [
+    {
+      "id": "equal",
+      "retained": 67108864,
+      "before": 33554432,
+      "reservation": 33554432,
+      "total": 134217728,
+      "expected": "admit",
+      "executed_by_engine": false
+    },
+    {
+      "id": "plus_one",
+      "retained": 67108865,
+      "before": 33554432,
+      "reservation": 33554432,
+      "total": 134217729,
+      "expected": "refuse-before-effect",
+      "executed_by_engine": false
+    }
+  ],
+  "checked_files": [
+    {
+      "path": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/fixture",
+      "bytes": 364248,
+      "sha256": "b718a162e5bce9800ced3c762b7a1646cbe15ba0140c691f843e24e0f35e12b4"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/admission/snapshot-input.bin",
+      "bytes": 16412968,
+      "sha256": "567158c0a62974c6fcb06c328386aad6a617aff1b1854cc5df1cf6cb9695dcce"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/admission/new-before-input-one.bin",
+      "bytes": 16777216,
+      "sha256": "7b36fa9e705c6ce846cccff7848893492d59c0d2a8c5ac0ceebcff049d3919ce"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/admission/snapshot-input-plus-one.bin",
+      "bytes": 16412969,
+      "sha256": "8adaa561b12bf97a428edafb5ce19a82794ce65446995d66a75f45f4d254c364"
+    }
+  ],
+  "supervisor_archive": [
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_after-acks.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_after-acks.jsonl",
+      "bytes": 196,
+      "sha256": "ada67b41698c3dc40378392337079bfb86eceff28662d907dd2c3a53ae10ee35"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_after-effects.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_after-effects.jsonl",
+      "bytes": 280,
+      "sha256": "b0d9632f4553f50ddea6e5a6b6c7ef7ff2f67f911f015d0f90ab201d604d7e5b"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_after-events.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_after-events.jsonl",
+      "bytes": 1751,
+      "sha256": "896aef5d8bbf330e0cbb25475c79f2347052b63d844d2f2faf83f27d7ab140d0"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_after-stderr.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_after-stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_after-stdout.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_after-stdout.bin",
+      "bytes": 120,
+      "sha256": "a419ad5ee87a7c28b6894c2e996876b463849d4c1f0c3cf7edc6a1835f51f811"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_before-acks.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_before-acks.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_before-effects.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_before-effects.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_before-events.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_before-events.jsonl",
+      "bytes": 1046,
+      "sha256": "837fa5bbeec95d5e04cb484fcddcbeaf89f45e9d3241c13a6cc16b675ee2461e"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_before-stderr.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_before-stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/cancel_before-stdout.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/cancel_before-stdout.bin",
+      "bytes": 64,
+      "sha256": "a728d091f34cb7472b71fc51a43d5bcd61a3f056bd031417944c1441b330503d"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/failure-acks.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/failure-acks.jsonl",
+      "bytes": 191,
+      "sha256": "aaa4810cc068e36fe9432cf919fcf28494e3bcc61afeb0867f3e4b37adc05ff3"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/failure-effects.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/failure-effects.jsonl",
+      "bytes": 270,
+      "sha256": "7b5c11bea9fcb48d9d7e587faee749a4143709259138858de503c02489574c70"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/failure-events.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/failure-events.jsonl",
+      "bytes": 1387,
+      "sha256": "995d97ed200baabbaa36d6980af8a3bf7b0b3418f32d287127516b89a1c6d224"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/failure-stderr.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/failure-stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/failure-stdout.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/failure-stdout.bin",
+      "bytes": 77,
+      "sha256": "8947d17fc041245f342c6161fb8f8fcb1d69982f2ae5a5ee650a2e0760da3072"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_after-acks.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_after-acks.jsonl",
+      "bytes": 194,
+      "sha256": "928d59c74afeaee038454d507cf3649836ec8ad06b2e828b3f7bbd7896598743"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_after-effects.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_after-effects.jsonl",
+      "bytes": 276,
+      "sha256": "9b6d724ce87f895b0ab90f32de1f62ec7cbe7d68e3c549c3cf81a526fc336802"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_after-events.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_after-events.jsonl",
+      "bytes": 1264,
+      "sha256": "4ccb00adfd796dee0cc5cf5ee4c8210e62c166dbc2278b01b776a5bfa7321889"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_after-stderr.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_after-stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_after-stdout.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_after-stdout.bin",
+      "bytes": 55,
+      "sha256": "93d8560edd942cc940b9ce182aa5abea6790aee856e66550a01af5f73a18fe5d"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_before-acks.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_before-acks.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_before-effects.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_before-effects.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_before-events.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_before-events.jsonl",
+      "bytes": 858,
+      "sha256": "1bfb06eae8e169fb7a8cac60a75bc05f90ea51659d9520b1a420285e24f26c9d"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_before-stderr.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_before-stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/kill_before-stdout.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/kill_before-stdout.bin",
+      "bytes": 28,
+      "sha256": "36cf8a3e3051d8f862745840773b2cbd793618aa441afe91cab671f2a683dc96"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/results.json",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/results.json",
+      "bytes": 2305,
+      "sha256": "ced81e30e842b6e3a25ea59502aaec67473391d946534e1dd6b4215718fb7ce2"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/success-acks.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/success-acks.jsonl",
+      "bytes": 191,
+      "sha256": "4e2442778796f534bd5a43b59f7395a1e740b29d8db135dce292d509bcb9b21a"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/success-effects.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/success-effects.jsonl",
+      "bytes": 270,
+      "sha256": "1b953ee419dbffe62e7bca96f118b412dc0c5adfaacc6ed84f6c7b7aa6222ca9"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/success-events.jsonl",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/success-events.jsonl",
+      "bytes": 1384,
+      "sha256": "d8b82113ce40c09d5355e375689a1eca2976926e50faba28ffa112d5b062cb5b"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/success-stderr.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/success-stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/rodrigo/Projetos/ox/.local/build/persistence-experiment-preflight-20261201/neutral/runs/neutral-20261201-01/success-stdout.bin",
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/observations/neutral-20261201-01/supervisor/success-stdout.bin",
+      "bytes": 76,
+      "sha256": "d3cc18775b9c5473161fb88ab9893560e505d68a7e68fb88040ff6cd95adb390"
+    }
+  ],
+  "result": "passed",
+  "limits": "real neutral process/file effects and concrete input accounting; no Engine/candidate/database acceptance"
+}
