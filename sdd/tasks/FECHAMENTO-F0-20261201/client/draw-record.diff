@@ -1,0 +1,10 @@
+--- draw-record.before
++++ draw-record.after
+@@ -246,6 +246,7 @@
+         crate::f0_measure::record(crate::f0_measure::Segments {
+             buffer, raster: f0_raster_elapsed, present: f0_present_elapsed,
+             buffer_ok: true, success: f0_present_result.is_ok(),
++            draw: f0_draw, hook: f0_hook_elapsed, bookkeeping_other: f0_bookkeeping,
+         });
+     }
+     f0_present_result

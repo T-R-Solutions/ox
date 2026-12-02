@@ -1,0 +1,18 @@
+{
+  "status": "PASS_SOURCE_BINDING",
+  "source_paths_reobserved": 161,
+  "canonical_bindings_reobserved": 165,
+  "instrumental_or_configuration_differences": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "crates/ox-app/tests/desktop.rs",
+    "crates/ox-ui/src/desktop.rs"
+  ],
+  "method": "Recomputed each explicitly allowlisted canonical/baseline/A/B/C source hash and compared all copies.",
+  "impact_review": "history_measure imports ox_verification/std; f0_measure uses Controller/EvidenceState plus runtime and verification, without renderer event loop. Active graph unchanged except renderer identity.",
+  "limits": [
+    "Source/dependency impact supports preserving original backend/history observations as permitted by T-19.",
+    "No candidate backend/history timing or RSS replay; prior corpus executables not proven byte-identical.",
+    "Not an updated GUI measurement, coverage measurement or claim of universal absence of indirect performance effects."
+  ]
+}

@@ -1,0 +1,22 @@
+--- draw-log-after-total.before
++++ draw-log-after-total.after
+@@ -1007,6 +1007,19 @@
+                                 window.state.scale_factor()
+                             );
+                             if let Some(parts) = f0_segments {
++                                let hook_ms = parts.hook.map(|value| format!("{:.6}", value.as_secs_f64() * 1000.0)).unwrap_or_else(|| "unavailable".into());
++                                let bookkeeping_ms = parts.bookkeeping_other.map(|value| format!("{:.6}", value.as_secs_f64() * 1000.0)).unwrap_or_else(|| "unavailable".into());
++                                eprintln!("OX_F0_CLIENT_RASTER_PARENT pid={} window={:?} unix_ns={} hook_ms={} bookkeeping_other_ms={} draw_called={}", std::process::id(), id, unix_ns, hook_ms, bookkeeping_ms, parts.draw.is_some());
++                                if let Some(draw) = parts.draw {
++                                    eprintln!("OX_F0_CLIENT_DRAW pid={} window={:?} unix_ns={} total_ms={:.6} setup_ms={:.6} clear_ms={:.6} clip_ms={:.6} quads_ms={:.6} primitives_ms={:.6} images_ms={:.6} text_ms={:.6} trim_ms={:.6} other_ms={:.6} clear_calls={} clip_calls={} quad_calls={} primitive_calls={} image_calls={} text_calls={}",
++                                        std::process::id(), id, unix_ns, draw.total.as_secs_f64()*1000.0,
++                                        draw.setup.as_secs_f64()*1000.0, draw.clear.as_secs_f64()*1000.0,
++                                        draw.clip.as_secs_f64()*1000.0, draw.quads.as_secs_f64()*1000.0,
++                                        draw.primitives.as_secs_f64()*1000.0, draw.images.as_secs_f64()*1000.0,
++                                        draw.text.as_secs_f64()*1000.0, draw.trim.as_secs_f64()*1000.0,
++                                        draw.other.as_secs_f64()*1000.0, draw.clear_calls, draw.clip_calls,
++                                        draw.quad_calls, draw.primitive_calls, draw.image_calls, draw.text_calls);
++                                }
+                                 let raster_ms = parts.raster.map(|value| format!("{:.6}", value.as_secs_f64() * 1000.0)).unwrap_or_else(|| "unavailable".into());
+                                 let present_ms = parts.present.map(|value| format!("{:.6}", value.as_secs_f64() * 1000.0)).unwrap_or_else(|| "unavailable".into());
+                                 eprintln!(

@@ -1,0 +1,27 @@
+Command: ['/home/rodrigo/Projetos/ox/application/target/debug/deps/desktop-c64b02931dbbe2e6', '--ignored', '--test-threads=1', '--nocapture', '--exact', 'local_task_rendered_flow']
+Raw PPM captures: /tmp/ox-f0-x11-frames-6nwokfs1
+Mutter headless 1920x1440, Xwayland rootful 1920x1440, Winit scale=1
+
+running 1 test
+test local_task_rendered_flow ... Owned workspace /tmp/ox-f0-mutter-z1wo47ve/oxnative-workspace-2936192-1796142878521214046, isolated XDG state /tmp/ox-f0-mutter-z1wo47ve/oxnative-state-2936192-1796142878521260186
+pointer target=(220,24), actual=(220,24), same_screen=true
+pointer target=(220,24), actual=(220,24), same_screen=true
+OX_NATIVE_SCROLL_TOP page_up_steps=2 stable_content=true
+OX_NATIVE_SCROLL page=1 content_changed=true
+OX_NATIVE_SCROLL page=2 content_changed=true
+OX_NATIVE_SCROLL page=3 content_changed=false
+OX_NATIVE_SCROLL_TOP page_up_steps=4 stable_content=true
+
+thread 'local_task_rendered_flow' (2936193) panicked at crates/ox-app/tests/desktop.rs:381:5:
+supplementary detail capture must restore the same stable content at the observed top
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    local_task_rendered_flow
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 7.89s
+
+Exit: 101

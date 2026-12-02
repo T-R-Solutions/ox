@@ -1,0 +1,22 @@
+Wayland evidence directory: /tmp/ox-f0-r4-gui-r5-bZtYQ0vL/D-wayland-journey
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py", line 216, in <module>
+    main()
+    ~~~~^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py", line 204, in main
+    wayland_journey(runtime, output, env, app, stop)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py", line 158, in wayland_journey
+    module["probe"](runtime, env, repo, output, stop)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py", line 252, in probe
+    before = capture(remote.node, output / "wayland-welcome.png", env)
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py", line 116, in capture
+    subprocess.run(pipeline, env={**env, "GST_DEBUG": "pipewire*:4"}, cwd=path.parent,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=8, stdout=log, stderr=subprocess.STDOUT)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['gst-launch-1.0', '-q', 'pipewiresrc', 'path=41', 'num-buffers=1', '!', 'videoconvert', '!', 'pngenc', 'snapshot=true', '!', 'filesink', 'location=/tmp/ox-f0-r4-gui-r5-bZtYQ0vL/D-wayland-journey/wayland-welcome.png']' died with <Signals.SIGBUS: 7>.

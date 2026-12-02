@@ -1,0 +1,106 @@
+--- B/compositor.rs
++++ C/compositor.rs
+@@ -174,7 +174,10 @@
+         surface.layer_stack.push_front(renderer.layers().to_vec());
+         surface.background_color = background_color;
+ 
+-        let damage = damage::group(damage, Rectangle::with_size(viewport.logical_size()));
++        let damage = f0_union_grouped_damage(damage::group(
++            damage,
++            Rectangle::with_size(viewport.logical_size()),
++        ));
+ 
+         let mut pixels = tiny_skia::PixmapMut::from_bytes(
+             bytemuck::cast_slice_mut(&mut buffer),
+@@ -242,11 +245,85 @@
+     )
+ }
+ 
++// group() has already clipped each region; repaint the gaps in one draw.
++fn f0_union_grouped_damage(damage: Vec<Rectangle>) -> Vec<Rectangle> {
++    if damage.len() > 1 {
++        let bounds = damage
++            .iter()
++            .skip(1)
++            .fold(damage[0], |bounds, region| bounds.union(region));
++        vec![bounds]
++    } else {
++        damage
++    }
++}
++
++#[cfg(test)]
++mod f0_union_tests {
++    use super::*;
++    fn rect(x: f32, y: f32, width: f32, height: f32) -> Rectangle {
++        Rectangle {
++            x,
++            y,
++            width,
++            height,
++        }
++    }
++    #[test]
++    fn f0_union_damage_geometry() {
++        assert!(f0_union_grouped_damage(Vec::new()).is_empty());
++        let one = rect(10.0, 20.0, 30.0, 40.0);
++        assert_eq!(f0_union_grouped_damage(vec![one]), vec![one]);
++        for (regions, expected) in [
++            (
++                vec![rect(0.0, 0.0, 10.0, 10.0), rect(800.0, 600.0, 10.0, 10.0)],
++                rect(0.0, 0.0, 810.0, 610.0),
++            ),
++            (
++                vec![rect(10.0, 10.0, 20.0, 20.0), rect(20.0, 20.0, 20.0, 20.0)],
++                rect(10.0, 10.0, 30.0, 30.0),
++            ),
++            (
++                vec![
++                    rect(0.25, 0.5, 10.5, 12.25),
++                    rect(70.75, 60.25, 29.25, 39.75),
++                ],
++                rect(0.25, 0.5, 99.75, 99.5),
++            ),
++        ] {
++            let result = f0_union_grouped_damage(regions.clone());
++            assert_eq!(result, vec![expected]);
++            for region in regions {
++                assert_eq!(result[0].intersection(&region), Some(region));
++            }
++        }
++        for viewport in [rect(0.0, 0.0, 900.0, 700.0), rect(0.0, 0.0, 100.25, 80.5)] {
++            let grouped = damage::group(
++                vec![
++                    rect(-10.0, -20.0, 30.0, 40.0),
++                    rect(viewport.width - 10.25, viewport.height - 10.5, 40.0, 40.0),
++                    rect(1000.0, 1000.0, 5.0, 5.0),
++                ],
++                viewport,
++            );
++            assert!(!grouped.is_empty() && grouped.len() <= 2);
++            let result = f0_union_grouped_damage(grouped.clone());
++            assert_eq!(result, vec![viewport]);
++            for region in grouped {
++                assert_eq!(result[0].intersection(&region), Some(region));
++            }
++        }
++        assert!(
++            f0_union_grouped_damage(damage::group(
++                vec![rect(200.0, 200.0, 5.0, 5.0)],
++                rect(0.0, 0.0, 100.0, 100.0)
++            ))
++            .is_empty()
++        );
++    }
++}
++
+ #[cfg(test)]
+ pub(crate) fn f0_union_for_test(damage: Vec<Rectangle>) -> Vec<Rectangle> {
+-    if damage.len() > 1 {
+-        vec![damage.iter().skip(1).fold(damage[0], |b, r| b.union(r))]
+-    } else {
+-        damage
+-    }
+-}
++    f0_union_grouped_damage(damage)
++}

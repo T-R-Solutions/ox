@@ -1,0 +1,34 @@
+{
+  "candidate": "D13",
+  "root": "/tmp/ox-f0-r5-candidate-D13",
+  "base": "/tmp/ox-f0-r5-candidate-D12P",
+  "base_manifest": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/pre-build-inputs.json",
+  "base_manifest_sha256": "e5c55b7cc45a6d23d705ef4ff72e474203b0b52a15886a05249fbe81231f1037",
+  "candidate_manifest": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-pre-build-inputs.json",
+  "candidate_manifest_sha256": "9ca95f7abe424e3de009048e9dbb2f192e9e8a196f834fd35aeef329c8d075e0",
+  "inputs": 389,
+  "runtime_patch": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-iced_tiny_skia-0.14.0_src_engine.rs.diff",
+  "tests_patch": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-iced_tiny_skia-0.14.0_src_f0_repaint.rs.diff",
+  "profile": "experimental dev; tiny-skia opt-level=3; iced_tiny_skia opt-level=3; test profile inherits package override",
+  "commands": [
+    "python3 prepare_d13.py",
+    "python3 run_d13.py integral (initial test corpus before two tiling cases were appended; initial inputs retained separately)",
+    "python3 run_d13.py build",
+    "python3 replay_d13.py",
+    "python3 run_d13.py checks",
+    "python3 run_d13.py metadata",
+    "python3 finalize_d13.py"
+  ],
+  "rebuild_method": "From 389 retained D12P manifest inputs create a new nominal root and apply the final engine/test patches, then build bins/native/renderer in order and freeze into a new directory. For a replay of final sources, use final patches rather than reconstructing intermediate test edit chronology. Rebase ROOT in scripts for another copy; preserve locked/offline cache and toolchain.",
+  "environment": {
+    "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+    "CARGO_TARGET_DIR": "/tmp/ox-f0-r5-candidate-D12P/target",
+    "toolchain": "1.99.1",
+    "cargo": "locked/offline"
+  },
+  "profile_lineage": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/rebuild.json",
+  "profile_lineage_sha256": "310b34569ef5e235da58db53df50b85bda085bc242398eac45ab9f95eeffc1e4",
+  "artifact": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-artifact.json",
+  "artifact_sha256": "2f4f0243cce47b008467eba9810565791d33248ceeb184b9df54fa45a0fa9b5e",
+  "limits": "Source/config/command reproducibility is delivered, not an independently rebuilt byte-identical binary. Control D12/D12P and diagnostic sources/frozens untouched; no promotion."
+}

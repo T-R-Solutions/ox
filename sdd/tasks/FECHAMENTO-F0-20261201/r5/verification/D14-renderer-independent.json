@@ -1,0 +1,70 @@
+{
+  "status": "FROZEN_RENDERER_REPLAYED",
+  "command": [
+    "/tmp/ox-f0-r5-candidate-D14/frozen/renderer-test",
+    "f0_",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "cwd": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/verification",
+  "environment_overrides": {
+    "OX_F0_OFFSCREEN_OUT": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/D14-rendered-home/rendered",
+    "OX_F0_OFFSCREEN_FONT": "/tmp/ox-f0-r5-candidate-D14/application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf",
+    "OX_F0_OFFSCREEN_STRATEGY": "grouped"
+  },
+  "exit": 0,
+  "elapsed_seconds": 3.919471074012108,
+  "log": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/D14-renderer-replay-home.log",
+  "retry_home_after_tmp_quota_failure": true,
+  "variant": "D14",
+  "tests_passed": 19,
+  "exported_RGBA_equal_D12": [
+    "1-previous.rgba",
+    "1-full.rgba",
+    "1-grouped.rgba",
+    "1-union.rgba",
+    "1-flattened.rgba",
+    "1.25-previous.rgba",
+    "1.25-full.rgba",
+    "1.25-grouped.rgba",
+    "1.25-union.rgba",
+    "1.25-flattened.rgba",
+    "1.5-previous.rgba",
+    "1.5-full.rgba",
+    "1.5-grouped.rgba",
+    "1.5-union.rgba",
+    "1.5-flattened.rgba",
+    "2-previous.rgba",
+    "2-full.rgba",
+    "2-grouped.rgba",
+    "2-union.rgba",
+    "2-flattened.rgba"
+  ],
+  "twelve_RGBA_previous_full_flattened_equal_D2": true,
+  "metadata_cases_exact": 16,
+  "binary_support_masks_exact": 133,
+  "future_spans_exact": 7680,
+  "future_spans_sensitive": 7488,
+  "composed_alpha_cases": 48,
+  "capacity32_33_exact": true,
+  "frozen_binary_and_font_pre_post_equal": true,
+  "integral_pipeline_cases_exact": 19200,
+  "integral_quad_D2_eligible_fallback": [
+    24,
+    120
+  ],
+  "opaque_pipeline_cases_and_thresholds": [
+    2560,
+    2295
+  ],
+  "opaque_future_clears_intermediate_differing_pixels_authorized": 167484,
+  "opaque_HQ_counterfactual_negative_cases": 390,
+  "opaque_quad_fast_fallback": [
+    4,
+    36
+  ],
+  "D13_inherited_exterior_negative_preserved_and_fallback_exact": true,
+  "method": "Direct independent replay of exact frozen renderer test executable; compare whole twenty exported RGBA against archived D12 and internal expected equalities; inspect required test markers.",
+  "retention": "Twenty replay RGBA retained at explicit independent output path; each below 1 MiB. Canonical D12/D2 references and replay manifest/log remain in the task. Prior quota-failed export remains preserved when retry-home is selected.",
+  "limits": "No independent rebuild or universal raster proof. Metadata/mask/future-span assertions run in the frozen test and do not export every internal framebuffer. Native focus and GUI are separate observations."
+}

@@ -1,0 +1,77 @@
+--- tiny-skia-pristine/src/painter.rs
++++ D11/tiny-skia-0.11.4/src/painter.rs
+@@ -6,7 +6,7 @@
+ 
+ use crate::*;
+ 
+-use tiny_skia_path::{PathStroker, Scalar, SCALAR_MAX};
++use tiny_skia_path::{PathStroker, SCALAR_MAX, Scalar};
+ 
+ use crate::geom::ScreenIntRect;
+ use crate::mask::SubMaskRef;
+@@ -218,6 +218,40 @@
+         fill_rule: FillRule,
+         transform: Transform,
+         mask: Option<&Mask>,
++    ) {
++        self.fill_path_impl(path, paint, fill_rule, transform, mask, None);
++    }
++
++    /// Draws a path while omitting output guaranteed to be overwritten later.
++    ///
++    /// The caller guarantees complete replacement of every excluded pixel.
++    /// Paths, coverage, shaders, mask mode and surviving pipeline batch origins
++    /// are unchanged. Tiled destinations retain the normal full output.
++    pub fn fill_path_omitting(
++        &mut self,
++        path: &Path,
++        paint: &Paint,
++        fill_rule: FillRule,
++        transform: Transform,
++        mask: Option<&Mask>,
++        excluded: &[IntRect],
++    ) {
++        if DrawTiler::required(self.width(), self.height()) || excluded.is_empty() {
++            self.fill_path(path, paint, fill_rule, transform, mask);
++            return;
++        }
++        self.fill_path_impl(path, paint, fill_rule, transform, mask, Some(excluded));
++    }
++
++    /// Draws a filled path onto the pixmap.
++    fn fill_path_impl(
++        &mut self,
++        path: &Path,
++        paint: &Paint,
++        fill_rule: FillRule,
++        transform: Transform,
++        mask: Option<&Mask>,
++        excluded: Option<&[IntRect]>,
+     ) {
+         if transform.is_identity() {
+             // This is sort of similar to SkDraw::drawPath
+@@ -288,6 +322,8 @@
+                     Some(v) => v,
+                     None => return, // nothing to do, all good
+                 };
++
++                blitter.set_output_exclusions(excluded);
+ 
+                 if paint.anti_alias {
+                     scan::path_aa::fill_path(path, fill_rule, &clip_rect, &mut blitter);
+@@ -307,7 +343,14 @@
+             let mut paint = paint.clone();
+             paint.shader.transform(transform);
+ 
+-            self.fill_path(&path, &paint, fill_rule, Transform::identity(), mask)
++            self.fill_path_impl(
++                &path,
++                &paint,
++                fill_rule,
++                Transform::identity(),
++                mask,
++                excluded,
++            )
+         }
+     }
+ 

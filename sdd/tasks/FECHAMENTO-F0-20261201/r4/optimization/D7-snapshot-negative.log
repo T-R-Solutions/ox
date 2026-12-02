@@ -1,0 +1,17 @@
+   Compiling png v0.18.1 (/tmp/ox-f0-r4-candidate-D7/application/vendor/png-0.18.1)
+   Compiling image v0.25.10
+   Compiling iced_graphics v0.14.0
+   Compiling iced_tiny_skia v0.14.0 (/tmp/ox-f0-r4-candidate-D7/iced_tiny_skia-0.14.0)
+error[E0599]: no method named `data` found for mutable reference `&mut PixmapMut<'_>` in the current scope
+   --> /tmp/ox-f0-r4-candidate-D7/iced_tiny_skia-0.14.0/src/lib.rs:112:73
+    |
+112 |         for &(start,len) in &ranges {snapshot.extend_from_slice(&pixels.data()[start*4..(start+len)*4]);}
+    |                                                                         ^^^^ private field, not a method
+    |
+help: there is a method `data_mut` with a similar name
+    |
+112 |         for &(start,len) in &ranges {snapshot.extend_from_slice(&pixels.data_mut()[start*4..(start+len)*4]);}
+    |                                                                             ++++
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `iced_tiny_skia` (lib test) due to 1 previous error

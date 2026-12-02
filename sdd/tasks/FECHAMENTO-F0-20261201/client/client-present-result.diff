@@ -1,0 +1,11 @@
+--- client-present-result.before
++++ client-present-result.after
+@@ -983,7 +983,7 @@
+                         window.draw_preedit();
+ 
+                         let present_span = debug::present(id);
+-                        match current_compositor.present(
++                        let ox_f0_present_result = current_compositor.present(
+                             &mut window.renderer,
+                             &mut window.surface,
+                             window.state.viewport(),

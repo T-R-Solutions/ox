@@ -5,7 +5,7 @@ use super::{
 use crate::design::{self, CODE_FONT, HEADING_FONT};
 use iced::{
     Alignment, Length,
-    widget::{column, container, image, row, rule, scrollable, space, stack, text, text_input},
+    widget::{column, container, row, rule, scrollable, space, stack, text, text_input},
 };
 
 // TextInput owns native focus. Observe it after pointer handling, including
@@ -786,12 +786,7 @@ impl Desktop {
         let p = self.appearance.palette();
         let header = container(
             row![
-                image(super::identity::signature(
-                    self.appearance == Appearance::HighContrast
-                ))
-                .width(128)
-                .height(40)
-                .content_fit(iced::ContentFit::Contain),
+                super::identity::signature(self.appearance == Appearance::HighContrast),
                 container(rule::vertical(1)).height(20),
                 text(if self.surface == Surface::NewProject {
                     "Projetos / Novo projeto"
@@ -1502,7 +1497,7 @@ impl Desktop {
         .width(Length::Fill)
         .height(Length::Fill);
         let mut area = column![
-            self.tab_strip(),
+            self.document_heading(),
             container(main_panel)
                 .width(Length::Fill)
                 .height(Length::FillPortion(7))

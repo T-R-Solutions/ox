@@ -1,0 +1,152 @@
+--- 
++++ 
+@@ -6,13 +6,21 @@
+         damage: &[Rectangle],
+         background_color: Color,
+     ) {
++        let f0_enabled = std::env::var_os("OX_F0_MEASURE").as_deref()
++            == Some(std::ffi::OsStr::new("1"));
++        let f0_started = f0_enabled.then(std::time::Instant::now);
++        let mut f0_parts = f0_enabled.then(crate::f0_measure::DrawBreakdown::default);
+         let scale_factor = viewport.scale_factor();
+ 
+         self.layers.flush();
++        if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_started) {
++            parts.setup = start.elapsed();
++        }
+ 
+         for &damage_bounds in damage {
+             let damage_bounds = damage_bounds * scale_factor;
+ 
++            let f0_clear_start = f0_enabled.then(std::time::Instant::now);
+             let path = tiny_skia::PathBuilder::from_rect(
+                 tiny_skia::Rect::from_xywh(
+                     damage_bounds.x,
+@@ -38,6 +46,11 @@
+                 None,
+             );
+ 
++            if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_clear_start) {
++                parts.clear += start.elapsed();
++                parts.clear_calls += 1;
++            }
++
+             for layer in self.layers.iter() {
+                 let Some(layer_bounds) =
+                     damage_bounds.intersection(&(layer.bounds * scale_factor))
+@@ -45,11 +58,17 @@
+                     continue;
+                 };
+ 
++                let f0_mark = f0_enabled.then(std::time::Instant::now);
+                 engine::adjust_clip_mask(clip_mask, layer_bounds);
++                if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_mark) {
++                    parts.clip += start.elapsed();
++                    parts.clip_calls += 1;
++                }
+ 
+                 if !layer.quads.is_empty() {
+                     let render_span = debug::render(debug::Primitive::Quad);
+                     for (quad, background) in &layer.quads {
++                        let f0_mark = f0_enabled.then(std::time::Instant::now);
+                         self.engine.draw_quad(
+                             quad,
+                             background,
+@@ -58,6 +77,10 @@
+                             clip_mask,
+                             layer_bounds,
+                         );
++                        if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_mark) {
++                            parts.quads += start.elapsed();
++                            parts.quad_calls += 1;
++                        }
+                     }
+                     render_span.finish();
+                 }
+@@ -73,9 +96,15 @@
+                             continue;
+                         };
+ 
++                        let f0_mark = f0_enabled.then(std::time::Instant::now);
+                         engine::adjust_clip_mask(clip_mask, group_bounds);
++                        if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_mark) {
++                            parts.clip += start.elapsed();
++                            parts.clip_calls += 1;
++                        }
+ 
+                         for primitive in group.as_slice() {
++                            let f0_mark = f0_enabled.then(std::time::Instant::now);
+                             self.engine.draw_primitive(
+                                 primitive,
+                                 Transformation::scale(scale_factor)
+@@ -84,9 +113,18 @@
+                                 clip_mask,
+                                 group_bounds,
+                             );
++                            if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_mark) {
++                                parts.primitives += start.elapsed();
++                                parts.primitive_calls += 1;
++                            }
+                         }
+ 
++                        let f0_mark = f0_enabled.then(std::time::Instant::now);
+                         engine::adjust_clip_mask(clip_mask, layer_bounds);
++                        if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_mark) {
++                            parts.clip += start.elapsed();
++                            parts.clip_calls += 1;
++                        }
+                     }
+ 
+                     render_span.finish();
+@@ -96,6 +134,7 @@
+                     let render_span = debug::render(debug::Primitive::Image);
+ 
+                     for image in &layer.images {
++                        let f0_mark = f0_enabled.then(std::time::Instant::now);
+                         self.engine.draw_image(
+                             image,
+                             Transformation::scale(scale_factor),
+@@ -103,6 +142,10 @@
+                             clip_mask,
+                             layer_bounds,
+                         );
++                        if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_mark) {
++                            parts.images += start.elapsed();
++                            parts.image_calls += 1;
++                        }
+                     }
+ 
+                     render_span.finish();
+@@ -113,6 +156,7 @@
+ 
+                     for group in &layer.text {
+                         for text in group.as_slice() {
++                            let f0_mark = f0_enabled.then(std::time::Instant::now);
+                             self.engine.draw_text(
+                                 text,
+                                 Transformation::scale(scale_factor)
+@@ -121,6 +165,10 @@
+                                 clip_mask,
+                                 layer_bounds,
+                             );
++                            if let (Some(parts), Some(start)) = (f0_parts.as_mut(), f0_mark) {
++                                parts.text += start.elapsed();
++                                parts.text_calls += 1;
++                            }
+                         }
+                     }
+ 
+@@ -129,5 +177,13 @@
+             }
+         }
+ 
++        let f0_trim_start = f0_enabled.then(std::time::Instant::now);
+         self.engine.trim();
++        if let (Some(mut parts), Some(start), Some(total)) = (f0_parts, f0_trim_start, f0_started) {
++            parts.trim = start.elapsed();
++            parts.total = total.elapsed();
++            parts.other = parts.total.saturating_sub(parts.setup + parts.clear + parts.clip
++                + parts.quads + parts.primitives + parts.images + parts.text + parts.trim);
++            crate::f0_measure::record_draw(parts);
++        }
+     }

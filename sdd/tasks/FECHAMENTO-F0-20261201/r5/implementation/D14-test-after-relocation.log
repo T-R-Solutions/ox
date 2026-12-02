@@ -1,0 +1,309 @@
+   Compiling ox-verification v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-verification)
+   Compiling png v0.18.1 (/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0.18.1)
+   Compiling ox-agent v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-agent)
+   Compiling tiny-skia v0.11.4 (/tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4)
+   Compiling ox-plugin v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-plugin)
+   Compiling ox-task v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-task)
+   Compiling ox-workspace v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-workspace)
+   Compiling ox-skills v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-skills)
+   Compiling ox-core v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-core)
+   Compiling ox-context v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-context)
+   Compiling ox-graph v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-graph)
+   Compiling ox-observability v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-observability)
+   Compiling ox-policy v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-policy)
+   Compiling ox-storage v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-storage)
+   Compiling ox-output v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-output)
+   Compiling ox-sdd v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-sdd)
+warning: unused import: `tiny_skia_path::f32x2`
+  --> /tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4/src/wide/mod.rs:32:9
+   |
+32 | pub use tiny_skia_path::f32x2;
+   |         ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling image v0.25.10
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4/src/edge_builder.rs:244:24
+    |
+244 | pub fn edge_iter(path: &Path) -> PathEdgeIter {
+    |                        ^^^^^     ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                        |
+    |                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+244 | pub fn edge_iter(path: &Path) -> PathEdgeIter<'_> {
+    |                                              ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4/src/pixmap.rs:183:19
+    |
+183 |     pub fn as_ref(&self) -> PixmapRef {
+    |                   ^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+183 |     pub fn as_ref(&self) -> PixmapRef<'_> {
+    |                                      ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4/src/pixmap.rs:191:19
+    |
+191 |     pub fn as_mut(&mut self) -> PixmapMut {
+    |                   ^^^^^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+191 |     pub fn as_mut(&mut self) -> PixmapMut<'_> {
+    |                                          ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4/src/pixmap.rs:479:19
+    |
+479 |     pub fn as_ref(&self) -> PixmapRef {
+    |                   ^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+479 |     pub fn as_ref(&self) -> PixmapRef<'_> {
+    |                                      ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4/src/pixmap.rs:524:32
+    |
+524 |     pub(crate) fn as_subpixmap(&mut self) -> SubPixmapMut {
+    |                                ^^^^^^^^^     ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                |
+    |                                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+524 |     pub(crate) fn as_subpixmap(&mut self) -> SubPixmapMut<'_> {
+    |                                                          ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4/src/pixmap.rs:535:29
+    |
+535 |     pub(crate) fn subpixmap(&mut self, rect: IntRect) -> Option<SubPixmapMut> {
+    |                             ^^^^^^^^^                           ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+535 |     pub(crate) fn subpixmap(&mut self, rect: IntRect) -> Option<SubPixmapMut<'_>> {
+    |                                                                             ++++
+
+warning: hiding a lifetime that's named elsewhere is confusing
+  --> /tmp/ox-f0-r5-candidate-D14/tiny-skia-0.11.4/src/shaders/pattern.rs:87:10
+   |
+82 |         pixmap: PixmapRef<'a>,
+   |                           -- the lifetime is named here
+...
+87 |     ) -> Shader {
+   |          ^^^^^^ the same lifetime is hidden here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: consistently use `'a`
+   |
+87 |     ) -> Shader<'a> {
+   |                ++++
+
+   Compiling sctk-adwaita v0.10.1
+   Compiling winit v0.30.13
+warning: `tiny-skia` (lib) generated 8 warnings (run `cargo fix --lib -p tiny-skia` to apply 8 suggestions)
+   Compiling iced_graphics v0.14.0
+   Compiling iced_tiny_skia v0.14.0 (/tmp/ox-f0-r5-candidate-D14/iced_tiny_skia-0.14.0)
+   Compiling iced_program v0.14.0
+   Compiling iced_renderer v0.14.0
+   Compiling iced_widget v0.14.2
+   Compiling iced_winit v0.14.1 (/tmp/ox-f0-r5-candidate-D14/iced_winit-0.14.1)
+warning: use of deprecated method `iced_debug::iced_futures::futures::futures_channel::mpsc::UnboundedReceiver::<T>::try_next`: please use `try_recv` instead
+   --> /tmp/ox-f0-r5-candidate-D14/iced_winit-0.14.1/src/lib.rs:562:55
+    |
+562 |         let event = if let Ok(event) = event_receiver.try_next() {
+    |                                                       ^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `iced_debug::iced_futures::futures::futures_channel::mpsc::UnboundedReceiver::<T>::try_next`: please use `try_recv` instead
+   --> /tmp/ox-f0-r5-candidate-D14/iced_winit-0.14.1/src/lib.rs:281:64
+    |
+281 |                     task::Poll::Pending => match self.receiver.try_next() {
+    |                                                                ^^^^^^^^
+
+   Compiling iced v0.14.0
+warning: `iced_winit` (lib) generated 2 warnings
+   Compiling ox-ui v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui)
+   Compiling ox-app v0.1.0 (/tmp/ox-f0-r5-candidate-D14/application/crates/ox-app)
+    Finished `test` profile [unoptimized] target(s) in 4.76s
+     Running unittests src/lib.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox_agent-db9cb96fb12c28df)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/local-agent.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/local_agent-ce255e388680bd76)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/local-task.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/local_task-af94163caa905ce8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/runtime.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/runtime-b3cb56f9fb5b2f31)
+
+running 4 tests
+test late_duplicate_and_out_of_order_events_leave_state_intact ... ok
+test controlled_adapter_preserves_workspace ... ok
+test real_success_and_failure_are_observed ... ok
+test cancellation_and_deadline_reap_before_recovery ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox_app-1ac44f5044370e23)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox-5ed257bfdcd0ec44)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/desktop.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/desktop-360177ca016191bc)
+
+running 6 tests
+test cancel_verification_observes_oracle_exit_in_ui ... ignored, requires dedicated X11 and built held-task-oracle fixture
+test keyboard_focus_activation_and_exit ... ignored, requires dedicated X11 keyboard input and visual focus inspection
+test local_task_rendered_flow ... ignored, requires dedicated X11 input and visual review of captured frames
+test native_close_returns_success ... ignored, requires a dedicated X11 graphical session; explicit desktop acceptance run
+test real_window_toggle_and_exit_button ... ignored, requires a dedicated X11 graphical session; explicit desktop acceptance run
+test visual_response_and_window_matrix ... ignored, requires dedicated X11; measures input-to-observed-pixel response, not compositor presentation
+
+test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/initialization.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/initialization-14766b260a598cf5)
+
+running 1 test
+test missing_display_fails_instead_of_reporting_success ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox_context-48fbb96800ba046d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox_core-a0cfe2e79ab8e836)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox_graph-b2cbca794baccc83)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox_observability-965bcdd158cc3baf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox_output-5a938dd8f5605b6c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/ox_plugin-0c8106cfa795a926)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/local-plugin.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/local_plugin-953f91dae09292dc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compatibility.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/compatibility-ef4efa9bee5d76fd)
+
+running 1 test
+test reject_incompatible_peers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/host.rs (/tmp/ox-f0-r5-candidate-D12P/target/debug/deps/host-db5bd0f6499a8cb7)
+
+running 5 tests
+test cancel_in_flight_call_reaps_before_return_and_cleans_socket ... FAILED
+test incompatible_and_unauthorized_are_rejected ... FAILED
+test malformed_oversized_and_wrong_correlation_fail_closed ... FAILED
+test real_process_negotiation_shutdown_and_recovery ... FAILED
+test timeout_and_crash_are_distinct_and_bounded ... FAILED
+
+failures:
+
+---- cancel_in_flight_call_reaps_before_return_and_cleans_socket stdout ----
+
+thread 'cancel_in_flight_call_reaps_before_return_and_cleans_socket' (1542) panicked at crates/ox-plugin/tests/host.rs:83:6:
+called `Result::unwrap()` on an `Err` value: Io(InvalidInput)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- incompatible_and_unauthorized_are_rejected stdout ----
+
+thread 'incompatible_and_unauthorized_are_rejected' (1543) panicked at crates/ox-plugin/tests/host.rs:33:5:
+assertion failed: matches!(start("incompatible", true), Err(Error::Incompatible))
+
+---- malformed_oversized_and_wrong_correlation_fail_closed stdout ----
+
+thread 'malformed_oversized_and_wrong_correlation_fail_closed' (1544) panicked at crates/ox-plugin/tests/host.rs:51:42:
+called `Result::unwrap()` on an `Err` value: Io(InvalidInput)
+
+---- real_process_negotiation_shutdown_and_recovery stdout ----
+
+thread 'real_process_negotiation_shutdown_and_recovery' (1545) panicked at crates/ox-plugin/tests/host.rs:17:40:
+called `Result::unwrap()` on an `Err` value: Io(InvalidInput)
+
+---- timeout_and_crash_are_distinct_and_bounded stdout ----
+
+thread 'timeout_and_crash_are_distinct_and_bounded' (1546) panicked at crates/ox-plugin/tests/host.rs:63:42:
+called `Result::unwrap()` on an `Err` value: Io(InvalidInput)
+
+
+failures:
+    cancel_in_flight_call_reaps_before_return_and_cleans_socket
+    incompatible_and_unauthorized_are_rejected
+    malformed_oversized_and_wrong_correlation_fail_closed
+    real_process_negotiation_shutdown_and_recovery
+    timeout_and_crash_are_distinct_and_bounded
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p ox-plugin --test host`

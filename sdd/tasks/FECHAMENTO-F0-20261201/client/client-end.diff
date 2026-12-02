@@ -1,0 +1,28 @@
+--- client-end.before
++++ client-end.after
+@@ -989,7 +989,24 @@
+                             window.state.viewport(),
+                             window.state.background_color(),
+                             || window.raw.pre_present_notify(),
+-                        ) {
++                        );
++                        if let Some(ox_f0_start) = ox_f0_client_start {
++                            let elapsed_ms = ox_f0_start.elapsed().as_secs_f64() * 1000.0;
++                            let unix_ns = std::time::SystemTime::now()
++                                .duration_since(std::time::UNIX_EPOCH)
++                                .unwrap_or_default()
++                                .as_nanos();
++                            let physical = window.state.physical_size();
++                            let logical = window.state.logical_size();
++                            eprintln!(
++                                "OX_F0_CLIENT_FRAME pid={} window={:?} elapsed_ms={:.6} unix_ns={} success={} result={:?} physical_width={} physical_height={} logical_width={:.6} logical_height={:.6} scale={:.6}",
++                                std::process::id(), id, elapsed_ms, unix_ns,
++                                ox_f0_present_result.is_ok(), ox_f0_present_result,
++                                physical.width, physical.height, logical.width, logical.height,
++                                window.state.scale_factor()
++                            );
++                        }
++                        match ox_f0_present_result {
+                             Ok(()) => {
+                                 present_span.finish();
+                             }

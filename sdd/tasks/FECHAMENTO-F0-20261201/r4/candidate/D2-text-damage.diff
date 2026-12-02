@@ -1,0 +1,44 @@
+--- D/layer.rs
++++ D2/layer.rs
+@@ -215,24 +215,32 @@
+             },
+         );
+ 
++        // Item bounds are local to their own transform. Metadata-only changes
++        // must invalidate both placements even when the cached Text is equal.
++        let text_bounds = |item: &Item<Text>| {
++            let clip = item.clip_bounds() * item.transformation();
++            item.as_slice().iter().filter_map(Text::visible_bounds)
++                .map(|bounds| bounds * item.transformation())
++                .filter_map(|bounds| bounds.intersection(&clip))
++                .collect::<Vec<_>>()
++        };
+         let text = damage::diff(
+             &previous.text,
+             &current.text,
+-            |item| {
+-                item.as_slice()
+-                    .iter()
+-                    .filter_map(Text::visible_bounds)
+-                    .map(|bounds| bounds * item.transformation())
+-                    .collect()
+-            },
++            text_bounds,
+             |text_a, text_b| {
++                if text_a.transformation() != text_b.transformation()
++                    || text_a.clip_bounds() != text_b.clip_bounds() {
++                    return text_bounds(text_a).into_iter().chain(text_bounds(text_b)).collect();
++                }
++                let clip = text_a.clip_bounds() * text_a.transformation();
+                 damage::list(
+                     text_a.as_slice(),
+                     text_b.as_slice(),
+                     |text| {
+-                        text.visible_bounds()
+-                            .into_iter()
++                        text.visible_bounds().into_iter()
+                             .map(|bounds| bounds * text_a.transformation())
++                            .filter_map(|bounds| bounds.intersection(&clip))
+                             .collect()
+                     },
+                     |text_a, text_b| text_a == text_b,

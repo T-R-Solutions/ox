@@ -1,0 +1,103 @@
+{
+  "status": "CURRENT_BACKEND_HISTORY_REPLAYED",
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/INTEGRACAO-D14-20261202/verification/backend-current-time.log",
+        "/tmp/oxd14-check-frozen/debug/examples/f0_measure",
+        "/tmp/oxd14-check-frozen/debug",
+        "/tmp/oxd14-v-benchmark/backend"
+      ],
+      "cwd": "/tmp/oxd14-v-benchmark",
+      "exit": 0,
+      "elapsed_seconds": 0.4141955000013695,
+      "log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend-current.log",
+      "time_log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend-current-time.log"
+    },
+    {
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-0-time.log",
+        "/tmp/oxd14-check-frozen/debug/examples/history_measure",
+        "/tmp/oxd14-v-benchmark/history-0",
+        "/tmp/oxd14-check-frozen/debug/local-oracle"
+      ],
+      "cwd": "/tmp/oxd14-v-benchmark",
+      "exit": 0,
+      "elapsed_seconds": 0.06372455100063235,
+      "log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-0.log",
+      "time_log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-0-time.log"
+    },
+    {
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-1-time.log",
+        "/tmp/oxd14-check-frozen/debug/examples/history_measure",
+        "/tmp/oxd14-v-benchmark/history-1",
+        "/tmp/oxd14-check-frozen/debug/local-oracle"
+      ],
+      "cwd": "/tmp/oxd14-v-benchmark",
+      "exit": 0,
+      "elapsed_seconds": 0.06371737199879135,
+      "log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-1.log",
+      "time_log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-1-time.log"
+    },
+    {
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-2-time.log",
+        "/tmp/oxd14-check-frozen/debug/examples/history_measure",
+        "/tmp/oxd14-v-benchmark/history-2",
+        "/tmp/oxd14-check-frozen/debug/local-oracle"
+      ],
+      "cwd": "/tmp/oxd14-v-benchmark",
+      "exit": 0,
+      "elapsed_seconds": 0.06373295199955464,
+      "log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-2.log",
+      "time_log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/history-current-2-time.log"
+    }
+  ],
+  "warmups": 3,
+  "measured_samples": 20,
+  "maxima_ms": {
+    "execute_ms": 10.353283,
+    "verify_ms": 2.684186,
+    "runtime_cancel_exit_ms": 0.06379,
+    "verify_cancel_exit_ms": 2.024765
+  },
+  "backend_peak_rss_kib": 6256,
+  "history_runs": [
+    {
+      "run": 0,
+      "peak_rss_kib": 33440,
+      "observations": 2,
+      "before_payload_bytes": 63869984
+    },
+    {
+      "run": 1,
+      "peak_rss_kib": 33256,
+      "observations": 2,
+      "before_payload_bytes": 63869984
+    },
+    {
+      "run": 2,
+      "peak_rss_kib": 33248,
+      "observations": 2,
+      "before_payload_bytes": 63869984
+    }
+  ],
+  "binaries_pre_post_equal": true,
+  "exclusive_window": "Orchestrator reserved window after Cargo/coverage and all functional replays stopped; root matrix held until completion. Implementer confirmed no concurrent tests/builds.",
+  "method": "Execute current frozen f0_measure with real helper binaries and a new corpus; parse all20 measured rows after3 internal warmups and GNU time RSS; execute history_measure3 times on new two15MiB sparse-zero input corpora and verify admission/preservation assertions and process high-water RSS.",
+  "limits": "Controlled host/corpus, no cache drop, arbitrary content or filesystem guarantee. High-water is process/wait RSS, not simultaneous process-tree RSS. Internal identity/effect/reap assertions remain in retained harness source. This does not substitute GUI12-cell budgets."
+}

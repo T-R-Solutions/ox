@@ -1,0 +1,75 @@
+{
+  "scope": "Named task, exact spec and four documents; no global enumeration",
+  "checks": [
+    {
+      "name": "evidence-write",
+      "command": [
+        "python3",
+        "sdd/tools/sddtask.py",
+        "evidence",
+        "--root",
+        ".",
+        "--task",
+        "FECHAMENTO-F0-20261201",
+        "--write"
+      ],
+      "exit": 0,
+      "log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gates/final-evidence-write.log"
+    },
+    {
+      "name": "evidence-check",
+      "command": [
+        "python3",
+        "sdd/tools/sddtask.py",
+        "evidence",
+        "--root",
+        ".",
+        "--task",
+        "FECHAMENTO-F0-20261201",
+        "--check",
+        "--require-all"
+      ],
+      "exit": 0,
+      "log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gates/final-evidence-check.log"
+    },
+    {
+      "name": "matrix",
+      "command": [
+        "python3",
+        "sdd/tools/validate.py",
+        "--root",
+        ".",
+        "--task",
+        "FECHAMENTO-F0-20261201",
+        "--matrix"
+      ],
+      "exit": 0,
+      "log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gates/final-matrix.log"
+    },
+    {
+      "name": "spec",
+      "command": [
+        "python3",
+        "-c",
+        "import sys; from pathlib import Path; sys.dont_write_bytecode=True; sys.path.insert(0,'sdd/tools'); import validate; errors=validate.spec_errors(Path('sdd/specs/f0-gate.md')); print(errors if errors else 'PASS: focused f0-gate spec'); sys.exit(bool(errors))"
+      ],
+      "exit": 0,
+      "log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gates/final-spec.log"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "sdd/specs/f0-gate.md",
+        "docs/decisions/open-questions.md",
+        "sdd/project.md"
+      ],
+      "exit": 0,
+      "log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gates/final-diff-check.log"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "STOPPED_BEFORE_BUILD_FREEZE",
+  "command_record": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-opaque-final.json",
+  "command_record_sha256": "791778cb92565d6e9909f132782ac1d866a513b3d20251c8449ef041685bbc39",
+  "raw_log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-opaque-final.log",
+  "raw_log_sha256": "4cf741a2060e163f81309f733c13644553a885aac6e53802f0fcc66f8a2107c9",
+  "inputs_manifest": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-raster-negative-inputs.json",
+  "inputs_manifest_sha256": "d264f208d74571d433f25bea9586a8db635dd51c137be234ca94cb07c9d4f79c",
+  "exit": 101,
+  "passed": [
+    "full-mask provenance rejection controls",
+    "LP opaque pipeline:2560 cases;2295 RGB thresholds;2 tiling cases; exact final raster",
+    "HQ forced fallback and390 negative counterfactuals"
+  ],
+  "failed": "quad versus D2 reference at scale1 mutation3 extra mask[0]=255 alpha0.37",
+  "new_opaque_path_applicability": false,
+  "hypothesis": "Inherited D13 output_clip excludes external mask pixels outside inferred support, unlike D2 reference. This is not yet a paired D13/D14 runtime demonstration. Requires explicitly approved independent D13 reference before changing the failing oracle.",
+  "intermediate_pixels_different": 167484,
+  "intermediate_condition": "All differing pixels lie within the rasterized exact union of future clears; all final bytes equal. Deliberate outside pixel corruptions are rejected by the oracle.",
+  "preservation": "No runtime variation, algorithm change or test suppression after this observed failure. No D14 acceptance artifact exists."
+}

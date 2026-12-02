@@ -1,0 +1,35 @@
+{
+  "status": "D8_RENDERER_REPLAYED",
+  "command": [
+    "/tmp/ox-f0-r4-candidate-D8/frozen/renderer-test",
+    "f0_",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "cwd": "/tmp/ox-f0-r4-verify-D8",
+  "environment_overrides": {
+    "OX_F0_OFFSCREEN_OUT": "/tmp/ox-f0-r4-verify-D8/rendered",
+    "OX_F0_OFFSCREEN_FONT": "/tmp/ox-f0-r4-candidate-D8/application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf",
+    "OX_F0_OFFSCREEN_STRATEGY": "grouped"
+  },
+  "exit": 0,
+  "elapsed_seconds": 1.1155806710012257,
+  "binary_input": {
+    "path": "/tmp/ox-f0-r4-candidate-D8/frozen/renderer-test",
+    "bytes": 16926016,
+    "pre_sha256": "22558f07e261cf668576cba74ff603844ce174339c4deb313a894369529a59c5",
+    "post_sha256": "22558f07e261cf668576cba74ff603844ce174339c4deb313a894369529a59c5",
+    "pre_post_equal": true
+  },
+  "font_input": "/tmp/ox-f0-r4-candidate-D8/application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf",
+  "exported_buffers": "/tmp/ox-f0-r4-verify-D8/rendered",
+  "exported_buffers_equal_archived": 20,
+  "tests_passed": 10,
+  "metadata_text_cases_exact": 16,
+  "batch_cases_exact": 48,
+  "aa_adversary_exact": true,
+  "mask_full_bytes_exact": true,
+  "method": "Direct independent execution of frozen test binary, explicit font/strategy/output; whole exported RGBA compared with archive and internal repaint/oracle relationships.",
+  "retention": "Binary above 1 MiB remains at exact external path; twenty replay RGBA files retained externally, manifest/log stored in verification.",
+  "limits": "No independent rebuild and no GUI or performance-matrix claim. Metadata and batch/mask tests assert buffers internally rather than exporting every case."
+}

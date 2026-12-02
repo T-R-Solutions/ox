@@ -1,0 +1,115 @@
+--- D12P/iced_tiny_skia-0.14.0/src/engine.rs
++++ diagnostic-B/iced_tiny_skia-0.14.0/src/engine.rs
+@@ -37,15 +37,20 @@
+ 
+     // The caller owns the mask. Reset at every draw, including resize/reuse.
+     pub fn begin_clip_frame(&mut self, mask: &mut tiny_skia::Mask) {
++        let ox_begin = std::time::Instant::now();
+         mask.clear();
+         self.clip_state = ClipState::default();
++        crate::diagnostic::record(13, ox_begin);
+     }
+ 
+     pub fn adjust_clip_mask(&mut self, mask: &mut tiny_skia::Mask, bounds: Rectangle) {
++        let ox_adjust = std::time::Instant::now();
+         self.clip_state.adjust(mask, bounds);
++        crate::diagnostic::record(12, ox_adjust);
+     }
+ 
+     pub fn set_future_clears(&mut self, clears: Vec<Rectangle>) {
++        let ox_future = std::time::Instant::now();
+         self.future_output_exclusions = clears
+             .iter()
+             .filter_map(|r| {
+@@ -58,6 +63,7 @@
+             })
+             .collect();
+         self.future_clears = clears;
++        crate::diagnostic::record(22, ox_future);
+     }
+ 
+     fn fill_is_discarded(
+@@ -122,6 +128,7 @@
+         clip_mask: &mut tiny_skia::Mask,
+         clip_bounds: Rectangle,
+     ) {
++        let ox_setup = std::time::Instant::now();
+         let physical_bounds = quad.bounds * transformation;
+ 
+         if !clip_bounds.intersects(&physical_bounds) {
+@@ -149,6 +156,8 @@
+ 
+         let path = rounded_rectangle(quad.bounds, fill_border_radius);
+ 
++        crate::diagnostic::record(14, ox_setup);
++        let ox_shadow = std::time::Instant::now();
+         let shadow = quad.shadow;
+ 
+         if shadow.color.a > 0.0 {
+@@ -218,6 +227,8 @@
+             }
+         }
+ 
++        crate::diagnostic::record(15, ox_shadow);
++        let ox_paint = std::time::Instant::now();
+         let paint = tiny_skia::Paint {
+             shader: match background {
+                 Background::Color(color) => tiny_skia::Shader::SolidColor(into_color(*color)),
+@@ -262,6 +273,12 @@
+             anti_alias: true,
+             ..tiny_skia::Paint::default()
+         };
++        crate::diagnostic::record(16, ox_paint);
++        let ox_class = usize::from(matches!(background, Background::Color(_)))
++            | (usize::from(fill_border_radius.into_iter().all(|r| r == 0.0)) << 1)
++            | (usize::from([physical_bounds.x, physical_bounds.y, physical_bounds.x + physical_bounds.width, physical_bounds.y + physical_bounds.height].into_iter().all(|v| v.is_finite() && v.fract() == 0.0)) << 2)
++            | (usize::from(clip_mask.is_some()) << 3);
++        let ox_discard = std::time::Instant::now();
+         // Preserve path/paint validation and the original mask pipeline. Only
+         // omit a whole fill whose every possible output pixel will be replaced
+         // by an original later Source clear. Border and shadow stay unchanged.
+@@ -274,11 +291,14 @@
+                 pixels.width(),
+                 pixels.height(),
+             );
++        crate::diagnostic::record(17, ox_discard);
++        crate::diagnostic::attempt(ox_class, discarded);
+         #[cfg(test)]
+         if discarded {
+             self.fills_skipped += 1;
+         }
+         if !discarded {
++            let ox_output = std::time::Instant::now();
+             let output_clip = clip_mask
+                 .and_then(|mask| binary_rect_support(mask, clip_bounds))
+                 .and_then(|s| {
+@@ -291,6 +311,8 @@
+                         (s.y + s.height + 2.0 - top) as u32,
+                     )
+                 });
++            crate::diagnostic::record(18, ox_output);
++            let ox_fill = std::time::Instant::now();
+             pixels.fill_path_clipped_omitting(
+                 &path,
+                 &paint,
+@@ -300,8 +322,10 @@
+                 &self.future_output_exclusions,
+                 output_clip,
+             );
+-        }
+-
++            crate::diagnostic::fill(ox_class, ox_fill);
++        }
++
++        let ox_border = std::time::Instant::now();
+         if border_width > 0.0 {
+             // Border path is offset by half the border width
+             let border_bounds = Rectangle {
+@@ -401,6 +425,7 @@
+                 );
+             }
+         }
++        crate::diagnostic::record(20, ox_border);
+     }
+ 
+     #[cfg(test)]

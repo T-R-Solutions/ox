@@ -1,0 +1,13 @@
+--- 0.14.1/src/layer.rs
++++ 0.14.0/src/layer.rs
+@@ -268,8 +268,8 @@
+                         .filter_map(|bounds| bounds.intersection(group_bounds))
+                         .collect()
+                 }
+-                Item::Cached(_primitives, bounds, _transformation) => {
+-                    vec![*bounds]
++                Item::Cached(_, bounds, transformation) => {
++                    vec![*bounds * *transformation]
+                 }
+             },
+             |primitive_a, primitive_b| match (primitive_a, primitive_b) {

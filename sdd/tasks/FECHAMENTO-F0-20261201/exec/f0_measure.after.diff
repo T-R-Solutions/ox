@@ -1,0 +1,69 @@
+diff --git a/application/crates/ox-ui/examples/f0_measure.rs b/application/crates/ox-ui/examples/f0_measure.rs
+index 40fd317..48abbff 100644
+--- a/application/crates/ox-ui/examples/f0_measure.rs
++++ b/application/crates/ox-ui/examples/f0_measure.rs
+@@ -3,2 +3,2 @@
+-use ox_agent::runtime::{Identity, Runtime, State};
+-use ox_ui::local_task::Controller;
++use ox_agent::runtime::{Identity, Outcome, Runtime, State};
++use ox_ui::{design::EvidenceState, local_task::Controller};
+@@ -29,0 +30,4 @@ fn main() {
++        let executed = controller
++            .execute("good", Arc::new(AtomicBool::new(false)))
++            .unwrap();
++        let execution = start.elapsed();
+@@ -31,4 +35,9 @@ fn main() {
+-            controller
+-                .execute("good", Arc::new(AtomicBool::new(false)))
+-                .unwrap()
+-                .contains("Success")
++            executed.starts_with("Tentativa 1: concluída com sucesso; encerramento observado.")
++        );
++        assert_eq!(
++            EvidenceState::from_status(&executed),
++            EvidenceState::Unverified
++        );
++        assert_eq!(
++            EvidenceState::from_status(&controller.verify(false).unwrap()),
++            EvidenceState::Unverified
+@@ -36 +44,0 @@ fn main() {
+-        let execution = start.elapsed();
+@@ -38 +46 @@ fn main() {
+-        assert!(controller.verify(true).unwrap().starts_with("APPROVED"));
++        let verified = controller.verify(true).unwrap();
+@@ -39,0 +48,21 @@ fn main() {
++        assert_eq!(
++            EvidenceState::from_status(&verified),
++            EvidenceState::Approved
++        );
++        assert!(verified.starts_with("Critério aprovado\nCritério: result:"));
++        assert!(verified.contains("execução 1: result:"));
++        assert!(verified.contains("código de saída 0"));
++        let tasks = fs::read_dir(&directory)
++            .unwrap()
++            .map(|entry| entry.unwrap().path())
++            .filter(|path| path.is_dir())
++            .collect::<Vec<_>>();
++        assert_eq!(tasks.len(), 1);
++        let request = fs::read_to_string(tasks[0].join("request.txt")).unwrap();
++        let identity = request.strip_prefix("ox-task-v1:").unwrap().trim_end();
++        assert!(identity.ends_with(":1:1"));
++        assert!(verified.contains(&format!("Critério: result:{identity}\n")));
++        assert_eq!(
++            fs::read(tasks[0].join("result.txt")).unwrap(),
++            format!("{request}result=42\n").as_bytes()
++        );
+@@ -54,2 +83,6 @@ fn main() {
+-        runtime.cancel().unwrap();
+-        while !matches!(runtime.poll().unwrap(), State::Finished(_)) {
++        assert_eq!(runtime.cancel().unwrap(), State::Cancelling);
++        let terminal = loop {
++            let state = runtime.poll().unwrap();
++            if matches!(state, State::Finished(_)) {
++                break state;
++            }
+@@ -57 +90 @@ fn main() {
+-        }
++        };
+@@ -58,0 +92 @@ fn main() {
++        assert_eq!(terminal, State::Finished(Outcome::Cancelled));

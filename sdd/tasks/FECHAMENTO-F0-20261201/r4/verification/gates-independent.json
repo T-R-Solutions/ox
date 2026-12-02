@@ -1,0 +1,47 @@
+{
+  "status": "FOCUSED_GATES_REEXECUTED",
+  "gates": [
+    {
+      "tag": "evidence",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tools/sddtask.py",
+        "evidence",
+        "--root",
+        ".",
+        "--task",
+        "FECHAMENTO-F0-20261201",
+        "--check",
+        "--require-all"
+      ],
+      "exit": 0
+    },
+    {
+      "tag": "matrix",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tools/validate.py",
+        "--root",
+        ".",
+        "--task",
+        "FECHAMENTO-F0-20261201",
+        "--matrix"
+      ],
+      "exit": 0
+    },
+    {
+      "tag": "spec",
+      "exit": 0,
+      "command": [
+        "python3",
+        "-B",
+        "-c",
+        "import sys;from pathlib import Path;sys.path.insert(0,\"sdd/tools\");import validate;errors=validate.spec_errors(Path(\"sdd/specs/f0-gate.md\"));print(\"spec_errors:\",errors);raise SystemExit(bool(errors))"
+      ]
+    }
+  ],
+  "scope": "Only named task and its current explicitly referenced input files, named workflow/required structural paths, and f0-gate spec. --task bypasses global task/spec enumeration; spec_errors called on one file. Source consumers inspected before execution.",
+  "limits": "Read-only gates. No evidence --write, global verification, Git operation or runtime acceptance inferred. Hash freshness and declared coherence are distinct from the independently observed renderer/GUI results."
+}

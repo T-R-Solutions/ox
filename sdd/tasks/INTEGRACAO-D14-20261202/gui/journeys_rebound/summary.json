@@ -1,0 +1,66 @@
+{
+  "artifact": "/tmp/oxd14-native-cancel-frozen/artifact.json",
+  "artifact_sha256": "825ca2f47a944714ac46786b174a1229df074ee4e994baba580dd99aa5dc3d0f",
+  "executables": {
+    "/tmp/oxd14-native-cancel-frozen/normal/ox": "83a4806c19dc28398d66019e82e6ef7c5443b060aaa5aa1676e2cb16b36753cf",
+    "/tmp/oxd14-native-cancel-frozen/normal/desktop": "e26f911634c26c9f68297f8735b18c7be091afff671f32861150d18bde11c305",
+    "/tmp/oxd14-native-cancel-frozen/normal/local-task": "d6c1f570c89e2d86c3650565e208c30dc1f0f45fa3d411fdcf6407224695b25c",
+    "/tmp/oxd14-native-cancel-frozen/normal/task-oracle": "accb78da034da4407924c8dce48635dba33bf6342539e03351784811df533cea",
+    "/tmp/oxd14-native-cancel-frozen/normal/held-task-oracle": "b9382ed4933395712d6b0df20f02a9ecf318fd6fef015f33c3660166fb77bad1"
+  },
+  "runner_sha256": "22e7eeb0fb625e6b58bca5f1043932fe1952ccfd0b77df223af78d56276ef488",
+  "launcher_sha256": "621e6def85b4cefa1422ffcf823205a43682dd2087a9c5530ac55a28bb8b5055",
+  "runs": {
+    "x11": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+        "--x11-private-journeys",
+        "/tmp/oxd14-native-cancel-frozen/artifact.json",
+        "/tmp/oxd14-c69fk_px/x11-journey"
+      ],
+      "exit": 0,
+      "elapsed_s": 61.882014576000074,
+      "load_before": "4.89 3.79 3.21 6/3681 715812",
+      "load_after": "3.94 3.72 3.22 2/3682 716851",
+      "cases": [
+        "local_task_rendered_flow",
+        "cancel_verification_observes_oracle_exit_in_ui",
+        "keyboard_focus_activation_and_exit",
+        "explorer_replaces_the_active_document_heading",
+        "real_window_toggle_and_exit_button",
+        "native_close_returns_success"
+      ],
+      "focus_return": {
+        "size": [
+          1280,
+          820
+        ],
+        "changed_rgb_pixels": 0,
+        "max_channel_delta": 0,
+        "images": {
+          "keyboard-before-focus.png": "31d63745c2e0b508cd98ce783b4597bd96f37753f623e9d71d1600530a61b516",
+          "keyboard-file-focus-backward.png": "31d63745c2e0b508cd98ce783b4597bd96f37753f623e9d71d1600530a61b516"
+        }
+      },
+      "passed": true
+    },
+    "wayland": {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+        "/tmp/oxd14-native-cancel-frozen/artifact.json",
+        "/tmp/oxd14-c69fk_px/wayland-journey",
+        "wayland",
+        "journey"
+      ],
+      "exit": 0,
+      "elapsed_s": 20.635744230003183,
+      "load_before": "3.94 3.72 3.22 5/3682 716853",
+      "load_after": "3.22 3.58 3.18 6/3684 717354",
+      "passed": true
+    }
+  }
+}

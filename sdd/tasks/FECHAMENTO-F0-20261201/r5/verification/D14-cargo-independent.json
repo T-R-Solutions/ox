@@ -1,0 +1,32 @@
+{
+  "status": "D14_CARGO_CHECKS_AND_ENVIRONMENT_RECOVERY_REVIEWED",
+  "successful_checks": [
+    "fmt",
+    "check workspace all-targets locked/offline",
+    "clippy workspace all-targets -D warnings locked/offline",
+    "metadata Linux locked/offline",
+    "test workspace locked/offline"
+  ],
+  "preserved_quota_failures": [
+    "D14-test",
+    "D14-test-no-incremental"
+  ],
+  "preserved_long_TMPDIR_failure": {
+    "record": "D14-test-after-relocation",
+    "failed_host_cases": [
+      "cancel_in_flight_call_reaps_before_return_and_cleans_socket",
+      "incompatible_and_unauthorized_are_rejected",
+      "malformed_oversized_and_wrong_correlation_fail_closed",
+      "real_process_negotiation_shutdown_and_recovery",
+      "timeout_and_crash_are_distinct_and_bounded"
+    ],
+    "TMPDIR_bytes": 86
+  },
+  "successful_successor": "D14-test-relocated-short-temp",
+  "successor_exit": 0,
+  "same_command_sources_incremental_setting_shorter_TMPDIR": true,
+  "source_causal_boundary": "Host::start appends ox-plugin-<PID>-<sequence>/socket to std::env::temp_dir and binds UnixListener. The 86-byte home prefix overflows the Unix socket address budget for the observed process-name sizes; InvalidInput failures disappear with /tmp under the same command and source bindings.",
+  "ignored_cases_limit": "Workspace still ignores six dedicated native desktop cases and one subprocess helper entry as in the baseline. Native journey/matrix observations are separate; ignored is not counted as passed.",
+  "method": "Read command/environment/exit records and raw logs; verify all five failed host names pass in the unfiltered successor, inspect actual host temp/socket construction and same-command controlled environment change. No Cargo invocation by verifier.",
+  "limits": "Environment diagnosis uses actual controlled test contrast and source boundary, without syscall tracing. Build cache relocation and TMPDIR are operational recovery, not changes to accepted frozen binaries. Dependency warnings retained, no claim of a warning-free complete verification."
+}

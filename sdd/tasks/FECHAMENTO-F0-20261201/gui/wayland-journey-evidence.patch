@@ -1,0 +1,89 @@
+--- a/ox-f0-wayland-journey.py
++++ b/ox-f0-wayland-journey.py
+@@ -148,6 +148,19 @@
+         time.sleep(0.45)
+         return capture(remote.node, output / f"wayland-{name}.png", env)
+ 
++    def evidence_frame(name):
++        top = frame(name)
++        for _ in range(2):
++            remote.key(0xff56)  # Page Down.
++            time.sleep(0.15)
++        lower = frame(f"{name}-evidence")
++        assert lower != top, f"No new evidence viewport after scrolling {name}"
++        for _ in range(2):
++            remote.key(0xff55)  # Page Up.
++            time.sleep(0.15)
++        time.sleep(0.3)
++        return top
++
+     unverified = frame("project")
+     remote.click(667.0, 1015.0)  # Executar correto.
+     attempt = wait_for(
+@@ -158,14 +171,14 @@
+     result = attempt / "result.txt"
+     assert result.read_bytes() == expected
+     remote.click(813.0, 1072.0)  # Verificar resultado.
+-    approved = frame("approved")
++    approved = evidence_frame("approved")
+     assert approved != unverified
+     result.write_bytes(b"incorrect controlled result")
+     remote.click(970.0, 1072.0)  # Atualizar inputs.
+-    stale = frame("stale")
++    stale = evidence_frame("stale")
+     assert stale != approved
+     remote.click(813.0, 1072.0)
+-    rejected = frame("rejected")
++    rejected = evidence_frame("rejected")
+     assert rejected != approved
+     remote.click(1067.0, 1015.0)  # Exercitar prazo.
+     producers = wait_for(lambda: owned_producers(app.pid), "owned producer process")
+@@ -173,7 +186,17 @@
+     assert all(Path(f"/proc/{pid}").exists() for pid in producers)
+     remote.click(400.0, 398.0)  # Global Cancelar operação row, added while busy.
+     wait_for(lambda: all(not Path(f"/proc/{pid}").exists() for pid in producers), "producer reaped")
+-    frame("cancelled")
++    evidence_frame("cancelled")
++    existing_attempts = set(workspace.iterdir())
++    remote.click(943.0, 1015.0)  # Provocar falha.
++    failed = wait_for(
++        lambda: next((item for item in workspace.iterdir()
++                      if item not in existing_attempts and (item / "request.txt").is_file()), None),
++        "controlled failure attempt",
++    )
++    time.sleep(0.3)
++    evidence_frame("failed-process")
++    assert not (failed / "result.txt").exists()
+     assert result.read_bytes() == b"incorrect controlled result"
+     assert (workspace / "sentinel").read_bytes() == b"user content"
+     print(f"Wayland task, evidence invalidation and cancellation: attempt {attempt.name}; "
+@@ -235,9 +258,29 @@
+                         shifted = capture(remote.node, output / "wayland-shift-tab.png", env)
+                         print(f"Wayland visible transitions: Tab={before != after}, "
+                               f"Shift+Tab={after != shifted}", flush=True)
++                        remote.tab()
++                        remote.key(0x20)  # Space activates the focused Preferences control.
++                        wait_for(lambda: 'set_title("Preferências' in
++                                 (output / "wayland-app.log").read_text(),
++                                 "opening Preferences using Space")
++                        time.sleep(0.25)
++                        capture(remote.node, output / "wayland-space-preferences.png", env)
++                        remote.key(0xff1b)
++                        time.sleep(0.35)
+                         remote.click(440.0, 531.0)
+                         wait_for(marker.is_file, "controlled picker invocation")
+                         time.sleep(0.2)
++                        for character in str(directory / "missing-fixture"):
++                            remote.key(ord(character))
++                        remote.key(0xff0d)
++                        time.sleep(0.55)
++                        capture(remote.node, output / "wayland-invalid-path.png", env)
++                        remote.click(440.0, 703.0)
++                        remote.control("NotifyKeyboardKeysym", "(ub)", (0xffe3, True))
++                        try:
++                            remote.key(ord("a"))
++                        finally:
++                            remote.control("NotifyKeyboardKeysym", "(ub)", (0xffe3, False))
+                         for character in str(workspace):
+                             remote.key(ord(character))
+                         remote.key(0xff0d)

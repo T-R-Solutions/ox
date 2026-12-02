@@ -1,0 +1,25 @@
+Selected lines only. Raw log: /tmp/ox-f0-oversize-8euf1tlh/x11-shift-tab.log
+Bytes: 41578083
+SHA-256: c86d1c684fc99d6604be22e02c34c0ab1566a3a08f6662d13985917385d3c537
+Two oversized rendered byte arrays omitted.
+Command: ['/home/rodrigo/Projetos/ox/application/target/debug/deps/desktop-c64b02931dbbe2e6', '--ignored', '--test-threads=1', '--nocapture', '--exact', 'keyboard_focus_activation_and_exit']
+Raw PPM captures: /tmp/ox-f0-x11-frames-1yka3m8v
+Mutter headless 1920x1440, Xwayland rootful 1920x1440, Winit scale=1
+
+running 1 test
+test keyboard_focus_activation_and_exit ... Owned workspace /tmp/ox-f0-mutter-7ajv5obu/oxnative-workspace-2867003-1796139790251956848, isolated XDG state /tmp/ox-f0-mutter-7ajv5obu/oxnative-state-2867003-1796139790251991068
+pointer target=(220,24), actual=(220,24), same_screen=true
+
+thread 'keyboard_focus_activation_and_exit' (2867005) panicked at crates/ox-app/tests/desktop.rs:573:5:
+assertion `left == right` failed: Shift+Tab must restore the stable rendered File focus
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    keyboard_focus_activation_and_exit
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 3.42s
+
+Exit: 101

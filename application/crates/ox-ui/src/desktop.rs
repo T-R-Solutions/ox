@@ -69,8 +69,6 @@ struct Desktop {
     demo_document: usize,
     /// Open command menu; while set, traversal is modal to its items.
     menu: Option<chrome::Menu>,
-    /// Open document tabs in opening order (presentation state only).
-    tabs: Vec<Surface>,
     dock_open: bool,
     dock_tool: Surface,
     recent_filter: String,
@@ -127,7 +125,6 @@ impl Default for Desktop {
             graph_exploratory: false,
             demo_document: 0,
             menu: None,
-            tabs: Vec::new(),
             dock_open: false,
             dock_tool: Surface::Problems,
             recent_filter: String::new(),
@@ -183,7 +180,6 @@ enum Message {
     Menu(Option<chrome::Menu>),
     /// Execute the menu item with this control id, then close the menu.
     MenuItem(usize),
-    CloseTab(Surface),
     Dock,
     OpenFolder,
     RecentFilter(String),
@@ -492,8 +488,6 @@ impl Desktop {
                     .map(|item| item.label)
             }),
             id @ 640..=643 => dock::DOCK_TOOLS.get(id - 640).map(|s| s.title()),
-            id @ 500..=553 if id % 2 == 1 => Some("Fechar aba"),
-            id @ 500..=553 => Surface::ALL.get((id - 500) / 2).map(|s| s.title()),
             id => Surface::ALL
                 .iter()
                 .find(|s| s.id() == id)
@@ -555,7 +549,6 @@ impl Desktop {
                 .iter()
                 .map(|s| (s.id(), Message::Navigate(*s))),
         );
-        controls.extend(self.tab_controls());
         let workspace = matches!(
             self.surface,
             Surface::Start | Surface::Project | Surface::Tasks
@@ -943,11 +936,7 @@ impl Desktop {
                     self.appearance = appearance;
                     self.density = density;
                 }
-                // Keep the document being left as a tab even if it was reached
-                // without one (initial state or programmatic selection).
-                self.open_tab(self.surface);
                 self.surface = surface;
-                self.open_tab(surface);
                 if self.command_open {
                     self.command_open = false;
                     self.command.clear();
@@ -1158,7 +1147,6 @@ impl Desktop {
                         .expect("canonical UTF-8 validated by store or selection")
                         .into();
                     self.surface = Surface::Tasks;
-                    self.open_tab(Surface::Tasks);
                     self.workspace_error = None;
                 } else {
                     let mut error = outcome
@@ -1188,7 +1176,6 @@ impl Desktop {
             Message::DemoDocument(index) if index < 3 => self.demo_document = index,
             Message::Menu(menu) => return self.toggle_menu(menu),
             Message::MenuItem(id) => return self.run_menu_item(id),
-            Message::CloseTab(surface) => return self.close_tab(surface),
             Message::Dock => {
                 self.menu = None;
                 self.dock_open = !self.dock_open;
@@ -2443,37 +2430,39 @@ mod tests {
         assert_eq!(ui.menu, None);
     }
     #[test]
-    fn document_tabs_open_activate_and_never_close_the_last_document() {
+    fn navigation_replaces_the_current_document_and_keeps_one_sidebar_target() {
         let mut ui = Desktop {
-            surface: Surface::Tasks,
+            surface: Surface::Tools,
             ..Desktop::default()
         };
-        assert_eq!(ui.visible_tabs(), [Surface::Tasks]);
-        assert!(
-            !ui.controls()
-                .iter()
-                .any(|(_, m)| matches!(m, Message::CloseTab(_)))
-        );
-        let _ = ui.update(Message::Navigate(Surface::Agents));
-        let _ = ui.update(Message::Navigate(Surface::Editor));
-        assert_eq!(
-            ui.visible_tabs(),
-            [Surface::Tasks, Surface::Agents, Surface::Editor]
-        );
-        let _ = ui.update(Message::Navigate(Surface::Agents));
-        assert_eq!(ui.visible_tabs().len(), 3);
-        let _ = ui.update(Message::CloseTab(Surface::Agents));
-        assert_eq!(ui.surface, Surface::Editor);
-        assert_eq!(ui.visible_tabs(), [Surface::Tasks, Surface::Editor]);
-        let _ = ui.update(Message::CloseTab(Surface::Editor));
-        let _ = ui.update(Message::CloseTab(Surface::Tasks));
-        assert_eq!(ui.visible_tabs(), [Surface::Tasks]);
-        assert_eq!(ui.surface, Surface::Tasks);
-        for surface in Desktop::navigation_order() {
-            let _ = ui.update(Message::Navigate(surface));
+        for surface in [
+            Surface::Activity,
+            Surface::AgentSettings,
+            Surface::Context,
+            Surface::Architecture,
+            Surface::Tools,
+        ] {
+            let actions: Vec<_> = ui
+                .controls()
+                .into_iter()
+                .filter(|(_, action)| matches!(action, Message::Navigate(s) if *s == surface))
+                .collect();
+            assert_eq!(actions.len(), 1, "one target for {surface:?}");
+            assert_eq!(actions[0].0, surface.id());
+            let _ = ui.update(actions[0].1.clone());
+            assert_eq!(ui.surface, surface);
+            assert!(!ui.dock_visible());
         }
-        assert!(ui.visible_tabs().len() <= 8);
-        assert!(ui.visible_tabs().contains(&ui.surface));
+        let _ = ui.update(Message::Command);
+        let _ = ui.update(Message::CommandInput("Arquitetura".into()));
+        let _ = ui.update(Message::CommandGo);
+        assert_eq!(ui.surface, Surface::Architecture);
+        assert!(!ui.command_open);
+        assert!(
+            ui.controls()
+                .iter()
+                .all(|(id, _)| !(500..=553).contains(id))
+        );
     }
     #[test]
     fn tool_windows_dock_without_replacing_the_document() {

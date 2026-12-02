@@ -1,0 +1,52 @@
+
+running 13 tests
+test f0_mask::f0_mask_cost_same_workload ... F0_MASK_COST width=1800 height=1400 adjustments=600 original_ns=13085704 candidate_ns=867342
+ok
+test f0_mask::f0_mask_sequences_entire_buffer ... ok
+test f0_offscreen::f0_changed_group_cache_damage ... ok
+test f0_offscreen::f0_offscreen_equivalence ... F0_OFFSCREEN scale=1 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=1.25 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=1.5 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=2 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+ok
+test f0_offscreen::f0_text_clip_then_primitive_reuse ... ok
+test f0_repaint::f0_binary_support_matches_every_mask_byte ... F0_BINARY_SUPPORT exact_masks=133 full_bytes_equal=true
+ok
+test f0_repaint::f0_bounding_restoration_matches_original_aa_edge ... F0_REPAINT_AA_EDGE diff_pixels=0
+ok
+test f0_repaint::f0_composed_alpha_border_shadow_matches_original_quad ... F0_COMPOSED_ALPHA cases=48 original_D2_rgba_equal=true
+ok
+test f0_repaint::f0_future_output_spans_pipeline_exact ... F0_FUTURE_SPANS cases=7680 changed_before_later_clear=7488 final_rgba_equal=true tiler_fallback=true
+ok
+test f0_repaint::f0_last_clear_keeps_color_validation ... 
+thread 'f0_repaint::f0_last_clear_keeps_color_validation' (14) panicked at /tmp/ox-f0-r5-diagnostic-B/iced_tiny_skia-0.14.0/src/engine.rs:1024:10:
+Convert color from iced to tiny_skia
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'f0_repaint::f0_last_clear_keeps_color_validation' (14) panicked at /tmp/ox-f0-r5-diagnostic-B/iced_tiny_skia-0.14.0/src/engine.rs:1024:10:
+Convert color from iced to tiny_skia
+ok
+test f0_repaint::f0_last_clear_real_topology_and_order_exact ... F0_LAST_CLEAR real_cases=8 plus_fractional_order=2 fills_skipped=44 rgba_equal=true
+ok
+test f0_repaint::f0_output_band_capacity_32_and_33_fallback ... F0_OUTPUT_BANDS count32_and33 exact=true
+ok
+test f0_text_damage::f0_text_group_cache_metadata_damage ... F0_TEXT_DAMAGE cached=false clip_only=false scale=1 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=1.25 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=1.5 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=2 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1.25 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1.5 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=2 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1.25 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1.5 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=2 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1.25 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1.5 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=2 groups=1 diff_pixels=0
+ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.80s
+

@@ -1,0 +1,25 @@
+   Compiling iced_tiny_skia v0.14.0 (/tmp/ox-f0-r3-candidate-0v4c_8ho/C/iced_tiny_skia-0.14.0)
+    Finished `test` profile [unoptimized] target(s) in 0.52s
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/iced_tiny_skia-7d45fdd024ff8210)
+
+running 1 test
+F0_OFFSCREEN scale=1 groups=2 grouped_diff_pixels=0 union_diff_pixels=0
+F0_OFFSCREEN scale=1.25 groups=2 grouped_diff_pixels=108 union_diff_pixels=0
+F0_OFFSCREEN scale=1.5 groups=2 grouped_diff_pixels=0 union_diff_pixels=0
+F0_OFFSCREEN scale=2 groups=2 grouped_diff_pixels=0 union_diff_pixels=0
+
+thread 'f0_offscreen::f0_offscreen_equivalence' (649) panicked at /tmp/ox-f0-r3-candidate-0v4c_8ho/C/iced_tiny_skia-0.14.0/src/f0_offscreen.rs:72:5:
+assertion `left == right` failed: incremental pixels must equal full repaint of the current scene
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test f0_offscreen::f0_offscreen_equivalence ... FAILED
+
+failures:
+
+failures:
+    f0_offscreen::f0_offscreen_equivalence
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.14s
+
+error: test failed, to rerun pass `-p iced_tiny_skia --lib`

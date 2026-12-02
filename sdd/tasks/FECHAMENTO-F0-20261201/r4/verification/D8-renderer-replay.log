@@ -1,0 +1,42 @@
+
+running 10 tests
+test f0_mask::f0_mask_cost_same_workload ... F0_MASK_COST width=1800 height=1400 adjustments=600 original_ns=13229216 candidate_ns=1002893
+ok
+test f0_mask::f0_mask_sequences_entire_buffer ... ok
+test f0_offscreen::f0_changed_group_cache_damage ... ok
+test f0_offscreen::f0_offscreen_equivalence ... F0_OFFSCREEN scale=1 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=1.25 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=1.5 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=2 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+ok
+test f0_offscreen::f0_text_clip_then_primitive_reuse ... ok
+test f0_repaint::f0_bounding_restoration_matches_original_aa_edge ... F0_REPAINT_AA_EDGE diff_pixels=0
+ok
+test f0_repaint::f0_damage_batch_exact_and_reduces_traversal ... F0_DAMAGE_BATCH cases=48 original_quad_calls=128 batched_quad_calls=64 rgba_equal=true
+ok
+test f0_repaint::f0_damage_batch_preserves_source_clear_stroke_fallback ... F0_DAMAGE_SPECIAL mode=Source stroke=false diff_pixels=0
+F0_DAMAGE_SPECIAL mode=Clear stroke=false diff_pixels=0
+F0_DAMAGE_SPECIAL mode=SourceOver stroke=true diff_pixels=0
+ok
+test f0_repaint::f0_damage_union_mask_full_bytes ... F0_DAMAGE_UNION_MASK scales=4 sizes=2 transitions=8 full_bytes_equal=true
+ok
+test f0_text_damage::f0_text_group_cache_metadata_damage ... F0_TEXT_DAMAGE cached=false clip_only=false scale=1 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=1.25 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=1.5 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=2 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1.25 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1.5 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=2 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1.25 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1.5 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=2 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1.25 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1.5 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=2 groups=1 diff_pixels=0
+ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s
+

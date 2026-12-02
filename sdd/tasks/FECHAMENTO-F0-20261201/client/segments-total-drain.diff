@@ -1,0 +1,10 @@
+--- segments-total-drain.before
++++ segments-total-drain.after
+@@ -992,6 +992,7 @@
+                         );
+                         if let Some(ox_f0_start) = ox_f0_client_start {
+                             let elapsed_ms = ox_f0_start.elapsed().as_secs_f64() * 1000.0;
++                            let f0_segments = iced_tiny_skia::f0_measure::take();
+                             let unix_ns = std::time::SystemTime::now()
+                                 .duration_since(std::time::UNIX_EPOCH)
+                                 .unwrap_or_default()

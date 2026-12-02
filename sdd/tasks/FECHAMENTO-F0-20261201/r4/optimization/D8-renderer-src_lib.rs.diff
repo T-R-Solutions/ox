@@ -1,0 +1,183 @@
+--- D2/iced_tiny_skia-0.14.0/src/lib.rs
++++ D8/iced_tiny_skia-0.14.0/src/lib.rs
+@@ -45,6 +45,8 @@
+     default_text_size: Pixels,
+     layers: layer::Stack,
+     engine: Engine, // TODO: Shared engine
++    #[cfg(test)]
++    quad_draw_calls: usize,
+ }
+ 
+ impl Renderer {
+@@ -54,6 +56,8 @@
+             default_text_size,
+             layers: layer::Stack::new(),
+             engine: Engine::new(),
++            #[cfg(test)]
++            quad_draw_calls: 0,
+         }
+     }
+ 
+@@ -63,6 +67,48 @@
+     }
+ 
+     pub fn draw(
++        &mut self,
++        pixels: &mut tiny_skia::PixmapMut<'_>,
++        clip_mask: &mut tiny_skia::Mask,
++        viewport: &Viewport,
++        damage: &[Rectangle],
++        background_color: Color,
++    ) {
++        self.layers.flush();
++        let regions: Vec<_> = damage
++            .iter()
++            .map(|region| *region * viewport.scale_factor())
++            .collect();
++        let shadows = self.layers.iter().any(|layer| {
++            layer
++                .quads
++                .iter()
++                .any(|(quad, _)| quad.shadow.color.a > 0.0)
++        });
++        // Non-SourceOver masks can modify pixels even where the mask is zero.
++        // Stroke miter/cap ink is not bounded by the primitive's tested bounds.
++        let unsupported = self.layers.iter().any(|layer| {
++            layer.primitives.iter().any(|group| {
++                group.as_slice().iter().any(|primitive| match primitive {
++                    Primitive::Fill { paint, .. } => {
++                        paint.blend_mode != tiny_skia::BlendMode::SourceOver
++                    }
++                    Primitive::Stroke { .. } => true,
++                })
++            })
++        });
++        if damage.len() < 2 || shadows || unsupported || !disjoint_damage_support(&regions) {
++            self.engine.set_damage_regions(None);
++            self.draw_grouped(pixels, clip_mask, viewport, damage, background_color);
++            return;
++        }
++        let union = damage.iter().copied().reduce(|a, b| a.union(&b)).unwrap();
++        self.engine.set_damage_regions(Some(regions));
++        self.draw_grouped(pixels, clip_mask, viewport, &[union], background_color);
++        self.engine.set_damage_regions(None);
++    }
++
++    fn draw_grouped(
+         &mut self,
+         pixels: &mut tiny_skia::PixmapMut<'_>,
+         clip_mask: &mut tiny_skia::Mask,
+@@ -78,28 +124,34 @@
+         for &damage_bounds in damage {
+             let damage_bounds = damage_bounds * scale_factor;
+ 
+-            let path = tiny_skia::PathBuilder::from_rect(
+-                tiny_skia::Rect::from_xywh(
+-                    damage_bounds.x,
+-                    damage_bounds.y,
+-                    damage_bounds.width,
+-                    damage_bounds.height,
+-                )
+-                .expect("Create damage rectangle"),
+-            );
+-
+-            pixels.fill_path(
+-                &path,
+-                &tiny_skia::Paint {
+-                    shader: tiny_skia::Shader::SolidColor(engine::into_color(background_color)),
+-                    anti_alias: false,
+-                    blend_mode: tiny_skia::BlendMode::Source,
+-                    ..Default::default()
+-                },
+-                tiny_skia::FillRule::default(),
+-                tiny_skia::Transform::identity(),
+-                None,
+-            );
++            let clear_regions = self
++                .engine
++                .damage_regions()
++                .unwrap_or(std::slice::from_ref(&damage_bounds));
++            for &damage_bounds in clear_regions {
++                let path = tiny_skia::PathBuilder::from_rect(
++                    tiny_skia::Rect::from_xywh(
++                        damage_bounds.x,
++                        damage_bounds.y,
++                        damage_bounds.width,
++                        damage_bounds.height,
++                    )
++                    .expect("Create damage rectangle"),
++                );
++
++                pixels.fill_path(
++                    &path,
++                    &tiny_skia::Paint {
++                        shader: tiny_skia::Shader::SolidColor(engine::into_color(background_color)),
++                        anti_alias: false,
++                        blend_mode: tiny_skia::BlendMode::Source,
++                        ..Default::default()
++                    },
++                    tiny_skia::FillRule::default(),
++                    tiny_skia::Transform::identity(),
++                    None,
++                );
++            }
+ 
+             for layer in self.layers.iter() {
+                 let Some(layer_bounds) = damage_bounds.intersection(&(layer.bounds * scale_factor))
+@@ -112,6 +164,10 @@
+                 if !layer.quads.is_empty() {
+                     let render_span = debug::render(debug::Primitive::Quad);
+                     for (quad, background) in &layer.quads {
++                        #[cfg(test)]
++                        {
++                            self.quad_draw_calls += 1;
++                        }
+                         self.engine.draw_quad(
+                             quad,
+                             background,
+@@ -429,3 +485,45 @@
+ 
+ #[cfg(test)]
+ mod f0_text_damage;
++
++// Batching is only used when conservative physical supports are disjoint.
++// Overlaps, adjacent AA supports, invalid coordinates and shadows keep the
++// original per-region traversal. No backend or scale selects the algorithm.
++fn disjoint_damage_support(regions: &[Rectangle]) -> bool {
++    let mut supports = Vec::with_capacity(regions.len());
++    for region in regions {
++        let right = region.x + region.width;
++        let bottom = region.y + region.height;
++        if ![
++            region.x,
++            region.y,
++            region.width,
++            region.height,
++            right,
++            bottom,
++        ]
++        .into_iter()
++        .all(f32::is_finite)
++            || region.width <= 0.0
++            || region.height <= 0.0
++        {
++            return false;
++        }
++        let support = (
++            region.x.floor() - 2.0,
++            region.y.floor() - 2.0,
++            right.ceil() + 2.0,
++            bottom.ceil() + 2.0,
++        );
++        for &(l, t, r, b) in &supports {
++            if support.0 < r && support.2 > l && support.1 < b && support.3 > t {
++                return false;
++            }
++        }
++        supports.push(support);
++    }
++    true
++}
++
++#[cfg(test)]
++mod f0_repaint;

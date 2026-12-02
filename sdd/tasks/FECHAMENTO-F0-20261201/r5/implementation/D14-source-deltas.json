@@ -1,0 +1,63 @@
+{
+  "inputs": 389,
+  "relative_deltas_from_D13": [
+    "iced_tiny_skia-0.14.0/src/engine.rs",
+    "iced_tiny_skia-0.14.0/src/f0_repaint.rs"
+  ],
+  "relative_deltas_from_D12": [
+    "application/Cargo.toml",
+    "iced_tiny_skia-0.14.0/src/engine.rs",
+    "iced_tiny_skia-0.14.0/src/f0_repaint.rs"
+  ],
+  "D13_387_unchanged": true,
+  "D12_386_unchanged": true,
+  "D13_patches": [
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-iced_tiny_skia-0.14.0_src_engine.rs.diff",
+      "sha256": "f6311dc454a19b865dd6755bb6811f680fb09c18a614507c83e818516acbf17e",
+      "target": "/tmp/ox-f0-r5-candidate-D14/iced_tiny_skia-0.14.0/src/engine.rs",
+      "target_sha256": "63bd9cecee35d1f4042a3fb4180377e23f0df3731e21f32edf21c90784f45c14",
+      "base": "/tmp/ox-f0-r5-candidate-D13/iced_tiny_skia-0.14.0/src/engine.rs",
+      "base_sha256": "44def75d29eef57c880e7cc4dcdf5c2848febdfb293ccc250c47a5037271afd6",
+      "snapshot": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-final-engine.rs"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-iced_tiny_skia-0.14.0_src_f0_repaint.rs.diff",
+      "sha256": "58f151af25cca96d44a35158639066b09b34ae1a9355c869a0b040378de02e66",
+      "target": "/tmp/ox-f0-r5-candidate-D14/iced_tiny_skia-0.14.0/src/f0_repaint.rs",
+      "target_sha256": "60b84c0922a1d66d6bfd8a496b8c3ea06eeab51523d154bd05a4caa5a164be08",
+      "base": "/tmp/ox-f0-r5-candidate-D13/iced_tiny_skia-0.14.0/src/f0_repaint.rs",
+      "base_sha256": "423b0c1e2b0fb2c4da687be19c983d136d61e6f5f57e5d900d3a75d5d1cade0e",
+      "snapshot": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-final-f0_repaint.rs"
+    }
+  ],
+  "D12_consolidated_patches": [
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-consolidated-application_Cargo.toml.diff",
+      "sha256": "de1c89113e0507f87f206623e6159cef67ae4c3c3c76fb55814fe0e646bcaeb5",
+      "base": "/tmp/ox-f0-r4-candidate-D12/application/Cargo.toml",
+      "base_sha256": "8cc3d4a8471bb6f641f5ae2ec316855215543266bdd8551192fc4ef7a7ab5981",
+      "target": "/tmp/ox-f0-r5-candidate-D14/application/Cargo.toml",
+      "target_sha256": "0c8bd96d4a3ab98d22d54c3d9dfbba533f3fecefcfbf3c2293bf40f6549197f9"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-consolidated-iced_tiny_skia-0.14.0_src_engine.rs.diff",
+      "sha256": "e652a1dbfc4ceb75527a267edc66d844a65474b6f87636434f9315329215506e",
+      "base": "/tmp/ox-f0-r4-candidate-D12/iced_tiny_skia-0.14.0/src/engine.rs",
+      "base_sha256": "fdf644632dcd4e120edba87e927610b841a7cd271328d0ff3e008a53d4a31ae1",
+      "target": "/tmp/ox-f0-r5-candidate-D14/iced_tiny_skia-0.14.0/src/engine.rs",
+      "target_sha256": "63bd9cecee35d1f4042a3fb4180377e23f0df3731e21f32edf21c90784f45c14"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-consolidated-iced_tiny_skia-0.14.0_src_f0_repaint.rs.diff",
+      "sha256": "3c644c4030656b019c22ff0e29ef8ba23eb0a89490477c522514ca83e7817e1f",
+      "base": "/tmp/ox-f0-r4-candidate-D12/iced_tiny_skia-0.14.0/src/f0_repaint.rs",
+      "base_sha256": "478f4943ebb9cf107baf63a6958e6cada421550f5f613f58a5ef194707562c6c",
+      "target": "/tmp/ox-f0-r5-candidate-D14/iced_tiny_skia-0.14.0/src/f0_repaint.rs",
+      "target_sha256": "60b84c0922a1d66d6bfd8a496b8c3ea06eeab51523d154bd05a4caa5a164be08"
+    }
+  ],
+  "runtime": "Engine only; tests/oracles are cfg(test). D12P dev override retained unchanged.",
+  "guards": "Integral rectangle Color alpha1, AAfalse, force_hq=false, actual transformed edges integer; clip_state bounds/address/dimensions current; every mask byte checked against exact inferred binary rectangle immediately before use.",
+  "fallback": "Original D13 whole pipeline for failed guards; D2 reference remains exact for valid engine-generated masks. Adversarial exterior-mask D2/D13 negative separately preserved."
+}

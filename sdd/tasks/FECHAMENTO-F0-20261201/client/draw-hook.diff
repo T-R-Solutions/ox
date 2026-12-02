@@ -1,0 +1,12 @@
+--- draw-hook.before
++++ draw-hook.after
+@@ -231,7 +231,9 @@
+         );
+     }
+ 
++    let f0_hook_start = f0_enabled.then(std::time::Instant::now);
+     on_pre_present();
++    let f0_hook_elapsed = f0_hook_start.map(|start| start.elapsed());
+     let f0_raster_elapsed = f0_raster_start.map(|start| start.elapsed());
+     let f0_present_start = f0_enabled.then(std::time::Instant::now);
+     let f0_present_result = buffer.present().map_err(|_| compositor::SurfaceError::Lost);

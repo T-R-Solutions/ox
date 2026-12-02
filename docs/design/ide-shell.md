@@ -1,18 +1,17 @@
 # Ox IDE shell — Visual Studio 2026 reference, Ox identity
 
-Revision **ide-shell-1**, 2026-11-18. Spec:
-[ide-shell](../../sdd/specs/ide-shell.md). Evidence: native captures by the implementing
-agent at 1024×700, 1600×1000 and 2560×1080 (Mutter, scale 1); the acceptance state
-is in the spec.
+Revision **ide-shell-2**, 2026-12-01. The
+[ide-shell spec](../../sdd/specs/ide-shell.md) records acceptance. Native captures
+cover direct navigation and both uses of the OX signature at 1280×820 logical
+units and scales 100% and 200% in Light.
+[Navigation and identity verification](../../sdd/tasks/NAVEGACAO-MARCA-20261201.md)
 
 This document is the current native contract for the workbench shell, the
 project entry (S01) and the Dark theme values. It complements
 [DESIGN.md](../../DESIGN.md) revision 5.0, which keeps the reusable rules
 (identity, semantic roles, truth states, accessibility). Where the two disagree
 about the shell geometry or controls listed under "Superseded statements" below,
-this document describes the implemented behavior. The pinned documents could not
-be edited in this task because governance authenticates their exact bytes; see
-the limitation at the end.
+this document describes the implemented behavior.
 
 ## Reference and identity
 
@@ -26,7 +25,7 @@ No Microsoft asset, mark, palette value or undocumented dimension was copied.
 | --- | --- | --- |
 | Merged title/menu bar with a central search | 48-unit command bar: panel toggle, OX signature 128×40, menus Arquivo · Exibir · Ferramentas, centered "Ir para uma tela… Ctrl+K", project selector, tool-dock toggle, settings cog | Adopted, adapted |
 | Neutral gray shell | **Kept the OX navy brand chrome** (`shell_bg`) in every theme; only the work area is neutral | Deliberate deviation (identity) |
-| Document well with tabs | Document tabs above the primary canvas, active marker on the top edge, close per tab, last tab not closable, at most 8 | Adopted |
+| Document well with tabs | One heading above the primary canvas with a top-edge marker and the current destination title | Adapted to direct navigation |
 | Bottom tool windows (Error List, Output, Terminal) | Bottom dock with Problemas · Testes · Rastro de execução · Terminal; Ctrl+J; 30 % of the work area | Adopted |
 | Solution Explorer | "Explorador" sidebar with grouped destinations only (19), no tool windows or preferences | Adapted |
 | Info bar | One page-level availability banner (icon, accent stripe, recessed surface) | Adapted |
@@ -40,6 +39,8 @@ No Microsoft asset, mark, palette value or undocumented dimension was copied.
 - Command bar 48 units (padding 4 + 40-unit signature). Menu triggers have a
   fixed 84-unit width so the dropdown anchors at a deterministic x
   (184 + index × 86); dropdown width 320 with an overlay shadow.
+- The project-entry and workbench bars display the original OX signature SVGs
+  in a 128×40 logical area. High Contrast uses the all-white SVG.
 - Below 1180 units the go-to field collapses to the search icon; below 900 the
   project selector shows only its icon (full path in the tooltip).
 - Sidebar: header "EXPLORADOR", sentence-case group labels, thin neutral
@@ -64,7 +65,6 @@ No Microsoft asset, mark, palette value or undocumented dimension was copied.
 | 603 | project selector → Central de projetos |
 | 644 / 645 | toggle / hide the tool dock |
 | 640–643 | dock tabs |
-| 500 + 2·i / 501 + 2·i | select / close document tab of `Surface::ALL[i]` |
 | 284 | S01 recents filter (text input `recent-filter`) |
 
 Removed from the chrome: theme (210), density (211), details (0), Sair (1) and
@@ -76,6 +76,8 @@ outside closes and returns focus to the trigger. The transparent backdrop
 consumes the dismissing click, so it never activates the control below.
 Navigating to Problemas/Testes/Rastro/Terminal opens the dock on that tab and
 keeps the current document; it never starts or cancels work.
+Selecting a document destination in the Explorer, palette or menu replaces the
+current screen. The heading follows that screen and is outside keyboard traversal.
 
 ## Content rules
 
@@ -120,7 +122,7 @@ the previous shell. They are superseded for current behavior by this document:
   the pins were removed later).
 - High Contrast disabled buttons remain visually close to enabled ones
   (existing `text_muted` value); the adjacent reason text states availability.
-- Iced 0.14 has no AccessKit bridge here; menus, tabs and dock have
+- Iced 0.14 has no AccessKit bridge here; menus and dock have
   application-managed focus only. Screen-reader behavior is not established.
-- Captures come from an isolated headless Mutter session at scale 1; other
-  compositors, scales and human preference were not observed.
+- The first revision captured headless Mutter at scale 1. This revision adds
+  X11 via Xwayland at scales 100% and 200% for the changed surfaces in Light.

@@ -1,0 +1,185 @@
+--- D2/iced_tiny_skia-0.14.0/src/engine.rs
++++ D8/iced_tiny_skia-0.14.0/src/engine.rs
+@@ -8,6 +8,7 @@
+ pub struct Engine {
+     text_pipeline: text::Pipeline,
+     clip_state: ClipState,
++    damage_regions: Option<Vec<Rectangle>>,
+ 
+     #[cfg(feature = "image")]
+     pub(crate) raster_pipeline: crate::raster::Pipeline,
+@@ -20,6 +21,7 @@
+         Self {
+             text_pipeline: text::Pipeline::new(),
+             clip_state: ClipState::default(),
++            damage_regions: None,
+             #[cfg(feature = "image")]
+             raster_pipeline: crate::raster::Pipeline::new(),
+             #[cfg(feature = "svg")]
+@@ -34,7 +36,26 @@
+     }
+ 
+     pub fn adjust_clip_mask(&mut self, mask: &mut tiny_skia::Mask, bounds: Rectangle) {
+-        self.clip_state.adjust(mask, bounds);
++        match self.damage_regions.as_deref() {
++            Some(regions) => self.clip_state.adjust_regions(mask, bounds, regions),
++            None => self.clip_state.adjust(mask, bounds),
++        }
++    }
++
++    pub fn set_damage_regions(&mut self, regions: Option<Vec<Rectangle>>) {
++        self.damage_regions = regions;
++    }
++
++    pub fn damage_regions(&self) -> Option<&[Rectangle]> {
++        self.damage_regions.as_deref()
++    }
++
++    fn is_within_clip(&self, physical: Rectangle, clip: Rectangle) -> bool {
++        physical.is_within(&clip)
++            && self
++                .damage_regions
++                .as_ref()
++                .is_none_or(|regions| regions.iter().any(|region| physical.is_within(region)))
+     }
+ 
+     pub fn draw_quad(
+@@ -52,7 +73,8 @@
+             return;
+         }
+ 
+-        let clip_mask = (!physical_bounds.is_within(&clip_bounds)).then_some(clip_mask as &_);
++        let clip_mask =
++            (!self.is_within_clip(physical_bounds, clip_bounds)).then_some(clip_mask as &_);
+ 
+         let transform = into_transform(transformation);
+ 
+@@ -324,7 +346,7 @@
+                     return;
+                 }
+ 
+-                let clip_mask = match physical_bounds.is_within(&clip_bounds) {
++                let clip_mask = match self.is_within_clip(physical_bounds, clip_bounds) {
+                     true => None,
+                     false => {
+                         self.adjust_clip_mask(clip_mask, clip_bounds);
+@@ -361,7 +383,7 @@
+                     return;
+                 }
+ 
+-                let clip_mask = match physical_bounds.is_within(&clip_bounds) {
++                let clip_mask = match self.is_within_clip(physical_bounds, clip_bounds) {
+                     true => None,
+                     false => {
+                         self.adjust_clip_mask(clip_mask, clip_bounds);
+@@ -401,7 +423,7 @@
+                     return;
+                 }
+ 
+-                let clip_mask = match physical_bounds.is_within(&clip_bounds) {
++                let clip_mask = match self.is_within_clip(physical_bounds, clip_bounds) {
+                     true => None,
+                     false => {
+                         self.adjust_clip_mask(clip_mask, clip_bounds);
+@@ -447,7 +469,7 @@
+                     return;
+                 }
+ 
+-                let clip_mask = if physical_bounds.is_within(&clip_bounds) {
++                let clip_mask = if self.is_within_clip(physical_bounds, clip_bounds) {
+                     None
+                 } else {
+                     self.adjust_clip_mask(clip_mask, clip_bounds);
+@@ -492,7 +514,7 @@
+                 }
+ 
+                 let clip_mask =
+-                    (!physical_bounds.is_within(&clip_bounds)).then_some(clip_mask as &_);
++                    (!self.is_within_clip(physical_bounds, clip_bounds)).then_some(clip_mask as &_);
+ 
+                 pixels.fill_path(
+                     path,
+@@ -523,7 +545,7 @@
+                 }
+ 
+                 let clip_mask =
+-                    (!physical_bounds.is_within(&clip_bounds)).then_some(clip_mask as &_);
++                    (!self.is_within_clip(physical_bounds, clip_bounds)).then_some(clip_mask as &_);
+ 
+                 pixels.stroke_path(
+                     path,
+@@ -553,8 +575,8 @@
+                     return;
+                 }
+ 
+-                let clip_mask =
+-                    (!physical_bounds.is_within(&_clip_bounds)).then_some(_clip_mask as &_);
++                let clip_mask = (!self.is_within_clip(physical_bounds, _clip_bounds))
++                    .then_some(_clip_mask as &_);
+ 
+                 let center = physical_bounds.center();
+                 let radians = f32::from(image.rotation);
+@@ -583,8 +605,8 @@
+                     return;
+                 }
+ 
+-                let clip_mask =
+-                    (!physical_bounds.is_within(&_clip_bounds)).then_some(_clip_mask as &_);
++                let clip_mask = (!self.is_within_clip(physical_bounds, _clip_bounds))
++                    .then_some(_clip_mask as &_);
+ 
+                 let center = physical_bounds.center();
+                 let radians = f32::from(svg.rotation);
+@@ -825,6 +847,52 @@
+ }
+ 
+ impl ClipState {
++    fn adjust_regions(
++        &mut self,
++        mask: &mut tiny_skia::Mask,
++        bounds: Rectangle,
++        regions: &[Rectangle],
++    ) {
++        if self.bounds == Some(bounds) {
++            return;
++        }
++        let width = mask.width() as usize;
++        let height = mask.height() as usize;
++        if let Some((left, top, right, bottom)) = self.support.take() {
++            for y in top..bottom {
++                mask.data_mut()[y * width + left..y * width + right].fill(0);
++            }
++        }
++        self.bounds = Some(bounds);
++        for region in regions {
++            let Some(rect) = bounds.intersection(region) else {
++                continue;
++            };
++            let Some(path_rect) =
++                tiny_skia::Rect::from_xywh(rect.x, rect.y, rect.width, rect.height)
++            else {
++                continue;
++            };
++            let left = (path_rect.left().floor() - 1.0).max(0.0).min(width as f32) as usize;
++            let top = (path_rect.top().floor() - 1.0).max(0.0).min(height as f32) as usize;
++            let right = (path_rect.right().ceil() + 1.0).max(0.0).min(width as f32) as usize;
++            let bottom = (path_rect.bottom().ceil() + 1.0)
++                .max(0.0)
++                .min(height as f32) as usize;
++            self.support = Some(match self.support {
++                Some((l, t, r, b)) => (l.min(left), t.min(top), r.max(right), b.max(bottom)),
++                None => (left, top, right, bottom),
++            });
++            let path = tiny_skia::PathBuilder::from_rect(path_rect);
++            mask.fill_path(
++                &path,
++                tiny_skia::FillRule::EvenOdd,
++                false,
++                tiny_skia::Transform::identity(),
++            );
++        }
++    }
++
+     fn adjust(&mut self, mask: &mut tiny_skia::Mask, bounds: Rectangle) {
+         if self.bounds == Some(bounds) {
+             return;

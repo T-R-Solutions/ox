@@ -1,0 +1,47 @@
+{
+  "base": "/tmp/ox-f0-r5-candidate-D12P",
+  "root": "/tmp/ox-f0-r5-diagnostic-B",
+  "changed": [
+    "iced_tiny_skia-0.14.0/src/engine.rs",
+    "iced_tiny_skia-0.14.0/src/lib.rs",
+    "iced_tiny_skia-0.14.0/src/window/compositor.rs"
+  ],
+  "added": "/tmp/ox-f0-r5-diagnostic-B/iced_tiny_skia-0.14.0/src/diagnostic.rs",
+  "target": "/tmp/ox-f0-r5-candidate-D12P/target",
+  "profile": "same D12P experimental dev, renderer opt3",
+  "stages": [
+    "buffer_acquire",
+    "damage_and_state",
+    "renderer_draw_total",
+    "on_pre_present",
+    "buffer_present",
+    "clear_support_preparation",
+    "background_clear",
+    "quad_group_total",
+    "primitives_total",
+    "images_total",
+    "text_total",
+    "unused11",
+    "adjust_clip_mask",
+    "begin_clip_frame",
+    "quad_setup_and_path",
+    "quad_shadow",
+    "quad_paint",
+    "quad_discard",
+    "quad_output_support",
+    "quad_fill_path",
+    "quad_border",
+    "unused21",
+    "set_future_clears",
+    "trim"
+  ],
+  "class_bits": {
+    "1": "Background::Color",
+    "2": "all normalized fill radii zero",
+    "4": "four physical bounds edges finite and integral",
+    "8": "clip mask Some"
+  },
+  "units": "integer nanoseconds from Instant wall-clock; fixed arrays reset for every compositor present, one extra log per frame only with OX_F0_MEASURE=1",
+  "interpretation": "Top compositor stages0..4 are disjoint. Renderer/group/engine stages nest: never sum parent and child. Fill classes partition actual non-discarded fills; attempts-skipped==fills. Subspans include timer/aggregation overhead and are not CPU-exclusive. Diagnostic stdout/stderr work perturbs frame and is not acceptance evidence.",
+  "hypotheses": "Separate software fill time, conservative-mask/discard support, background, text/images, damage and present costs. Classify fills before deciding whether integral solid zero-radius quads warrant an AA intervention. No algorithm change is implemented."
+}

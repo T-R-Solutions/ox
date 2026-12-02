@@ -1,0 +1,23 @@
+# T24 — D6: omitir preenchimentos sólidos transparentes
+
+D6 é a cópia experimental `/tmp/ox-f0-r4-candidate-D6`, com runtime D2 e uma única otimização adicional: não chamar `pixels.fill_path` quando o background é uma cor sólida cujo alfa é exatamente zero. A construção original de `Paint`, inclusive `into_color` e sua validação, acontece antes da condição. Caminho, interseção, preparação, bordas e sombras conservam a execução anterior. Gradientes e qualquer alfa diferente de zero seguem o preenchimento original. O paint continua em SourceOver.
+
+A razão é a identidade de composição: uma fonte sólida premultiplicada com alfa zero produz a mesma cor de destino para qualquer cobertura e máscara. O código original rasterizava também grandes containers que só têm borda e fundo transparente. O blitter do tiny-skia não elimina esse caso de SourceOver antes de percorrer a área. Essa hipótese menor foi escolhida antes de batching de damage.
+
+O candidato não usa o recorte geométrico D3 nem as alterações de tiny-skia D4/D5. Cargo.toml e Cargo.lock foram restaurados aos bytes D2 e conferidos por ferramenta. Os 190 arquivos de tiny-skia copiados durante a preparação desde D5 permanecem inertes, sem referência no manifesto e fora da lista de inputs runtime; foram preservados para não apagar controles. As regiões, damage::group, ordem, rasterizador, perfil dev, tiny-skia opt-level=3 e instrumentos continuam os adotados. Nenhuma versão, feature ou dependência nova foi introduzida.
+
+O corpus `D6-transparent-final` passou com 10 testes em 44,22 s:
+
+- 4.800 casos de quad, três desenhos sequenciais por caso, totalizando 14.400 desenhos nas quatro escalas, sobre fundo RGBA premultiplicado não uniforme. Os buffers inteiros coincidem com o corpo integral D2 em `draw_quad_reference` cfg(test). Incluem alfa zero, zero negativo com RGB não zero, alfa 0,0039, alfa intermediário e opaco; máscaras presentes/ausentes; frações, posições negativas/externas, subpixel, bordas, raio e sombra.
+- Os seis oráculos herdados de máscaras, afim, cache, texto e metadados continuam passando. Gradientes nas quatro escalas e coordenadas extremas até ±1e38 preservam o raster.
+- O ensaio serial de 60 quads transparentes de 1800×1400, com maskNone, mediu 1.506,976540 ms na referência e 0,018670 ms no candidato, com buffer inteiro igual. Esse resultado caracteriza a eliminação local de trabalho; a aprovação de desempenho depende da matriz nativa.
+
+Todos os checks seguintes tiveram exit 0: formatação; cargo check workspace/all-targets; Clippy workspace/all-targets com -D warnings; testes workspace; build workspace bins; compilação do teste nativo; compilação do teste renderer. Cargo foi executado com --locked --offline e o toolchain pinado. Comandos, ambiente, durações e saídas brutas estão nos arquivos D6-*.json/log. Os testes nativos ignorados do workspace não foram considerados jornadas executadas.
+
+A única alteração de formatação da aplicação é a já preparada em D3 para desktop.rs, sem mudança lógica. No renderer, lib.rs acrescenta somente o módulo de teste; engine.rs tem a extração de Paint para variável, a condição de alfa e a referência cfg(test). Os deltas exatos contra D2 são `D6-renderer-src_engine.rs.diff` e `D6-renderer-src_lib.rs.diff`; o teste completo está em `D6-f0_quad.rs`. A correção D2 de metadados de texto está preservada.
+
+`D6-pre-build-inputs.json` e `D6-post-build-bindings.json` conferem os mesmos 199 inputs antes e depois do build. `D6-artifact.json` vincula app, fixtures, coletor, native-desktop e renderer-test congelados, com OX_F0_BINARY apontando ao app próprio. O app tem SHA-256 `10ca98f63bcd3d4142389593057bf9d6f19c568b5c8b158353579084a46a8fe3`; renderer-test tem `3eeda1614e7bca28ec3dc50ac27bd7b8ecb93fcdcab4a3616197bee12e325d65`. D/D2/D3/D4/D5 e todos os negativos permanecem preservados.
+
+Reprodução mínima: copiar os 198 inputs D2 pela allowlist; aplicar os dois diffs D6 do renderer; copiar D6-f0_quad.rs; aplicar somente a formatação de desktop.rs da cópia; construir com o ambiente e comandos do runner em raiz nominal nova. Não é necessário copiar ou usar o patch tiny-skia dos experimentos anteriores. Congelar app e testes antes das medições e conferir os bindings novamente.
+
+Os resultados de GUI e a verificação independente são responsabilidade da raiz e do verificador. A leitura de Cargo.lock/manifest idênticos estabelece que a configuração declarada foi preservada; a comparação normalizada de Cargo metadata será registrada quando houver janela sem medição GUI. O resultado local não fecha F0, não promove versão e não dispensa os critérios originais.

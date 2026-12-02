@@ -1,0 +1,25 @@
+diff --git a/application/crates/ox-app/tests/desktop.rs b/application/crates/ox-app/tests/desktop.rs
+index 5e79159..4ffe728 100644
+--- a/application/crates/ox-app/tests/desktop.rs
++++ b/application/crates/ox-app/tests/desktop.rs
+@@ -567,6 +567,20 @@ fn keyboard_focus_activation_and_exit() -> Result {
+         before, focused,
+         "native keyboard traversal must render its focus"
+     );
++    tabs(&conn, 1, true)?; // Shift+Tab must restore View -> File.
++    thread::sleep(Duration::from_millis(100));
++    let backward = capture(&conn, window, "keyboard-file-focus-backward")?;
++    assert_eq!(
++        before, backward,
++        "Shift+Tab must restore the stable rendered File focus"
++    );
++    tabs(&conn, 1, false)?;
++    thread::sleep(Duration::from_millis(100));
++    let restored = capture(&conn, window, "keyboard-view-focus-restored")?;
++    assert_eq!(
++        focused, restored,
++        "Tab after Shift+Tab must restore the rendered View focus before Return"
++    );
+     visible_key(&conn, window, 0xff0d)?;
+     let opened = capture(&conn, window, "keyboard-view-menu")?;
+     assert_ne!(focused, opened, "Return must activate the focused menu");

@@ -1,0 +1,202 @@
+--- upstream-0.14.0/compositor.rs
++++ candidate/compositor.rs
+@@ -14,10 +14,7 @@
+ }
+ 
+ pub struct Surface {
+-    window: softbuffer::Surface<
+-        Box<dyn compositor::Display>,
+-        Box<dyn compositor::Window>,
+-    >,
++    window: softbuffer::Surface<Box<dyn compositor::Display>, Box<dyn compositor::Window>>,
+     clip_mask: tiny_skia::Mask,
+     layer_stack: VecDeque<Vec<Layer>>,
+     background_color: Color,
+@@ -36,9 +33,7 @@
+         backend: Option<&str>,
+     ) -> Result<Self, Error> {
+         match backend {
+-            None | Some("tiny-skia") | Some("tiny_skia") => {
+-                Ok(new(settings.into(), display))
+-            }
++            None | Some("tiny-skia") | Some("tiny_skia") => Ok(new(settings.into(), display)),
+             Some(backend) => Err(Error::GraphicsAdapterNotFound {
+                 backend: "tiny-skia",
+                 reason: error::Reason::DidNotMatch {
+@@ -49,10 +44,7 @@
+     }
+ 
+     fn create_renderer(&self) -> Self::Renderer {
+-        Renderer::new(
+-            self.settings.default_font,
+-            self.settings.default_text_size,
+-        )
++        Renderer::new(self.settings.default_font, self.settings.default_text_size)
+     }
+ 
+     fn create_surface<W: compositor::Window + Clone>(
+@@ -61,11 +53,8 @@
+         width: u32,
+         height: u32,
+     ) -> Self::Surface {
+-        let window = softbuffer::Surface::new(
+-            &self.context,
+-            Box::new(window.clone()) as _,
+-        )
+-        .expect("Create softbuffer surface for window");
++        let window = softbuffer::Surface::new(&self.context, Box::new(window.clone()) as _)
++            .expect("Create softbuffer surface for window");
+ 
+         let mut surface = Surface {
+             window,
+@@ -82,12 +71,7 @@
+         surface
+     }
+ 
+-    fn configure_surface(
+-        &mut self,
+-        surface: &mut Self::Surface,
+-        width: u32,
+-        height: u32,
+-    ) {
++    fn configure_surface(&mut self, surface: &mut Self::Surface, width: u32, height: u32) {
+         surface
+             .window
+             .resize(
+@@ -96,8 +80,7 @@
+             )
+             .expect("Resize surface");
+ 
+-        surface.clip_mask =
+-            tiny_skia::Mask::new(width, height).expect("Create clip mask");
++        surface.clip_mask = tiny_skia::Mask::new(width, height).expect("Create clip mask");
+         surface.layer_stack.clear();
+     }
+ 
+@@ -135,13 +118,10 @@
+     }
+ }
+ 
+-pub fn new(
+-    settings: Settings,
+-    display: impl compositor::Display,
+-) -> Compositor {
++pub fn new(settings: Settings, display: impl compositor::Display) -> Compositor {
+     #[allow(unsafe_code)]
+-    let context = softbuffer::Context::new(Box::new(display) as _)
+-        .expect("Create softbuffer context");
++    let context =
++        softbuffer::Context::new(Box::new(display) as _).expect("Create softbuffer context");
+ 
+     Compositor { context, settings }
+ }
+@@ -194,10 +174,10 @@
+         surface.layer_stack.push_front(renderer.layers().to_vec());
+         surface.background_color = background_color;
+ 
+-        let damage = damage::group(
++        let damage = f0_union_grouped_damage(damage::group(
+             damage,
+             Rectangle::with_size(viewport.logical_size()),
+-        );
++        ));
+ 
+         let mut pixels = tiny_skia::PixmapMut::from_bytes(
+             bytemuck::cast_slice_mut(&mut buffer),
+@@ -226,11 +206,9 @@
+ ) -> Vec<u8> {
+     let size = viewport.physical_size();
+ 
+-    let mut offscreen_buffer: Vec<u32> =
+-        vec![0; size.width as usize * size.height as usize];
+-
+-    let mut clip_mask = tiny_skia::Mask::new(size.width, size.height)
+-        .expect("Create clip mask");
++    let mut offscreen_buffer: Vec<u32> = vec![0; size.width as usize * size.height as usize];
++
++    let mut clip_mask = tiny_skia::Mask::new(size.width, size.height).expect("Create clip mask");
+ 
+     renderer.draw(
+         &mut tiny_skia::PixmapMut::from_bytes(
+@@ -266,3 +244,81 @@
+         },
+     )
+ }
++
++// group() has already clipped each region; repaint the gaps in one draw.
++fn f0_union_grouped_damage(damage: Vec<Rectangle>) -> Vec<Rectangle> {
++    if damage.len() > 1 {
++        let bounds = damage
++            .iter()
++            .skip(1)
++            .fold(damage[0], |bounds, region| bounds.union(region));
++        vec![bounds]
++    } else {
++        damage
++    }
++}
++
++#[cfg(test)]
++mod f0_union_tests {
++    use super::*;
++    fn rect(x: f32, y: f32, width: f32, height: f32) -> Rectangle {
++        Rectangle {
++            x,
++            y,
++            width,
++            height,
++        }
++    }
++    #[test]
++    fn f0_union_damage_geometry() {
++        assert!(f0_union_grouped_damage(Vec::new()).is_empty());
++        let one = rect(10.0, 20.0, 30.0, 40.0);
++        assert_eq!(f0_union_grouped_damage(vec![one]), vec![one]);
++        for (regions, expected) in [
++            (
++                vec![rect(0.0, 0.0, 10.0, 10.0), rect(800.0, 600.0, 10.0, 10.0)],
++                rect(0.0, 0.0, 810.0, 610.0),
++            ),
++            (
++                vec![rect(10.0, 10.0, 20.0, 20.0), rect(20.0, 20.0, 20.0, 20.0)],
++                rect(10.0, 10.0, 30.0, 30.0),
++            ),
++            (
++                vec![
++                    rect(0.25, 0.5, 10.5, 12.25),
++                    rect(70.75, 60.25, 29.25, 39.75),
++                ],
++                rect(0.25, 0.5, 99.75, 99.5),
++            ),
++        ] {
++            let result = f0_union_grouped_damage(regions.clone());
++            assert_eq!(result, vec![expected]);
++            for region in regions {
++                assert_eq!(result[0].intersection(&region), Some(region));
++            }
++        }
++        for viewport in [rect(0.0, 0.0, 900.0, 700.0), rect(0.0, 0.0, 100.25, 80.5)] {
++            let grouped = damage::group(
++                vec![
++                    rect(-10.0, -20.0, 30.0, 40.0),
++                    rect(viewport.width - 10.25, viewport.height - 10.5, 40.0, 40.0),
++                    rect(1000.0, 1000.0, 5.0, 5.0),
++                ],
++                viewport,
++            );
++            assert_eq!(grouped.len(), 2);
++            let result = f0_union_grouped_damage(grouped.clone());
++            assert_eq!(result, vec![viewport]);
++            for region in grouped {
++                assert_eq!(result[0].intersection(&region), Some(region));
++            }
++        }
++        assert!(
++            f0_union_grouped_damage(damage::group(
++                vec![rect(200.0, 200.0, 5.0, 5.0)],
++                rect(0.0, 0.0, 100.0, 100.0)
++            ))
++            .is_empty()
++        );
++    }
++}

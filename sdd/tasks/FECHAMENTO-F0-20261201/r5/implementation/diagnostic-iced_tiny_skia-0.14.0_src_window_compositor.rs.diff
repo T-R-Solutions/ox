@@ -1,0 +1,59 @@
+--- D12P/iced_tiny_skia-0.14.0/src/window/compositor.rs
++++ diagnostic-B/iced_tiny_skia-0.14.0/src/window/compositor.rs
+@@ -153,6 +153,9 @@
+     background_color: Color,
+     on_pre_present: impl FnOnce(),
+ ) -> Result<(), compositor::SurfaceError> {
++    crate::diagnostic::reset();
++    let ox_total = std::time::Instant::now();
++    let ox_buffer = std::time::Instant::now();
+     let physical_size = viewport.physical_size();
+ 
+     let mut buffer = surface
+@@ -160,6 +163,8 @@
+         .buffer_mut()
+         .map_err(|_| compositor::SurfaceError::Lost)?;
+ 
++    crate::diagnostic::record(0, ox_buffer);
++    let ox_damage = std::time::Instant::now();
+     let last_layers = {
+         let age = buffer.age();
+ 
+@@ -190,6 +195,7 @@
+         if let Some(last_layers) = last_layers {
+             surface.layer_stack.push_front(last_layers.clone());
+         }
++        crate::diagnostic::record(1, ox_damage);
+     } else {
+         surface.layer_stack.push_front(renderer.layers().to_vec());
+         surface.background_color = background_color;
+@@ -206,6 +212,8 @@
+         )
+         .expect("Create pixel map");
+ 
++        crate::diagnostic::record(1, ox_damage);
++        let ox_draw = std::time::Instant::now();
+         renderer.draw(
+             &mut pixels,
+             &mut surface.clip_mask,
+@@ -213,10 +221,17 @@
+             &damage,
+             background_color,
+         );
+-    }
+-
++        crate::diagnostic::record(2, ox_draw);
++    }
++
++    let ox_pre = std::time::Instant::now();
+     on_pre_present();
+-    buffer.present().map_err(|_| compositor::SurfaceError::Lost)
++    crate::diagnostic::record(3, ox_pre);
++    let ox_present = std::time::Instant::now();
++    let result = buffer.present().map_err(|_| compositor::SurfaceError::Lost);
++    crate::diagnostic::record(4, ox_present);
++    crate::diagnostic::finish(ox_total, physical_size.width, physical_size.height, result.is_ok());
++    result
+ }
+ 
+ pub fn screenshot(

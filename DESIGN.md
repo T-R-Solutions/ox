@@ -52,9 +52,10 @@ source disposition is in [reference coverage](docs/design/reference-coverage.md)
 
 The supplied definitive OX identity is adopted for S01: Catalisador v2 symbol,
 Valência lettering/composition and the cotton mascot with its approved Ferris tag.
-The PNG signatures are embedded, unchanged, under
-`application/crates/ox-ui/assets/identity/`; that directory records provenance.
-The signature is artwork, not a replacement for IBM Plex UI typography.
+The original SVG signatures are embedded under
+`application/crates/ox-ui/assets/identity/`, which records provenance. Iced
+renders the paths at the window scale in both the project-entry and workbench
+bars. IBM Plex remains the typeface for UI text.
 
 The mascot PNG is retained as historical artwork and is not rendered.
 The enterprise desktop and fixed-sidebar successors supersede the original layout.

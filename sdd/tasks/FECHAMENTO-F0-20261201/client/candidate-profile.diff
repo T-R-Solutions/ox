@@ -1,0 +1,10 @@
+--- baseline/Cargo.toml
++++ candidate/Cargo.toml
+@@ -48,3 +48,7 @@
+ # Remove a verified unused upstream dependency; codec source remains unchanged.
+ png = { path = "vendor/png-0.18.1" }
+ iced_winit = { path = "../iced_winit-0.14.1" }
++
++# Diagnostic candidate only; no original profile change.
++[profile.dev.package.iced_tiny_skia]
++opt-level = 3

@@ -1,0 +1,164 @@
+--- iced_tiny_skia-0.14.0-pristine/src/layer.rs
++++ D12/iced_tiny_skia-0.14.0/src/layer.rs
+@@ -1,8 +1,6 @@
+ use crate::Primitive;
+ use crate::core::renderer::Quad;
+-use crate::core::{
+-    self, Background, Color, Point, Rectangle, Svg, Transformation,
+-};
++use crate::core::{self, Background, Color, Point, Rectangle, Svg, Transformation};
+ use crate::graphics::damage;
+ use crate::graphics::layer;
+ use crate::graphics::text::{Editor, Paragraph, Text};
+@@ -83,8 +81,7 @@
+             bounds: Rectangle::new(position, text.bounds) * transformation,
+             color,
+             size: text.size * transformation.scale_factor(),
+-            line_height: text.line_height.to_absolute(text.size)
+-                * transformation.scale_factor(),
++            line_height: text.line_height.to_absolute(text.size) * transformation.scale_factor(),
+             font: text.font,
+             align_x: text.align_x,
+             align_y: text.align_y,
+@@ -95,11 +92,7 @@
+         self.text.push(Item::Live(text));
+     }
+ 
+-    pub fn draw_text_raw(
+-        &mut self,
+-        raw: graphics::text::Raw,
+-        transformation: Transformation,
+-    ) {
++    pub fn draw_text_raw(&mut self, raw: graphics::text::Raw, transformation: Transformation) {
+         let raw = Text::Raw {
+             raw,
+             transformation,
+@@ -156,8 +149,7 @@
+     ) {
+         let image = Image::Raster {
+             image: core::Image {
+-                border_radius: image.border_radius
+-                    * transformation.scale_factor(),
++                border_radius: image.border_radius * transformation.scale_factor(),
+                 ..image
+             },
+             bounds: bounds * transformation,
+@@ -189,11 +181,8 @@
+         clip_bounds: Rectangle,
+         transformation: Transformation,
+     ) {
+-        self.primitives.push(Item::Group(
+-            primitives,
+-            clip_bounds * transformation,
+-            transformation,
+-        ));
++        self.primitives
++            .push(Item::Group(primitives, clip_bounds, transformation));
+     }
+ 
+     pub fn draw_primitive_cache(
+@@ -202,11 +191,8 @@
+         clip_bounds: Rectangle,
+         transformation: Transformation,
+     ) {
+-        self.primitives.push(Item::Cached(
+-            primitives,
+-            clip_bounds * transformation,
+-            transformation,
+-        ));
++        self.primitives
++            .push(Item::Cached(primitives, clip_bounds, transformation));
+     }
+ 
+     pub fn damage(previous: &Self, current: &Self) -> Vec<Rectangle> {
+@@ -229,17 +215,31 @@
+             },
+         );
+ 
++        // Item bounds are local to their own transform. Metadata-only changes
++        // must invalidate both placements even when the cached Text is equal.
++        let text_bounds = |item: &Item<Text>| {
++            let clip = item.clip_bounds() * item.transformation();
++            item.as_slice()
++                .iter()
++                .filter_map(Text::visible_bounds)
++                .map(|bounds| bounds * item.transformation())
++                .filter_map(|bounds| bounds.intersection(&clip))
++                .collect::<Vec<_>>()
++        };
+         let text = damage::diff(
+             &previous.text,
+             &current.text,
+-            |item| {
+-                item.as_slice()
+-                    .iter()
+-                    .filter_map(Text::visible_bounds)
+-                    .map(|bounds| bounds * item.transformation())
+-                    .collect()
+-            },
++            text_bounds,
+             |text_a, text_b| {
++                if text_a.transformation() != text_b.transformation()
++                    || text_a.clip_bounds() != text_b.clip_bounds()
++                {
++                    return text_bounds(text_a)
++                        .into_iter()
++                        .chain(text_bounds(text_b))
++                        .collect();
++                }
++                let clip = text_a.clip_bounds() * text_a.transformation();
+                 damage::list(
+                     text_a.as_slice(),
+                     text_b.as_slice(),
+@@ -247,6 +247,7 @@
+                         text.visible_bounds()
+                             .into_iter()
+                             .map(|bounds| bounds * text_a.transformation())
++                            .filter_map(|bounds| bounds.intersection(&clip))
+                             .collect()
+                     },
+                     |text_a, text_b| text_a == text_b,
+@@ -259,15 +260,13 @@
+             &current.primitives,
+             |item| match item {
+                 Item::Live(primitive) => vec![primitive.visible_bounds()],
+-                Item::Group(primitives, group_bounds, transformation) => {
+-                    primitives
+-                        .as_slice()
+-                        .iter()
+-                        .map(Primitive::visible_bounds)
+-                        .map(|bounds| bounds * *transformation)
+-                        .filter_map(|bounds| bounds.intersection(group_bounds))
+-                        .collect()
+-                }
++                Item::Group(primitives, group_bounds, transformation) => primitives
++                    .as_slice()
++                    .iter()
++                    .map(Primitive::visible_bounds)
++                    .map(|bounds| bounds * *transformation)
++                    .filter_map(|bounds| bounds.intersection(&(*group_bounds * *transformation)))
++                    .collect(),
+                 Item::Cached(_, bounds, transformation) => {
+                     vec![*bounds * *transformation]
+                 }
+@@ -397,16 +396,16 @@
+     pub fn transformation(&self) -> Transformation {
+         match self {
+             Item::Live(_) => Transformation::IDENTITY,
+-            Item::Group(_, _, transformation)
+-            | Item::Cached(_, _, transformation) => *transformation,
++            Item::Group(_, _, transformation) | Item::Cached(_, _, transformation) => {
++                *transformation
++            }
+         }
+     }
+ 
+     pub fn clip_bounds(&self) -> Rectangle {
+         match self {
+             Item::Live(_) => Rectangle::INFINITE,
+-            Item::Group(_, clip_bounds, _)
+-            | Item::Cached(_, clip_bounds, _) => *clip_bounds,
++            Item::Group(_, clip_bounds, _) | Item::Cached(_, clip_bounds, _) => *clip_bounds,
+         }
+     }
+ 

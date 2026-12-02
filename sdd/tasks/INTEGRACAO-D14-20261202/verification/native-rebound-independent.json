@@ -1,0 +1,149 @@
+{
+  "status": "CORRECTED_NATIVE_HARNESS_BRIDGE_CONFIRMED",
+  "source_delta": [
+    "--- ",
+    "+++ ",
+    "@@ -925,11 +925,12 @@",
+    "     std::fs::write(workspace.join(\"sentinel\"), b\"user content\")?;",
+    "     let bins = workspace.join(\"bins\");",
+    "     std::fs::create_dir(&bins)?;",
+    "-    let built = std::path::Path::new(env!(\"CARGO_BIN_EXE_ox\"))",
+    "-        .parent()",
+    "-        .ok_or(\"bin parent\")?;",
+    "+    let selected_binary = std::env::var_os(\"OX_F0_BINARY\")",
+    "+        .map(std::path::PathBuf::from)",
+    "+        .unwrap_or_else(|| std::path::PathBuf::from(env!(\"CARGO_BIN_EXE_ox\")));",
+    "+    let built = selected_binary.parent().ok_or(\"bin parent\")?;",
+    "+    std::fs::copy(&selected_binary, bins.join(\"ox\"))?;",
+    "     for (source, target) in [",
+    "-        (\"ox\", \"ox\"),",
+    "         (\"local-task\", \"local-task\"),",
+    "         (\"held-task-oracle\", \"task-oracle\"),",
+    "     ] {"
+  ],
+  "profile_and_features_equal_prior_native": true,
+  "reused_externs": [
+    {
+      "name": "x11rb",
+      "path": "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libx11rb-7cb7ffa5f5c28e8c.rlib",
+      "sha256": "022aa0c3f135ae4e73ae14c0d45f8ccfbf6f24ea063edfcfd76d4cbf12cf2970",
+      "original_compiler_artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#x11rb@0.13.2",
+        "manifest_path": "/tmp/oxd14-cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/x11rb-0.13.2/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "x11rb",
+          "src_path": "/tmp/oxd14-cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/x11rb-0.13.2/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 0,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [
+          "allow-unsafe-code",
+          "as-raw-xcb-connection",
+          "dl-libxcb",
+          "libc",
+          "libloading",
+          "once_cell",
+          "randr",
+          "render",
+          "resource_manager",
+          "shape",
+          "shm",
+          "xfixes",
+          "xinput",
+          "xkb",
+          "xtest"
+        ],
+        "filenames": [
+          "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libx11rb-7cb7ffa5f5c28e8c.rlib",
+          "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libx11rb-7cb7ffa5f5c28e8c.rmeta"
+        ],
+        "executable": null,
+        "fresh": true
+      }
+    },
+    {
+      "name": "ox_ui",
+      "path": "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libox_ui-f02f5480d11e4470.rlib",
+      "sha256": "e1169e6b3ee8df5f3aeca3ceec6623b80ff30dd64069c90b4649419bfdf115d0",
+      "original_compiler_artifact": {
+        "reason": "compiler-artifact",
+        "package_id": "path+file:///tmp/oxd14-final-instrumental/application/crates/ox-ui#0.1.0",
+        "manifest_path": "/tmp/oxd14-final-instrumental/application/crates/ox-ui/Cargo.toml",
+        "target": {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "ox_ui",
+          "src_path": "/tmp/oxd14-final-instrumental/application/crates/ox-ui/src/lib.rs",
+          "edition": "2024",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        "profile": {
+          "opt_level": "0",
+          "debuginfo": 0,
+          "debug_assertions": true,
+          "overflow_checks": true,
+          "test": false
+        },
+        "features": [],
+        "filenames": [
+          "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libox_ui-f02f5480d11e4470.rlib",
+          "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libox_ui-f02f5480d11e4470.rmeta"
+        ],
+        "executable": null,
+        "fresh": false
+      }
+    }
+  ],
+  "helpers_checked": [
+    {
+      "path": "/tmp/oxd14-native-cancel-frozen/normal/local-task",
+      "sha256": "d6c1f570c89e2d86c3650565e208c30dc1f0f45fa3d411fdcf6407224695b25c"
+    },
+    {
+      "path": "/tmp/oxd14-native-cancel-frozen/normal/task-oracle",
+      "sha256": "accb78da034da4407924c8dce48635dba33bf6342539e03351784811df533cea"
+    },
+    {
+      "path": "/tmp/oxd14-native-cancel-frozen/normal/held-task-oracle",
+      "sha256": "b9382ed4933395712d6b0df20f02a9ecf318fd6fef015f33c3660166fb77bad1"
+    },
+    {
+      "path": "/tmp/oxd14-native-cancel-frozen/instrumental/local-task",
+      "sha256": "d6c1f570c89e2d86c3650565e208c30dc1f0f45fa3d411fdcf6407224695b25c"
+    },
+    {
+      "path": "/tmp/oxd14-native-cancel-frozen/instrumental/task-oracle",
+      "sha256": "accb78da034da4407924c8dce48635dba33bf6342539e03351784811df533cea"
+    },
+    {
+      "path": "/tmp/oxd14-native-cancel-frozen/instrumental/held-task-oracle",
+      "sha256": "b9382ed4933395712d6b0df20f02a9ecf318fd6fef015f33c3660166fb77bad1"
+    }
+  ],
+  "app_and_collector_byte_identical": true,
+  "all_seven_native_call_paths_reviewed": true,
+  "method": "Read actual before/after sources, require exact single picker replacement, compare direct rustc command/profile/features to original compiler artifacts, hash exact nominated extern rlibs, compare all copied app/collector/helper bytes, and inspect both runtime and embedded fallback resolution.",
+  "limits": "No rebuild or test execution by verifier. Direct extern artifacts are bound to preceding native compiler records; transitive linkage relies on rustc metadata resolution and prior source/build bridge, not a new compiler or linker audit. Only rebound journeys can supply canonical cancel acceptance."
+}

@@ -1,0 +1,193 @@
+{
+  "inputs": [
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/A-x11-summary.json",
+      "sha256": "307253f5ba22deb5f7a28cbdc44e69e222be6716a11078cd89ce83ceab40b461"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/B-x11-summary.json",
+      "sha256": "4fb51248c48355937387047cfdef4923956643e8db09c32da2d175e1864b773a"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/C-x11-summary.json",
+      "sha256": "41652c37236a3a9bec92450418341af393b6a62f25335ea080528ac1845295d5"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/C-wayland-summary.json",
+      "sha256": "692c518cecea06b19abab770c406f8467e73fe3155336c0ee15aea1874313f02"
+    }
+  ],
+  "archive_manifest": {
+    "path": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/measurements/manifest.json",
+    "sha256": "268d772420458e226a375f86d41c4afff4ea777feec3346b93a1d7e5bab13a7e",
+    "entries_verified": 64
+  },
+  "C": {
+    "cells": 12,
+    "measured_samples": 240,
+    "warmups": 36,
+    "cpu_windows": 36,
+    "passed_cells": 11,
+    "failed_cells": [
+      {
+        "cell": "wayland-200-900x700",
+        "samples": 20,
+        "warmups": 3,
+        "cpu_windows": 3,
+        "max_response_ms": 120.925719,
+        "max_client_frame_ms": 99.174054,
+        "peak_rss_kib": 55620,
+        "cpu_percent_one_core": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checks": {
+          "observed": true,
+          "warmups": true,
+          "samples": true,
+          "response": false,
+          "frame": true,
+          "correlated": true,
+          "frames_success": true,
+          "rss": true,
+          "cpu": true
+        },
+        "passed": false
+      }
+    ],
+    "numeric_limits_pass": false
+  },
+  "controls": {
+    "A-x11": [
+      {
+        "cell": "x11-1.5-900x700",
+        "scale": 1.5,
+        "logical_size": [
+          900,
+          700
+        ],
+        "samples": 20,
+        "warmups": 3,
+        "cpu_windows": 3,
+        "max_response_ms": 122.087471,
+        "max_client_frame_ms": 105.705764,
+        "peak_rss_kib": 35024,
+        "cpu_percent_one_core": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checks": {
+          "command": true,
+          "warmups": true,
+          "measured": true,
+          "response": false,
+          "frame": true,
+          "every_response_has_frame": true,
+          "all_frames_success": true,
+          "rss": true,
+          "cpu": true
+        },
+        "passed": false
+      },
+      {
+        "cell": "x11-2-900x700",
+        "scale": 2.0,
+        "logical_size": [
+          900,
+          700
+        ],
+        "samples": 20,
+        "warmups": 3,
+        "cpu_windows": 3,
+        "max_response_ms": 212.14806,
+        "max_client_frame_ms": 186.072476,
+        "peak_rss_kib": 40792,
+        "cpu_percent_one_core": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checks": {
+          "command": true,
+          "warmups": true,
+          "measured": true,
+          "response": false,
+          "frame": false,
+          "every_response_has_frame": true,
+          "all_frames_success": true,
+          "rss": true,
+          "cpu": true
+        },
+        "passed": false
+      }
+    ],
+    "B-x11": [
+      {
+        "cell": "x11-1.5-900x700",
+        "scale": 1.5,
+        "logical_size": [
+          900,
+          700
+        ],
+        "samples": 20,
+        "warmups": 3,
+        "cpu_windows": 3,
+        "max_response_ms": 133.768501,
+        "max_client_frame_ms": 116.684642,
+        "peak_rss_kib": 35092,
+        "cpu_percent_one_core": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checks": {
+          "command": true,
+          "warmups": true,
+          "measured": true,
+          "response": false,
+          "frame": true,
+          "every_response_has_frame": true,
+          "all_frames_success": true,
+          "rss": true,
+          "cpu": true
+        },
+        "passed": false
+      },
+      {
+        "cell": "x11-2-900x700",
+        "scale": 2.0,
+        "logical_size": [
+          900,
+          700
+        ],
+        "samples": 20,
+        "warmups": 3,
+        "cpu_windows": 3,
+        "max_response_ms": 208.393763,
+        "max_client_frame_ms": 174.495697,
+        "peak_rss_kib": 40740,
+        "cpu_percent_one_core": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "checks": {
+          "command": true,
+          "warmups": true,
+          "measured": true,
+          "response": false,
+          "frame": false,
+          "every_response_has_frame": true,
+          "all_frames_success": true,
+          "rss": true,
+          "cpu": true
+        },
+        "passed": false
+      }
+    ]
+  },
+  "conclusion": "C improves observed X11 critical-cell timing, but full GUI budget fails Wayland 200%900x700 response120.925719ms>120. Functional/affine failures independently prevent equivalence. Experimental candidate is not apt; no product promotion.",
+  "limits": "Single sequential contemporaneous corpus per variant/cell with declared repetitions; no confidence interval or universal speedup claim. Backend/history source/dependency impact disposition is separate. No new collection performed here."
+}

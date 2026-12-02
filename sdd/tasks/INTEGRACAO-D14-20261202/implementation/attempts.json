@@ -1,0 +1,109 @@
+[
+  {
+    "attempt": "Initial offline resolution",
+    "exit": 101,
+    "records": [
+      "build-initial-cache-failure.json"
+    ],
+    "result": "resvg absent in historical cache; bounded checksum-qualified merged cache resolved it. Original first log overwritten by retry; exit/error retained from direct tool observation, no raw-byte claim."
+  },
+  {
+    "attempt": "Cargo lock resolver Windows churn",
+    "exit": 0,
+    "records": [
+      "build-resolver-lock.snapshot",
+      "build-lock.diff",
+      "dependencies-metadata-preserved.json",
+      "build-normal-final.json"
+    ],
+    "result": "Three unrelated Windows edges restored from base; locked metadata/build accepted preservation."
+  },
+  {
+    "attempt": "Python helper module import",
+    "exit": 1,
+    "records": [],
+    "result": "Filename contained hyphen; ModuleNotFoundError before mutation. Resumed through runpy. Tool observation only."
+  },
+  {
+    "attempt": "SVG explicit features outside workspace",
+    "exit": 101,
+    "records": [
+      "raster-svg-control-feature-selection-failure.json",
+      "raster-svg-control-feature-selection-failure.stderr"
+    ],
+    "result": "Cargo refuses --features for excluded dependency."
+  },
+  {
+    "attempt": "SVG --workspace with excluded dependency selector",
+    "exit": 101,
+    "records": [
+      "raster-svg-control-workspace-selection-failure.json",
+      "raster-svg-control-workspace-selection-failure.stderr"
+    ],
+    "result": "Selected actual consumer ox-ui and dependency together instead."
+  },
+  {
+    "attempt": "SVG textual control with host sans-serif",
+    "exit": 101,
+    "records": [
+      "raster-svg-control-system-font-boundary-failure.json",
+      "raster-svg-control-system-font-boundary-failure.stdout",
+      "raster-svg-control-system-font-boundary-failure.stderr"
+    ],
+    "result": "No painted text with host font selection; changed control to explicit retained Inter fixture, passed before feature removal. Twelvebranding controls already passed."
+  },
+  {
+    "attempt": "Assertion of rustybuzz absence from metadata",
+    "exit": 1,
+    "records": [
+      "dependencies-metadata-final.json",
+      "source-svg-change.json"
+    ],
+    "result": "Metadata includes inactive optional GPU closure. No source rollback; actual software units/tree prove absence. ADR and report distinguish sets; final SVG tests passed."
+  },
+  {
+    "attempt": "cargo-llvm-cov direct --help",
+    "exit": 1,
+    "records": [],
+    "result": "Executable expects llvm-cov subcommand; help then read correctly. No product action."
+  },
+  {
+    "attempt": "show-env parser internal wrapper keys",
+    "exit": 1,
+    "records": [
+      "coverage-show-env-first-parser-attempt.stdout",
+      "coverage-show-env-second-parser-attempt.stdout"
+    ],
+    "result": "Both show-env commands exit0; orchestrating Python parser rejected unanticipated exact keys. Explicit allowlist expanded; no environment evaluation or build performed by failed parser attempts."
+  },
+  {
+    "attempt": "All-dependency coverage cfg",
+    "exit": 101,
+    "records": [
+      "coverage-build-bins-all-dependencies-attempt.json",
+      "coverage-build-bins-all-dependencies-attempt.stderr",
+      "coverage-instrument-environment-all-dependencies-attempt.json"
+    ],
+    "result": "tiny-xlib cfgcoverage enabled nightly feature on stable; final method uses official wrapper selecting own+2forks."
+  },
+  {
+    "attempt": "Coverage incompatible flags",
+    "exit": 1,
+    "records": [
+      "coverage-workspace-tests-incompatible-flags-attempt.json",
+      "coverage-workspace-tests-incompatible-flags-attempt.stderr"
+    ],
+    "result": "Installed cargo-llvm-cov rejects --no-report with --no-clean; final valid invocation omits no-clean."
+  },
+  {
+    "attempt": "Dependency coverage reporting filter",
+    "exit": 0,
+    "records": [
+      "coverage-vendor.json",
+      "coverage-vendor.lcov",
+      "coverage-renderer-package.lcov",
+      "coverage-renderer-direct-export.json"
+    ],
+    "result": "Default/dependency reports omitted excluded dependency tester object. Preserved empty/partial outputs; direct pinned LLVM export plus workspaceLCOV supports final mapping."
+  }
+]

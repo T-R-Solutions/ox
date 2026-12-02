@@ -1,0 +1,157 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+warning: not found package 'iced_tiny_skia' in workspace
+warning: unused import: `tiny_skia_path::f32x2`
+  --> vendor/tiny-skia-0.11.4/src/wide/mod.rs:32:9
+   |
+32 | pub use tiny_skia_path::f32x2;
+   |         ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> vendor/tiny-skia-0.11.4/src/edge_builder.rs:244:24
+    |
+244 | pub fn edge_iter(path: &Path) -> PathEdgeIter {
+    |                        ^^^^^     ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                        |
+    |                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+244 | pub fn edge_iter(path: &Path) -> PathEdgeIter<'_> {
+    |                                              ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> vendor/tiny-skia-0.11.4/src/pixmap.rs:183:19
+    |
+183 |     pub fn as_ref(&self) -> PixmapRef {
+    |                   ^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+183 |     pub fn as_ref(&self) -> PixmapRef<'_> {
+    |                                      ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> vendor/tiny-skia-0.11.4/src/pixmap.rs:191:19
+    |
+191 |     pub fn as_mut(&mut self) -> PixmapMut {
+    |                   ^^^^^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+191 |     pub fn as_mut(&mut self) -> PixmapMut<'_> {
+    |                                          ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> vendor/tiny-skia-0.11.4/src/pixmap.rs:479:19
+    |
+479 |     pub fn as_ref(&self) -> PixmapRef {
+    |                   ^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+479 |     pub fn as_ref(&self) -> PixmapRef<'_> {
+    |                                      ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> vendor/tiny-skia-0.11.4/src/pixmap.rs:524:32
+    |
+524 |     pub(crate) fn as_subpixmap(&mut self) -> SubPixmapMut {
+    |                                ^^^^^^^^^     ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                |
+    |                                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+524 |     pub(crate) fn as_subpixmap(&mut self) -> SubPixmapMut<'_> {
+    |                                                          ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> vendor/tiny-skia-0.11.4/src/pixmap.rs:535:29
+    |
+535 |     pub(crate) fn subpixmap(&mut self, rect: IntRect) -> Option<SubPixmapMut> {
+    |                             ^^^^^^^^^                           ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+535 |     pub(crate) fn subpixmap(&mut self, rect: IntRect) -> Option<SubPixmapMut<'_>> {
+    |                                                                             ++++
+
+warning: hiding a lifetime that's named elsewhere is confusing
+  --> vendor/tiny-skia-0.11.4/src/shaders/pattern.rs:87:10
+   |
+82 |         pixmap: PixmapRef<'a>,
+   |                           -- the lifetime is named here
+...
+87 |     ) -> Shader {
+   |          ^^^^^^ the same lifetime is hidden here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: consistently use `'a`
+   |
+87 |     ) -> Shader<'a> {
+   |                ++++
+
+warning: `tiny-skia` (lib) generated 8 warnings (run `cargo fix --lib -p tiny-skia` to apply 8 suggestions)
+   Compiling iced_tiny_skia v0.14.0 (/home/rodrigo/Projetos/ox/application/vendor/iced_tiny_skia-0.14.0)
+   Compiling ox-ui v0.1.0 (/home/rodrigo/Projetos/ox/application/crates/ox-ui)
+    Finished `test` profile [unoptimized] target(s) in 2.57s
+     Running unittests src/lib.rs (target/ox-d14-coverage/debug/deps/iced_tiny_skia-9b69989563e673c5)
+F0_MASK_COST width=1800 height=1400 adjustments=600 original_ns=22154714 candidate_ns=6769974
+F0_OFFSCREEN scale=1 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=1.25 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=1.5 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_OFFSCREEN scale=2 groups=2 grouped_diff_pixels=0 union_diff_pixels=0 flattened_diff_pixels=0
+F0_BINARY_SUPPORT exact_masks=133 full_bytes_equal=true
+F0_REPAINT_AA_EDGE diff_pixels=0
+F0_COMPOSED_ALPHA cases=48 original_D2_rgba_equal=true
+F0_FUTURE_SPANS cases=7680 changed_before_later_clear=7488 final_rgba_equal=true tiler_fallback=true
+F0_INTEGRAL_RECT_QUAD eligible=24 fallback=120 original_D2_rgba_equal=true guard_invalid_fallback=true
+F0_INTEGRAL_RECT_PIPELINE cases=19200 before_and_after_clear_exact=true tiling_cases=2
+
+thread 'f0_repaint::f0_last_clear_keeps_color_validation' (3605) panicked at vendor/iced_tiny_skia-0.14.0/src/engine.rs:1380:10:
+Convert color from iced to tiny_skia
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'f0_repaint::f0_last_clear_keeps_color_validation' (3605) panicked at vendor/iced_tiny_skia-0.14.0/src/engine.rs:1380:10:
+Convert color from iced to tiny_skia
+F0_LAST_CLEAR real_cases=8 plus_fractional_order=2 fills_skipped=44 rgba_equal=true
+F0_D13_D2_INHERITED_NEGATIVE diff_pixels=1 extra_exterior_mask_pixel=true alpha=0.37 D14_fallback_equal_D13=true opaque_branch_count=0
+F0_OPAQUE_MASK_PROOF trusted=true alien_bounds_holes_partial_exterior_reset_resize_fallback=true
+F0_OPAQUE_RECT_PIPELINE cases=2560 color_thresholds=2295 empty_fallback=1120 preclear_authorized_pixel_differences=167484 final_rgba_equal=true tiling_cases=2
+F0_OPAQUE_HQ_COUNTERFACTUAL differences=390 rejected_by_force_hq_guard=true real_engine_default_LP=true
+F0_OPAQUE_RECT_QUAD fast=4 fallback=36 original_D2_rgba_equal=true mutations_fallback=true inherited_D2_adversarial_different_cases=8
+F0_OUTPUT_BANDS count32_and33 exact=true
+F0_TEXT_DAMAGE cached=false clip_only=false scale=1 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=1.25 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=1.5 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=false scale=2 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1.25 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=1.5 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=false clip_only=true scale=2 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1.25 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=1.5 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=false scale=2 groups=2 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1.25 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=1.5 groups=1 diff_pixels=0
+F0_TEXT_DAMAGE cached=true clip_only=true scale=2 groups=1 diff_pixels=0
+     Running unittests src/lib.rs (target/ox-d14-coverage/debug/deps/ox_ui-b9b9f1c20ac6cab2)

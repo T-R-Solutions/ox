@@ -1,0 +1,21 @@
+--- segments-raster-present-end.before
++++ segments-raster-present-end.after
+@@ -230,7 +230,17 @@
+     }
+ 
+     on_pre_present();
+-    buffer.present().map_err(|_| compositor::SurfaceError::Lost)
++    let f0_raster_elapsed = f0_raster_start.map(|start| start.elapsed());
++    let f0_present_start = f0_enabled.then(std::time::Instant::now);
++    let f0_present_result = buffer.present().map_err(|_| compositor::SurfaceError::Lost);
++    let f0_present_elapsed = f0_present_start.map(|start| start.elapsed());
++    if let Some(buffer) = f0_buffer_elapsed {
++        crate::f0_measure::record(crate::f0_measure::Segments {
++            buffer, raster: f0_raster_elapsed, present: f0_present_elapsed,
++            buffer_ok: true, success: f0_present_result.is_ok(),
++        });
++    }
++    f0_present_result
+ }
+ 
+ pub fn screenshot(

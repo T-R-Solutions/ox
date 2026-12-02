@@ -1,0 +1,13 @@
+--- draw-bookkeeping.before
++++ draw-bookkeeping.after
+@@ -235,6 +235,10 @@
+     on_pre_present();
+     let f0_hook_elapsed = f0_hook_start.map(|start| start.elapsed());
+     let f0_raster_elapsed = f0_raster_start.map(|start| start.elapsed());
++    let f0_draw = if f0_enabled { crate::f0_measure::take_draw() } else { None };
++    let f0_bookkeeping = f0_raster_elapsed.map(|raster| raster.saturating_sub(
++        f0_draw.as_ref().map(|draw| draw.total).unwrap_or_default()
++        + f0_hook_elapsed.unwrap_or_default()));
+     let f0_present_start = f0_enabled.then(std::time::Instant::now);
+     let f0_present_result = buffer.present().map_err(|_| compositor::SurfaceError::Lost);
+     let f0_present_elapsed = f0_present_start.map(|start| start.elapsed());

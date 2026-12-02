@@ -1,0 +1,350 @@
+--- clone/desktop.pre-collector.rs
++++ clone/desktop.final.rs
+@@ -320,6 +320,27 @@
+ }
+ fn key_state(conn: &RustConnection, keysym: u32, pressed: bool) -> Result {
+     use x11rb::protocol::xtest::ConnectionExt as _;
++    if let Some(socket) = std::env::var_os("OX_NATIVE_MODIFIER_SOCKET")
++        && let Some(modifier) = match keysym {
++            0xffe1 | 0xffe2 => Some("shift"),
++            0xffe3 | 0xffe4 => Some("control"),
++            _ => None,
++        }
++    {
++        use std::io::{Read as _, Write as _};
++        let mut bridge = std::os::unix::net::UnixStream::connect(socket)?;
++        bridge.set_read_timeout(Some(Duration::from_secs(2)))?;
++        bridge.set_write_timeout(Some(Duration::from_secs(2)))?;
++        let state = if pressed { "down" } else { "up" };
++        bridge.write_all(format!("{modifier} {state}\n").as_bytes())?;
++        let mut acknowledgement = [0_u8; 3];
++        bridge.read_exact(&mut acknowledgement)?;
++        if acknowledgement != *b"ok\n" {
++            return Err("native modifier bridge did not acknowledge the input".into());
++        }
++        eprintln!("OX_NATIVE_MODIFIER_BRIDGE modifier={modifier} state={state} acknowledged=true");
++        return Ok(());
++    }
+     let setup = conn.setup();
+     let mapping = conn
+         .get_keyboard_mapping(setup.min_keycode, setup.max_keycode - setup.min_keycode + 1)?
+@@ -347,12 +368,58 @@
+     conn.flush()?;
+     Ok(())
+ }
++fn modifier_mask(conn: &RustConnection, modifier: u32) -> Result<KeyButMask> {
++    let setup = conn.setup();
++    let keys = conn
++        .get_keyboard_mapping(setup.min_keycode, setup.max_keycode - setup.min_keycode + 1)?
++        .reply()?;
++    let index = keys
++        .keysyms
++        .chunks(usize::from(keys.keysyms_per_keycode))
++        .position(|symbols| symbols.first() == Some(&modifier))
++        .ok_or("modifier keysym unavailable")?;
++    let code = setup.min_keycode + u8::try_from(index)?;
++    let mapping = conn.get_modifier_mapping()?.reply()?;
++    let per_modifier = mapping.keycodes.len() / 8;
++    if per_modifier == 0 {
++        return Err("empty modifier mapping".into());
++    }
++    let slot = mapping
++        .keycodes
++        .iter()
++        .position(|key| *key == code)
++        .ok_or("keycode is not mapped to a modifier")?
++        / per_modifier;
++    let mask = 1_u16 << slot;
++    eprintln!(
++        "OX_NATIVE_MODIFIER_MAP keysym={modifier:#x} keycode={code} slot={slot} mask={mask:#x}"
++    );
++    Ok(KeyButMask::from(mask))
++}
+ fn chord(conn: &RustConnection, modifier: u32, letter: u32) -> Result {
+-    key_state(conn, modifier, true)?;
+-    let action = key(conn, letter);
++    let window = conn.get_input_focus()?.reply()?.focus;
++    let expected = modifier_mask(conn, modifier)?;
++    let before = window_pixels(conn, window)?;
++    let pressed = key_state(conn, modifier, true);
++    let action = pressed.and_then(|()| {
++        wait_until(|| Ok(conn.query_pointer(window)?.reply()?.mask.contains(expected)))?;
++        eprintln!(
++            "OX_NATIVE_MODIFIER_HELD keysym={modifier:#x} actual={:?} expected={expected:?}",
++            conn.query_pointer(window)?.reply()?.mask
++        );
++        key(conn, letter)?;
++        // Keep the modifier held through an observed application response.
++        wait_render_change(conn, window, &before)
++    });
+     let released = key_state(conn, modifier, false);
+     action?;
+-    released
++    released?;
++    wait_until(|| Ok(!conn.query_pointer(window)?.reply()?.mask.contains(expected)))?;
++    eprintln!(
++        "OX_NATIVE_MODIFIER_RELEASED keysym={modifier:#x} actual={:?}",
++        conn.query_pointer(window)?.reply()?.mask
++    );
++    Ok(())
+ }
+ fn tabs(conn: &RustConnection, count: usize, backwards: bool) -> Result {
+     let window = conn.get_input_focus()?.reply()?.focus;
+@@ -570,15 +637,15 @@
+     tabs(&conn, 1, true)?; // Shift+Tab must restore View -> File.
+     thread::sleep(Duration::from_millis(100));
+     let backward = capture(&conn, window, "keyboard-file-focus-backward")?;
+-    assert_eq!(
+-        before, backward,
++    assert!(
++        before == backward,
+         "Shift+Tab must restore the stable rendered File focus"
+     );
+     tabs(&conn, 1, false)?;
+     thread::sleep(Duration::from_millis(100));
+     let restored = capture(&conn, window, "keyboard-view-focus-restored")?;
+-    assert_eq!(
+-        focused, restored,
++    assert!(
++        focused == restored,
+         "Tab after Shift+Tab must restore the rendered View focus before Return"
+     );
+     visible_key(&conn, window, 0xff0d)?;
+@@ -834,3 +901,237 @@
+     assert_eq!(std::fs::read(app.1.join("sentinel"))?, b"user content");
+     Ok(())
+ }
++
++// F0 collection exists only in the isolated instrumentation clone.
++fn f0_unix_ns() -> Result<u128> {
++    Ok(std::time::SystemTime::now()
++        .duration_since(std::time::UNIX_EPOCH)?
++        .as_nanos())
++}
++
++fn f0_process_ticks(pid: u32) -> Result<u64> {
++    let raw = std::fs::read_to_string(format!("/proc/{pid}/stat"))?;
++    let (_, fields) = raw.rsplit_once(')').ok_or("missing process comm")?;
++    let fields: Vec<_> = fields.split_whitespace().collect();
++    let user = fields.get(11).ok_or("missing utime")?.parse::<u64>()?;
++    let system = fields.get(12).ok_or("missing stime")?.parse::<u64>()?;
++    Ok(user.checked_add(system).ok_or("process ticks overflow")?)
++}
++
++struct F0RssSampler {
++    stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
++    worker: Option<thread::JoinHandle<std::io::Result<()>>>,
++}
++
++impl F0RssSampler {
++    fn start(pid: u32) -> Self {
++        use std::sync::{
++            Arc,
++            atomic::{AtomicBool, Ordering},
++        };
++        let stop = Arc::new(AtomicBool::new(false));
++        let flag = Arc::clone(&stop);
++        let worker = thread::spawn(move || {
++            while !flag.load(Ordering::Relaxed) {
++                let status = match std::fs::read_to_string(format!("/proc/{pid}/status")) {
++                    Ok(status) => status,
++                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
++                        eprintln!("OX_F0_X11_RSS_END pid={pid} reason=process-exit");
++                        return Ok(());
++                    }
++                    Err(error) => return Err(error),
++                };
++                let rss = status
++                    .lines()
++                    .find(|line| line.starts_with("VmRSS:"))
++                    .and_then(|line| line.split_whitespace().nth(1))
++                    .ok_or_else(|| std::io::Error::other("missing VmRSS"))?
++                    .parse::<u64>()
++                    .map_err(std::io::Error::other)?;
++                let stamp = std::time::SystemTime::now()
++                    .duration_since(std::time::UNIX_EPOCH)
++                    .map_err(std::io::Error::other)?
++                    .as_nanos();
++                eprintln!("OX_F0_X11_RSS pid={pid} unix_ns={stamp} rss_kib={rss}");
++                thread::sleep(Duration::from_millis(50));
++            }
++            Ok(())
++        });
++        Self {
++            stop,
++            worker: Some(worker),
++        }
++    }
++
++    fn finish(&mut self) -> Result {
++        self.stop.store(true, std::sync::atomic::Ordering::Relaxed);
++        if let Some(worker) = self.worker.take() {
++            worker
++                .join()
++                .map_err(|_| std::io::Error::other("RSS sampler panicked"))??;
++        }
++        Ok(())
++    }
++}
++
++impl Drop for F0RssSampler {
++    fn drop(&mut self) {
++        if let Err(error) = self.finish() {
++            eprintln!("OX_F0_X11_RSS_ERROR error={error}");
++        }
++    }
++}
++
++#[test]
++#[ignore = "clone-only measurement; caller provides dedicated private X11 and exclusive host scheduling"]
++fn f0_x11_measurement_cell() -> Result {
++    use x11rb::protocol::xtest::ConnectionExt as _;
++    let scale: f32 = std::env::var("WINIT_X11_SCALE_FACTOR")?.parse()?;
++    let logical_width: u16 = std::env::var("OX_F0_WIDTH")?.parse()?;
++    let logical_height: u16 = std::env::var("OX_F0_HEIGHT")?.parse()?;
++    let expected_width = scaled_dimension(logical_width, scale)?;
++    let expected_height = scaled_dimension(logical_height, scale)?;
++    let clock = Command::new("getconf").arg("CLK_TCK").output()?;
++    if !clock.status.success() {
++        return Err("getconf CLK_TCK failed".into());
++    }
++    let ticks_per_second: f64 = std::str::from_utf8(&clock.stdout)?.trim().parse()?;
++    if !ticks_per_second.is_finite() || ticks_per_second <= 0.0 {
++        return Err("invalid CLK_TCK".into());
++    }
++    let binary = std::path::PathBuf::from(std::env::var("OX_F0_BINARY")?);
++    let (mut app, conn, window) = launch_binary(&binary)?;
++    let pid = app.0.id();
++    let mut sampler = F0RssSampler::start(pid);
++    open_fixture_project(&app, &conn, window)?;
++    wait_until(|| {
++        let size = conn.get_geometry(window)?.reply()?;
++        Ok(size.width == expected_width && size.height == expected_height)
++    })?;
++    let geometry = conn.get_geometry(window)?.reply()?;
++    assert_eq!(geometry.width, expected_width);
++    assert_eq!(geometry.height, expected_height);
++    let root_geometry = conn.get_geometry(geometry.root)?.reply()?;
++    eprintln!(
++        "OX_F0_X11_CELL pid={pid} window={window} logical_width={logical_width} logical_height={logical_height} scale={scale} physical_width={} physical_height={} root_width={} root_height={} poll_ms=2 rss_period_ms=50 clock_ticks_per_second={ticks_per_second}",
++        geometry.width, geometry.height, root_geometry.width, root_geometry.height
++    );
++    // Arm and settle the actual sidebar toggle before timing. The oracle ROI
++    // spans lateral and central content, excluding the button, chrome and hints.
++    let local_x = i16::try_from(scaled_dimension(28, scale)?)?;
++    let local_y = i16::try_from(scaled_dimension(24, scale)?)?;
++    let target = conn
++        .translate_coordinates(window, geometry.root, local_x, local_y)?
++        .reply()?;
++    conn.xtest_fake_input(
++        MOTION_NOTIFY_EVENT,
++        0,
++        0,
++        geometry.root,
++        target.dst_x,
++        target.dst_y,
++        0,
++    )?
++    .check()?;
++    conn.flush()?;
++    wait_until(|| {
++        let pointer = conn.query_pointer(window)?.reply()?;
++        Ok(pointer.win_x == local_x && pointer.win_y == local_y)
++    })?;
++    let roi_top = scaled_dimension(160, scale)?;
++    let roi_bottom = geometry
++        .height
++        .checked_sub(scaled_dimension(80, scale)?)
++        .ok_or("ROI bottom")?;
++    let roi_height = roi_bottom.checked_sub(roi_top).ok_or("ROI height")?;
++    let content_pixels = || -> Result<Vec<u8>> {
++        Ok(conn
++            .get_image(
++                ImageFormat::Z_PIXMAP,
++                window,
++                0,
++                i16::try_from(roi_top)?,
++                geometry.width,
++                roi_height,
++                u32::MAX,
++            )?
++            .reply()?
++            .data)
++    };
++    thread::sleep(Duration::from_millis(300));
++    let pointer = conn.query_pointer(window)?.reply()?;
++    eprintln!(
++        "OX_F0_X11_INPUT input=xtest_mouse_sidebar_toggle target_x={local_x} target_y={local_y} actual_x={} actual_y={} root_x={} root_y={} roi_top={roi_top} roi_bottom={roi_bottom}",
++        pointer.win_x, pointer.win_y, target.dst_x, target.dst_y
++    );
++    let baseline = capture(&conn, window, "f0-x11-baseline")?;
++    for sample in 0..23 {
++        let pointer = conn.query_pointer(window)?.reply()?;
++        assert!(
++            pointer.win_x == local_x && pointer.win_y == local_y,
++            "sidebar target moved before sample"
++        );
++        let before = content_pixels()?;
++        let action_unix_ns = f0_unix_ns()?;
++        let started = Instant::now();
++        conn.xtest_fake_input(BUTTON_PRESS_EVENT, 1, 0, x11rb::NONE, 0, 0, 0)?
++            .check()?;
++        let released = conn
++            .xtest_fake_input(BUTTON_RELEASE_EVENT, 1, 0, x11rb::NONE, 0, 0, 0)?
++            .check();
++        conn.flush()?;
++        released?;
++        loop {
++            if content_pixels()? != before {
++                break;
++            }
++            if started.elapsed() > Duration::from_secs(2) {
++                return Err("sidebar click produced no observed content ROI change".into());
++            }
++            thread::sleep(Duration::from_millis(2));
++        }
++        let elapsed_ms = started.elapsed().as_secs_f64() * 1000.0;
++        let changed_unix_ns = f0_unix_ns()?;
++        let phase = if sample < 3 { "warmup" } else { "measured" };
++        eprintln!(
++            "OX_F0_X11_RESPONSE pid={pid} sample={sample} phase={phase} input=xtest_mouse_sidebar_toggle elapsed_ms={elapsed_ms:.6} action_unix_ns={action_unix_ns} changed_unix_ns={changed_unix_ns} poll_ms=2"
++        );
++        thread::sleep(Duration::from_millis(120));
++        assert!(
++            content_pixels()? != before,
++            "sidebar content change must remain after settling"
++        );
++    }
++    let final_pixels = capture(&conn, window, "f0-x11-final")?;
++    assert!(
++        baseline != final_pixels,
++        "23 actual sidebar toggles must change the final rendering"
++    );
++    // Three separate idle windows after the measured input corpus has settled.
++    thread::sleep(Duration::from_millis(500));
++    for sample in 0..3 {
++        let start_unix_ns = f0_unix_ns()?;
++        let before_ticks = f0_process_ticks(pid)?;
++        let started = Instant::now();
++        thread::sleep(Duration::from_secs(10));
++        let after_ticks = f0_process_ticks(pid)?;
++        let wall_seconds = started.elapsed().as_secs_f64();
++        let end_unix_ns = f0_unix_ns()?;
++        let delta = after_ticks
++            .checked_sub(before_ticks)
++            .ok_or("process CPU tick counter decreased")?;
++        #[expect(
++            clippy::cast_precision_loss,
++            reason = "CPU ticks are measured bounded counters, converted for the ratio"
++        )]
++        let cpu_percent_one_core = (delta as f64 / ticks_per_second) / wall_seconds * 100.0;
++        eprintln!(
++            "OX_F0_X11_CPU pid={pid} sample={sample} start_unix_ns={start_unix_ns} end_unix_ns={end_unix_ns} before_ticks={before_ticks} after_ticks={after_ticks} wall_seconds={wall_seconds:.9} clock_ticks_per_second={ticks_per_second} cpu_percent_one_core={cpu_percent_one_core:.6}"
++        );
++    }
++    assert_eq!(std::fs::read(app.1.join("sentinel"))?, b"user content");
++    native_close(&conn, window)?;
++    successful_exit(&mut app)?;
++    sampler.finish()?;
++    Ok(())
++}

@@ -1,0 +1,29 @@
+Diff in /home/rodrigo/Projetos/ox/application/crates/ox-ui/examples/f0_measure.rs:31:
+             .execute("good", Arc::new(AtomicBool::new(false)))
+             .unwrap();
+         let execution = start.elapsed();
+-        assert!(executed.starts_with("Tentativa 1: concluída com sucesso; encerramento observado."));
+-        assert_eq!(EvidenceState::from_status(&executed), EvidenceState::Unverified);
++        assert!(
++            executed.starts_with("Tentativa 1: concluída com sucesso; encerramento observado.")
++        );
+         assert_eq!(
++            EvidenceState::from_status(&executed),
++            EvidenceState::Unverified
++        );
++        assert_eq!(
+             EvidenceState::from_status(&controller.verify(false).unwrap()),
+             EvidenceState::Unverified
+         );
+Diff in /home/rodrigo/Projetos/ox/application/crates/ox-ui/examples/f0_measure.rs:40:
+         let start = Instant::now();
+         let verified = controller.verify(true).unwrap();
+         let verification = start.elapsed();
+-        assert_eq!(EvidenceState::from_status(&verified), EvidenceState::Approved);
++        assert_eq!(
++            EvidenceState::from_status(&verified),
++            EvidenceState::Approved
++        );
+         assert!(verified.starts_with("Critério aprovado\nCritério: result:"));
+         assert!(verified.contains("execução 1: result:"));
+         assert!(verified.contains("código de saída 0"));

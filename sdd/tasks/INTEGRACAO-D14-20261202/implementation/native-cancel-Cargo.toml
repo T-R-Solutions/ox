@@ -1,0 +1,17 @@
+[package]
+name = "ox-native-cancel-harness"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-only"
+publish = false
+
+[[test]]
+name = "desktop"
+path = "desktop.rs"
+
+[dev-dependencies]
+x11rb = { version = "=0.13.2", features = ["xtest"] }
+
+[profile.dev]
+debug = 0

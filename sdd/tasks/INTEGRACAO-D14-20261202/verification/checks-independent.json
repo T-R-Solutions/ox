@@ -1,0 +1,144 @@
+{
+  "status": "FOCUSED_CARGO_CHECK_RECORDS_REVIEWED",
+  "checks": [
+    {
+      "record": "checks-fmt",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0
+    },
+    {
+      "record": "checks-check",
+      "command": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline"
+      ],
+      "exit": 0
+    },
+    {
+      "record": "checks-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0
+    },
+    {
+      "record": "checks-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline",
+        "--message-format=json"
+      ],
+      "exit": 0
+    },
+    {
+      "record": "checks-renderer-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "ox-ui",
+        "-p",
+        "iced_tiny_skia",
+        "--lib",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0
+    },
+    {
+      "record": "checks-tiny-skia",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "tiny-skia",
+        "--lib",
+        "--locked",
+        "--offline"
+      ],
+      "exit": 0
+    },
+    {
+      "record": "checks-examples-build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "-p",
+        "ox-ui",
+        "--example",
+        "f0_measure",
+        "-p",
+        "ox-verification",
+        "--example",
+        "history_measure",
+        "--message-format=json"
+      ],
+      "exit": 0
+    }
+  ],
+  "raw_workspace_summaries_including_subprocesses": 54,
+  "ignored_cases": [
+    {
+      "name": "cancel_verification_observes_oracle_exit_in_ui",
+      "reason": "requires dedicated X11 and built held-task-oracle fixture"
+    },
+    {
+      "name": "explorer_replaces_the_active_document_heading",
+      "reason": "requires a dedicated X11 graphical session; explicit desktop acceptance run"
+    },
+    {
+      "name": "keyboard_focus_activation_and_exit",
+      "reason": "requires dedicated X11 keyboard input and visual focus inspection"
+    },
+    {
+      "name": "local_task_rendered_flow",
+      "reason": "requires dedicated X11 input and visual review of captured frames"
+    },
+    {
+      "name": "native_close_returns_success",
+      "reason": "requires a dedicated X11 graphical session; explicit desktop acceptance run"
+    },
+    {
+      "name": "real_window_toggle_and_exit_button",
+      "reason": "requires a dedicated X11 graphical session; explicit desktop acceptance run"
+    },
+    {
+      "name": "visual_response_and_window_matrix",
+      "reason": "requires dedicated X11; measures input-to-observed-pixel response, not compositor presentation"
+    },
+    {
+      "name": "desktop::project_store::tests::subprocess_store_child",
+      "reason": "subprocess helper, launched by parent tests with isolated paths"
+    }
+  ],
+  "tiny_skia_library_tests": 61,
+  "warnings_disposition": "8 upstream tiny-skia warnings: unused f32x2 and mismatched lifetime syntax in unmodified shader/pixmap sources. Cargo cap-lints for dependency means own renderer target -Dwarnings passes; no zero-warnings-global claim. Exact pristine/source delta map distinguishes unchanged upstream files. Desktop ignores require explicit final native journeys; they are not counted as native execution.",
+  "method": "Inspect exact command/env/exit records and full raw stdout/stderr, test summaries and all eight ignored reasons; cross-check current source bindings via bridge report. Own functional27 and renderer21 executions are separate observations.",
+  "limits": "Cargo commands executed by implementer; not reported as independent recompilation. Eight upstream tiny-skia dependency warnings are retained; no global warning-free claim. Ignored desktop cases require native/impact disposition and are not counted as passed here."
+}

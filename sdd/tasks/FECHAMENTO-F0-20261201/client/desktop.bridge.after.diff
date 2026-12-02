@@ -1,0 +1,115 @@
+diff --git a/application/crates/ox-app/tests/desktop.rs b/application/crates/ox-app/tests/desktop.rs
+index 5e79159..547d7af 100644
+--- a/application/crates/ox-app/tests/desktop.rs
++++ b/application/crates/ox-app/tests/desktop.rs
+@@ -320,6 +320,27 @@ fn file_anchor(conn: &RustConnection, window: Window) -> Result {
+ }
+ fn key_state(conn: &RustConnection, keysym: u32, pressed: bool) -> Result {
+     use x11rb::protocol::xtest::ConnectionExt as _;
++    if let Some(socket) = std::env::var_os("OX_NATIVE_MODIFIER_SOCKET")
++        && let Some(modifier) = match keysym {
++            0xffe1 | 0xffe2 => Some("shift"),
++            0xffe3 | 0xffe4 => Some("control"),
++            _ => None,
++        }
++    {
++        use std::io::{Read as _, Write as _};
++        let mut bridge = std::os::unix::net::UnixStream::connect(socket)?;
++        bridge.set_read_timeout(Some(Duration::from_secs(2)))?;
++        bridge.set_write_timeout(Some(Duration::from_secs(2)))?;
++        let state = if pressed { "down" } else { "up" };
++        bridge.write_all(format!("{modifier} {state}\n").as_bytes())?;
++        let mut acknowledgement = [0_u8; 3];
++        bridge.read_exact(&mut acknowledgement)?;
++        if acknowledgement != *b"ok\n" {
++            return Err("native modifier bridge did not acknowledge the input".into());
++        }
++        eprintln!("OX_NATIVE_MODIFIER_BRIDGE modifier={modifier} state={state} acknowledged=true");
++        return Ok(());
++    }
+     let setup = conn.setup();
+     let mapping = conn
+         .get_keyboard_mapping(setup.min_keycode, setup.max_keycode - setup.min_keycode + 1)?
+@@ -347,12 +368,58 @@ fn key_state(conn: &RustConnection, keysym: u32, pressed: bool) -> Result {
+     conn.flush()?;
+     Ok(())
+ }
++fn modifier_mask(conn: &RustConnection, modifier: u32) -> Result<KeyButMask> {
++    let setup = conn.setup();
++    let keys = conn
++        .get_keyboard_mapping(setup.min_keycode, setup.max_keycode - setup.min_keycode + 1)?
++        .reply()?;
++    let index = keys
++        .keysyms
++        .chunks(usize::from(keys.keysyms_per_keycode))
++        .position(|symbols| symbols.first() == Some(&modifier))
++        .ok_or("modifier keysym unavailable")?;
++    let code = setup.min_keycode + u8::try_from(index)?;
++    let mapping = conn.get_modifier_mapping()?.reply()?;
++    let per_modifier = mapping.keycodes.len() / 8;
++    if per_modifier == 0 {
++        return Err("empty modifier mapping".into());
++    }
++    let slot = mapping
++        .keycodes
++        .iter()
++        .position(|key| *key == code)
++        .ok_or("keycode is not mapped to a modifier")?
++        / per_modifier;
++    let mask = 1_u16 << slot;
++    eprintln!(
++        "OX_NATIVE_MODIFIER_MAP keysym={modifier:#x} keycode={code} slot={slot} mask={mask:#x}"
++    );
++    Ok(KeyButMask::from(mask))
++}
+ fn chord(conn: &RustConnection, modifier: u32, letter: u32) -> Result {
+-    key_state(conn, modifier, true)?;
+-    let action = key(conn, letter);
++    let window = conn.get_input_focus()?.reply()?.focus;
++    let expected = modifier_mask(conn, modifier)?;
++    let before = window_pixels(conn, window)?;
++    let pressed = key_state(conn, modifier, true);
++    let action = pressed.and_then(|()| {
++        wait_until(|| Ok(conn.query_pointer(window)?.reply()?.mask.contains(expected)))?;
++        eprintln!(
++            "OX_NATIVE_MODIFIER_HELD keysym={modifier:#x} actual={:?} expected={expected:?}",
++            conn.query_pointer(window)?.reply()?.mask
++        );
++        key(conn, letter)?;
++        // Keep the modifier held through an observed application response.
++        wait_render_change(conn, window, &before)
++    });
+     let released = key_state(conn, modifier, false);
+     action?;
+-    released
++    released?;
++    wait_until(|| Ok(!conn.query_pointer(window)?.reply()?.mask.contains(expected)))?;
++    eprintln!(
++        "OX_NATIVE_MODIFIER_RELEASED keysym={modifier:#x} actual={:?}",
++        conn.query_pointer(window)?.reply()?.mask
++    );
++    Ok(())
+ }
+ fn tabs(conn: &RustConnection, count: usize, backwards: bool) -> Result {
+     let window = conn.get_input_focus()?.reply()?.focus;
+@@ -567,6 +634,20 @@ fn keyboard_focus_activation_and_exit() -> Result {
+         before, focused,
+         "native keyboard traversal must render its focus"
+     );
++    tabs(&conn, 1, true)?; // Shift+Tab must restore View -> File.
++    thread::sleep(Duration::from_millis(100));
++    let backward = capture(&conn, window, "keyboard-file-focus-backward")?;
++    assert!(
++        before == backward,
++        "Shift+Tab must restore the stable rendered File focus"
++    );
++    tabs(&conn, 1, false)?;
++    thread::sleep(Duration::from_millis(100));
++    let restored = capture(&conn, window, "keyboard-view-focus-restored")?;
++    assert!(
++        focused == restored,
++        "Tab after Shift+Tab must restore the rendered View focus before Return"
++    );
+     visible_key(&conn, window, 0xff0d)?;
+     let opened = capture(&conn, window, "keyboard-view-menu")?;
+     assert_ne!(focused, opened, "Return must activate the focused menu");

@@ -1,0 +1,183 @@
+--- D2/iced_tiny_skia-0.14.0/src/lib.rs
++++ D12/iced_tiny_skia-0.14.0/src/lib.rs
+@@ -74,8 +74,25 @@
+ 
+         self.layers.flush();
+         self.engine.begin_clip_frame(clip_mask);
+-
+-        for &damage_bounds in damage {
++        let mut clear_supports = Vec::new();
++        if damage.len() > 1 {
++            for region in damage {
++                let physical = *region * scale_factor;
++                self.engine.adjust_clip_mask(clip_mask, physical);
++                clear_supports.push(engine::binary_rect_support(clip_mask, physical));
++            }
++            self.engine.begin_clip_frame(clip_mask);
++        }
++        for (index, &damage_bounds) in damage.iter().enumerate() {
++            self.engine.set_future_clears(if clear_supports.is_empty() {
++                Vec::new()
++            } else {
++                clear_supports[index + 1..]
++                    .iter()
++                    .copied()
++                    .flatten()
++                    .collect()
++            });
+             let damage_bounds = damage_bounds * scale_factor;
+ 
+             let path = tiny_skia::PathBuilder::from_rect(
+@@ -196,6 +213,145 @@
+             }
+         }
+ 
++        self.engine.set_future_clears(Vec::new());
++        self.engine.trim();
++    }
++
++    #[cfg(test)]
++    fn draw_grouped(
++        &mut self,
++        pixels: &mut tiny_skia::PixmapMut<'_>,
++        clip_mask: &mut tiny_skia::Mask,
++        viewport: &Viewport,
++        damage: &[Rectangle],
++        background_color: Color,
++    ) {
++        let scale_factor = viewport.scale_factor();
++
++        self.layers.flush();
++        self.engine.begin_clip_frame(clip_mask);
++
++        for &damage_bounds in damage {
++            let damage_bounds = damage_bounds * scale_factor;
++
++            let path = tiny_skia::PathBuilder::from_rect(
++                tiny_skia::Rect::from_xywh(
++                    damage_bounds.x,
++                    damage_bounds.y,
++                    damage_bounds.width,
++                    damage_bounds.height,
++                )
++                .expect("Create damage rectangle"),
++            );
++
++            pixels.fill_path(
++                &path,
++                &tiny_skia::Paint {
++                    shader: tiny_skia::Shader::SolidColor(engine::into_color(background_color)),
++                    anti_alias: false,
++                    blend_mode: tiny_skia::BlendMode::Source,
++                    ..Default::default()
++                },
++                tiny_skia::FillRule::default(),
++                tiny_skia::Transform::identity(),
++                None,
++            );
++
++            for layer in self.layers.iter() {
++                let Some(layer_bounds) = damage_bounds.intersection(&(layer.bounds * scale_factor))
++                else {
++                    continue;
++                };
++
++                self.engine.adjust_clip_mask(clip_mask, layer_bounds);
++
++                if !layer.quads.is_empty() {
++                    let render_span = debug::render(debug::Primitive::Quad);
++                    for (quad, background) in &layer.quads {
++                        self.engine.draw_quad(
++                            quad,
++                            background,
++                            Transformation::scale(scale_factor),
++                            pixels,
++                            clip_mask,
++                            layer_bounds,
++                        );
++                    }
++                    render_span.finish();
++                }
++
++                if !layer.primitives.is_empty() {
++                    let render_span = debug::render(debug::Primitive::Triangle);
++
++                    for group in &layer.primitives {
++                        let Some(group_bounds) =
++                            (group.clip_bounds() * group.transformation() * scale_factor)
++                                .intersection(&layer_bounds)
++                        else {
++                            continue;
++                        };
++
++                        self.engine.adjust_clip_mask(clip_mask, group_bounds);
++
++                        for primitive in group.as_slice() {
++                            self.engine.draw_primitive(
++                                primitive,
++                                Transformation::scale(scale_factor) * group.transformation(),
++                                pixels,
++                                clip_mask,
++                                group_bounds,
++                            );
++                        }
++
++                        self.engine.adjust_clip_mask(clip_mask, layer_bounds);
++                    }
++
++                    render_span.finish();
++                }
++
++                if !layer.images.is_empty() {
++                    let render_span = debug::render(debug::Primitive::Image);
++
++                    for image in &layer.images {
++                        self.engine.draw_image(
++                            image,
++                            Transformation::scale(scale_factor),
++                            pixels,
++                            clip_mask,
++                            layer_bounds,
++                        );
++                    }
++
++                    render_span.finish();
++                }
++
++                if !layer.text.is_empty() {
++                    let render_span = debug::render(debug::Primitive::Image);
++
++                    for group in &layer.text {
++                        let Some(group_bounds) =
++                            (group.clip_bounds() * group.transformation() * scale_factor)
++                                .intersection(&layer_bounds)
++                        else {
++                            continue;
++                        };
++                        self.engine.adjust_clip_mask(clip_mask, group_bounds);
++                        for text in group.as_slice() {
++                            self.engine.draw_text(
++                                text,
++                                Transformation::scale(scale_factor) * group.transformation(),
++                                pixels,
++                                clip_mask,
++                                group_bounds,
++                            );
++                        }
++                    }
++
++                    render_span.finish();
++                }
++            }
++        }
++
+         self.engine.trim();
+     }
+ }
+@@ -429,3 +585,6 @@
+ 
+ #[cfg(test)]
+ mod f0_text_damage;
++
++#[cfg(test)]
++mod f0_repaint;

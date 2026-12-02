@@ -1,0 +1,206 @@
+{
+  "source_before": {
+    "path": "/tmp/oxd14-final-instrumental/application/crates/ox-app/tests/desktop.rs",
+    "sha256": "5934d7c2fb9618a12262cfadd67eb2fc4e90aceb0142463100983bbc3faf9324"
+  },
+  "source_after": {
+    "path": "/tmp/oxd14-native-cancel/desktop.rs",
+    "sha256": "5d3e452c7eb56e04e369cda3c7f92426d771611852fb53ecbcfddb0a5837d66c"
+  },
+  "only_native_source_delta": "Held/cancel fixture resolves exact OX_F0_BINARY (fallback compile-time normal path) and sibling helpers. No canonical or historical source changed.",
+  "harness_manifest": {
+    "path": "/tmp/oxd14-native-cancel/Cargo.toml",
+    "sha256": "be6e838aead39f73e34f8572f3db43e0f9ffa465c98d9dbb35d11f3018735a4c"
+  },
+  "harness_lock": {
+    "path": "/tmp/oxd14-native-cancel/Cargo.lock",
+    "sha256": "1c9a28433c1bde8dba13b9cec2d7a40ce5d192a16d076c1a2ca029d743962db2"
+  },
+  "harness_toolchain": {
+    "path": "/tmp/oxd14-native-cancel/rust-toolchain.toml",
+    "sha256": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33"
+  },
+  "build": {
+    "command": [
+      "/home/rodrigo/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/rustc",
+      "--test",
+      "--edition=2024",
+      "-C",
+      "opt-level=0",
+      "-C",
+      "debuginfo=0",
+      "-C",
+      "debug-assertions=on",
+      "-C",
+      "overflow-checks=on",
+      "--crate-name",
+      "desktop",
+      "/tmp/oxd14-native-cancel/desktop.rs",
+      "-L",
+      "dependency=/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps",
+      "-o",
+      "/tmp/oxd14-native-cancel/desktop-built",
+      "--extern",
+      "x11rb=/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libx11rb-7cb7ffa5f5c28e8c.rlib",
+      "--extern",
+      "ox_ui=/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libox_ui-f02f5480d11e4470.rlib"
+    ],
+    "cwd": "/tmp/oxd14-native-cancel",
+    "exit": 0,
+    "seconds": 0.3940172729999176,
+    "env": {
+      "CARGO_BIN_EXE_ox": "/tmp/oxd14-final-frozen/normal/ox",
+      "TMPDIR": "/tmp/oxd14-build",
+      "RUSTFLAGS": null,
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "RUSTC_WRAPPER": null,
+      "RUSTC_WORKSPACE_WRAPPER": null
+    },
+    "reused_extern_artifacts": [
+      {
+        "name": "x11rb",
+        "path": "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libx11rb-7cb7ffa5f5c28e8c.rlib",
+        "sha256": "022aa0c3f135ae4e73ae14c0d45f8ccfbf6f24ea063edfcfd76d4cbf12cf2970",
+        "original_compiler_artifact": {
+          "reason": "compiler-artifact",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#x11rb@0.13.2",
+          "manifest_path": "/tmp/oxd14-cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/x11rb-0.13.2/Cargo.toml",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "x11rb",
+            "src_path": "/tmp/oxd14-cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/x11rb-0.13.2/src/lib.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [
+            "allow-unsafe-code",
+            "as-raw-xcb-connection",
+            "dl-libxcb",
+            "libc",
+            "libloading",
+            "once_cell",
+            "randr",
+            "render",
+            "resource_manager",
+            "shape",
+            "shm",
+            "xfixes",
+            "xinput",
+            "xkb",
+            "xtest"
+          ],
+          "filenames": [
+            "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libx11rb-7cb7ffa5f5c28e8c.rlib",
+            "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libx11rb-7cb7ffa5f5c28e8c.rmeta"
+          ],
+          "executable": null,
+          "fresh": true
+        }
+      },
+      {
+        "name": "ox_ui",
+        "path": "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libox_ui-f02f5480d11e4470.rlib",
+        "sha256": "e1169e6b3ee8df5f3aeca3ceec6623b80ff30dd64069c90b4649419bfdf115d0",
+        "original_compiler_artifact": {
+          "reason": "compiler-artifact",
+          "package_id": "path+file:///tmp/oxd14-final-instrumental/application/crates/ox-ui#0.1.0",
+          "manifest_path": "/tmp/oxd14-final-instrumental/application/crates/ox-ui/Cargo.toml",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "ox_ui",
+            "src_path": "/tmp/oxd14-final-instrumental/application/crates/ox-ui/src/lib.rs",
+            "edition": "2024",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "features": [],
+          "filenames": [
+            "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libox_ui-f02f5480d11e4470.rlib",
+            "/home/rodrigo/Projetos/ox/application/target/ox-d14-instrumental/debug/deps/libox_ui-f02f5480d11e4470.rmeta"
+          ],
+          "executable": null,
+          "fresh": false
+        }
+      }
+    ],
+    "prior_native_compile_manifest": {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-native-artifacts.json",
+      "sha256": "09b40735cba82767da4e6d5d97832359bb66d92cb4f40ae9842fd90df5c9881d"
+    },
+    "method": "Compile test harness only with pinned rustc and exact original native .rlib dependencies; no product or renderer compilation."
+  },
+  "product_or_renderer_compiled": false,
+  "artifact": {
+    "path": "/tmp/oxd14-native-cancel-frozen/artifact.json",
+    "sha256": "825ca2f47a944714ac46786b174a1229df074ee4e994baba580dd99aa5dc3d0f"
+  },
+  "new_test": {
+    "path": "/tmp/oxd14-native-cancel-frozen/normal/desktop",
+    "sha256": "e26f911634c26c9f68297f8735b18c7be091afff671f32861150d18bde11c305"
+  },
+  "original_artifact_unchanged": {
+    "path": "/tmp/oxd14-final-frozen/artifact.json",
+    "sha256": "c93ca9276ee6a475331d2e433b81b7ae3b69d14daa4dcbd37f5502f1d6a9cd7a"
+  },
+  "original_product_and_collector_binaries_unchanged": {
+    "/tmp/oxd14-final-frozen/instrumental/ox": "46b8e8e207c566088041adfe08f35a6f7fba13b02dc40d5cd2c781cf8256322e",
+    "/tmp/oxd14-final-frozen/instrumental/f0_collector": "265bcb8b1c6b4de09b4c040be8e28613763af8a3b29a7bfffb98803028f06ede",
+    "/tmp/oxd14-final-frozen/normal/ox": "83a4806c19dc28398d66019e82e6ef7c5443b060aaa5aa1676e2cb16b36753cf",
+    "/tmp/oxd14-final-frozen/normal/desktop": "c4b0cff50e9f0e86abfb4b9b01aa271f03f6d246207fea04e6824f34dbb92f91"
+  },
+  "copied_binary_bridge": {
+    "app_binary": {
+      "before": "/tmp/oxd14-final-frozen/instrumental/ox",
+      "after": "/tmp/oxd14-native-cancel-frozen/instrumental/ox",
+      "equal_sha256": "46b8e8e207c566088041adfe08f35a6f7fba13b02dc40d5cd2c781cf8256322e"
+    },
+    "test_binary": {
+      "before": "/tmp/oxd14-final-frozen/instrumental/f0_collector",
+      "after": "/tmp/oxd14-native-cancel-frozen/instrumental/f0_collector",
+      "equal_sha256": "265bcb8b1c6b4de09b4c040be8e28613763af8a3b29a7bfffb98803028f06ede"
+    },
+    "native_app_binary": {
+      "before": "/tmp/oxd14-final-frozen/normal/ox",
+      "after": "/tmp/oxd14-native-cancel-frozen/normal/ox",
+      "equal_sha256": "83a4806c19dc28398d66019e82e6ef7c5443b060aaa5aa1676e2cb16b36753cf"
+    }
+  },
+  "jornadas_reexecution": "Required by coordinator; no journey observed by this build script.",
+  "prior_standalone_attempt": "Metadata exit0/check101 because test imports ox_ui::workbench::Surface. Reused exact original ox_ui rlib to preserve source and avoid rebuilding product.",
+  "test_compile_profile": {
+    "opt_level": "0",
+    "debuginfo": 0,
+    "debug_assertions": true,
+    "overflow_checks": true,
+    "test": true
+  },
+  "test_features": [],
+  "test_profile_and_features_equal_original_native_test": true
+}

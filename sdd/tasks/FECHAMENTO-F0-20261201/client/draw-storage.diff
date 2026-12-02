@@ -1,0 +1,45 @@
+--- draw-storage.before
++++ draw-storage.after
+@@ -470,7 +470,42 @@
+     #![forbid(unsafe_code)]
+     use std::{cell::RefCell, time::Duration};
+ 
++    #[derive(Default)]
++    pub struct DrawBreakdown {
++        pub total: Duration,
++        pub setup: Duration,
++        pub clear: Duration,
++        pub clip: Duration,
++        pub quads: Duration,
++        pub primitives: Duration,
++        pub images: Duration,
++        pub text: Duration,
++        pub trim: Duration,
++        pub other: Duration,
++        pub clear_calls: u64,
++        pub clip_calls: u64,
++        pub quad_calls: u64,
++        pub primitive_calls: u64,
++        pub image_calls: u64,
++        pub text_calls: u64,
++    }
++
++    std::thread_local! {
++        static DRAW: RefCell<Option<DrawBreakdown>> = const { RefCell::new(None) };
++    }
++
++    pub fn record_draw(value: DrawBreakdown) {
++        DRAW.with(|slot| { *slot.borrow_mut() = Some(value); });
++    }
++
++    pub fn take_draw() -> Option<DrawBreakdown> {
++        DRAW.with(RefCell::take)
++    }
++
+     pub struct Segments {
++        pub draw: Option<DrawBreakdown>,
++        pub hook: Option<Duration>,
++        pub bookkeeping_other: Option<Duration>,
+         pub buffer: Duration,
+         pub raster: Option<Duration>,
+         pub present: Option<Duration>,

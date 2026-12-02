@@ -1,0 +1,65 @@
+{
+  "status": "CURRENT_FROZEN_FUNCTIONAL_CONTROLS_REPLAYED",
+  "rows": [
+    {
+      "target": "host",
+      "command": [
+        "/tmp/oxd14-check-frozen/debug/deps/host",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.3643242079997435,
+      "log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls-host.log",
+      "passed": 5,
+      "ignored": 0
+    },
+    {
+      "target": "runtime",
+      "command": [
+        "/tmp/oxd14-check-frozen/debug/deps/runtime",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.06384280799829867,
+      "log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls-runtime.log",
+      "passed": 4,
+      "ignored": 0
+    },
+    {
+      "target": "engine",
+      "command": [
+        "/tmp/oxd14-check-frozen/debug/deps/engine",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.8150508289982099,
+      "log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls-engine.log",
+      "passed": 14,
+      "ignored": 0
+    },
+    {
+      "target": "local_task",
+      "command": [
+        "/tmp/oxd14-check-frozen/debug/deps/local_task",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 10.180080598998757,
+      "log": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls-local_task.log",
+      "passed": 4,
+      "ignored": 0
+    }
+  ],
+  "passed": 27,
+  "frozen_and_embedded_helpers_pre_post_equal": true,
+  "environment": {
+    "TMPDIR": "/tmp/oxd14-v-controls",
+    "XDG_STATE_HOME": "/tmp/oxd14-v-controls/state"
+  },
+  "method": "Run exact current frozen Host/Runtime/Engine/Controller test executables unfiltered and serially; validate both frozen helpers and compile-time embedded helper paths before/after, inspect complete logs and final summaries. Oracles assert denied CALL/effects, markers/sentinels, malformed/correlation handling, actual exit/reap/socket cleanup, stale ordering and restart without approval.",
+  "limits": "Functional verdict only; concurrent coverage jobs exclude these times from performance acceptance. Trusted local fixtures, direct children, cooperative I/O; no sandbox, hostile descendant containment, arbitrary filesystem deadline or durable task history claim."
+}

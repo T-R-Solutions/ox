@@ -1,0 +1,169 @@
+--- clone/desktop.before.rs
++++ clone/desktop.after.rs
+@@ -834,3 +834,166 @@
+     assert_eq!(std::fs::read(app.1.join("sentinel"))?, b"user content");
+     Ok(())
+ }
++
++
++// F0 collection exists only in the isolated instrumentation clone.
++fn f0_unix_ns() -> Result<u128> {
++    Ok(std::time::SystemTime::now()
++        .duration_since(std::time::UNIX_EPOCH)?
++        .as_nanos())
++}
++
++fn f0_process_ticks(pid: u32) -> Result<u64> {
++    let raw = std::fs::read_to_string(format!("/proc/{pid}/stat"))?;
++    let (_, fields) = raw.rsplit_once(')').ok_or("missing process comm")?;
++    let fields: Vec<_> = fields.split_whitespace().collect();
++    let user = fields.get(11).ok_or("missing utime")?.parse::<u64>()?;
++    let system = fields.get(12).ok_or("missing stime")?.parse::<u64>()?;
++    Ok(user.checked_add(system).ok_or("process ticks overflow")?)
++}
++
++struct F0RssSampler {
++    stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
++    worker: Option<thread::JoinHandle<std::io::Result<()>>>,
++}
++
++impl F0RssSampler {
++    fn start(pid: u32) -> Self {
++        use std::sync::{Arc, atomic::{AtomicBool, Ordering}};
++        let stop = Arc::new(AtomicBool::new(false));
++        let flag = Arc::clone(&stop);
++        let worker = thread::spawn(move || {
++            while !flag.load(Ordering::Relaxed) {
++                let status = match std::fs::read_to_string(format!("/proc/{pid}/status")) {
++                    Ok(status) => status,
++                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
++                        eprintln!("OX_F0_X11_RSS_END pid={pid} reason=process-exit");
++                        return Ok(());
++                    }
++                    Err(error) => return Err(error),
++                };
++                let rss = status.lines().find(|line| line.starts_with("VmRSS:"))
++                    .and_then(|line| line.split_whitespace().nth(1))
++                    .ok_or_else(|| std::io::Error::other("missing VmRSS"))?
++                    .parse::<u64>().map_err(std::io::Error::other)?;
++                let stamp = std::time::SystemTime::now()
++                    .duration_since(std::time::UNIX_EPOCH).map_err(std::io::Error::other)?
++                    .as_nanos();
++                eprintln!("OX_F0_X11_RSS pid={pid} unix_ns={stamp} rss_kib={rss}");
++                thread::sleep(Duration::from_millis(50));
++            }
++            Ok(())
++        });
++        Self { stop, worker: Some(worker) }
++    }
++
++    fn finish(&mut self) -> Result {
++        self.stop.store(true, std::sync::atomic::Ordering::Relaxed);
++        if let Some(worker) = self.worker.take() {
++            worker.join().map_err(|_| std::io::Error::other("RSS sampler panicked"))??;
++        }
++        Ok(())
++    }
++}
++
++impl Drop for F0RssSampler {
++    fn drop(&mut self) {
++        if let Err(error) = self.finish() {
++            eprintln!("OX_F0_X11_RSS_ERROR error={error}");
++        }
++    }
++}
++
++#[test]
++#[ignore = "clone-only measurement; caller provides dedicated private X11 and exclusive host scheduling"]
++fn f0_x11_measurement_cell() -> Result {
++    use x11rb::protocol::xtest::ConnectionExt as _;
++    let scale: f32 = std::env::var("WINIT_X11_SCALE_FACTOR")?.parse()?;
++    let logical_width: u16 = std::env::var("OX_F0_WIDTH")?.parse()?;
++    let logical_height: u16 = std::env::var("OX_F0_HEIGHT")?.parse()?;
++    let expected_width = scaled_dimension(logical_width, scale)?;
++    let expected_height = scaled_dimension(logical_height, scale)?;
++    let clock = Command::new("getconf").arg("CLK_TCK").output()?;
++    if !clock.status.success() {
++        return Err("getconf CLK_TCK failed".into());
++    }
++    let ticks_per_second: f64 = std::str::from_utf8(&clock.stdout)?.trim().parse()?;
++    if !ticks_per_second.is_finite() || ticks_per_second <= 0.0 {
++        return Err("invalid CLK_TCK".into());
++    }
++    let (mut app, conn, window) = launch()?;
++    let pid = app.0.id();
++    let mut sampler = F0RssSampler::start(pid);
++    open_fixture_project(&app, &conn, window)?;
++    wait_until(|| {
++        let size = conn.get_geometry(window)?.reply()?;
++        Ok(size.width == expected_width && size.height == expected_height)
++    })?;
++    let geometry = conn.get_geometry(window)?.reply()?;
++    assert_eq!(geometry.width, expected_width);
++    assert_eq!(geometry.height, expected_height);
++    let root_geometry = conn.get_geometry(geometry.root)?.reply()?;
++    eprintln!(
++        "OX_F0_X11_CELL pid={pid} window={window} logical_width={logical_width} logical_height={logical_height} scale={scale} physical_width={} physical_height={} root_width={} root_height={} poll_ms=2 rss_period_ms=50 clock_ticks_per_second={ticks_per_second}",
++        geometry.width, geometry.height, root_geometry.width, root_geometry.height
++    );
++    // The private monitor is larger than each client; keep hover/tooltips outside.
++    let pointer_x = i16::try_from(root_geometry.width.checked_sub(2).ok_or("root width")?)?;
++    let pointer_y = i16::try_from(root_geometry.height.checked_sub(2).ok_or("root height")?)?;
++    conn.xtest_fake_input(MOTION_NOTIFY_EVENT, 0, 0, geometry.root, pointer_x, pointer_y, 0)?.check()?;
++    conn.flush()?;
++    wait_until(|| {
++        let pointer = conn.query_pointer(window)?.reply()?;
++        Ok(pointer.win_x < 0 || pointer.win_y < 0
++            || i32::from(pointer.win_x) >= i32::from(geometry.width)
++            || i32::from(pointer.win_y) >= i32::from(geometry.height))
++    })?;
++    thread::sleep(Duration::from_millis(300));
++    let baseline = capture(&conn, window, "f0-x11-baseline")?;
++    for sample in 0..23 {
++        let before = window_pixels(&conn, window)?;
++        let action_unix_ns = f0_unix_ns()?;
++        let started = Instant::now();
++        chord(&conn, 0xffe3, u32::from(b'b'))?; // Ctrl+B toggles actual sidebar.
++        loop {
++            if window_pixels(&conn, window)? != before {
++                break;
++            }
++            if started.elapsed() > Duration::from_secs(2) {
++                return Err("Ctrl+B produced no observed pixel change".into());
++            }
++            thread::sleep(Duration::from_millis(2));
++        }
++        let elapsed_ms = started.elapsed().as_secs_f64() * 1000.0;
++        let changed_unix_ns = f0_unix_ns()?;
++        let phase = if sample < 3 { "warmup" } else { "measured" };
++        eprintln!(
++            "OX_F0_X11_RESPONSE pid={pid} sample={sample} phase={phase} elapsed_ms={elapsed_ms:.6} action_unix_ns={action_unix_ns} changed_unix_ns={changed_unix_ns} poll_ms=2"
++        );
++        thread::sleep(Duration::from_millis(120));
++    }
++    let final_pixels = capture(&conn, window, "f0-x11-final")?;
++    assert_ne!(baseline, final_pixels, "23 actual sidebar toggles must change the final rendering");
++    // Three separate idle windows after the measured input corpus has settled.
++    thread::sleep(Duration::from_millis(500));
++    for sample in 0..3 {
++        let start_unix_ns = f0_unix_ns()?;
++        let before_ticks = f0_process_ticks(pid)?;
++        let started = Instant::now();
++        thread::sleep(Duration::from_secs(10));
++        let after_ticks = f0_process_ticks(pid)?;
++        let wall_seconds = started.elapsed().as_secs_f64();
++        let end_unix_ns = f0_unix_ns()?;
++        let delta = after_ticks.checked_sub(before_ticks).ok_or("process CPU tick counter decreased")?;
++        #[expect(clippy::cast_precision_loss, reason = "CPU ticks are measured bounded counters, converted for the ratio")]
++        let cpu_percent_one_core = (delta as f64 / ticks_per_second) / wall_seconds * 100.0;
++        eprintln!(
++            "OX_F0_X11_CPU pid={pid} sample={sample} start_unix_ns={start_unix_ns} end_unix_ns={end_unix_ns} before_ticks={before_ticks} after_ticks={after_ticks} wall_seconds={wall_seconds:.9} clock_ticks_per_second={ticks_per_second} cpu_percent_one_core={cpu_percent_one_core:.6}"
++        );
++    }
++    assert_eq!(std::fs::read(app.1.join("sentinel"))?, b"user content");
++    native_close(&conn, window)?;
++    successful_exit(&mut app)?;
++    sampler.finish()?;
++    Ok(())
++}

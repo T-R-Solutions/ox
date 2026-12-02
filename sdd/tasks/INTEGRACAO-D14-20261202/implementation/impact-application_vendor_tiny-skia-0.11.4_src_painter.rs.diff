@@ -1,0 +1,128 @@
+--- pristine/application/vendor/tiny-skia-0.11.4/src/painter.rs
++++ local/application/vendor/tiny-skia-0.11.4/src/painter.rs
+@@ -6,7 +6,7 @@
+ 
+ use crate::*;
+ 
+-use tiny_skia_path::{PathStroker, Scalar, SCALAR_MAX};
++use tiny_skia_path::{PathStroker, SCALAR_MAX, Scalar};
+ 
+ use crate::geom::ScreenIntRect;
+ use crate::mask::SubMaskRef;
+@@ -218,6 +218,89 @@
+         fill_rule: FillRule,
+         transform: Transform,
+         mask: Option<&Mask>,
++    ) {
++        self.fill_path_impl(path, paint, fill_rule, transform, mask, None, None);
++    }
++
++    /// Draws a path while omitting output guaranteed to be overwritten later.
++    ///
++    /// The caller guarantees complete replacement of every excluded pixel.
++    /// Paths, coverage, shaders, mask mode and surviving pipeline batch origins
++    /// are unchanged. Tiled destinations retain the normal full output.
++    pub fn fill_path_omitting(
++        &mut self,
++        path: &Path,
++        paint: &Paint,
++        fill_rule: FillRule,
++        transform: Transform,
++        mask: Option<&Mask>,
++        excluded: &[IntRect],
++    ) {
++        if DrawTiler::required(self.width(), self.height()) || excluded.is_empty() {
++            self.fill_path(path, paint, fill_rule, transform, mask);
++            return;
++        }
++        self.fill_path_impl(
++            path,
++            paint,
++            fill_rule,
++            transform,
++            mask,
++            Some(excluded),
++            None,
++        );
++    }
++
++    /// Omits future-overwritten output and current SourceOver mask-zero output.
++    /// The conservative current clip must contain every nonzero mask pixel.
++    /// Coverage and original pipeline batch origins remain unchanged.
++    pub fn fill_path_clipped_omitting(
++        &mut self,
++        path: &Path,
++        paint: &Paint,
++        fill_rule: FillRule,
++        transform: Transform,
++        mask: Option<&Mask>,
++        excluded: &[IntRect],
++        output_clip: Option<IntRect>,
++    ) {
++        if DrawTiler::required(self.width(), self.height()) {
++            self.fill_path(path, paint, fill_rule, transform, mask);
++            return;
++        }
++        let output_clip = if mask.is_some() && paint.blend_mode == BlendMode::SourceOver {
++            output_clip
++                .and_then(|clip| {
++                    self.size()
++                        .to_screen_int_rect(0, 0)
++                        .to_int_rect()
++                        .intersect(&clip)
++                })
++                .and_then(|clip| crate::geom::IntRectExt::to_screen_int_rect(&clip))
++        } else {
++            None
++        };
++        self.fill_path_impl(
++            path,
++            paint,
++            fill_rule,
++            transform,
++            mask,
++            Some(excluded),
++            output_clip,
++        );
++    }
++
++    /// Draws a filled path onto the pixmap.
++    fn fill_path_impl(
++        &mut self,
++        path: &Path,
++        paint: &Paint,
++        fill_rule: FillRule,
++        transform: Transform,
++        mask: Option<&Mask>,
++        excluded: Option<&[IntRect]>,
++        output_clip: Option<ScreenIntRect>,
+     ) {
+         if transform.is_identity() {
+             // This is sort of similar to SkDraw::drawPath
+@@ -289,6 +372,9 @@
+                     None => return, // nothing to do, all good
+                 };
+ 
++                blitter.set_output_exclusions(excluded);
++                blitter.set_output_clip(output_clip);
++
+                 if paint.anti_alias {
+                     scan::path_aa::fill_path(path, fill_rule, &clip_rect, &mut blitter);
+                 } else {
+@@ -307,7 +393,15 @@
+             let mut paint = paint.clone();
+             paint.shader.transform(transform);
+ 
+-            self.fill_path(&path, &paint, fill_rule, Transform::identity(), mask)
++            self.fill_path_impl(
++                &path,
++                &paint,
++                fill_rule,
++                Transform::identity(),
++                mask,
++                excluded,
++                output_clip,
++            )
+         }
+     }
+ 

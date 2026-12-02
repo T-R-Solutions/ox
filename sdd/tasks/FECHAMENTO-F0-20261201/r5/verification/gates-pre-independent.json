@@ -1,0 +1,46 @@
+{
+  "status": "FOCUSED_PRE_FINAL_GATES_PASSED",
+  "phase": "pre-final-report",
+  "rows": [
+    {
+      "name": "matrix",
+      "command": [
+        "python3",
+        "sdd/tools/validate.py",
+        "--root",
+        ".",
+        "--task",
+        "FECHAMENTO-F0-20261201",
+        "--matrix"
+      ],
+      "exit": 0,
+      "raw_log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/gate-matrix-pre.log"
+    },
+    {
+      "name": "evidence",
+      "command": [
+        "python3",
+        "sdd/tools/sddtask.py",
+        "evidence",
+        "--task",
+        "FECHAMENTO-F0-20261201",
+        "--check",
+        "--require-all"
+      ],
+      "exit": 0,
+      "raw_log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/gate-evidence-pre.log"
+    },
+    {
+      "name": "spec",
+      "command": [
+        "python3",
+        "-c",
+        "import sys; from pathlib import Path; sys.dont_write_bytecode=True; sys.path.insert(0, 'sdd/tools'); import validate; errors=validate.spec_errors(Path('sdd/specs/f0-gate.md')); print('PASS: focused f0-gate spec' if not errors else '\\n'.join(errors)); sys.exit(bool(errors))"
+      ],
+      "exit": 0,
+      "raw_log": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/gate-spec-pre.log"
+    }
+  ],
+  "method": "Explicit current referenced-input scope/symlink preflight, then execute named-task matrix and evidence require-all plus exact f0-gate spec_errors only.",
+  "limits": "Structure/declared coherence and input bytes only, not product behavior or recomposition of every derived command. No global task/spec search, Git or protected access."
+}

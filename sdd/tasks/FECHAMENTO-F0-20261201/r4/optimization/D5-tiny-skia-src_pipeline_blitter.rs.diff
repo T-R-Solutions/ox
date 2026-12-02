@@ -1,0 +1,115 @@
+--- tiny-skia-0.11.4-pristine/src/pipeline/blitter.rs
++++ D5/tiny-skia-0.11.4/src/pipeline/blitter.rs
+@@ -4,8 +4,8 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++use crate::{ALPHA_U8_OPAQUE, ALPHA_U8_TRANSPARENT};
+ use crate::{BlendMode, Color, LengthU32, Paint, PixmapRef, PremultipliedColorU8, Shader};
+-use crate::{ALPHA_U8_OPAQUE, ALPHA_U8_TRANSPARENT};
+ 
+ use crate::alpha_runs::AlphaRun;
+ use crate::blitter::{Blitter, Mask};
+@@ -25,6 +25,7 @@
+     blit_rect_rp: RasterPipeline,
+     blit_mask_rp: RasterPipeline,
+     is_mask: bool,
++    device_clip: Option<ScreenIntRect>,
+ }
+ 
+ impl<'a, 'b: 'a> RasterPipelineBlitter<'a, 'b> {
+@@ -49,7 +50,7 @@
+             // `Destination` keep the pixmap unchanged. Nothing to do here.
+             BlendMode::Destination => return None,
+             BlendMode::DestinationIn if paint.shader.is_opaque() && paint.is_solid_color() => {
+-                return None
++                return None;
+             }
+             _ => {}
+         }
+@@ -181,7 +182,32 @@
+             blit_rect_rp,
+             blit_mask_rp,
+             is_mask: false,
++            device_clip: None,
+         })
++    }
++
++    pub(crate) fn set_device_clip(&mut self, clip: Option<ScreenIntRect>) {
++        self.device_clip = clip;
++    }
++
++    // Coverage has already been generated against the original full scan clip.
++    // Keep the original 8/16-lane batch origins and tail location. Only batches
++    // wholly outside the conservative device clip may be omitted.
++    fn clipped_rect(&self, rect: ScreenIntRect) -> Option<ScreenIntRect> {
++        let Some(clip) = self.device_clip else {
++            return Some(rect);
++        };
++        let left = rect.left().max(clip.left());
++        let right = rect.right().min(clip.right());
++        let top = rect.top().max(clip.top());
++        let bottom = rect.bottom().min(clip.bottom());
++        if left >= right || top >= bottom {
++            return None;
++        }
++        const LANES: u32 = 16;
++        let left = rect.left() + (left - rect.left()) / LANES * LANES;
++        let right = (rect.left() + (right - rect.left()).div_ceil(LANES) * LANES).min(rect.right());
++        ScreenIntRect::from_xywh(left, top, right - left, bottom - top)
+     }
+ 
+     pub fn new_mask(pixmap: &'a mut SubPixmapMut<'b>) -> Option<Self> {
+@@ -223,6 +249,7 @@
+             blit_rect_rp,
+             blit_mask_rp,
+             is_mask: true,
++            device_clip: None,
+         })
+     }
+ }
+@@ -251,13 +278,15 @@
+                     self.blit_anti_h_rp.ctx.current_coverage = alpha as f32 * (1.0 / 255.0);
+ 
+                     let rect = ScreenIntRect::from_xywh_safe(x, y, width, LENGTH_U32_ONE);
+-                    self.blit_anti_h_rp.run(
+-                        &rect,
+-                        pipeline::AAMaskCtx::default(),
+-                        mask_ctx,
+-                        self.pixmap_src,
+-                        self.pixmap,
+-                    );
++                    if let Some(rect) = self.clipped_rect(rect) {
++                        self.blit_anti_h_rp.run(
++                            &rect,
++                            pipeline::AAMaskCtx::default(),
++                            mask_ctx,
++                            self.pixmap_src,
++                            self.pixmap,
++                        );
++                    }
+                 }
+             }
+ 
+@@ -305,6 +334,10 @@
+     }
+ 
+     fn blit_rect(&mut self, rect: &ScreenIntRect) {
++        let Some(rect) = self.clipped_rect(*rect) else {
++            return;
++        };
++        let rect = &rect;
+         if let Some(c) = self.memset2d_color {
+             if self.is_mask {
+                 for y in 0..rect.height() {
+@@ -343,6 +376,10 @@
+     }
+ 
+     fn blit_mask(&mut self, mask: &Mask, clip: &ScreenIntRect) {
++        let Some(clip) = self.clipped_rect(*clip) else {
++            return;
++        };
++        let clip = &clip;
+         let aa_mask_ctx = pipeline::AAMaskCtx {
+             pixels: mask.image,
+             stride: mask.row_bytes,

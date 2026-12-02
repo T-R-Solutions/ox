@@ -1,0 +1,35 @@
+{
+  "candidate": "D12P",
+  "root": "/tmp/ox-f0-r5-candidate-D12P",
+  "control": "/tmp/ox-f0-r4-candidate-D12",
+  "control_manifest": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-pre-build-inputs.json",
+  "control_manifest_sha256": "da81a6282f840775fa42d8a6d03b98bfc0a35973ac3fb6173f9cfde1c38b9689",
+  "inputs": 389,
+  "pre_build_manifest": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/pre-build-inputs.json",
+  "pre_build_manifest_sha256": "e5c55b7cc45a6d23d705ef4ff72e474203b0b52a15886a05249fbe81231f1037",
+  "patch": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/profile.diff",
+  "patch_sha256": "36a4492dd616839bf331a23ce256920495270b267b4d401d3ea8fed97cb0adc3",
+  "profile": "experimental dev; tiny-skia opt-level=3; iced_tiny_skia opt-level=3; test profile inherits package override",
+  "prepare": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare.py",
+  "runner": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+  "commands": [
+    "python3 prepare.py",
+    "python3 run.py build",
+    "python3 replay.py",
+    "python3 run.py checks",
+    "python3 run.py dev-profile",
+    "python3 run.py metadata",
+    "python3 finalize.py"
+  ],
+  "environment": {
+    "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+    "CARGO_TARGET_DIR": "/tmp/ox-f0-r5-candidate-D12P/target",
+    "cargo": "locked/offline",
+    "toolchain": "1.99.1"
+  },
+  "method": "Use exact retained 389 manifest inputs from D12, validate all bytes before and after copy, apply sole dev package override, build real app/helpers and native/renderer test executables, freeze after native/renderer compile as in D12. New root/target/frozen must not preexist; rebase nominal script constants for another copy. Compare source bytes before output bytes.",
+  "provenance": "D12 runtime patches, notices/licenses and four test sources are inherited unchanged; exact archive and pristine patch identities remain in D12-rebuild.json, linked by digest here.",
+  "D12_rebuild": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-rebuild.json",
+  "D12_rebuild_sha256": "5b4ef96af713a59cd3106b38197db25525e6358927784dfc82b4734b1e5c9ba5",
+  "limitations": "Requires retained D12 bytes and qualified offline Cargo dependencies. Source/config/command reproduction is delivered; byte-identical independent rebuild is not claimed. Canonical sources/profile/ADR unchanged; no promotion."
+}

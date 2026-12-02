@@ -1,0 +1,15 @@
+{
+  "status": "D13_CURRENT_SOURCES_FROZEN_CHECKED",
+  "source_paths": 389,
+  "changed_from_D12P": [
+    "iced_tiny_skia-0.14.0/src/engine.rs",
+    "iced_tiny_skia-0.14.0/src/f0_repaint.rs"
+  ],
+  "unchanged_paths": 387,
+  "original_repaint_tests_preserved_by_prefix": true,
+  "D2_draw_quad_reference_body_unchanged": true,
+  "app_native_renderer_frozen_current": true,
+  "guard_review": "Solid validated Paint, all normalized radii0, Some mask, physical bounds integral and actual transformed path bounds integral, positive finite uniform scale+translation with no skew. Original mask/output omissions/EvenOdd preserved; border/shadow construct independent AA=true paints.",
+  "oracle_review": "19200 direct AA true/false custom pipeline pairs verify full buffers before/after future clears with3mask kinds,5alpha values,2pipeline modes,16phases,10SIMD widths,4exclusion counts;2tiling widths.144Engine pairs use unchanged D2 draw_quad_reference with24eligible120fallback; original13 tests preserved.",
+  "limits": "Current bytes and code/oracle review only; independent renderer replay pending CPU coordination, no GUI or budget claim. D2 body independent from optimized quad, but common downstream raster still shared; direct AA comparison isolates the newly changed scanner selection."
+}

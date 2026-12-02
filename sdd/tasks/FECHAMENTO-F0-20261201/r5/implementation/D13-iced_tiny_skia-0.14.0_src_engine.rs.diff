@@ -1,0 +1,73 @@
+--- D12P/iced_tiny_skia-0.14.0/src/engine.rs
++++ D13/iced_tiny_skia-0.14.0/src/engine.rs
+@@ -12,6 +12,8 @@
+     future_output_exclusions: Vec<tiny_skia::IntRect>,
+     #[cfg(test)]
+     pub(crate) fills_skipped: usize,
++    #[cfg(test)]
++    pub(crate) integral_aa_fills: usize,
+ 
+     #[cfg(feature = "image")]
+     pub(crate) raster_pipeline: crate::raster::Pipeline,
+@@ -28,6 +30,8 @@
+             future_output_exclusions: Vec::new(),
+             #[cfg(test)]
+             fills_skipped: 0,
++            #[cfg(test)]
++            integral_aa_fills: 0,
+             #[cfg(feature = "image")]
+             raster_pipeline: crate::raster::Pipeline::new(),
+             #[cfg(feature = "svg")]
+@@ -218,7 +222,7 @@
+             }
+         }
+ 
+-        let paint = tiny_skia::Paint {
++        let mut paint = tiny_skia::Paint {
+             shader: match background {
+                 Background::Color(color) => tiny_skia::Shader::SolidColor(into_color(*color)),
+                 Background::Gradient(Gradient::Linear(linear)) => {
+@@ -279,6 +283,22 @@
+             self.fills_skipped += 1;
+         }
+         if !discarded {
++            // Only a solid axis-aligned rectangle with exact physical integer
++            // edges has full coverage on every output pixel. Keep the original
++            // mask, shader, blend mode and future-output omission pipeline.
++            if matches!(background, Background::Color(_))
++                && fill_border_radius.into_iter().all(|r| r == 0.0)
++                && clip_mask.is_some()
++                && [physical_bounds.x, physical_bounds.y,
++                    physical_bounds.x + physical_bounds.width,
++                    physical_bounds.y + physical_bounds.height]
++                    .into_iter().all(|v| v.is_finite() && v.fract() == 0.0)
++                && quad_fill_has_integral_edges(&path, transform)
++            {
++                paint.anti_alias = false;
++                #[cfg(test)]
++                { self.integral_aa_fills += 1; }
++            }
+             let output_clip = clip_mask
+                 .and_then(|mask| binary_rect_support(mask, clip_bounds))
+                 .and_then(|s| {
+@@ -997,6 +1017,20 @@
+ pub fn into_color(color: Color) -> tiny_skia::Color {
+     tiny_skia::Color::from_rgba(color.b, color.g, color.r, color.a)
+         .expect("Convert color from iced to tiny_skia")
++}
++
++// Inspect the actual transformed path: Rectangle's scaled width can round
++// differently from transforming (x + width). Any uncertain case retains AA.
++pub(crate) fn quad_fill_has_integral_edges(path: &tiny_skia::Path, transform: tiny_skia::Transform) -> bool {
++    if transform.kx != 0.0 || transform.ky != 0.0
++        || transform.sx != transform.sy || transform.sx <= 0.0
++        || ![transform.sx, transform.sy, transform.tx, transform.ty].into_iter().all(f32::is_finite)
++    { return false; }
++    let Some(physical) = path.clone().transform(transform) else { return false; };
++    let bounds = physical.bounds();
++    bounds.width() > 0.0 && bounds.height() > 0.0
++        && [bounds.left(), bounds.top(), bounds.right(), bounds.bottom()]
++            .into_iter().all(|v| v.is_finite() && v.fract() == 0.0)
+ }
+ 
+ fn into_transform(transformation: Transformation) -> tiny_skia::Transform {

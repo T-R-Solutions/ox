@@ -1,0 +1,28 @@
+{
+  "observed_utc": "2026-12-01T16:51:43.576971+00:00",
+  "command": "python3 sdd/tasks/FECHAMENTO-F0-20261201/verification/source-bindings.py",
+  "scope": "Exact union of the three preserved source manifests; no discovery, Git or executable run",
+  "compared_entries": {
+    "exec/sources-before.json": 129,
+    "exec/sources-summary.json": 129,
+    "client/source-inputs.json": 178
+  },
+  "current_entries": 178,
+  "differences": {
+    "exec/sources-before.json": [
+      "application/crates/ox-app/tests/desktop.rs",
+      "application/crates/ox-ui/examples/f0_measure.rs"
+    ],
+    "exec/sources-summary.json": [
+      "application/crates/ox-app/tests/desktop.rs"
+    ],
+    "client/source-inputs.json": [
+      "application/crates/ox-app/tests/desktop.rs"
+    ]
+  },
+  "explanations": {
+    "application/crates/ox-ui/examples/f0_measure.rs": "Measurement instrument repair and domain assertions; reviewed in r1; production unchanged",
+    "application/crates/ox-app/tests/desktop.rs": "Native test/input/capture instrumentation and controlled producer-failure scenario; reviewed in r2/r3; production unchanged"
+  },
+  "freshness_limit": "Hashes identify current bytes of the listed sources/configuration/assets only. Hashing a list neither reruns its generator nor tests/builds/coverage/benchmarks; historical execution requires its own input/result bindings. No mutable application executable artifact is used as current material here."
+}

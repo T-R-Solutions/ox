@@ -1,0 +1,106 @@
+--- D12P/iced_tiny_skia-0.14.0/src/lib.rs
++++ diagnostic-B/iced_tiny_skia-0.14.0/src/lib.rs
+@@ -2,6 +2,7 @@
+ #![cfg_attr(docsrs, feature(doc_cfg))]
+ pub mod window;
+ 
++mod diagnostic;
+ mod engine;
+ mod layer;
+ mod primitive;
+@@ -72,6 +73,7 @@
+     ) {
+         let scale_factor = viewport.scale_factor();
+ 
++        let ox_support = std::time::Instant::now();
+         self.layers.flush();
+         self.engine.begin_clip_frame(clip_mask);
+         let mut clear_supports = Vec::new();
+@@ -83,6 +85,7 @@
+             }
+             self.engine.begin_clip_frame(clip_mask);
+         }
++        diagnostic::record(5, ox_support);
+         for (index, &damage_bounds) in damage.iter().enumerate() {
+             self.engine.set_future_clears(if clear_supports.is_empty() {
+                 Vec::new()
+@@ -105,6 +108,7 @@
+                 .expect("Create damage rectangle"),
+             );
+ 
++            let ox_background = std::time::Instant::now();
+             pixels.fill_path(
+                 &path,
+                 &tiny_skia::Paint {
+@@ -118,6 +122,7 @@
+                 None,
+             );
+ 
++            diagnostic::record(6, ox_background);
+             for layer in self.layers.iter() {
+                 let Some(layer_bounds) = damage_bounds.intersection(&(layer.bounds * scale_factor))
+                 else {
+@@ -127,6 +132,7 @@
+                 self.engine.adjust_clip_mask(clip_mask, layer_bounds);
+ 
+                 if !layer.quads.is_empty() {
++                    let ox_group_quads = std::time::Instant::now();
+                     let render_span = debug::render(debug::Primitive::Quad);
+                     for (quad, background) in &layer.quads {
+                         self.engine.draw_quad(
+@@ -138,10 +144,12 @@
+                             layer_bounds,
+                         );
+                     }
++                    diagnostic::record(7, ox_group_quads);
+                     render_span.finish();
+                 }
+ 
+                 if !layer.primitives.is_empty() {
++                    let ox_group_primitives = std::time::Instant::now();
+                     let render_span = debug::render(debug::Primitive::Triangle);
+ 
+                     for group in &layer.primitives {
+@@ -167,10 +175,12 @@
+                         self.engine.adjust_clip_mask(clip_mask, layer_bounds);
+                     }
+ 
++                    diagnostic::record(8, ox_group_primitives);
+                     render_span.finish();
+                 }
+ 
+                 if !layer.images.is_empty() {
++                    let ox_group_images = std::time::Instant::now();
+                     let render_span = debug::render(debug::Primitive::Image);
+ 
+                     for image in &layer.images {
+@@ -183,10 +193,12 @@
+                         );
+                     }
+ 
++                    diagnostic::record(9, ox_group_images);
+                     render_span.finish();
+                 }
+ 
+                 if !layer.text.is_empty() {
++                    let ox_group_text = std::time::Instant::now();
+                     let render_span = debug::render(debug::Primitive::Image);
+ 
+                     for group in &layer.text {
+@@ -208,13 +220,16 @@
+                         }
+                     }
+ 
++                    diagnostic::record(10, ox_group_text);
+                     render_span.finish();
+                 }
+             }
+         }
+ 
+         self.engine.set_future_clears(Vec::new());
++        let ox_trim = std::time::Instant::now();
+         self.engine.trim();
++        diagnostic::record(23, ox_trim);
+     }
+ 
+     #[cfg(test)]

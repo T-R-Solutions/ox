@@ -1,0 +1,46 @@
+--- registry/iced_winit/src/lib.rs
++++ clone/iced_winit/src/lib.rs
+@@ -947,6 +947,10 @@
+                         };
+                         interact_span.finish();
+ 
++                        let ox_f0_client_start =
++                            (std::env::var_os("OX_F0_MEASURE").as_deref()
++                                == Some(std::ffi::OsStr::new("1")))
++                                .then(std::time::Instant::now);
+                         let draw_span = debug::draw(id);
+                         interface.draw(
+                             &mut window.renderer,
+@@ -979,13 +983,30 @@
+                         window.draw_preedit();
+ 
+                         let present_span = debug::present(id);
+-                        match current_compositor.present(
++                        let ox_f0_present_result = current_compositor.present(
+                             &mut window.renderer,
+                             &mut window.surface,
+                             window.state.viewport(),
+                             window.state.background_color(),
+                             || window.raw.pre_present_notify(),
+-                        ) {
++                        );
++                        if let Some(ox_f0_start) = ox_f0_client_start {
++                            let elapsed_ms = ox_f0_start.elapsed().as_secs_f64() * 1000.0;
++                            let unix_ns = std::time::SystemTime::now()
++                                .duration_since(std::time::UNIX_EPOCH)
++                                .unwrap_or_default()
++                                .as_nanos();
++                            let physical = window.state.physical_size();
++                            let logical = window.state.logical_size();
++                            eprintln!(
++                                "OX_F0_CLIENT_FRAME pid={} window={:?} elapsed_ms={:.6} unix_ns={} success={} result={:?} physical_width={} physical_height={} logical_width={:.6} logical_height={:.6} scale={:.6}",
++                                std::process::id(), id, elapsed_ms, unix_ns,
++                                ox_f0_present_result.is_ok(), ox_f0_present_result,
++                                physical.width, physical.height, logical.width, logical.height,
++                                window.state.scale_factor()
++                            );
++                        }
++                        match ox_f0_present_result {
+                             Ok(()) => {
+                                 present_span.finish();
+                             }

@@ -1,0 +1,3822 @@
+{
+  "baseline_count": 213,
+  "current_count": 239,
+  "added": [
+    "base64@0.22.1",
+    "bitflags@1.3.2",
+    "color_quant@1.1.0",
+    "data-url@0.3.2",
+    "float-cmp@0.9.0",
+    "gif@0.13.3",
+    "image-webp@0.2.4",
+    "imagesize@0.13.0",
+    "kurbo@0.11.3",
+    "miniz_oxide@0.8.9",
+    "pico-args@0.5.0",
+    "png@0.17.16",
+    "quick-error@2.0.1",
+    "resvg@0.45.1",
+    "rgb@0.8.53",
+    "rustybuzz@0.20.1",
+    "simplecss@0.2.2",
+    "siphasher@1.0.4",
+    "svgtypes@0.15.3",
+    "unicode-bidi-mirroring@0.4.0",
+    "unicode-ccc@0.4.0",
+    "unicode-properties@0.1.5",
+    "unicode-vo@0.1.0",
+    "usvg@0.45.1",
+    "weezl@0.1.12",
+    "xmlwriter@0.1.0",
+    "zune-core@0.4.12",
+    "zune-jpeg@0.4.21"
+  ],
+  "removed": [
+    "kamadak-exif@0.6.2",
+    "mutate_once@0.1.2"
+  ],
+  "changed_common": [
+    {
+      "identity": "errno@0.3.14",
+      "before": {
+        "features": [
+          "std"
+        ],
+        "dependencies": [
+          "libc@0.2.191"
+        ],
+        "edges": [
+          {
+            "name": "libc",
+            "package": "libc@0.2.191",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"hermit\")"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"wasi\")"
+              },
+              {
+                "kind": null,
+                "target": "cfg(unix)"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "std"
+        ],
+        "dependencies": [
+          "libc@0.2.191"
+        ],
+        "edges": [
+          {
+            "name": "libc",
+            "package": "libc@0.2.191",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(unix)"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"hermit\")"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"wasi\")"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "iced@0.14.0",
+      "before": {
+        "features": [
+          "advanced",
+          "fira-sans",
+          "image-without-codecs",
+          "thread-pool",
+          "tiny-skia",
+          "wayland",
+          "x11"
+        ],
+        "dependencies": [
+          "iced_core@0.14.0",
+          "iced_debug@0.14.0",
+          "iced_futures@0.14.0",
+          "iced_renderer@0.14.0",
+          "iced_runtime@0.14.0",
+          "iced_widget@0.14.2",
+          "iced_winit@0.14.1",
+          "image@0.25.10",
+          "thiserror@2.0.21"
+        ],
+        "edges": [
+          {
+            "name": "iced_core",
+            "package": "iced_core@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_debug",
+            "package": "iced_debug@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_futures",
+            "package": "iced_futures@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_renderer",
+            "package": "iced_renderer@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_runtime",
+            "package": "iced_runtime@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_widget",
+            "package": "iced_widget@0.14.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_winit",
+            "package": "iced_winit@0.14.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "image",
+            "package": "image@0.25.10",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "advanced",
+          "fira-sans",
+          "svg",
+          "thread-pool",
+          "tiny-skia",
+          "wayland",
+          "x11"
+        ],
+        "dependencies": [
+          "iced_core@0.14.0",
+          "iced_debug@0.14.0",
+          "iced_futures@0.14.0",
+          "iced_renderer@0.14.0",
+          "iced_runtime@0.14.0",
+          "iced_widget@0.14.2",
+          "iced_winit@0.14.1",
+          "thiserror@2.0.21"
+        ],
+        "edges": [
+          {
+            "name": "iced_core",
+            "package": "iced_core@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_debug",
+            "package": "iced_debug@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_futures",
+            "package": "iced_futures@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_renderer",
+            "package": "iced_renderer@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_runtime",
+            "package": "iced_runtime@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_widget",
+            "package": "iced_widget@0.14.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_winit",
+            "package": "iced_winit@0.14.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "iced_graphics@0.14.0",
+      "before": {
+        "features": [
+          "fira-sans",
+          "image",
+          "kamadak-exif"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "bytemuck@1.25.2",
+          "cosmic-text@0.15.0",
+          "half@2.7.1",
+          "iced_core@0.14.0",
+          "iced_futures@0.14.0",
+          "image@0.25.10",
+          "kamadak-exif@0.6.2",
+          "log@0.4.34",
+          "raw-window-handle@0.6.2",
+          "rustc-hash@2.1.3",
+          "thiserror@2.0.21",
+          "unicode-segmentation@1.13.3"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cosmic_text",
+            "package": "cosmic-text@0.15.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "exif",
+            "package": "kamadak-exif@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "half",
+            "package": "half@2.7.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_core",
+            "package": "iced_core@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_futures",
+            "package": "iced_futures@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "image",
+            "package": "image@0.25.10",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "raw_window_handle",
+            "package": "raw-window-handle@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@2.1.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "unicode_segmentation",
+            "package": "unicode-segmentation@1.13.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "fira-sans",
+          "svg"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "bytemuck@1.25.2",
+          "cosmic-text@0.15.0",
+          "half@2.7.1",
+          "iced_core@0.14.0",
+          "iced_futures@0.14.0",
+          "log@0.4.34",
+          "raw-window-handle@0.6.2",
+          "rustc-hash@2.1.3",
+          "thiserror@2.0.21",
+          "unicode-segmentation@1.13.3"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cosmic_text",
+            "package": "cosmic-text@0.15.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "half",
+            "package": "half@2.7.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_core",
+            "package": "iced_core@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_futures",
+            "package": "iced_futures@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "raw_window_handle",
+            "package": "raw-window-handle@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@2.1.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "unicode_segmentation",
+            "package": "unicode-segmentation@1.13.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "iced_renderer@0.14.0",
+      "before": {
+        "features": [
+          "fira-sans",
+          "iced_tiny_skia",
+          "image",
+          "tiny-skia",
+          "wayland",
+          "x11"
+        ],
+        "dependencies": [
+          "iced_graphics@0.14.0",
+          "iced_tiny_skia@0.14.0",
+          "iced_wgpu@0.14.0",
+          "log@0.4.34",
+          "thiserror@2.0.21"
+        ],
+        "edges": [
+          {
+            "name": "iced_graphics",
+            "package": "iced_graphics@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_tiny_skia",
+            "package": "iced_tiny_skia@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_wgpu",
+            "package": "iced_wgpu@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "fira-sans",
+          "iced_tiny_skia",
+          "svg",
+          "tiny-skia",
+          "wayland",
+          "x11"
+        ],
+        "dependencies": [
+          "iced_graphics@0.14.0",
+          "iced_tiny_skia@0.14.0",
+          "iced_wgpu@0.14.0",
+          "log@0.4.34",
+          "thiserror@2.0.21"
+        ],
+        "edges": [
+          {
+            "name": "iced_graphics",
+            "package": "iced_graphics@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_tiny_skia",
+            "package": "iced_tiny_skia@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_wgpu",
+            "package": "iced_wgpu@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "iced_tiny_skia@0.14.0",
+      "before": {
+        "features": [
+          "image",
+          "wayland",
+          "x11"
+        ],
+        "dependencies": [
+          "bytemuck@1.25.2",
+          "cosmic-text@0.15.0",
+          "iced_debug@0.14.0",
+          "iced_graphics@0.14.0",
+          "kurbo@0.10.4",
+          "log@0.4.34",
+          "rustc-hash@2.1.3",
+          "softbuffer@0.4.8",
+          "tiny-skia@0.11.4"
+        ],
+        "edges": [
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cosmic_text",
+            "package": "cosmic-text@0.15.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_debug",
+            "package": "iced_debug@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_graphics",
+            "package": "iced_graphics@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "kurbo",
+            "package": "kurbo@0.10.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@2.1.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "softbuffer",
+            "package": "softbuffer@0.4.8",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "tiny_skia",
+            "package": "tiny-skia@0.11.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "resvg",
+          "svg",
+          "wayland",
+          "x11"
+        ],
+        "dependencies": [
+          "bytemuck@1.25.2",
+          "cosmic-text@0.15.0",
+          "iced_debug@0.14.0",
+          "iced_graphics@0.14.0",
+          "kurbo@0.10.4",
+          "log@0.4.34",
+          "resvg@0.45.1",
+          "rustc-hash@2.1.3",
+          "softbuffer@0.4.8",
+          "tiny-skia@0.11.4"
+        ],
+        "edges": [
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cosmic_text",
+            "package": "cosmic-text@0.15.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_debug",
+            "package": "iced_debug@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_graphics",
+            "package": "iced_graphics@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "kurbo",
+            "package": "kurbo@0.10.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "resvg",
+            "package": "resvg@0.45.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@2.1.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "softbuffer",
+            "package": "softbuffer@0.4.8",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "tiny_skia",
+            "package": "tiny-skia@0.11.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "iced_wgpu@0.14.0",
+      "before": {
+        "features": [
+          "image"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "bytemuck@1.25.2",
+          "cryoglyph@0.1.0",
+          "futures@0.3.34",
+          "glam@0.25.0",
+          "guillotiere@0.6.2",
+          "iced_debug@0.14.0",
+          "iced_graphics@0.14.0",
+          "log@0.4.34",
+          "rustc-hash@2.1.3",
+          "thiserror@2.0.21",
+          "wgpu@27.0.1"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cryoglyph",
+            "package": "cryoglyph@0.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "futures",
+            "package": "futures@0.3.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "glam",
+            "package": "glam@0.25.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "guillotiere",
+            "package": "guillotiere@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_debug",
+            "package": "iced_debug@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_graphics",
+            "package": "iced_graphics@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@2.1.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wgpu",
+            "package": "wgpu@27.0.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "resvg",
+          "svg"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "bytemuck@1.25.2",
+          "cryoglyph@0.1.0",
+          "futures@0.3.34",
+          "glam@0.25.0",
+          "guillotiere@0.6.2",
+          "iced_debug@0.14.0",
+          "iced_graphics@0.14.0",
+          "log@0.4.34",
+          "resvg@0.45.1",
+          "rustc-hash@2.1.3",
+          "thiserror@2.0.21",
+          "wgpu@27.0.1"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cryoglyph",
+            "package": "cryoglyph@0.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "futures",
+            "package": "futures@0.3.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "glam",
+            "package": "glam@0.25.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "guillotiere",
+            "package": "guillotiere@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_debug",
+            "package": "iced_debug@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "iced_graphics",
+            "package": "iced_graphics@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "resvg",
+            "package": "resvg@0.45.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@2.1.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wgpu",
+            "package": "wgpu@27.0.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "iced_widget@0.14.2",
+      "before": {
+        "features": [
+          "advanced",
+          "image"
+        ],
+        "dependencies": [
+          "iced_renderer@0.14.0",
+          "log@0.4.34",
+          "num-traits@0.2.19",
+          "rustc-hash@2.1.3",
+          "thiserror@2.0.21",
+          "unicode-segmentation@1.13.3"
+        ],
+        "edges": [
+          {
+            "name": "iced_renderer",
+            "package": "iced_renderer@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "num_traits",
+            "package": "num-traits@0.2.19",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@2.1.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "unicode_segmentation",
+            "package": "unicode-segmentation@1.13.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "advanced",
+          "svg"
+        ],
+        "dependencies": [
+          "iced_renderer@0.14.0",
+          "log@0.4.34",
+          "num-traits@0.2.19",
+          "rustc-hash@2.1.3",
+          "thiserror@2.0.21",
+          "unicode-segmentation@1.13.3"
+        ],
+        "edges": [
+          {
+            "name": "iced_renderer",
+            "package": "iced_renderer@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "num_traits",
+            "package": "num-traits@0.2.19",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@2.1.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "unicode_segmentation",
+            "package": "unicode-segmentation@1.13.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "log@0.4.34",
+      "before": {
+        "features": [],
+        "dependencies": [],
+        "edges": []
+      },
+      "after": {
+        "features": [
+          "alloc",
+          "std"
+        ],
+        "dependencies": [],
+        "edges": []
+      }
+    },
+    {
+      "identity": "naga@27.0.3",
+      "before": {
+        "features": [
+          "default",
+          "wgsl-in"
+        ],
+        "dependencies": [
+          "arrayvec@0.7.8",
+          "bit-set@0.8.0",
+          "bitflags@2.13.2",
+          "cfg-if@1.0.5",
+          "cfg_aliases@0.2.2",
+          "codespan-reporting@0.12.0",
+          "half@2.7.1",
+          "hashbrown@0.16.1",
+          "hexf-parse@0.2.1",
+          "indexmap@2.14.2",
+          "libm@0.2.16",
+          "log@0.4.34",
+          "num-traits@0.2.19",
+          "once_cell@1.21.4",
+          "rustc-hash@1.1.0",
+          "thiserror@2.0.21",
+          "unicode-ident@1.0.27"
+        ],
+        "edges": [
+          {
+            "name": "arrayvec",
+            "package": "arrayvec@0.7.8",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bit_set",
+            "package": "bit-set@0.8.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_aliases",
+            "package": "cfg_aliases@0.2.2",
+            "kinds": [
+              {
+                "kind": "build",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_if",
+            "package": "cfg-if@1.0.5",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "codespan_reporting",
+            "package": "codespan-reporting@0.12.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "half",
+            "package": "half@2.7.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "hashbrown",
+            "package": "hashbrown@0.16.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "hexf_parse",
+            "package": "hexf-parse@0.2.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "indexmap",
+            "package": "indexmap@2.14.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libm",
+            "package": "libm@0.2.16",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "num_traits",
+            "package": "num-traits@0.2.19",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "once_cell",
+            "package": "once_cell@1.21.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@1.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "unicode_ident",
+            "package": "unicode-ident@1.0.27",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "default",
+          "wgsl-in"
+        ],
+        "dependencies": [
+          "arrayvec@0.7.8",
+          "bit-set@0.8.0",
+          "bitflags@2.13.2",
+          "cfg-if@1.0.5",
+          "cfg_aliases@0.2.2",
+          "codespan-reporting@0.12.0",
+          "half@2.7.1",
+          "hashbrown@0.16.1",
+          "hexf-parse@0.2.1",
+          "indexmap@2.14.2",
+          "libm@0.2.16",
+          "log@0.4.34",
+          "num-traits@0.2.19",
+          "once_cell@1.21.4",
+          "rustc-hash@1.1.0",
+          "thiserror@2.0.21",
+          "unicode-ident@1.0.27"
+        ],
+        "edges": [
+          {
+            "name": "arrayvec",
+            "package": "arrayvec@0.7.8",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bit_set",
+            "package": "bit-set@0.8.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_if",
+            "package": "cfg-if@1.0.5",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_aliases",
+            "package": "cfg_aliases@0.2.2",
+            "kinds": [
+              {
+                "kind": "build",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "codespan_reporting",
+            "package": "codespan-reporting@0.12.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "half",
+            "package": "half@2.7.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "hashbrown",
+            "package": "hashbrown@0.16.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "hexf_parse",
+            "package": "hexf-parse@0.2.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "indexmap",
+            "package": "indexmap@2.14.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libm",
+            "package": "libm@0.2.16",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "num_traits",
+            "package": "num-traits@0.2.19",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "once_cell",
+            "package": "once_cell@1.21.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustc_hash",
+            "package": "rustc-hash@1.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "unicode_ident",
+            "package": "unicode-ident@1.0.27",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "ox-ui@0.1.0",
+      "before": {
+        "features": [],
+        "dependencies": [
+          "iced@0.14.0",
+          "image@0.25.10",
+          "ox-agent@0.1.0",
+          "ox-verification@0.1.0"
+        ],
+        "edges": [
+          {
+            "name": "iced",
+            "package": "iced@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "image",
+            "package": "image@0.25.10",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "ox_agent",
+            "package": "ox-agent@0.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "ox_verification",
+            "package": "ox-verification@0.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [],
+        "dependencies": [
+          "iced@0.14.0",
+          "image@0.25.10",
+          "ox-agent@0.1.0",
+          "ox-verification@0.1.0"
+        ],
+        "edges": [
+          {
+            "name": "iced",
+            "package": "iced@0.14.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "image",
+            "package": "image@0.25.10",
+            "kinds": [
+              {
+                "kind": "dev",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "ox_agent",
+            "package": "ox-agent@0.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "ox_verification",
+            "package": "ox-verification@0.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "rustix@0.38.44",
+      "before": {
+        "features": [
+          "alloc",
+          "default",
+          "event",
+          "fs",
+          "libc-extra-traits",
+          "pipe",
+          "process",
+          "shm",
+          "std",
+          "system",
+          "thread",
+          "use-libc-auxv"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "errno@0.3.14",
+          "libc@0.2.191",
+          "linux-raw-sys@0.4.15"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libc",
+            "package": "libc@0.2.191",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              }
+            ]
+          },
+          {
+            "name": "libc_errno",
+            "package": "errno@0.3.14",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(windows)"
+              }
+            ]
+          },
+          {
+            "name": "linux_raw_sys",
+            "package": "linux-raw-sys@0.4.15",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(any(target_os = \"android\", target_os = \"linux\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "alloc",
+          "default",
+          "event",
+          "fs",
+          "libc-extra-traits",
+          "pipe",
+          "process",
+          "shm",
+          "std",
+          "system",
+          "thread",
+          "use-libc-auxv"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "errno@0.3.14",
+          "libc@0.2.191",
+          "linux-raw-sys@0.4.15"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libc_errno",
+            "package": "errno@0.3.14",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(windows)"
+              }
+            ]
+          },
+          {
+            "name": "libc",
+            "package": "libc@0.2.191",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              }
+            ]
+          },
+          {
+            "name": "linux_raw_sys",
+            "package": "linux-raw-sys@0.4.15",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(any(target_os = \"android\", target_os = \"linux\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", target_arch = \"s390x\"), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "rustix@1.1.6",
+      "before": {
+        "features": [
+          "alloc",
+          "default",
+          "event",
+          "fs",
+          "mm",
+          "net",
+          "pipe",
+          "process",
+          "shm",
+          "std",
+          "system",
+          "time"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "errno@0.3.14",
+          "libc@0.2.191",
+          "linux-raw-sys@0.12.1"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libc",
+            "package": "libc@0.2.191",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              }
+            ]
+          },
+          {
+            "name": "libc_errno",
+            "package": "errno@0.3.14",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(windows)"
+              }
+            ]
+          },
+          {
+            "name": "linux_raw_sys",
+            "package": "linux-raw-sys@0.12.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "alloc",
+          "default",
+          "event",
+          "fs",
+          "mm",
+          "net",
+          "pipe",
+          "process",
+          "shm",
+          "std",
+          "system",
+          "time"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "errno@0.3.14",
+          "libc@0.2.191",
+          "linux-raw-sys@0.12.1"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libc_errno",
+            "package": "errno@0.3.14",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(windows)"
+              }
+            ]
+          },
+          {
+            "name": "libc",
+            "package": "libc@0.2.191",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              }
+            ]
+          },
+          {
+            "name": "linux_raw_sys",
+            "package": "linux-raw-sys@0.12.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "strict-num@0.1.1",
+      "before": {
+        "features": [],
+        "dependencies": [],
+        "edges": []
+      },
+      "after": {
+        "features": [
+          "approx-eq",
+          "default",
+          "float-cmp"
+        ],
+        "dependencies": [
+          "float-cmp@0.9.0"
+        ],
+        "edges": [
+          {
+            "name": "float_cmp",
+            "package": "float-cmp@0.9.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "tiny-skia-path@0.11.4",
+      "before": {
+        "features": [
+          "std"
+        ],
+        "dependencies": [
+          "arrayref@0.3.9",
+          "bytemuck@1.25.2",
+          "strict-num@0.1.1"
+        ],
+        "edges": [
+          {
+            "name": "arrayref",
+            "package": "arrayref@0.3.9",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "strict_num",
+            "package": "strict-num@0.1.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "default",
+          "std"
+        ],
+        "dependencies": [
+          "arrayref@0.3.9",
+          "bytemuck@1.25.2",
+          "strict-num@0.1.1"
+        ],
+        "edges": [
+          {
+            "name": "arrayref",
+            "package": "arrayref@0.3.9",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "strict_num",
+            "package": "strict-num@0.1.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "tiny-skia@0.11.4",
+      "before": {
+        "features": [
+          "simd",
+          "std"
+        ],
+        "dependencies": [
+          "arrayref@0.3.9",
+          "arrayvec@0.7.8",
+          "bytemuck@1.25.2",
+          "cfg-if@1.0.5",
+          "log@0.4.34",
+          "tiny-skia-path@0.11.4"
+        ],
+        "edges": [
+          {
+            "name": "arrayref",
+            "package": "arrayref@0.3.9",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "arrayvec",
+            "package": "arrayvec@0.7.8",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_if",
+            "package": "cfg-if@1.0.5",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "tiny_skia_path",
+            "package": "tiny-skia-path@0.11.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "default",
+          "png",
+          "png-format",
+          "simd",
+          "std"
+        ],
+        "dependencies": [
+          "arrayref@0.3.9",
+          "arrayvec@0.7.8",
+          "bytemuck@1.25.2",
+          "cfg-if@1.0.5",
+          "log@0.4.34",
+          "png@0.17.16",
+          "tiny-skia-path@0.11.4"
+        ],
+        "edges": [
+          {
+            "name": "arrayref",
+            "package": "arrayref@0.3.9",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "arrayvec",
+            "package": "arrayvec@0.7.8",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_if",
+            "package": "cfg-if@1.0.5",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "png",
+            "package": "png@0.17.16",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "tiny_skia_path",
+            "package": "tiny-skia-path@0.11.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "unicode-bidi@0.3.18",
+      "before": {
+        "features": [
+          "hardcoded-data",
+          "std"
+        ],
+        "dependencies": [],
+        "edges": []
+      },
+      "after": {
+        "features": [
+          "default",
+          "hardcoded-data",
+          "std"
+        ],
+        "dependencies": [],
+        "edges": []
+      }
+    },
+    {
+      "identity": "wgpu-hal@27.0.4",
+      "before": {
+        "features": [
+          "portable-atomic",
+          "renderdoc"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "cfg-if@1.0.5",
+          "cfg_aliases@0.2.2",
+          "libloading@0.8.9",
+          "log@0.4.34",
+          "naga@27.0.3",
+          "raw-window-handle@0.6.2",
+          "renderdoc-sys@1.1.0",
+          "thiserror@2.0.21",
+          "wgpu-types@27.0.1"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_aliases",
+            "package": "cfg_aliases@0.2.2",
+            "kinds": [
+              {
+                "kind": "build",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_if",
+            "package": "cfg-if@1.0.5",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libloading",
+            "package": "libloading@0.8.9",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"emscripten\")"
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "naga",
+            "package": "naga@27.0.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "raw_window_handle",
+            "package": "raw-window-handle@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "renderdoc_sys",
+            "package": "renderdoc-sys@1.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wgpu_types",
+            "package": "wgpu-types@27.0.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "portable-atomic",
+          "renderdoc"
+        ],
+        "dependencies": [
+          "bitflags@2.13.2",
+          "cfg-if@1.0.5",
+          "cfg_aliases@0.2.2",
+          "libloading@0.8.9",
+          "log@0.4.34",
+          "naga@27.0.3",
+          "raw-window-handle@0.6.2",
+          "renderdoc-sys@1.1.0",
+          "thiserror@2.0.21",
+          "wgpu-types@27.0.1"
+        ],
+        "edges": [
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_if",
+            "package": "cfg-if@1.0.5",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_aliases",
+            "package": "cfg_aliases@0.2.2",
+            "kinds": [
+              {
+                "kind": "build",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libloading",
+            "package": "libloading@0.8.9",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"emscripten\")"
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "naga",
+            "package": "naga@27.0.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "raw_window_handle",
+            "package": "raw-window-handle@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "renderdoc_sys",
+            "package": "renderdoc-sys@1.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              }
+            ]
+          },
+          {
+            "name": "thiserror",
+            "package": "thiserror@2.0.21",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wgpu_types",
+            "package": "wgpu-types@27.0.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "wgpu@27.0.1",
+      "before": {
+        "features": [
+          "std",
+          "wgsl"
+        ],
+        "dependencies": [
+          "arrayvec@0.7.8",
+          "bitflags@2.13.2",
+          "cfg-if@1.0.5",
+          "cfg_aliases@0.2.2",
+          "document-features@0.2.12",
+          "hashbrown@0.16.1",
+          "log@0.4.34",
+          "profiling@1.0.18",
+          "raw-window-handle@0.6.2",
+          "smallvec@1.16.4",
+          "static_assertions@1.1.0",
+          "wgpu-core@27.0.3",
+          "wgpu-hal@27.0.4",
+          "wgpu-types@27.0.1"
+        ],
+        "edges": [
+          {
+            "name": "arrayvec",
+            "package": "arrayvec@0.7.8",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_aliases",
+            "package": "cfg_aliases@0.2.2",
+            "kinds": [
+              {
+                "kind": "build",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_if",
+            "package": "cfg-if@1.0.5",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "document_features",
+            "package": "document-features@0.2.12",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "hashbrown",
+            "package": "hashbrown@0.16.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "profiling",
+            "package": "profiling@1.0.18",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "raw_window_handle",
+            "package": "raw-window-handle@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "smallvec",
+            "package": "smallvec@1.16.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"emscripten\")"
+              }
+            ]
+          },
+          {
+            "name": "static_assertions",
+            "package": "static_assertions@1.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wgpu_core",
+            "package": "wgpu-core@27.0.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"emscripten\")"
+              },
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wgpu_hal",
+            "package": "wgpu-hal@27.0.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"emscripten\")"
+              }
+            ]
+          },
+          {
+            "name": "wgpu_types",
+            "package": "wgpu-types@27.0.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "std",
+          "wgsl"
+        ],
+        "dependencies": [
+          "arrayvec@0.7.8",
+          "bitflags@2.13.2",
+          "cfg-if@1.0.5",
+          "cfg_aliases@0.2.2",
+          "document-features@0.2.12",
+          "hashbrown@0.16.1",
+          "log@0.4.34",
+          "profiling@1.0.18",
+          "raw-window-handle@0.6.2",
+          "smallvec@1.16.4",
+          "static_assertions@1.1.0",
+          "wgpu-core@27.0.3",
+          "wgpu-hal@27.0.4",
+          "wgpu-types@27.0.1"
+        ],
+        "edges": [
+          {
+            "name": "arrayvec",
+            "package": "arrayvec@0.7.8",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_if",
+            "package": "cfg-if@1.0.5",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cfg_aliases",
+            "package": "cfg_aliases@0.2.2",
+            "kinds": [
+              {
+                "kind": "build",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "document_features",
+            "package": "document-features@0.2.12",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "hashbrown",
+            "package": "hashbrown@0.16.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "log",
+            "package": "log@0.4.34",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "profiling",
+            "package": "profiling@1.0.18",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "raw_window_handle",
+            "package": "raw-window-handle@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "smallvec",
+            "package": "smallvec@1.16.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"emscripten\")"
+              }
+            ]
+          },
+          {
+            "name": "static_assertions",
+            "package": "static_assertions@1.1.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wgpu_core",
+            "package": "wgpu-core@27.0.3",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              },
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"emscripten\")"
+              }
+            ]
+          },
+          {
+            "name": "wgpu_hal",
+            "package": "wgpu-hal@27.0.4",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(not(target_arch = \"wasm32\"))"
+              },
+              {
+                "kind": null,
+                "target": "cfg(target_os = \"emscripten\")"
+              }
+            ]
+          },
+          {
+            "name": "wgpu_types",
+            "package": "wgpu-types@27.0.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "winit@0.30.13",
+      "before": {
+        "features": [
+          "ahash",
+          "bytemuck",
+          "memmap2",
+          "percent-encoding",
+          "rwh_06",
+          "sctk",
+          "sctk-adwaita",
+          "wayland",
+          "wayland-backend",
+          "wayland-client",
+          "wayland-csd-adwaita",
+          "wayland-dlopen",
+          "wayland-protocols",
+          "wayland-protocols-plasma",
+          "x11",
+          "x11-dl",
+          "x11rb"
+        ],
+        "dependencies": [
+          "ahash@0.8.12",
+          "bitflags@2.13.2",
+          "bytemuck@1.25.2",
+          "calloop@0.13.0",
+          "cfg_aliases@0.2.2",
+          "cursor-icon@1.2.0",
+          "dpi@0.1.2",
+          "libc@0.2.191",
+          "memmap2@0.9.12",
+          "percent-encoding@2.3.2",
+          "raw-window-handle@0.6.2",
+          "rustix@0.38.44",
+          "sctk-adwaita@0.10.1",
+          "smithay-client-toolkit@0.19.2",
+          "smol_str@0.2.2",
+          "tracing@0.1.44",
+          "wayland-backend@0.3.17",
+          "wayland-client@0.31.15",
+          "wayland-protocols-plasma@0.3.12",
+          "wayland-protocols@0.32.13",
+          "x11-dl@2.21.0",
+          "x11rb@0.13.2",
+          "xkbcommon-dl@0.4.2"
+        ],
+        "edges": [
+          {
+            "name": "ahash",
+            "package": "ahash@0.8.12",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "calloop",
+            "package": "calloop@0.13.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "cfg_aliases",
+            "package": "cfg_aliases@0.2.2",
+            "kinds": [
+              {
+                "kind": "build",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cursor_icon",
+            "package": "cursor-icon@1.2.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "dpi",
+            "package": "dpi@0.1.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libc",
+            "package": "libc@0.2.191",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "memmap2",
+            "package": "memmap2@0.9.12",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "percent_encoding",
+            "package": "percent-encoding@2.3.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "rustix",
+            "package": "rustix@0.38.44",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "rwh_06",
+            "package": "raw-window-handle@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "sctk",
+            "package": "smithay-client-toolkit@0.19.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "sctk_adwaita",
+            "package": "sctk-adwaita@0.10.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "smol_str",
+            "package": "smol_str@0.2.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "tracing",
+            "package": "tracing@0.1.44",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wayland_backend",
+            "package": "wayland-backend@0.3.17",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "wayland_client",
+            "package": "wayland-client@0.31.15",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "wayland_protocols",
+            "package": "wayland-protocols@0.32.13",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "wayland_protocols_plasma",
+            "package": "wayland-protocols-plasma@0.3.12",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "x11_dl",
+            "package": "x11-dl@2.21.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "x11rb",
+            "package": "x11rb@0.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "xkbcommon_dl",
+            "package": "xkbcommon-dl@0.4.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "ahash",
+          "bytemuck",
+          "memmap2",
+          "percent-encoding",
+          "rwh_06",
+          "sctk",
+          "sctk-adwaita",
+          "wayland",
+          "wayland-backend",
+          "wayland-client",
+          "wayland-csd-adwaita",
+          "wayland-dlopen",
+          "wayland-protocols",
+          "wayland-protocols-plasma",
+          "x11",
+          "x11-dl",
+          "x11rb"
+        ],
+        "dependencies": [
+          "ahash@0.8.12",
+          "bitflags@2.13.2",
+          "bytemuck@1.25.2",
+          "calloop@0.13.0",
+          "cfg_aliases@0.2.2",
+          "cursor-icon@1.2.0",
+          "dpi@0.1.2",
+          "libc@0.2.191",
+          "memmap2@0.9.12",
+          "percent-encoding@2.3.2",
+          "raw-window-handle@0.6.2",
+          "rustix@0.38.44",
+          "sctk-adwaita@0.10.1",
+          "smithay-client-toolkit@0.19.2",
+          "smol_str@0.2.2",
+          "tracing@0.1.44",
+          "wayland-backend@0.3.17",
+          "wayland-client@0.31.15",
+          "wayland-protocols-plasma@0.3.12",
+          "wayland-protocols@0.32.13",
+          "x11-dl@2.21.0",
+          "x11rb@0.13.2",
+          "xkbcommon-dl@0.4.2"
+        ],
+        "edges": [
+          {
+            "name": "ahash",
+            "package": "ahash@0.8.12",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "bitflags",
+            "package": "bitflags@2.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "bytemuck",
+            "package": "bytemuck@1.25.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "calloop",
+            "package": "calloop@0.13.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "cfg_aliases",
+            "package": "cfg_aliases@0.2.2",
+            "kinds": [
+              {
+                "kind": "build",
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "cursor_icon",
+            "package": "cursor-icon@1.2.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "dpi",
+            "package": "dpi@0.1.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "libc",
+            "package": "libc@0.2.191",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "memmap2",
+            "package": "memmap2@0.9.12",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "percent_encoding",
+            "package": "percent-encoding@2.3.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "rwh_06",
+            "package": "raw-window-handle@0.6.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "rustix",
+            "package": "rustix@0.38.44",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "sctk_adwaita",
+            "package": "sctk-adwaita@0.10.1",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "sctk",
+            "package": "smithay-client-toolkit@0.19.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "smol_str",
+            "package": "smol_str@0.2.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "tracing",
+            "package": "tracing@0.1.44",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          },
+          {
+            "name": "wayland_backend",
+            "package": "wayland-backend@0.3.17",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "wayland_client",
+            "package": "wayland-client@0.31.15",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "wayland_protocols",
+            "package": "wayland-protocols@0.32.13",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "wayland_protocols_plasma",
+            "package": "wayland-protocols-plasma@0.3.12",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "x11_dl",
+            "package": "x11-dl@2.21.0",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "x11rb",
+            "package": "x11rb@0.13.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          },
+          {
+            "name": "xkbcommon_dl",
+            "package": "xkbcommon-dl@0.4.2",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "identity": "zerocopy@0.8.63",
+      "before": {
+        "features": [
+          "derive",
+          "simd",
+          "zerocopy-derive"
+        ],
+        "dependencies": [
+          "zerocopy-derive@0.8.63"
+        ],
+        "edges": [
+          {
+            "name": "zerocopy_derive",
+            "package": "zerocopy-derive@0.8.63",
+            "kinds": [
+              {
+                "kind": null,
+                "target": "cfg(any())"
+              },
+              {
+                "kind": null,
+                "target": null
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "features": [
+          "derive",
+          "simd",
+          "zerocopy-derive"
+        ],
+        "dependencies": [
+          "zerocopy-derive@0.8.63"
+        ],
+        "edges": [
+          {
+            "name": "zerocopy_derive",
+            "package": "zerocopy-derive@0.8.63",
+            "kinds": [
+              {
+                "kind": null,
+                "target": null
+              },
+              {
+                "kind": null,
+                "target": "cfg(any())"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

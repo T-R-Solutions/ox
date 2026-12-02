@@ -1,0 +1,10 @@
+--- draw-buffer-error.before
++++ draw-buffer-error.after
+@@ -168,6 +168,7 @@
+             if let Some(buffer) = f0_buffer_elapsed {
+                 crate::f0_measure::record(crate::f0_measure::Segments {
+                     buffer, raster: None, present: None, buffer_ok: false, success: false,
++                    draw: None, hook: None, bookkeeping_other: None,
+                 });
+             }
+             return Err(error);

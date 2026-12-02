@@ -1,0 +1,30 @@
+   Compiling png v0.18.1 (/tmp/ox-f0-r4-candidate-D/application/vendor/png-0.18.1)
+   Compiling image v0.25.10
+   Compiling iced_graphics v0.14.0
+   Compiling iced_tiny_skia v0.14.0 (/tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0)
+error[E0603]: function `adjust_clip_mask` is private
+   --> /tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0/src/f0_mask.rs:41:29
+    |
+ 41 |                     engine::adjust_clip_mask(&mut expected, bounds);
+    |                             ^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `adjust_clip_mask` is defined here
+   --> /tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0/src/engine.rs:801:1
+    |
+801 | fn adjust_clip_mask(clip_mask: &mut tiny_skia::Mask, bounds: Rectangle) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `adjust_clip_mask` is private
+   --> /tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0/src/f0_mask.rs:64:17
+    |
+ 64 |         engine::adjust_clip_mask(&mut original, bounds[n % 3]);
+    |                 ^^^^^^^^^^^^^^^^ private function
+    |
+note: the function `adjust_clip_mask` is defined here
+   --> /tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0/src/engine.rs:801:1
+    |
+801 | fn adjust_clip_mask(clip_mask: &mut tiny_skia::Mask, bounds: Rectangle) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `iced_tiny_skia` (lib test) due to 2 previous errors

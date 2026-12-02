@@ -70,6 +70,110 @@ remains preserved; actual adoption is in f0-boundary-20261102.md. No remaining F
 GUI limit/matrix decision is pending; broader platform and storage questions retain
 their distinct scope.
 
+## F0 revalidation successor — 2026-12-01
+
+The observations above belong to the November corpus. Current revalidation is
+tracked in [FECHAMENTO-F0-20261201](../../sdd/tasks/FECHAMENTO-F0-20261201.md)
+and the [live F0 spec](../../sdd/specs/f0-gate.md). Backend/history measurements and
+six native Wayland cells meet the adopted budgets. Two X11 cells exceed the
+response budget; the 200%/900×700 cell also exceeds the client-frame budget.
+Independent review preserves these failures. An isolated damage-region union
+pilot met the two previously failing cases, without product integration or a
+new complete matrix. F0 is open until the current mandatory criteria pass. The budgets and support matrix remain adopted;
+this execution gap does not create a pending decision to relax them. OPEN-09
+retains the bounded ttf-parser disposition, while current transitive review and
+unresolved notices require explicit completion or disposition.
+
+The r2 textual review now covers the preserved 213-package Linux inventory against
+the official RustSec snapshot of 2026-12-01. All 33 package/advisory comparisons
+are patched or explicitly unaffected except the existing ttf-parser unmaintained
+notice. Its adopted F0 exception was reexamined within the same controlled scope;
+monthly review is not automatic monthly expiry. No new exception or dependency
+choice was adopted. Q10 remains inconclusive because the exact iced_tiny_skia
+0.14.1 notice lacks sufficient disposition. Publication identity and declared MIT
+are confirmed; unavailable upstream endpoints do not establish a legal conclusion.
+An alternative source needs its own provenance and qualification. The adopted
+version lifecycle permits authorized isolated evaluation; product promotion and
+any new risk disposition remain separate. Q08 baseline failures and the need for
+candidate equivalence plus all twelve cells remain unchanged. Evidence and limits:
+[r2 dependency review](../../sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/report.md)
+and [origin review](../../sdd/tasks/FECHAMENTO-F0-20261201/r2/origin/report.md).
+
+The r3 experiment acquired only `iced_tiny_skia 0.14.0` as authorized and linked
+the publication to its exact upstream source and LICENSE. Three isolated variants
+separate the version change from the damage-union patch. The Linux dependency graph
+has the same active edges/features after renderer identity normalization, with the
+existing ttf-parser disposition retained. This does not resolve the canonical
+0.14.1 notice or adopt another dependency version.
+
+The candidate fails composition equivalence: 0.14.0 retains transformed-clipping
+differences against an explicit affine oracle that 0.14.1 satisfies. The union
+rebuilds the candidate's own full scene in the focused corpus, while retaining that
+version regression. Its X11 Shift+Tab pixel-restoration check also fails; the A/B
+controls pass. The candidate meets the budgets in eleven of twelve cells:
+native Wayland at 200% and 900×700 reaches 120.925719 ms of response against the
+adopted 120 ms maximum. That valid sample is retained. Detailed evidence is in
+[r3](../../sdd/tasks/FECHAMENTO-F0-20261201.md#revisão-r3--2026-12-01), and cannot
+override these failures. Product sources and lockfile remain unchanged. F0 remains
+open; no source adoption, risk exception, persistence trial or product promotion is
+inferred from the authorized experiment.
+
+The r4 correction keeps a separately frozen candidate, D12, with fixes to transformed
+clipping and text invalidation plus removal of rendering work whose pixels are
+later overwritten. It uses the already qualified 0.14.0 source and a local opt-in
+patch to the same tiny-skia 0.11.4 source, without changing package versions or the
+canonical application. Rejected variants and exact pixel regressions are retained.
+The final critical diagnostic measures 131.866483 ms response in X11 at 200% and
+900×700, exceeding 120 ms; Wayland measures 75.805542 ms. The final matrix passes eleven
+of twelve cells: all six Wayland cells and five X11 cells. X11 at 200%/900×700
+measures 135.395624 ms response; every cell meets frame, RSS and idle-CPU limits.
+Native journeys pass on both backends with zero differing X11 focus pixels. Neither
+the later matrix nor functional corrections erase the valid diagnostic failure.
+The [r4 record](../../sdd/tasks/FECHAMENTO-F0-20261201.md#revisão-r4--2026-12-01)
+binds the functional corrections, native journeys, matrix and independent review.
+F0 remains open; the canonical notice and product promotion still require their
+applicable decisions and evidence. No budget relaxation or persistence trial follows
+from this correction.
+
+The r5 continuation keeps D12 as a control and explicitly tests a dev package
+override for `iced_tiny_skia` plus measured rendering changes. The profile-only
+and integer-AA-only candidates still exceed the response limit. D14 validates
+the exact binary mask support and uses an opaque integer fill over its intersection
+with the shape. Its independent renderer replay passes nineteen tests with exact
+whole-frame comparisons; the critical X11 probe reaches 99.350330 ms response and
+66.389477 ms frame. Native journeys pass with zero differing X11 focus pixels.
+The final matrix passes all twelve cells: X11 maxima are 102.326516 ms response
+and 69.312662 ms frame; Wayland maxima are 67.986930 ms and 48.765254 ms.
+RSS and idle CPU also meet the adopted limits in every cell. Evidence and
+independent observations are in the [r5 record](../../sdd/tasks/FECHAMENTO-F0-20261201.md#revisão-r5--2026-12-01).
+This is an experimental build configuration, not a change to the canonical profile,
+the adopted budgets, the unresolved canonical notice or the separate promotion decision.
+
+## Integração local de Q08 e Q10 — 2026-12-02
+
+O pedido de correção integral autoriza a integração local qualificada descrita na
+[task INTEGRACAO-D14-20261202](../../sdd/tasks/INTEGRACAO-D14-20261202.md).
+O [ADR de integração](integracao-d14-f0-20261202.md) adota os dois forks D14,
+o perfil dev e a manutenção do delta, preservando os limites e a exceção de
+ttf-parser já adotados. Os fontes exatos foram recompostos offline, e o archive
+original ausente conserva esse limite histórico.
+
+A revisão dos consumidores SVG atuais permite retirar as features de texto SVG
+de resvg: as duas marcas embutidas usam contornos. Doze rasters antes/depois
+passaram por igualdade integral; suporte futuro a SVG textual exige reabrir a
+decisão. rustybuzz permanece no superset de metadata/lock por uma aresta opcional
+inativa, com ausência demonstrada nas units efetivamente compiladas. Essa
+disposição não aceita uma nova dependência afetada no executável.
+
+O parecer independente desta integração aprovou a origem/configuração e Q10
+para o build atual e o snapshot RustSec de 2026-12-01, com 239 pacotes revisados
+e 414 registros de notices retidos. Os checks, replays, seis jornadas X11 e o fluxo Wayland do build normal passaram.
+A matriz gráfica passa 12/12 células com os limites inalterados; retorno de foco
+zero e ponte dev normal/instrumental foram recompostos independentemente.
+O sucessor das vinte cláusulas e os gates da task fundamentam o fechamento F0
+no envelope adotado. A auditoria externa permanece sob o mantenedor. Os resultados experimentais anteriores e suas falhas permanecem válidos
+para seus respectivos inputs.
+
 ## Local persistence preparation successor — 2026-11-05
 
 Maintainer adopted D2 common contract and D4 parameters and conditionally authorized

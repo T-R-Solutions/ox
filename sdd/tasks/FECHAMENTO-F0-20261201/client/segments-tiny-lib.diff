@@ -1,0 +1,35 @@
+--- /home/rodrigo/Projetos/ox/.cache/ox/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/iced_tiny_skia-0.14.1/src/lib.rs
++++ /tmp/ox-f0-segments-20261201-tj2vz8pq/iced_tiny_skia-0.14.1/src/lib.rs
+@@ -461,3 +461,32 @@
+         window::compositor::screenshot(self, &viewport, background_color)
+     }
+ }
++
++
++/// Diagnostic-only storage drained after the outer client timer has stopped.
++#[doc(hidden)]
++#[allow(missing_docs)]
++pub mod f0_measure {
++    #![forbid(unsafe_code)]
++    use std::{cell::RefCell, time::Duration};
++
++    pub struct Segments {
++        pub buffer: Duration,
++        pub raster: Option<Duration>,
++        pub present: Option<Duration>,
++        pub buffer_ok: bool,
++        pub success: bool,
++    }
++
++    std::thread_local! {
++        static CURRENT: RefCell<Option<Segments>> = const { RefCell::new(None) };
++    }
++
++    pub fn record(value: Segments) {
++        CURRENT.with(|slot| { *slot.borrow_mut() = Some(value); });
++    }
++
++    pub fn take() -> Option<Segments> {
++        CURRENT.with(RefCell::take)
++    }
++}

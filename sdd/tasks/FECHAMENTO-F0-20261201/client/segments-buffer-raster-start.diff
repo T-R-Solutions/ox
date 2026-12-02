@@ -1,0 +1,31 @@
+--- segments-buffer-raster-start.before
++++ segments-buffer-raster-start.after
+@@ -155,10 +155,24 @@
+ ) -> Result<(), compositor::SurfaceError> {
+     let physical_size = viewport.physical_size();
+ 
+-    let mut buffer = surface
+-        .window
+-        .buffer_mut()
+-        .map_err(|_| compositor::SurfaceError::Lost)?;
++    let f0_enabled = std::env::var_os("OX_F0_MEASURE").as_deref()
++        == Some(std::ffi::OsStr::new("1"));
++    let f0_buffer_start = f0_enabled.then(std::time::Instant::now);
++    let f0_buffer_result = surface.window.buffer_mut()
++        .map_err(|_| compositor::SurfaceError::Lost);
++    let f0_buffer_elapsed = f0_buffer_start.map(|start| start.elapsed());
++    let mut buffer = match f0_buffer_result {
++        Ok(buffer) => buffer,
++        Err(error) => {
++            if let Some(buffer) = f0_buffer_elapsed {
++                crate::f0_measure::record(crate::f0_measure::Segments {
++                    buffer, raster: None, present: None, buffer_ok: false, success: false,
++                });
++            }
++            return Err(error);
++        }
++    };
++    let f0_raster_start = f0_enabled.then(std::time::Instant::now);
+ 
+     let last_layers = {
+         let age = buffer.age();

@@ -1,0 +1,44 @@
+{
+  "initial_compile": {
+    "command": "D14-opaque.json",
+    "exit": 101,
+    "inputs": "D14-first-test-inputs.json",
+    "fault": "Paint missing explicit lifetime; source retained D14-initial-compile-engine.rs"
+  },
+  "initial_raster": {
+    "command": "D14-opaque-final.json",
+    "exit": 101,
+    "inputs": "D14-raster-negative-inputs.json",
+    "source_archives": [
+      "D14-raster-negative-engine.rs",
+      "D14-raster-negative-f0_repaint.rs"
+    ],
+    "fault": "D2 oracle differs on inherited D13 adversarial exterior mask; proven separately, no runtime repair"
+  },
+  "quota_incremental": {
+    "command": "D14-test.json",
+    "exit": 101,
+    "phase": "compilation EDQUOT122"
+  },
+  "quota_nonincremental": {
+    "command": "D14-test-no-incremental.json",
+    "exit": 101,
+    "phase": "compilation EDQUOT122"
+  },
+  "long_temp_dir": {
+    "command": "D14-test-after-relocation.json",
+    "exit": 101,
+    "phase": "five Unix socket Host tests InvalidInput; long TMPDIR chosen for verification"
+  },
+  "final_workspace": {
+    "command": "D14-test-relocated-short-temp.json",
+    "exit": 0,
+    "configuration": {
+      "CARGO_INCREMENTAL": "0",
+      "TMPDIR": "/tmp",
+      "target_realpath": "/home/rodrigo/Projetos/ox/application/target/ox-f0-r5-relocated-build"
+    }
+  },
+  "frozen_unchanged": true,
+  "source_389_unchanged_after_freeze": true
+}

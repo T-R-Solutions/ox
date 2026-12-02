@@ -1,0 +1,61 @@
+{
+  "status": "DIAGNOSTIC_RAW_RECOMPOSED",
+  "rows": [
+    {
+      "cell": "x11-1.5-900x700",
+      "warmups": 3,
+      "measured": 20,
+      "matched_trials": 20,
+      "maximum_response_ms": 124.386879,
+      "maximum_frame_ms": 109.761521,
+      "maximum_rss_kib": 35176,
+      "cpu_percent_each": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "checks": {
+        "counts": true,
+        "frames_correlated": true,
+        "pid_consistent": true,
+        "geometry": true,
+        "input": true,
+        "no_malformed_records": true,
+        "response_budget": false,
+        "frame_budget": true,
+        "rss_budget": true,
+        "cpu_budget": true
+      },
+      "passed": false
+    },
+    {
+      "cell": "x11-2-900x700",
+      "warmups": 3,
+      "measured": 20,
+      "matched_trials": 20,
+      "maximum_response_ms": 196.188147,
+      "maximum_frame_ms": 160.485349,
+      "maximum_rss_kib": 40808,
+      "cpu_percent_each": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "checks": {
+        "counts": true,
+        "frames_correlated": true,
+        "pid_consistent": true,
+        "geometry": true,
+        "input": true,
+        "no_malformed_records": true,
+        "response_budget": false,
+        "frame_budget": false,
+        "rss_budget": true,
+        "cpu_budget": true
+      },
+      "passed": false
+    }
+  ],
+  "method": "Own raw parser; response maxima, PID/geometry/time frame correlation, RSS and CPU ticks/Hz/wall independently recomputed.",
+  "limits": "Two D diagnostic cells only, not twelve-cell acceptance. GUI not rerun. Adopted +2ms X11 correlation allowance retained; nested capture/observer overhead, sampled RSS and client return do not establish physical scanout."
+}

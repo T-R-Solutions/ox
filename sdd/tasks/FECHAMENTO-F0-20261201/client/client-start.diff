@@ -1,0 +1,13 @@
+--- client-start.before
++++ client-start.after
+@@ -947,6 +947,10 @@
+                         };
+                         interact_span.finish();
+ 
++                        let ox_f0_client_start =
++                            (std::env::var_os("OX_F0_MEASURE").as_deref()
++                                == Some(std::ffi::OsStr::new("1")))
++                                .then(std::time::Instant::now);
+                         let draw_span = debug::draw(id);
+                         interface.draw(
+                             &mut window.renderer,

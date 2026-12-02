@@ -1,0 +1,42 @@
+   Compiling png v0.18.1 (/tmp/ox-f0-r4-candidate-D11/application/vendor/png-0.18.1)
+   Compiling tiny-skia v0.11.4 (/tmp/ox-f0-r4-candidate-D11/tiny-skia-0.11.4)
+warning: unused import: `tiny_skia_path::f32x2`
+  --> /tmp/ox-f0-r4-candidate-D11/tiny-skia-0.11.4/src/wide/mod.rs:32:9
+   |
+32 | pub use tiny_skia_path::f32x2;
+   |         ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling image v0.25.10
+error[E0507]: cannot move out of `aa_mask_ctx`, a captured variable in an `FnMut` closure
+   --> /tmp/ox-f0-r4-candidate-D11/tiny-skia-0.11.4/src/pipeline/blitter.rs:368:41
+    |
+358 |         let aa_mask_ctx = pipeline::AAMaskCtx {
+    |             ----------- captured outer variable
+...
+367 |         surviving_spans(excluded,*clip,|rect| {
+    |                                        ------ captured by this `FnMut` closure
+368 |             self.blit_mask_rp.run(&rect,aa_mask_ctx,mask_ctx,self.pixmap_src,self.pixmap);
+    |                                         ^^^^^^^^^^^ move occurs because `aa_mask_ctx` has type `AAMaskCtx`, which does not implement the `Copy` trait
+    |
+help: `Fn` and `FnMut` closures require captured values to be able to be consumed multiple times, but `FnOnce` closures may consume them only once
+   --> /tmp/ox-f0-r4-candidate-D11/tiny-skia-0.11.4/src/pipeline/blitter.rs:375:82
+    |
+375 | fn surviving_spans(excluded: Option<&[IntRect]>,rect:ScreenIntRect,mut draw:impl FnMut(ScreenIntRect)) {
+    |                                                                                  ^^^^^^^^^^^^^^^^^^^^
+note: if `AAMaskCtx` implemented `Clone`, you could clone the value
+   --> /tmp/ox-f0-r4-candidate-D11/tiny-skia-0.11.4/src/pipeline/mod.rs:202:1
+    |
+202 | pub struct AAMaskCtx {
+    | ^^^^^^^^^^^^^^^^^^^^ consider implementing `Clone` for this type
+    |
+   ::: /tmp/ox-f0-r4-candidate-D11/tiny-skia-0.11.4/src/pipeline/blitter.rs:368:41
+    |
+368 |             self.blit_mask_rp.run(&rect,aa_mask_ctx,mask_ctx,self.pixmap_src,self.pixmap);
+    |                                         ----------- you could clone this value
+
+For more information about this error, try `rustc --explain E0507`.
+warning: `tiny-skia` (lib) generated 1 warning
+error: could not compile `tiny-skia` (lib) due to 1 previous error; 1 warning emitted
+warning: build failed, waiting for other jobs to finish...

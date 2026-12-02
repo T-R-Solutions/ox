@@ -1,0 +1,14 @@
+--- desktop-geometry.before
++++ desktop-geometry.after
+@@ -1479,7 +1479,10 @@
+ pub fn run() -> Result {
+     iced::application(Desktop::initialize, Desktop::update, Desktop::view)
+         .title(Desktop::window_title)
+-        .window_size((1280.0, 820.0))
++        .window_size((
++            std::env::var("OX_F0_WIDTH").ok().and_then(|s| s.parse::<f32>().ok()).filter(|v| v.is_finite() && *v > 0.0).unwrap_or(1280.0),
++            std::env::var("OX_F0_HEIGHT").ok().and_then(|s| s.parse::<f32>().ok()).filter(|v| v.is_finite() && *v > 0.0).unwrap_or(820.0),
++        ))
+         .default_font(crate::design::UI_FONT)
+         .font(include_bytes!("../assets/fonts/IBMPlexSans-Regular.ttf").as_slice())
+         .font(include_bytes!("../assets/fonts/IBMPlexSans-SemiBold.ttf").as_slice())

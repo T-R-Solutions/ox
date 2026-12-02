@@ -341,12 +341,9 @@ impl Desktop {
                     icons::Kind::Panels,
                     Message::Navigation
                 ),
-                iced::widget::image(super::identity::signature(
+                super::identity::signature(
                     self.appearance == crate::design::Appearance::HighContrast
-                ))
-                .width(128)
-                .height(40)
-                .content_fit(iced::ContentFit::Contain),
+                ),
                 menus,
                 space::horizontal(),
                 self.search_trigger(),

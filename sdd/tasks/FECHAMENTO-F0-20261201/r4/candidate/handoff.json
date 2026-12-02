@@ -1,0 +1,196 @@
+{
+  "task": "FECHAMENTO-F0-20261201 r4 T22\u2013T26",
+  "root": "/tmp/ox-f0-r4-candidate-D2",
+  "source_manifest": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-source-inputs.json",
+  "source_manifest_sha256": "5659bf10c8d125592312a0ba155079e11c1f8cfd4c158b1769561416d58a7f57",
+  "D_frozen_artifact": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D-artifact.json",
+  "D_frozen_preserved": true,
+  "D2_GUI_frozen": false,
+  "source_runtime_delta": "D2 equals D engine/lib runtime; layer additionally invalidates old/new effective text placements on transform or clip change. Five D formatting-only modules restored pristine. D2 cfgtest adds metadata negative/control and explicit primitive clip oracle.",
+  "checks": {
+    "metadata-negative": {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "iced_tiny_skia",
+        "--lib",
+        "--locked",
+        "--offline",
+        "f0_",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/tmp/ox-f0-r4-candidate-D2/application",
+      "env": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CARGO_TARGET_DIR": "/tmp/ox-f0-union-20261201-0ghmbk1h/application/target",
+        "RUSTFLAGS": null,
+        "RUSTC_WRAPPER": null
+      },
+      "extra_env": {
+        "OX_F0_OFFSCREEN_OUT": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/equivalence/D",
+        "OX_F0_OFFSCREEN_FONT": "/tmp/ox-f0-r4-candidate-D2/application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf",
+        "OX_F0_OFFSCREEN_STRATEGY": "grouped"
+      },
+      "exit": 101,
+      "elapsed_seconds": 2.892608857000596,
+      "record": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-metadata-negative.json",
+      "record_sha256": "6c09bf2717620916827931e366c11407ae9bd8b9c53084f1373cbf51da694eae",
+      "log_sha256": "c7bd9ea78cf249b21a41105287b7976ee131ee5d900b3115f3afb3200d35b494"
+    },
+    "metadata-corrected": {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "iced_tiny_skia",
+        "--lib",
+        "--locked",
+        "--offline",
+        "f0_",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/tmp/ox-f0-r4-candidate-D2/application",
+      "env": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CARGO_TARGET_DIR": "/tmp/ox-f0-union-20261201-0ghmbk1h/application/target",
+        "RUSTFLAGS": null,
+        "RUSTC_WRAPPER": null
+      },
+      "extra_env": {
+        "OX_F0_OFFSCREEN_OUT": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/equivalence/D2",
+        "OX_F0_OFFSCREEN_FONT": "/tmp/ox-f0-r4-candidate-D2/application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf",
+        "OX_F0_OFFSCREEN_STRATEGY": "grouped"
+      },
+      "exit": 0,
+      "elapsed_seconds": 1.0174615470023127,
+      "record": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-metadata-corrected.json",
+      "record_sha256": "71dc97ddd5dfb0e3a610fc1f58e094175e24f623d198a62ea80faf29e5a85020",
+      "log_sha256": "def6acd01763d9140e939f33956570efaee9c1086e8e69a48b10d54b386e5072"
+    },
+    "metadata": {
+      "command": [
+        "cargo",
+        "metadata",
+        "--format-version",
+        "1",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/tmp/ox-f0-r4-candidate-D2/application",
+      "env": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CARGO_TARGET_DIR": "/tmp/ox-f0-union-20261201-0ghmbk1h/application/target",
+        "RUSTFLAGS": null,
+        "RUSTC_WRAPPER": null
+      },
+      "extra_env": {},
+      "exit": 0,
+      "elapsed_seconds": 0.10417902100016363,
+      "record": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-metadata.json",
+      "record_sha256": "0470e4f7ee6f7e4cbaf65e51ee1e33ef67c40ac8cbcdb800ebffe1a110bcb77f",
+      "log_sha256": "942c57f33838dca362b3316b85deae7f2825a561c89bcb0dd863ba689fb7655f"
+    },
+    "fmt": {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/tmp/ox-f0-r4-candidate-D2/application",
+      "env": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CARGO_TARGET_DIR": "/tmp/ox-f0-union-20261201-0ghmbk1h/application/target",
+        "RUSTFLAGS": null,
+        "RUSTC_WRAPPER": null
+      },
+      "extra_env": {},
+      "exit": 1,
+      "elapsed_seconds": 0.17417827500321437,
+      "record": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-fmt.json",
+      "record_sha256": "0346d6427f29a43081737cb554ffd37c7dc4fe009e8e4efdfd8e224c00b29f6b",
+      "log_sha256": "08d32c4dd2be15b3dc01ac75027a28b8ac3032d12a80d1464baf47e3bd7e2178"
+    },
+    "check": {
+      "command": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/tmp/ox-f0-r4-candidate-D2/application",
+      "env": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CARGO_TARGET_DIR": "/tmp/ox-f0-union-20261201-0ghmbk1h/application/target",
+        "RUSTFLAGS": null,
+        "RUSTC_WRAPPER": null
+      },
+      "extra_env": {},
+      "exit": 0,
+      "elapsed_seconds": 2.764561269999831,
+      "record": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-check.json",
+      "record_sha256": "75a04c9de32dd80ed23fbb40497bcc8080fd3eb06634dfd11cf9fae24322e996",
+      "log_sha256": "9ef991edcd3f8fcb0275e4a9a3cae7c12d3d7f534fbd241789d03cc797dbb5be"
+    },
+    "clippy": {
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/tmp/ox-f0-r4-candidate-D2/application",
+      "env": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CARGO_TARGET_DIR": "/tmp/ox-f0-union-20261201-0ghmbk1h/application/target",
+        "RUSTFLAGS": null,
+        "RUSTC_WRAPPER": null
+      },
+      "extra_env": {},
+      "exit": 0,
+      "elapsed_seconds": 0.8854046640044544,
+      "record": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-clippy.json",
+      "record_sha256": "d49f539cbc94d1fc443c04ac5889efa75118276b4cbbd440f4c7f1e6bf6cdaf1",
+      "log_sha256": "b603478ba8b8c0a4662b7c3dc397e010e5e1f3ad7ec30de60ae3593b340a5f01"
+    },
+    "test": {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/tmp/ox-f0-r4-candidate-D2/application",
+      "env": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CARGO_TARGET_DIR": "/tmp/ox-f0-union-20261201-0ghmbk1h/application/target",
+        "RUSTFLAGS": null,
+        "RUSTC_WRAPPER": null
+      },
+      "extra_env": {},
+      "exit": 0,
+      "elapsed_seconds": 15.533653602004051,
+      "record": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-test.json",
+      "record_sha256": "8b24e16a19823e7f767d894bec0ded4abae085c73b48e4bece4efb7d46a9db1c",
+      "log_sha256": "579adda71e8f2c1402e34882b051e70723ff22fdd9545b1daf99f11f2b3c8505"
+    }
+  },
+  "fmt_failure": "Inherited B application ox-ui/src/desktop.rs OX_F0_WIDTH/HEIGHT one-line instrumentation; no logic failure. Format only this source in successor before final freeze.",
+  "negative": "16 Group/Cached text transform-only/clip-only cases have groups=0 and 432\u20133872 divergent pixels on uncorrected D layer; corrected D2 all zero in 4 scales.",
+  "handoff_T24": "D mask optimization is exact locally but native D diagnostics fail. Measure quad stages then eliminate raster redundancy without altering regions/order/mask None/shadow/alpha semantics. Extra-high implementer owns new D3 and r4/optimization; no D/D2 changes.",
+  "limitations": "D2 workspace tests skip native ignored tests. GUI and 12-cell budget remain root responsibility; no promotion. No claim of exhaustive renderer equivalence."
+}

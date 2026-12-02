@@ -1,0 +1,31 @@
+--- 0.14.0/compositor.rs
++++ C/compositor.rs
+@@ -174,7 +174,10 @@
+         surface.layer_stack.push_front(renderer.layers().to_vec());
+         surface.background_color = background_color;
+ 
+-        let damage = damage::group(damage, Rectangle::with_size(viewport.logical_size()));
++        let damage = f0_union_grouped_damage(damage::group(
++            damage,
++            Rectangle::with_size(viewport.logical_size()),
++        ));
+ 
+         let mut pixels = tiny_skia::PixmapMut::from_bytes(
+             bytemuck::cast_slice_mut(&mut buffer),
+@@ -241,3 +244,16 @@
+         },
+     )
+ }
++
++// group() has already clipped each region; repaint the gaps in one draw.
++fn f0_union_grouped_damage(damage: Vec<Rectangle>) -> Vec<Rectangle> {
++    if damage.len() > 1 {
++        let bounds = damage
++            .iter()
++            .skip(1)
++            .fold(damage[0], |bounds, region| bounds.union(region));
++        vec![bounds]
++    } else {
++        damage
++    }
++}

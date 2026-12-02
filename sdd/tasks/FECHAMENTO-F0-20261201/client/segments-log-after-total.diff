@@ -1,0 +1,18 @@
+--- segments-log-after-total.before
++++ segments-log-after-total.after
+@@ -1006,6 +1006,15 @@
+                                 physical.width, physical.height, logical.width, logical.height,
+                                 window.state.scale_factor()
+                             );
++                            if let Some(parts) = f0_segments {
++                                let raster_ms = parts.raster.map(|value| format!("{:.6}", value.as_secs_f64() * 1000.0)).unwrap_or_else(|| "unavailable".into());
++                                let present_ms = parts.present.map(|value| format!("{:.6}", value.as_secs_f64() * 1000.0)).unwrap_or_else(|| "unavailable".into());
++                                eprintln!(
++                                    "OX_F0_CLIENT_SEGMENTS pid={} window={:?} unix_ns={} buffer_ms={:.6} raster_ms={} present_ms={} buffer_ok={} success={}",
++                                    std::process::id(), id, unix_ns, parts.buffer.as_secs_f64() * 1000.0,
++                                    raster_ms, present_ms, parts.buffer_ok, parts.success
++                                );
++                            }
+                         }
+                         match ox_f0_present_result {
+                             Ok(()) => {

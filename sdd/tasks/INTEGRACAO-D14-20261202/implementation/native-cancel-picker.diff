@@ -1,0 +1,19 @@
+--- prior-native-copy/desktop.rs
++++ new-native-copy/desktop.rs
+@@ -925,11 +925,12 @@
+     std::fs::write(workspace.join("sentinel"), b"user content")?;
+     let bins = workspace.join("bins");
+     std::fs::create_dir(&bins)?;
+-    let built = std::path::Path::new(env!("CARGO_BIN_EXE_ox"))
+-        .parent()
+-        .ok_or("bin parent")?;
++    let selected_binary = std::env::var_os("OX_F0_BINARY")
++        .map(std::path::PathBuf::from)
++        .unwrap_or_else(|| std::path::PathBuf::from(env!("CARGO_BIN_EXE_ox")));
++    let built = selected_binary.parent().ok_or("bin parent")?;
++    std::fs::copy(&selected_binary, bins.join("ox"))?;
+     for (source, target) in [
+-        ("ox", "ox"),
+         ("local-task", "local-task"),
+         ("held-task-oracle", "task-oracle"),
+     ] {

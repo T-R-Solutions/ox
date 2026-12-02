@@ -1,0 +1,450 @@
+--- D12/iced_tiny_skia-0.14.0/src/engine.rs
++++ D14/iced_tiny_skia-0.14.0/src/engine.rs
+@@ -12,6 +12,10 @@
+     future_output_exclusions: Vec<tiny_skia::IntRect>,
+     #[cfg(test)]
+     pub(crate) fills_skipped: usize,
++    #[cfg(test)]
++    pub(crate) integral_aa_fills: usize,
++    #[cfg(test)]
++    pub(crate) opaque_rect_fills: usize,
+ 
+     #[cfg(feature = "image")]
+     pub(crate) raster_pipeline: crate::raster::Pipeline,
+@@ -28,6 +32,10 @@
+             future_output_exclusions: Vec::new(),
+             #[cfg(test)]
+             fills_skipped: 0,
++            #[cfg(test)]
++            integral_aa_fills: 0,
++            #[cfg(test)]
++            opaque_rect_fills: 0,
+             #[cfg(feature = "image")]
+             raster_pipeline: crate::raster::Pipeline::new(),
+             #[cfg(feature = "svg")]
+@@ -218,7 +226,7 @@
+             }
+         }
+ 
+-        let paint = tiny_skia::Paint {
++        let mut paint = tiny_skia::Paint {
+             shader: match background {
+                 Background::Color(color) => tiny_skia::Shader::SolidColor(into_color(*color)),
+                 Background::Gradient(Gradient::Linear(linear)) => {
+@@ -279,6 +287,379 @@
+             self.fills_skipped += 1;
+         }
+         if !discarded {
++            // Only a solid axis-aligned rectangle with exact physical integer
++            // edges has full coverage on every output pixel. Keep the original
++            // mask, shader, blend mode and future-output omission pipeline.
++            if matches!(background, Background::Color(_))
++                && fill_border_radius.into_iter().all(|r| r == 0.0)
++                && clip_mask.is_some()
++                && [physical_bounds.x, physical_bounds.y,
++                    physical_bounds.x + physical_bounds.width,
++                    physical_bounds.y + physical_bounds.height]
++                    .into_iter().all(|v| v.is_finite() && v.fract() == 0.0)
++                && quad_fill_has_integral_edges(&path, transform)
++            {
++                paint.anti_alias = false;
++                #[cfg(test)]
++                { self.integral_aa_fills += 1; }
++            }
++            let output_clip = clip_mask
++                .and_then(|mask| binary_rect_support(mask, clip_bounds))
++                .and_then(|s| {
++                    let left = (s.x - 2.0).max(0.0);
++                    let top = (s.y - 2.0).max(0.0);
++                    tiny_skia::IntRect::from_xywh(
++                        left as i32,
++                        top as i32,
++                        (s.x + s.width + 2.0 - left) as u32,
++                        (s.y + s.height + 2.0 - top) as u32,
++                    )
++                });
++            // An opaque constant LP source is independent of the destination.
++            // Only replace a mask proven to be the current engine-generated
++            // binary rectangle, including a full byte check at this use site.
++            let opaque_path = if !paint.anti_alias
++                && !paint.force_hq_pipeline
++                && matches!(background, Background::Color(color) if color.a == 1.0)
++            {
++                clip_mask.and_then(|mask| self.opaque_quad_path(&path, &paint, transform, mask, clip_bounds))
++            } else { None };
++            if let Some(opaque_path) = opaque_path {
++                pixels.fill_path_clipped_omitting(
++                    &opaque_path, &paint, tiny_skia::FillRule::EvenOdd,
++                    tiny_skia::Transform::identity(), None,
++                    &self.future_output_exclusions, None,
++                );
++                #[cfg(test)]
++                { self.opaque_rect_fills += 1; }
++            } else {
++                pixels.fill_path_clipped_omitting(
++                    &path, &paint, tiny_skia::FillRule::EvenOdd,
++                    transform, clip_mask, &self.future_output_exclusions, output_clip,
++                );
++            }
++        }
++
++        if border_width > 0.0 {
++            // Border path is offset by half the border width
++            let border_bounds = Rectangle {
++                x: quad.bounds.x + border_width / 2.0,
++                y: quad.bounds.y + border_width / 2.0,
++                width: quad.bounds.width - border_width,
++                height: quad.bounds.height - border_width,
++            };
++
++            // Make sure the border radius is correct
++            let mut border_radius = <[f32; 4]>::from(quad.border.radius);
++            let mut is_simple_border = true;
++
++            for radius in &mut border_radius {
++                *radius = if *radius == 0.0 {
++                    // Path should handle this fine
++                    0.0
++                } else if *radius > border_width / 2.0 {
++                    *radius - border_width / 2.0
++                } else {
++                    is_simple_border = false;
++                    0.0
++                }
++                .min(border_bounds.width / 2.0)
++                .min(border_bounds.height / 2.0);
++            }
++
++            // Stroking a path works well in this case
++            if is_simple_border {
++                let border_path = rounded_rectangle(border_bounds, border_radius);
++
++                pixels.stroke_path(
++                    &border_path,
++                    &tiny_skia::Paint {
++                        shader: tiny_skia::Shader::SolidColor(into_color(quad.border.color)),
++                        anti_alias: true,
++                        ..tiny_skia::Paint::default()
++                    },
++                    &tiny_skia::Stroke {
++                        width: border_width,
++                        ..tiny_skia::Stroke::default()
++                    },
++                    transform,
++                    clip_mask,
++                );
++            } else {
++                // Draw corners that have too small border radii as having no border radius,
++                // but mask them with the rounded rectangle with the correct border radius.
++                let mut temp_pixmap =
++                    tiny_skia::Pixmap::new(quad.bounds.width as u32, quad.bounds.height as u32)
++                        .unwrap();
++
++                let mut quad_mask =
++                    tiny_skia::Mask::new(quad.bounds.width as u32, quad.bounds.height as u32)
++                        .unwrap();
++
++                let zero_bounds = Rectangle {
++                    x: 0.0,
++                    y: 0.0,
++                    width: quad.bounds.width,
++                    height: quad.bounds.height,
++                };
++                let path = rounded_rectangle(zero_bounds, fill_border_radius);
++
++                quad_mask.fill_path(&path, tiny_skia::FillRule::EvenOdd, true, transform);
++                let path_bounds = Rectangle {
++                    x: border_width / 2.0,
++                    y: border_width / 2.0,
++                    width: quad.bounds.width - border_width,
++                    height: quad.bounds.height - border_width,
++                };
++
++                let border_radius_path = rounded_rectangle(path_bounds, border_radius);
++
++                temp_pixmap.stroke_path(
++                    &border_radius_path,
++                    &tiny_skia::Paint {
++                        shader: tiny_skia::Shader::SolidColor(into_color(quad.border.color)),
++                        anti_alias: true,
++                        ..tiny_skia::Paint::default()
++                    },
++                    &tiny_skia::Stroke {
++                        width: border_width,
++                        ..tiny_skia::Stroke::default()
++                    },
++                    transform,
++                    Some(&quad_mask),
++                );
++
++                pixels.draw_pixmap(
++                    quad.bounds.x as i32,
++                    quad.bounds.y as i32,
++                    temp_pixmap.as_ref(),
++                    &tiny_skia::PixmapPaint::default(),
++                    transform,
++                    clip_mask,
++                );
++            }
++        }
++    }
++
++    // The caller additionally proves solid Color alpha=1 and default LP paint.
++    // Identity/provenance alone does not prove bytes after mutable access: scan
++    // the entire mask on every use, including its zero exterior.
++    pub(crate) fn opaque_quad_path(
++        &self, path: &tiny_skia::Path, paint: &tiny_skia::Paint<'_>, transform: tiny_skia::Transform,
++        mask: &tiny_skia::Mask, clip: Rectangle,
++    ) -> Option<tiny_skia::Path> {
++        if paint.anti_alias || paint.force_hq_pipeline
++            || !matches!(&paint.shader, tiny_skia::Shader::SolidColor(color) if color.alpha() == 1.0)
++            || self.clip_state.bounds != Some(clip)
++            || self.clip_state.mask_identity != Some((mask.data().as_ptr() as usize, mask.width(), mask.height()))
++            || !quad_fill_has_integral_edges(path, transform)
++        { return None; }
++        let support = binary_rect_support(mask, clip)?;
++        let left = support.x as usize;
++        let top = support.y as usize;
++        let right = (support.x + support.width) as usize;
++        let bottom = (support.y + support.height) as usize;
++        let width = mask.width() as usize;
++        if right > width || bottom > mask.height() as usize { return None; }
++        for (y, row) in mask.data().chunks_exact(width).enumerate() {
++            if y >= top && y < bottom {
++                if !row[..left].iter().all(|v| *v == 0)
++                    || !row[left..right].iter().all(|v| *v == 255)
++                    || !row[right..].iter().all(|v| *v == 0)
++                { return None; }
++            } else if !row.iter().all(|v| *v == 0) { return None; }
++        }
++        let physical = path.clone().transform(transform)?;
++        let b = physical.bounds();
++        let shape = Rectangle { x: b.left(), y: b.top(), width: b.width(), height: b.height() };
++        let clipped = shape.intersection(&support)?;
++        let rect = tiny_skia::Rect::from_xywh(clipped.x, clipped.y, clipped.width, clipped.height)?;
++        Some(tiny_skia::PathBuilder::from_rect(rect))
++    }
++
++    #[cfg(test)]
++    pub(crate) fn draw_quad_d13_reference(
++        &mut self,
++        quad: &Quad,
++        background: &Background,
++        transformation: Transformation,
++        pixels: &mut tiny_skia::PixmapMut<'_>,
++        clip_mask: &mut tiny_skia::Mask,
++        clip_bounds: Rectangle,
++    ) {
++        let physical_bounds = quad.bounds * transformation;
++
++        if !clip_bounds.intersects(&physical_bounds) {
++            return;
++        }
++
++        let clip_mask = (!physical_bounds.is_within(&clip_bounds)).then_some(clip_mask as &_);
++
++        let transform = into_transform(transformation);
++
++        // Make sure the border radius is not larger than the bounds
++        let border_width = quad
++            .border
++            .width
++            .min(quad.bounds.width / 2.0)
++            .min(quad.bounds.height / 2.0);
++
++        let mut fill_border_radius = <[f32; 4]>::from(quad.border.radius);
++
++        for radius in &mut fill_border_radius {
++            *radius = (*radius)
++                .min(quad.bounds.width / 2.0)
++                .min(quad.bounds.height / 2.0);
++        }
++
++        let path = rounded_rectangle(quad.bounds, fill_border_radius);
++
++        let shadow = quad.shadow;
++
++        if shadow.color.a > 0.0 {
++            let shadow_bounds = Rectangle {
++                x: quad.bounds.x + shadow.offset.x - shadow.blur_radius,
++                y: quad.bounds.y + shadow.offset.y - shadow.blur_radius,
++                width: quad.bounds.width + shadow.blur_radius * 2.0,
++                height: quad.bounds.height + shadow.blur_radius * 2.0,
++            } * transformation;
++
++            let radii = fill_border_radius
++                .into_iter()
++                .map(|radius| radius * transformation.scale_factor())
++                .collect::<Vec<_>>();
++            let (x, y, width, height) = (
++                shadow_bounds.x as u32,
++                shadow_bounds.y as u32,
++                shadow_bounds.width as u32,
++                shadow_bounds.height as u32,
++            );
++            let half_width = physical_bounds.width / 2.0;
++            let half_height = physical_bounds.height / 2.0;
++
++            let colors = (y..y + height)
++                .flat_map(|y| (x..x + width).map(move |x| (x as f32, y as f32)))
++                .filter_map(|(x, y)| {
++                    tiny_skia::Size::from_wh(half_width, half_height).map(|size| {
++                        let shadow_distance = rounded_box_sdf(
++                            Vector::new(
++                                x - physical_bounds.position().x
++                                    - (shadow.offset.x * transformation.scale_factor())
++                                    - half_width,
++                                y - physical_bounds.position().y
++                                    - (shadow.offset.y * transformation.scale_factor())
++                                    - half_height,
++                            ),
++                            size,
++                            &radii,
++                        )
++                        .max(0.0);
++                        let shadow_alpha = 1.0
++                            - smoothstep(
++                                -shadow.blur_radius * transformation.scale_factor(),
++                                shadow.blur_radius * transformation.scale_factor(),
++                                shadow_distance,
++                            );
++
++                        let mut color = into_color(shadow.color);
++                        color.apply_opacity(shadow_alpha);
++
++                        color.to_color_u8().premultiply()
++                    })
++                })
++                .collect();
++
++            if let Some(pixmap) = tiny_skia::IntSize::from_wh(width, height)
++                .and_then(|size| tiny_skia::Pixmap::from_vec(bytemuck::cast_vec(colors), size))
++            {
++                pixels.draw_pixmap(
++                    x as i32,
++                    y as i32,
++                    pixmap.as_ref(),
++                    &tiny_skia::PixmapPaint::default(),
++                    tiny_skia::Transform::default(),
++                    None,
++                );
++            }
++        }
++
++        let mut paint = tiny_skia::Paint {
++            shader: match background {
++                Background::Color(color) => tiny_skia::Shader::SolidColor(into_color(*color)),
++                Background::Gradient(Gradient::Linear(linear)) => {
++                    let (start, end) = linear.angle.to_distance(&quad.bounds);
++
++                    let stops: Vec<tiny_skia::GradientStop> = linear
++                        .stops
++                        .into_iter()
++                        .flatten()
++                        .map(|stop| {
++                            tiny_skia::GradientStop::new(
++                                stop.offset,
++                                tiny_skia::Color::from_rgba(
++                                    stop.color.b,
++                                    stop.color.g,
++                                    stop.color.r,
++                                    stop.color.a,
++                                )
++                                .expect("Create color"),
++                            )
++                        })
++                        .collect();
++
++                    tiny_skia::LinearGradient::new(
++                        tiny_skia::Point {
++                            x: start.x,
++                            y: start.y,
++                        },
++                        tiny_skia::Point { x: end.x, y: end.y },
++                        if stops.is_empty() {
++                            vec![tiny_skia::GradientStop::new(0.0, tiny_skia::Color::BLACK)]
++                        } else {
++                            stops
++                        },
++                        tiny_skia::SpreadMode::Pad,
++                        tiny_skia::Transform::identity(),
++                    )
++                    .expect("Create linear gradient")
++                }
++            },
++            anti_alias: true,
++            ..tiny_skia::Paint::default()
++        };
++        // Preserve path/paint validation and the original mask pipeline. Only
++        // omit a whole fill whose every possible output pixel will be replaced
++        // by an original later Source clear. Border and shadow stay unchanged.
++        let discarded = matches!(background,Background::Color(color) if color.a==0.0)
++            || self.fill_is_discarded(
++                &path,
++                transform,
++                clip_mask,
++                clip_bounds,
++                pixels.width(),
++                pixels.height(),
++            );
++        #[cfg(test)]
++        if discarded {
++            self.fills_skipped += 1;
++        }
++        if !discarded {
++            // Only a solid axis-aligned rectangle with exact physical integer
++            // edges has full coverage on every output pixel. Keep the original
++            // mask, shader, blend mode and future-output omission pipeline.
++            if matches!(background, Background::Color(_))
++                && fill_border_radius.into_iter().all(|r| r == 0.0)
++                && clip_mask.is_some()
++                && [physical_bounds.x, physical_bounds.y,
++                    physical_bounds.x + physical_bounds.width,
++                    physical_bounds.y + physical_bounds.height]
++                    .into_iter().all(|v| v.is_finite() && v.fract() == 0.0)
++                && quad_fill_has_integral_edges(&path, transform)
++            {
++                paint.anti_alias = false;
++                #[cfg(test)]
++                { self.integral_aa_fills += 1; }
++            }
+             let output_clip = clip_mask
+                 .and_then(|mask| binary_rect_support(mask, clip_bounds))
+                 .and_then(|s| {
+@@ -999,6 +1380,20 @@
+         .expect("Convert color from iced to tiny_skia")
+ }
+ 
++// Inspect the actual transformed path: Rectangle's scaled width can round
++// differently from transforming (x + width). Any uncertain case retains AA.
++pub(crate) fn quad_fill_has_integral_edges(path: &tiny_skia::Path, transform: tiny_skia::Transform) -> bool {
++    if transform.kx != 0.0 || transform.ky != 0.0
++        || transform.sx != transform.sy || transform.sx <= 0.0
++        || ![transform.sx, transform.sy, transform.tx, transform.ty].into_iter().all(f32::is_finite)
++    { return false; }
++    let Some(physical) = path.clone().transform(transform) else { return false; };
++    let bounds = physical.bounds();
++    bounds.width() > 0.0 && bounds.height() > 0.0
++        && [bounds.left(), bounds.top(), bounds.right(), bounds.bottom()]
++            .into_iter().all(|v| v.is_finite() && v.fract() == 0.0)
++}
++
+ fn into_transform(transformation: Transformation) -> tiny_skia::Transform {
+     let translation = transformation.translation();
+ 
+@@ -1188,6 +1583,7 @@
+ #[derive(Debug, Default)]
+ struct ClipState {
+     bounds: Option<Rectangle>,
++    mask_identity: Option<(usize, u32, u32)>,
+     support: Option<(usize, usize, usize, usize)>,
+ }
+ 
+@@ -1206,6 +1602,7 @@
+             }
+         }
+         self.bounds = Some(bounds);
++        self.mask_identity = Some((mask.data().as_ptr() as usize, mask.width(), mask.height()));
+         let Some(rect) =
+             tiny_skia::Rect::from_xywh(bounds.x, bounds.y, bounds.width, bounds.height)
+         else {

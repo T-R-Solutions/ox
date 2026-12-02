@@ -1,0 +1,29 @@
+--- canonical/desktop.rs
++++ clone/desktop.rs
+@@ -39,8 +39,13 @@
+     }
+     Ok(None)
+ }
++fn f0_native_binary() -> std::path::PathBuf {
++    std::env::var_os("OX_F0_BINARY")
++        .map(std::path::PathBuf::from)
++        .unwrap_or_else(|| std::path::PathBuf::from(env!("CARGO_BIN_EXE_ox")))
++}
+ fn launch() -> Result<(App, RustConnection, Window)> {
+-    launch_binary(std::path::Path::new(env!("CARGO_BIN_EXE_ox")))
++    launch_binary(&f0_native_binary())
+ }
+ fn launch_binary(binary: &std::path::Path) -> Result<(App, RustConnection, Window)> {
+     let workspace = fixture_directory("workspace")?;
+@@ -873,9 +878,8 @@
+     std::fs::write(workspace.join("sentinel"), b"user content")?;
+     let bins = workspace.join("bins");
+     std::fs::create_dir(&bins)?;
+-    let built = std::path::Path::new(env!("CARGO_BIN_EXE_ox"))
+-        .parent()
+-        .ok_or("bin parent")?;
++    let native_binary = f0_native_binary();
++    let built = native_binary.parent().ok_or("bin parent")?;
+     for (source, target) in [
+         ("ox", "ox"),
+         ("local-task", "local-task"),

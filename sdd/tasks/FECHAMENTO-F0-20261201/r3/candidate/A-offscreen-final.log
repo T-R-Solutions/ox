@@ -1,0 +1,15 @@
+   Compiling iced_tiny_skia v0.14.1 (/tmp/ox-f0-r3-candidate-0v4c_8ho/A/iced_tiny_skia-0.14.1)
+error[E0603]: function `into_transform` is private
+   --> /tmp/ox-f0-r3-candidate-0v4c_8ho/A/iced_tiny_skia-0.14.1/src/f0_offscreen.rs:53:44
+    |
+ 53 |                         .transform(engine::into_transform(transform))
+    |                                            ^^^^^^^^^^^^^^ private function
+    |
+note: the function `into_transform` is defined here
+   --> /tmp/ox-f0-r3-candidate-0v4c_8ho/A/iced_tiny_skia-0.14.1/src/engine.rs:655:1
+    |
+655 | fn into_transform(transformation: Transformation) -> tiny_skia::Transform {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `iced_tiny_skia` (lib test) due to 1 previous error

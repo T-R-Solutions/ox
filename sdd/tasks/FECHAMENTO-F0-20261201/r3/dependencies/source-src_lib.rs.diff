@@ -1,0 +1,32 @@
+--- 0.14.1/src/lib.rs
++++ 0.14.0/src/lib.rs
+@@ -133,6 +133,7 @@
+ 
+                     for group in &layer.primitives {
+                         let Some(group_bounds) = (group.clip_bounds()
++                            * group.transformation()
+                             * scale_factor)
+                             .intersection(&layer_bounds)
+                         else {
+@@ -144,8 +145,8 @@
+                         for primitive in group.as_slice() {
+                             self.engine.draw_primitive(
+                                 primitive,
+-                                Transformation::scale(scale_factor)
+-                                    * group.transformation(),
++                                group.transformation()
++                                    * Transformation::scale(scale_factor),
+                                 pixels,
+                                 clip_mask,
+                                 group_bounds,
+@@ -181,8 +182,8 @@
+                         for text in group.as_slice() {
+                             self.engine.draw_text(
+                                 text,
+-                                Transformation::scale(scale_factor)
+-                                    * group.transformation(),
++                                group.transformation()
++                                    * Transformation::scale(scale_factor),
+                                 pixels,
+                                 clip_mask,
+                                 layer_bounds,

@@ -1,0 +1,132 @@
+--- clone/prior-desktop.rs
++++ clone/small-roi-desktop.rs
+@@ -306,6 +306,26 @@
+     // Acknowledgement is pixel-based; this settling interval is driver-only,
+     // never included in response samples.
+     thread::sleep(Duration::from_millis(120));
++    Ok(())
++}
++fn capture_scrolled_details(conn: &RustConnection, window: Window, label: &str) -> Result {
++    let before = window_pixels(conn, window)?;
++    for page in 1..=3 {
++        key(conn, 0xff56)?; // PageDown; supplementary captures, outside timing.
++        thread::sleep(Duration::from_millis(100));
++        if page == 1 || page == 3 {
++            capture(conn, window, &format!("{label}-page-down-{page}"))?;
++        }
++    }
++    for _ in 0..3 {
++        key(conn, 0xff55)?;
++        thread::sleep(Duration::from_millis(100));
++    }
++    let restored = capture(conn, window, &format!("{label}-scroll-restored"))?;
++    assert!(
++        before == restored,
++        "supplementary detail capture must restore the original rendered scroll position"
++    );
+     Ok(())
+ }
+ fn visible_key(conn: &RustConnection, window: Window, keysym: u32) -> Result {
+@@ -834,6 +854,7 @@
+     wait_until(|| Ok(!std::path::Path::new(&format!("/proc/{pid}")).exists()))?;
+     thread::sleep(Duration::from_millis(150));
+     capture(&conn, window, "cancelled-verification")?;
++    capture_scrolled_details(&conn, window, "cancelled-verification-details")?;
+     std::fs::remove_file(attempt.join("oracle-ready"))?;
+     task_action(&conn, window, 9)?;
+     let second = oracle_pid(&attempt)?;
+@@ -861,13 +882,16 @@
+     task_action(&conn, window, 9)?;
+     thread::sleep(Duration::from_millis(300));
+     capture(&conn, window, "correct-verdict")?;
++    capture_scrolled_details(&conn, window, "correct-verdict-details")?;
+     std::fs::write(attempt.join("result.txt"), b"incorrect controlled result")?;
+     task_action(&conn, window, 10)?;
+     thread::sleep(Duration::from_millis(200));
+     capture(&conn, window, "stale-verdict")?;
++    capture_scrolled_details(&conn, window, "stale-verdict-details")?;
+     task_action(&conn, window, 9)?;
+     thread::sleep(Duration::from_millis(200));
+     capture(&conn, window, "incorrect-verdict")?;
++    capture_scrolled_details(&conn, window, "incorrect-verdict-details")?;
+     task_action(&conn, window, 7)?;
+     let mut producers = Vec::new();
+     wait_until(|| {
+@@ -1066,10 +1090,36 @@
+             .reply()?
+             .data)
+     };
++    let small_roi =
++        std::env::var_os("OX_F0_SMALL_ROI").as_deref() == Some(std::ffi::OsStr::new("1"));
++    let small_x = scaled_dimension(100, scale)?;
++    let small_y = scaled_dimension(200, scale)?;
++    let small_width = scaled_dimension(16, scale)?;
++    let small_height = scaled_dimension(16, scale)?;
++    assert!(u32::from(small_x) + u32::from(small_width) <= u32::from(geometry.width));
++    assert!(u32::from(small_y) + u32::from(small_height) <= u32::from(geometry.height));
++    let timed_pixels = || -> Result<Vec<u8>> {
++        if small_roi {
++            Ok(conn
++                .get_image(
++                    ImageFormat::Z_PIXMAP,
++                    window,
++                    i16::try_from(small_x)?,
++                    i16::try_from(small_y)?,
++                    small_width,
++                    small_height,
++                    u32::MAX,
++                )?
++                .reply()?
++                .data)
++        } else {
++            content_pixels()
++        }
++    };
+     thread::sleep(Duration::from_millis(300));
+     let pointer = conn.query_pointer(window)?.reply()?;
+     eprintln!(
+-        "OX_F0_X11_INPUT input=xtest_mouse_sidebar_toggle target_x={local_x} target_y={local_y} actual_x={} actual_y={} root_x={} root_y={} roi_top={roi_top} roi_bottom={roi_bottom}",
++        "OX_F0_X11_INPUT input=xtest_mouse_sidebar_toggle target_x={local_x} target_y={local_y} actual_x={} actual_y={} root_x={} root_y={} roi_top={roi_top} roi_bottom={roi_bottom} small_roi={small_roi} small_x={small_x} small_y={small_y} small_width={small_width} small_height={small_height}",
+         pointer.win_x, pointer.win_y, target.dst_x, target.dst_y
+     );
+     let baseline = capture(&conn, window, "f0-x11-baseline")?;
+@@ -1079,7 +1129,12 @@
+             pointer.win_x == local_x && pointer.win_y == local_y,
+             "sidebar target moved before sample"
+         );
+-        let before = content_pixels()?;
++        let before_stable = content_pixels()?;
++        let before = if small_roi {
++            timed_pixels()?
++        } else {
++            before_stable.clone()
++        };
+         let action_unix_ns = f0_unix_ns()?;
+         let started = Instant::now();
+         conn.xtest_fake_input(BUTTON_PRESS_EVENT, 1, 0, x11rb::NONE, 0, 0, 0)?
+@@ -1090,7 +1145,7 @@
+         conn.flush()?;
+         released?;
+         loop {
+-            if content_pixels()? != before {
++            if timed_pixels()? != before {
+                 break;
+             }
+             if started.elapsed() > Duration::from_secs(2) {
+@@ -1106,7 +1161,7 @@
+         );
+         thread::sleep(Duration::from_millis(120));
+         assert!(
+-            content_pixels()? != before,
++            content_pixels()? != before_stable,
+             "sidebar content change must remain after settling"
+         );
+     }
+@@ -1139,6 +1194,7 @@
+     }
+     assert_eq!(std::fs::read(app.1.join("sentinel"))?, b"user content");
+     sampler.finish()?;
++    capture_scrolled_details(&conn, window, "f0-x11-cell-details")?;
+     native_close(&conn, window)?;
+     successful_exit(&mut app)?;
+     Ok(())

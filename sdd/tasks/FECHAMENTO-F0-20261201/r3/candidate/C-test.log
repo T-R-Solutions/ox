@@ -1,0 +1,455 @@
+warning: use of deprecated method `iced_debug::iced_futures::futures::futures_channel::mpsc::UnboundedReceiver::<T>::try_next`: please use `try_recv` instead
+   --> /tmp/ox-f0-r3-candidate-0v4c_8ho/C/iced_winit-0.14.1/src/lib.rs:562:55
+    |
+562 |         let event = if let Ok(event) = event_receiver.try_next() {
+    |                                                       ^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method `iced_debug::iced_futures::futures::futures_channel::mpsc::UnboundedReceiver::<T>::try_next`: please use `try_recv` instead
+   --> /tmp/ox-f0-r3-candidate-0v4c_8ho/C/iced_winit-0.14.1/src/lib.rs:281:64
+    |
+281 |                     task::Poll::Pending => match self.receiver.try_next() {
+    |                                                                ^^^^^^^^
+
+warning: `iced_winit` (lib) generated 2 warnings
+   Compiling ox-ui v0.1.0 (/tmp/ox-f0-r3-candidate-0v4c_8ho/C/application/crates/ox-ui)
+   Compiling ox-app v0.1.0 (/tmp/ox-f0-r3-candidate-0v4c_8ho/C/application/crates/ox-app)
+    Finished `test` profile [unoptimized] target(s) in 1.40s
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_agent-2dd6ae525bbfdd78)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/local-agent.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/local_agent-676feb43aad3727d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/local-task.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/local_task-195a55d76e4ab1e6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/runtime.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/runtime-8c4e8a4aa7e3ead6)
+
+running 4 tests
+test late_duplicate_and_out_of_order_events_leave_state_intact ... ok
+test controlled_adapter_preserves_workspace ... ok
+test real_success_and_failure_are_observed ... ok
+test cancellation_and_deadline_reap_before_recovery ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_app-05e84b1b9d721473)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox-1f1509b6cf6814ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/desktop.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/desktop-60e29d534a8af644)
+
+running 6 tests
+test cancel_verification_observes_oracle_exit_in_ui ... ignored, requires dedicated X11 and built held-task-oracle fixture
+test keyboard_focus_activation_and_exit ... ignored, requires dedicated X11 keyboard input and visual focus inspection
+test local_task_rendered_flow ... ignored, requires dedicated X11 input and visual review of captured frames
+test native_close_returns_success ... ignored, requires a dedicated X11 graphical session; explicit desktop acceptance run
+test real_window_toggle_and_exit_button ... ignored, requires a dedicated X11 graphical session; explicit desktop acceptance run
+test visual_response_and_window_matrix ... ignored, requires dedicated X11; measures input-to-observed-pixel response, not compositor presentation
+
+test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/initialization.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/initialization-7cf4b1a5862f78a7)
+
+running 1 test
+test missing_display_fails_instead_of_reporting_success ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_context-09fe7a470ed0bd2b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_core-1a10adc3f96643c8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_graph-aafda5e952ee6958)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_observability-0571328715719205)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_output-af2aac3412b86198)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_plugin-f169181d6f229dff)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/local-plugin.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/local_plugin-507074239bdaa469)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compatibility.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/compatibility-152889575795c712)
+
+running 1 test
+test reject_incompatible_peers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/host.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/host-e382d94db18570a3)
+
+running 5 tests
+test cancel_in_flight_call_reaps_before_return_and_cleans_socket ... ok
+test incompatible_and_unauthorized_are_rejected ... ok
+test malformed_oversized_and_wrong_correlation_fail_closed ... ok
+test real_process_negotiation_shutdown_and_recovery ... ok
+test timeout_and_crash_are_distinct_and_bounded ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_policy-80acde10da2ab5ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_sdd-f05b3dace1195cca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_skills-95e9201e3a4842ce)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_storage-652fa90716a8a734)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_task-ec0fd834902549d9)
+
+running 1 test
+test state::tests::rejected_transition_preserves_state ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lifecycle.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/lifecycle-bb5a33c6a85bac3d)
+
+running 1 test
+test terminal_states_cannot_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_ui-f7eaeabac01fd926)
+
+running 64 tests
+test design::tests::focus_preserves_selection_and_disabled_inputs_remain_distinct ... ok
+test design::tests::focus_preserves_role_and_interaction_colors_in_every_theme ... ok
+test design::tests::historical_approval_never_approves_current_stale_or_missing_inputs ... ok
+test design::tests::focused_button_boundary_and_label_remain_visible_in_every_role_and_theme ... ok
+test desktop::folder_picker::tests::selection_preserves_spaces_unicode_and_filename_newline ... ok
+test desktop::project_store::tests::create_collision_including_dangling_symlink_preserves_target ... ok
+test desktop::project_store::tests::invalid_project_names_reject_traversal_and_leave_parent_unchanged ... ok
+test desktop::project_store::tests::every_truncation_and_malformed_bound_is_rejected ... ok
+test desktop::project_store::tests::create_produces_only_empty_directory_and_rejects_collisions_without_mutation ... ok
+test desktop::project_store::tests::canonical_alias_dedup_and_non_utf8_rejection ... ok
+test desktop::project_store::tests::invalid_record_has_no_history_mutation ... ok
+test desktop::project_store::tests::subprocess_store_child ... ignored, subprocess helper, launched by parent tests with isolated paths
+test desktop::project_store::tests::state_location_requires_absolute_root_and_preserves_precedence ... ok
+test desktop::project_store::tests::corrupt_history_requires_explicit_reset_with_exact_retained_backups ... ok
+test desktop::tests::busy_and_stale_events_do_not_change_identity_or_workspace ... ok
+test desktop::project_store::tests::simultaneous_project_creators_have_exactly_one_winner ... ok
+test desktop::tests::creation_requires_confirmation_and_reports_preserved_destination_on_failure ... ok
+test desktop::tests::event_mapping_keeps_pointer_motion_in_the_drag_subscription ... ok
+test desktop::tests::demo_selection_is_bounded_and_has_no_domain_effect ... ok
+test desktop::tests::every_destination_stays_reachable_outside_the_sidebar ... ok
+test desktop::tests::failed_workspace_selection_stays_at_entry_with_recoverable_error ... ok
+test desktop::tests::folder_cancel_preserves_workspace_evidence_and_rejects_duplicates ... ok
+test desktop::project_store::tests::restart_mru_dedup_and_missing_removal_preserve_project_content ... ok
+test desktop::project_store::tests::symlink_and_special_snapshot_lock_and_state_directory_are_rejected ... ok
+test desktop::tests::document_tabs_open_activate_and_never_close_the_last_document ... ok
+test desktop::tests::focused_navigation_reveals_after_rail_width_and_window_changes ... ok
+test desktop::tests::folder_confirmation_enters_validation_without_executing_task ... ok
+test desktop::tests::folder_controls_match_visibility_busy_and_keyboard_order ... ok
+test desktop::project_store::tests::unknown_version_is_never_overwritten_even_by_reset ... ok
+test desktop::tests::folder_late_results_after_edit_navigation_or_close_have_no_effect ... ok
+test desktop::tests::folder_parent_error_keeps_the_existing_parent_input_available ... ok
+test desktop::tests::history_load_serializes_project_actions_and_rejects_old_completions ... ok
+test desktop::tests::folder_error_is_recoverable_without_mutating_prior_selection ... ok
+test desktop::tests::navigating_during_open_prevents_a_late_automatic_navigation ... ok
+test desktop::tests::hidden_controls_and_modal_focus_preserve_domain_state ... ok
+test desktop::tests::menus_are_modal_and_escape_or_outside_click_return_focus ... ok
+test desktop::tests::navigation_groups_are_contiguous_without_changing_destination_ids ... ok
+test desktop::project_store::tests::two_instances_read_fresh_and_contention_never_loses_successful_writes ... ok
+test desktop::tests::navigation_shortcuts_respect_capture_and_visible_surface ... ok
+test desktop::tests::parent_picker_only_edits_the_creation_destination_and_never_creates ... ok
+test desktop::tests::preferences_save_and_back_restore_the_origin_without_domain_effects ... ok
+test desktop::tests::recent_filter_keeps_stable_ids_and_order ... ok
+test desktop::tests::reveal_selects_the_panel_that_contains_the_focused_control ... ok
+test desktop::tests::recent_controls_follow_each_item_and_creation_has_no_implicit_submit ... ok
+test desktop::tests::reveal_uses_the_focused_controls_actual_bounds_including_scroll_translation ... ok
+test desktop::tests::rail_restores_width_and_keeps_navigation_keyboard_accessible ... ok
+test desktop::tests::sidebar_drag_is_bounded_and_stops_without_domain_effects ... ok
+test desktop::tests::start_resume_is_available_only_for_a_validated_visible_session ... ok
+test desktop::tests::successful_open_survives_history_failure_without_starting_a_task ... ok
+test desktop::tests::title_and_evidence_badge_carry_only_relevant_context ... ok
+test desktop::tests::tool_windows_dock_without_replacing_the_document ... ok
+test shell::tests::toggle_roundtrip ... ok
+test local_task::tests::attempt_messages_translate_every_outcome_without_claiming_verification ... ok
+test workbench::tests::every_surface_has_unique_identity_and_explicit_integration_boundary ... ok
+test desktop::project_store::tests::oversized_corruption_is_bounded_and_reset_preserves_original_without_copy ... ok
+
+running 1 test
+
+running 1 test
+test desktop::project_store::tests::metadata_cap_evicts_only_oldest_reference ... ok
+test desktop::project_store::tests::subprocess_store_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 0.00s
+
+
+running 1 test
+
+running 1 test
+test desktop::project_store::tests::subprocess_store_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 0.00s
+
+test desktop::project_store::tests::process_exit_before_and_after_rename_preserves_committed_snapshot ... ok
+test desktop::project_store::tests::stable_os_lock_blocks_all_operations_and_releases_on_close ... ok
+test desktop::identity::tests::embedded_signatures_decode_with_the_enabled_png_codec ... ok
+test desktop::folder_picker::tests::missing_program_and_nonzero_exit_are_errors ... ok
+test desktop::tests::welcome_chrome_preserves_work_area_at_desktop_sizes ... ok
+test desktop::folder_picker::tests::cancelled_supervised_child_is_reaped ... ok
+test desktop::tests::page_reading_width_is_bounded_on_wide_windows ... ok
+test desktop::tests::captured_input_click_replaces_stale_button_focus_and_enter_never_confirms_creation ... ok
+
+test result: ok. 63 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/local_task.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/local_task-d76ee82c241ef5de)
+
+running 4 tests
+test inaccessible_workspace_is_rejected_before_attempt ... ok
+test fifo_result_refresh_and_verify_cannot_approve ... ok
+test real_result_identity_history_invalidation_and_preservation ... ok
+test cancellation_and_timeout_observe_exit ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.08s
+
+     Running tests/png_assets.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/png_assets-f76f6d073dc1f9a7)
+
+running 4 tests
+test independent_png_decodes_exact_rgba ... ok
+test png_roundtrip_preserves_color_and_alpha ... ok
+test png_rejects_truncated_and_corrupted_data ... ok
+test bundled_identity_pngs_decode_with_expected_dimensions ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/shell_contract.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/shell_contract-af812c11224ba304)
+
+running 1 test
+test exit_requests_runtime_shutdown_without_changing_presentation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_verification-e59a2757fb7bb61d)
+
+running 2 tests
+test engine::ownership_tests::injected_kill_failure_still_waits_and_observed_exit_needs_no_kill ... ok
+test engine::ownership_tests::injected_poll_kill_wait_failures_preserve_original_and_retry_ownership ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/held-task-oracle.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/held_task_oracle-94822e71fe63fea0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/local-oracle.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/local_oracle-b746f39ca8fa51fe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/task-oracle.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/task_oracle-ef7c156cb0135d8d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/engine.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/engine-941d8368b5581d19)
+
+running 14 tests
+
+running 1 test
+test cancellation_before_launch_has_no_oracle_effect ... ok
+test special_input_does_not_block ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+
+test cancellation_after_oracle_ready_reaps_child_and_never_approves ... ok
+test approval_requires_observation_not_completion_claims ... ok
+test contradictory_current_pass_does_not_erase_observed_failure ... ok
+
+running 1 test
+test invalid_input_count_and_snapshot_size_cannot_launch ... ok
+test nonregular_missing_and_regular_symlink_inputs ... ok
+test special_input_does_not_block ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+
+test current_stream_comparison_detects_chunk_edges_length_and_suffix_changes ... ok
+test failure_history_survives_repair_and_content_invalidation_is_selective ... ok
+test special_input_does_not_block ... ok
+test incomplete_and_not_applicable_are_not_approval ... ok
+test history_payload_budget_refuses_before_effect_and_preserves_old_records ... ok
+test history_limit_rejects_before_launch_and_restart_has_no_approval ... ok
+test repeated_snapshots_preserve_content_identity_and_count_admission ... ok
+test post_capture_fifo_is_incomplete_and_timeout_reaps_real_child ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+     Running unittests src/lib.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/ox_workspace-befa9c30b206d1bb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/root_contract.rs (/tmp/ox-f0-union-20261201-0ghmbk1h/application/target/debug/deps/root_contract-8c2b437557c67f2d)
+
+running 1 test
+test requires_absolute_path_without_claiming_existence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_agent
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_context
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_graph
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_observability
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_output
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_plugin
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_policy
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_sdd
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_skills
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_task
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_ui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_verification
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests ox_workspace
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

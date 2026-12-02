@@ -1,6 +1,6 @@
 # Aplicação: funcionamento e implementações
 
-Referência descritiva da árvore local de 04/11/2026, versão interna 0.1.0.
+Referência descritiva com base de 04/11/2026 e estado atualizado em 01/12/2026, versão interna 0.1.0.
 Público: quem executa, contribui ou precisa entender o escopo implementado.
 [guia da aplicação](../../application/README.md) contém o primeiro uso e os testes;
 [contratos](contracts.md) detalha APIs e limites. As autoridades de escopo
@@ -15,9 +15,14 @@ memória. Agent-first é a direção da experiência, enquanto a execução disp
 hoje usa fixtures determinísticas, sem modelo de IA ou provedor remoto.
 
 A fundação combina shell gráfico e contratos de domínio pequenos, com fatias
-executáveis de Plugin Host, Agent Runtime e Verification Engine. F0 está aprovado
-somente no envelope local adotado. As medições F0 de 03/11/2026 (input a pixels até
-59,217 ms, limite 120 ms; RSS até 56,102 MiB, limite 64 MiB) não constituem suporte universal a Linux, GPUs, acessibilidade ou plataformas.
+executáveis de Plugin Host, Agent Runtime e Verification Engine. O aceite F0 está
+incompleto após a revalidação da task [FECHAMENTO-F0-20261201](../../sdd/tasks/FECHAMENTO-F0-20261201.md),
+com estado atual na [spec do F0](../../sdd/specs/f0-gate.md). As medições registradas
+em 03/11/2026 pertencem ao corpus histórico e aos seus inputs. A execução atual mantém o
+envelope Linux x86_64, X11 e Wayland definido no ADR adotado. Os controles e
+as jornadas foram exercitados; os excedentes de desempenho X11 e a revisão
+pendente de dependências impedem fechar o marco. O candidato de desenho permanece
+experimental e não altera a dependência do produto.
 
 ## Visão dos componentes
 
@@ -149,8 +154,8 @@ entre contradição, interrupção e aprovação.
 
 Rust 2024/resolver 3, toolchain fixado em 1.99.1, piso declarado 1.99 e Iced
 =0.14.0 com tiny-skia, x11, wayland, fira-sans e thread-pool. O perfil dev usa
-`debug = 0` e `opt-level = 3` apenas para tiny-skia; a correção eliminou o desenho
-do histórico completo de até 429,99 ms observado no corpus F0. Não há adoção de
+`debug = 0` e `opt-level = 3` apenas para tiny-skia; a correção de 03/11/2026 reduziu o tempo de desenho
+do histórico completo de até 429,99 ms naquele corpus F0. Não há adoção de
 Tokio, SQLite, JSON-RPC ou ACP para essas fatias. O host usa `std` e socket Unix;
 o runtime e o engine usam `std::process`.
 
@@ -170,7 +175,8 @@ conserva escolhas históricas, sucedidas nos pontos indicados por essas decisõe
 - LSP e integrações avançadas por plugins, SDK público, marketplace e distribuição.
 - Interface para arquivos SDD e skills de projetos do usuário.
 
-Persistência é uma entrega independente após F0 e antes de F3/MVP, ainda proposta.
+Persistência é uma entrega independente adotada para depois de F0 e antes de F3/MVP;
+sua implementação no produto ainda não foi entregue.
 O [mapa de marcos](context.md) e as [decisões abertas](../decisions/open-questions.md)
 registram direção e decisões pendentes; não constituem funcionalidades disponíveis.
 

@@ -1,0 +1,10 @@
+--- draw-clear-stale-record.before
++++ draw-clear-stale-record.after
+@@ -157,6 +157,7 @@
+ 
+     let f0_enabled = std::env::var_os("OX_F0_MEASURE").as_deref()
+         == Some(std::ffi::OsStr::new("1"));
++    if f0_enabled { let _ = crate::f0_measure::take_draw(); }
+     let f0_buffer_start = f0_enabled.then(std::time::Instant::now);
+     let f0_buffer_result = surface.window.buffer_mut()
+         .map_err(|_| compositor::SurfaceError::Lost);

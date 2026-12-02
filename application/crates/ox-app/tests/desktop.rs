@@ -307,6 +307,83 @@ fn wait_render_change(conn: &RustConnection, window: Window, before: &[u8]) -> R
     thread::sleep(Duration::from_millis(120));
     Ok(())
 }
+fn stable_content_pixels(conn: &RustConnection, window: Window) -> Result<Vec<u8>> {
+    let scale = std::env::var("WINIT_X11_SCALE_FACTOR")
+        .ok()
+        .and_then(|value| value.parse::<f32>().ok())
+        .unwrap_or(1.0);
+    let geometry = conn.get_geometry(window)?.reply()?;
+    let x = scaled_dimension(240, scale)?;
+    let y = scaled_dimension(160, scale)?;
+    let width = geometry
+        .width
+        .checked_sub(x + scaled_dimension(16, scale)?)
+        .ok_or("stable content width")?;
+    let height = geometry
+        .height
+        .checked_sub(y + scaled_dimension(64, scale)?)
+        .ok_or("stable content height")?;
+    Ok(conn
+        .get_image(
+            ImageFormat::Z_PIXMAP,
+            window,
+            i16::try_from(x)?,
+            i16::try_from(y)?,
+            width,
+            height,
+            u32::MAX,
+        )?
+        .reply()?
+        .data)
+}
+fn scroll_to_observed_top(conn: &RustConnection, window: Window) -> Result<Vec<u8>> {
+    let mut before = stable_content_pixels(conn, window)?;
+    let mut unchanged = 0;
+    for step in 0..20 {
+        key(conn, 0xff55)?;
+        thread::sleep(Duration::from_millis(120));
+        let after = stable_content_pixels(conn, window)?;
+        unchanged = if before == after { unchanged + 1 } else { 0 };
+        if unchanged == 2 {
+            eprintln!(
+                "OX_NATIVE_SCROLL_TOP page_up_steps={} stable_content=true",
+                step + 1
+            );
+            return Ok(after);
+        }
+        before = after;
+    }
+    Err("PageUp did not reach stable visible content within 20 inputs".into())
+}
+fn capture_scrolled_details(conn: &RustConnection, window: Window, label: &str) -> Result {
+    let before = scroll_to_observed_top(conn, window)?;
+    let mut prior = before.clone();
+    let mut observed_movement = false;
+    capture(conn, window, &format!("{label}-top"))?;
+    for page in 1..=3 {
+        key(conn, 0xff56)?; // PageDown; supplementary captures, outside timing.
+        thread::sleep(Duration::from_millis(120));
+        let current = stable_content_pixels(conn, window)?;
+        observed_movement |= current != prior;
+        eprintln!(
+            "OX_NATIVE_SCROLL page={page} content_changed={}",
+            current != prior
+        );
+        capture(conn, window, &format!("{label}-page-down-{page}"))?;
+        prior = current;
+    }
+    assert!(
+        observed_movement,
+        "PageDown must move the actual stable content"
+    );
+    let restored = scroll_to_observed_top(conn, window)?;
+    capture(conn, window, &format!("{label}-scroll-restored"))?;
+    eprintln!(
+        "OX_NATIVE_SCROLL_RESTORED observed_top=true content_matches_initial={}",
+        before == restored
+    );
+    Ok(())
+}
 fn visible_key(conn: &RustConnection, window: Window, keysym: u32) -> Result {
     let before = window_pixels(conn, window)?;
     key(conn, keysym)?;
@@ -320,6 +397,27 @@ fn file_anchor(conn: &RustConnection, window: Window) -> Result {
 }
 fn key_state(conn: &RustConnection, keysym: u32, pressed: bool) -> Result {
     use x11rb::protocol::xtest::ConnectionExt as _;
+    if let Some(socket) = std::env::var_os("OX_NATIVE_MODIFIER_SOCKET")
+        && let Some(modifier) = match keysym {
+            0xffe1 | 0xffe2 => Some("shift"),
+            0xffe3 | 0xffe4 => Some("control"),
+            _ => None,
+        }
+    {
+        use std::io::{Read as _, Write as _};
+        let mut bridge = std::os::unix::net::UnixStream::connect(socket)?;
+        bridge.set_read_timeout(Some(Duration::from_secs(2)))?;
+        bridge.set_write_timeout(Some(Duration::from_secs(2)))?;
+        let state = if pressed { "down" } else { "up" };
+        bridge.write_all(format!("{modifier} {state}\n").as_bytes())?;
+        let mut acknowledgement = [0_u8; 3];
+        bridge.read_exact(&mut acknowledgement)?;
+        if acknowledgement != *b"ok\n" {
+            return Err("native modifier bridge did not acknowledge the input".into());
+        }
+        eprintln!("OX_NATIVE_MODIFIER_BRIDGE modifier={modifier} state={state} acknowledged=true");
+        return Ok(());
+    }
     let setup = conn.setup();
     let mapping = conn
         .get_keyboard_mapping(setup.min_keycode, setup.max_keycode - setup.min_keycode + 1)?
@@ -347,12 +445,58 @@ fn key_state(conn: &RustConnection, keysym: u32, pressed: bool) -> Result {
     conn.flush()?;
     Ok(())
 }
+fn modifier_mask(conn: &RustConnection, modifier: u32) -> Result<KeyButMask> {
+    let setup = conn.setup();
+    let keys = conn
+        .get_keyboard_mapping(setup.min_keycode, setup.max_keycode - setup.min_keycode + 1)?
+        .reply()?;
+    let index = keys
+        .keysyms
+        .chunks(usize::from(keys.keysyms_per_keycode))
+        .position(|symbols| symbols.first() == Some(&modifier))
+        .ok_or("modifier keysym unavailable")?;
+    let code = setup.min_keycode + u8::try_from(index)?;
+    let mapping = conn.get_modifier_mapping()?.reply()?;
+    let per_modifier = mapping.keycodes.len() / 8;
+    if per_modifier == 0 {
+        return Err("empty modifier mapping".into());
+    }
+    let slot = mapping
+        .keycodes
+        .iter()
+        .position(|key| *key == code)
+        .ok_or("keycode is not mapped to a modifier")?
+        / per_modifier;
+    let mask = 1_u16 << slot;
+    eprintln!(
+        "OX_NATIVE_MODIFIER_MAP keysym={modifier:#x} keycode={code} slot={slot} mask={mask:#x}"
+    );
+    Ok(KeyButMask::from(mask))
+}
 fn chord(conn: &RustConnection, modifier: u32, letter: u32) -> Result {
-    key_state(conn, modifier, true)?;
-    let action = key(conn, letter);
+    let window = conn.get_input_focus()?.reply()?.focus;
+    let expected = modifier_mask(conn, modifier)?;
+    let before = window_pixels(conn, window)?;
+    let pressed = key_state(conn, modifier, true);
+    let action = pressed.and_then(|()| {
+        wait_until(|| Ok(conn.query_pointer(window)?.reply()?.mask.contains(expected)))?;
+        eprintln!(
+            "OX_NATIVE_MODIFIER_HELD keysym={modifier:#x} actual={:?} expected={expected:?}",
+            conn.query_pointer(window)?.reply()?.mask
+        );
+        key(conn, letter)?;
+        // Keep the modifier held through an observed application response.
+        wait_render_change(conn, window, &before)
+    });
     let released = key_state(conn, modifier, false);
     action?;
-    released
+    released?;
+    wait_until(|| Ok(!conn.query_pointer(window)?.reply()?.mask.contains(expected)))?;
+    eprintln!(
+        "OX_NATIVE_MODIFIER_RELEASED keysym={modifier:#x} actual={:?}",
+        conn.query_pointer(window)?.reply()?.mask
+    );
+    Ok(())
 }
 fn tabs(conn: &RustConnection, count: usize, backwards: bool) -> Result {
     let window = conn.get_input_focus()?.reply()?.focus;
@@ -412,8 +556,7 @@ fn navigate(conn: &RustConnection, window: Window, code: &str, expected: &str) -
 fn task_action(conn: &RustConnection, window: Window, action: usize) -> Result {
     use ox_ui::workbench::Surface;
     navigate(conn, window, "s04", "Tarefas — ")?;
-    // Driver selector, not a result oracle: public destination metadata defines
-    // sidebar traversal. Each case retains only the initial Tasks document tab.
+    // Driver selector: public destination metadata defines sidebar traversal.
     let sidebar = Surface::ALL
         .iter()
         .filter(|s| {
@@ -436,8 +579,7 @@ fn task_action(conn: &RustConnection, window: Window, action: usize) -> Result {
         10 => 6,
         _ => return Err("unsupported task action".into()),
     };
-    // The last document cannot close, so its strip has one control, not two.
-    tabs(conn, 3 + sidebar + 1 + 2 + offset, false)?;
+    tabs(conn, 3 + sidebar + 2 + offset, false)?;
     capture(conn, window, &format!("task-action-{action}-focused"))?;
     key(conn, 0xff0d)
 }
@@ -520,6 +662,60 @@ fn owned_producers(app: &App) -> Result<Vec<u32>> {
 
 #[test]
 #[ignore = "requires a dedicated X11 graphical session; explicit desktop acceptance run"]
+fn explorer_replaces_the_active_document_heading() -> Result {
+    let scale = std::env::var("WINIT_X11_SCALE_FACTOR")
+        .ok()
+        .and_then(|value| value.parse::<f32>().ok())
+        .unwrap_or(1.0);
+    let (mut app, conn, window) = launch()?;
+    wait_until(
+        || Ok(conn.get_window_attributes(window)?.reply()?.map_state == MapState::VIEWABLE),
+    )?;
+    wait_until(|| {
+        Ok(window_pixels(&conn, window)?
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .any(|pixel| pixel[..3] != [0, 0, 0]))
+    })?;
+    capture(&conn, window, "welcome")?;
+    open_fixture_project(&app, &conn, window)?;
+    capture(&conn, window, "tasks-before")?;
+    let heading = || -> Result<Vec<u8>> {
+        Ok(conn
+            .get_image(
+                ImageFormat::Z_PIXMAP,
+                window,
+                i16::try_from(scaled_dimension(264, scale)?)?,
+                i16::try_from(scaled_dimension(48, scale)?)?,
+                scaled_dimension(460, scale)?,
+                scaled_dimension(30, scale)?,
+                u32::MAX,
+            )?
+            .reply()?
+            .data)
+    };
+    let before = heading()?;
+    for (y, name, frame, returns_to_tasks) in [
+        (148, "Visão do projeto", "project", false),
+        (222, "Tarefas", "tasks-after", true),
+    ] {
+        click(
+            &conn,
+            window,
+            i16::try_from(scaled_dimension(64, scale)?)?,
+            i16::try_from(scaled_dimension(y, scale)?)?,
+        )?;
+        wait_until(|| Ok(title(&conn, window)?.starts_with(name)))?;
+        // The window title can arrive before the frame carrying its heading.
+        wait_until(|| Ok((heading()? == before) == returns_to_tasks))?;
+        capture(&conn, window, frame)?;
+    }
+    native_close(&conn, window)?;
+    successful_exit(&mut app)
+}
+#[test]
+#[ignore = "requires a dedicated X11 graphical session; explicit desktop acceptance run"]
 fn real_window_toggle_and_exit_button() -> Result {
     let (mut app, conn, window) = launch()?;
     open_fixture_project(&app, &conn, window)?;
@@ -566,6 +762,20 @@ fn keyboard_focus_activation_and_exit() -> Result {
     assert_ne!(
         before, focused,
         "native keyboard traversal must render its focus"
+    );
+    tabs(&conn, 1, true)?; // Shift+Tab must restore View -> File.
+    thread::sleep(Duration::from_millis(100));
+    let backward = capture(&conn, window, "keyboard-file-focus-backward")?;
+    assert!(
+        before == backward,
+        "Shift+Tab must restore the stable rendered File focus"
+    );
+    tabs(&conn, 1, false)?;
+    thread::sleep(Duration::from_millis(100));
+    let restored = capture(&conn, window, "keyboard-view-focus-restored")?;
+    assert!(
+        focused == restored,
+        "Tab after Shift+Tab must restore the rendered View focus before Return"
     );
     visible_key(&conn, window, 0xff0d)?;
     let opened = capture(&conn, window, "keyboard-view-menu")?;
@@ -752,6 +962,7 @@ fn cancel_verification_observes_oracle_exit_in_ui() -> Result {
     wait_until(|| Ok(!std::path::Path::new(&format!("/proc/{pid}")).exists()))?;
     thread::sleep(Duration::from_millis(150));
     capture(&conn, window, "cancelled-verification")?;
+    capture_scrolled_details(&conn, window, "cancelled-verification-details")?;
     std::fs::remove_file(attempt.join("oracle-ready"))?;
     task_action(&conn, window, 9)?;
     let second = oracle_pid(&attempt)?;
@@ -779,13 +990,53 @@ fn local_task_rendered_flow() -> Result {
     task_action(&conn, window, 9)?;
     thread::sleep(Duration::from_millis(300));
     capture(&conn, window, "correct-verdict")?;
+    capture_scrolled_details(&conn, window, "correct-verdict-details")?;
     std::fs::write(attempt.join("result.txt"), b"incorrect controlled result")?;
     task_action(&conn, window, 10)?;
     thread::sleep(Duration::from_millis(200));
     capture(&conn, window, "stale-verdict")?;
+    capture_scrolled_details(&conn, window, "stale-verdict-details")?;
     task_action(&conn, window, 9)?;
     thread::sleep(Duration::from_millis(200));
     capture(&conn, window, "incorrect-verdict")?;
+    capture_scrolled_details(&conn, window, "incorrect-verdict-details")?;
+    let prior_attempts = std::fs::read_dir(&app.1)?
+        .filter_map(std::result::Result::ok)
+        .map(|entry| entry.path())
+        .collect::<Vec<_>>();
+    task_action(&conn, window, 6)?;
+    let mut failed_attempt = None;
+    wait_until(|| {
+        failed_attempt = std::fs::read_dir(&app.1)?
+            .filter_map(std::result::Result::ok)
+            .map(|entry| entry.path())
+            .find(|path| !prior_attempts.contains(path) && path.join("request.txt").is_file());
+        Ok(failed_attempt.is_some())
+    })?;
+    let failed_attempt = failed_attempt.ok_or("missing failed attempt request")?;
+    let first_request = std::fs::read_to_string(attempt.join("request.txt"))?;
+    let identity_prefix = first_request
+        .trim_end()
+        .rsplit_once(':')
+        .ok_or("invalid first attempt identity")?
+        .0;
+    assert_eq!(
+        std::fs::read_to_string(failed_attempt.join("request.txt"))?,
+        format!("{identity_prefix}:2\n")
+    );
+    thread::sleep(Duration::from_millis(200));
+    wait_until(|| Ok(owned_producers(&app)?.is_empty()))?;
+    assert!(!failed_attempt.join("result.txt").exists());
+    capture(&conn, window, "process-failure-terminal-expected-exit-17")?;
+    capture_scrolled_details(
+        &conn,
+        window,
+        "process-failure-terminal-expected-exit-17-details",
+    )?;
+    eprintln!(
+        "OX_NATIVE_PROCESS_FAILURE request_identity=attempt2 result_absent=true owned_producers_absent=true expected_exit=17 terminal_code_oracle=rendered_capture attempt={}",
+        failed_attempt.display()
+    );
     task_action(&conn, window, 7)?;
     let mut producers = Vec::new();
     wait_until(|| {

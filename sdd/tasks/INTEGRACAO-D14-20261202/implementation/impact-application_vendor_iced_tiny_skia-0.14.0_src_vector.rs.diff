@@ -1,0 +1,46 @@
+--- pristine/application/vendor/iced_tiny_skia-0.14.0/src/vector.rs
++++ local/application/vendor/iced_tiny_skia-0.14.0/src/vector.rs
+@@ -9,7 +9,10 @@
+ use std::collections::hash_map;
+ use std::fs;
+ use std::panic;
+-use std::sync::Arc;
++
++#[cfg(test)]
++#[path = "f0_svg.rs"]
++mod f0_svg;
+ 
+ #[derive(Debug)]
+ pub struct Pipeline {
+@@ -73,7 +76,6 @@
+     tree_hits: FxHashSet<u64>,
+     rasters: FxHashMap<RasterKey, tiny_skia::Pixmap>,
+     raster_hits: FxHashSet<RasterKey>,
+-    fontdb: Option<Arc<usvg::fontdb::Database>>,
+ }
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+@@ -87,22 +89,7 @@
+     fn load(&mut self, handle: &Handle) -> Option<&usvg::Tree> {
+         let id = handle.id();
+ 
+-        // TODO: Reuse `cosmic-text` font database
+-        if self.fontdb.is_none() {
+-            let mut fontdb = usvg::fontdb::Database::new();
+-            fontdb.load_system_fonts();
+-
+-            self.fontdb = Some(Arc::new(fontdb));
+-        }
+-
+-        let options = usvg::Options {
+-            fontdb: self
+-                .fontdb
+-                .as_ref()
+-                .expect("fontdb must be initialized")
+-                .clone(),
+-            ..usvg::Options::default()
+-        };
++        let options = usvg::Options::default();
+ 
+         if let hash_map::Entry::Vacant(entry) = self.trees.entry(id) {
+             let svg = match handle.data() {
