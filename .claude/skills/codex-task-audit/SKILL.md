@@ -1,12 +1,12 @@
 ---
 name: codex-task-audit
-description: Conferência do registro de uma task do Ox (terceira sessão da auditoria independente). Use quando o usuário pedir para conferir o registro, as alegações, os gates ou a evidência do executor (Codex) de uma task que já tem parecer independente congelado. Confronta sdd/tasks/<ID>.md (prompt, critérios, plano, itens, matriz, execução, validação, fechamento) com os bytes atuais, com as regras de sdd/ e das skills de .codex/skills e com o parecer congelado, e grava um relatório separado em ~/Projetos/ox-auditoria/pareceres/<ID>/conferencia-rN.md, sem alterar o veredito. Não serve para auditar a entrega: isso é feito pelo kit ~/Projetos/ox-auditoria (bin/auditar.sh), numa sessão isolada que nunca vê o registro.
+description: Conferência do registro de uma task do Ox (terceira sessão da auditoria independente). Use quando o usuário pedir para conferir o registro, as alegações, os gates ou a evidência do executor (Codex) de uma task que já tem parecer independente congelado. Confronta sdd/tasks/<ID>.md (prompt, critérios, plano, itens, matriz, execução, validação, fechamento) com os bytes atuais, com as regras de sdd/ e das skills de .codex/skills e com o parecer congelado, e grava um relatório separado em tools/auditor/pareceres/<ID>/conferencia-rN.md, sem alterar o veredito. Não serve para auditar a entrega: isso é feito pelo kit tools/auditor do Ox (bin/auditar.sh), numa sessão isolada que nunca vê o registro.
 ---
 
 # Conferência do registro de uma task do Ox
 
 Esta skill é a **terceira sessão** do fluxo de auditoria independente descrito no README do kit
-`~/Projetos/ox-auditoria/`:
+`tools/auditor/` (na raiz do Ox; vedado ao Codex pela POL-11 e mantido só pelo mantenedor e pelo Claude):
 
 | Sessão | Pergunta | Material |
 |---|---|---|
@@ -15,7 +15,7 @@ Esta skill é a **terceira sessão** do fluxo de auditoria independente descrito
 | **Conferência (esta skill)** | O executor seguiu e documentou o processo? As alegações dele são verdadeiras? | registro + parecer congelado |
 
 **Se o pedido for auditar a entrega, não use esta skill.** Diga ao usuário que a auditoria da
-entrega roda com `~/Projetos/ox-auditoria/bin/auditar.sh`, numa sessão nova e isolada; esta
+entrega roda com `tools/auditor/bin/auditar.sh`, numa sessão nova e isolada; esta
 sessão, que lê o registro, não pode ser a auditora.
 
 Relato, checkbox, hash ou "exit 0" do registro é **pista**, nunca prova (POL-06, GOV-05). Confira
@@ -23,9 +23,9 @@ o artefato real.
 
 ## Limites de atuação
 
-- **Somente leitura no Ox.** Não edite o registro, código, testes, SDD, skills nem
+- **Somente leitura no Ox.** Não edite o registro, código, testes, SDD, skills, o kit nem
   `sdd/tasks/<ID>.review.md` (cópia publicada do parecer, gerada pelo kit).
-- **Escrita permitida:** só `~/Projetos/ox-auditoria/pareceres/<ID>/conferencia-rN.md`, onde `rN`
+- **Escrita permitida:** só `tools/auditor/pareceres/<ID>/conferencia-rN.md` (ignorado pelo Git, fora da cópia do Codex), onde `rN`
   é a rodada do parecer conferido. Nunca sobrescreva uma conferência existente; uma nova rodada
   é um arquivo novo.
 - **O veredito do parecer não muda.** A conferência pode apontar alegações falsas ou gates
@@ -46,7 +46,7 @@ divisões do [workflow](../../../sdd/workflow.md#1-prompt). Identifique a task e
 
 ### 2. Conferir o parecer congelado
 
-Em `~/Projetos/ox-auditoria/pareceres/<ID>/rN/`: rode `sha256sum -c SHA256SUMS` e registre o
+Em `tools/auditor/pareceres/<ID>/rN/`: rode `sha256sum -c SHA256SUMS` e registre o
 SHA-256 de `parecer.md`. Confirme que `sdd/tasks/<ID>.review.md` contém esse hash; diferença é
 achado (cópia publicada adulterada ou desatualizada), não motivo para mudar o parecer.
 
@@ -97,7 +97,7 @@ Cada problema vira um achado `K<n>` com severidade, grau de verificação (`✔ 
 ### 7. Escrever a conferência
 
 Siga [o modelo](references/report-template.md) em
-`~/Projetos/ox-auditoria/pareceres/<ID>/conferencia-rN.md`. Responda ao usuário com o resultado,
+`tools/auditor/pareceres/<ID>/conferencia-rN.md`. Responda ao usuário com o resultado,
 os achados por severidade e o caminho do relatório, lembrando que o veredito do parecer continua
 o do parecer congelado.
 

@@ -1,0 +1,88 @@
+# AC-01 — Git do kit integrado ao Ox (T-02), 2026-11-29T15:18:50-03:00
+# Arquivo privado: ~/.local/share/ox-auditor-arquivo/20261129/ (modo 700, oculto do Codex pela política)
+## inventariar (estado do Git aninhado antes da retirada)
+{"git_dir_era_diretorio": true, "head": "refs/heads/main", "commits": "0", "refs": [], "stash": [], "indice": false, "alternates": false, "worktrees": ["worktree /home/rodrigo/Projetos/ox/tools/auditor"], "arquivos_inventariados": 35207, "ox_head": "f38a31cd8336ba944e1c8c665128ac5ca823579e"}
+tar_sha256 d20cce3571168db37e3f55216fbbede2ad58116496909493e3326170e0c26cda
+inventario_sha256 6b6a73b6646c5873d761ffdd60c37e06f159551c3f795ff6f284240d0b3a49c6
+## restaurar (ensaio em cópia privada)
+{
+  "restaurado_em": "cópia privada",
+  "git_dir_restaurado_aninhado": true,
+  "status_linhas": 35180,
+  "problemas": [],
+  "resultado": "PASS"
+}
+## retirar
+{"retirado": true, "kit_tem_git": false, "destino": "arquivo privado/git-aninhado"}
+## conferir (índice temporário; índice real intocado)
+{"raiz_git": "/home/rodrigo/Projetos/ox", "git_aninhado": false, "gitlink": false, "arquivos_no_indice_temporario": 39, "modos": {"100644": 27, "100755": 12}, "estado_no_indice": 0, "fontes_do_inventario_ausentes": 0, "lista_sha256": "cfd870437e73514b7ac96557c7af71ac51885f23f37c98696ce2c67b372d4927", "indice_real_intocado": true, "resultado": "PASS"}
+## índice real: arquivos staged = 0
+## raiz Git do kit: /home/rodrigo/Projetos/ox
+## .git dentro de tools/auditor: 0
+## fontes do kit que entrariam no índice (lista_sha256 acima)
+tools/auditor/.gitignore
+tools/auditor/README.md
+tools/auditor/auditor/CLAUDE.md
+tools/auditor/auditor/mcp.json
+tools/auditor/auditor/prompt-inicio.txt
+tools/auditor/auditor/settings.json
+tools/auditor/bin/ambiente.sh
+tools/auditor/bin/analisar_stream.py
+tools/auditor/bin/auditar.sh
+tools/auditor/bin/baixar-pacotes.sh
+tools/auditor/bin/broker.py
+tools/auditor/bin/congelar.py
+tools/auditor/bin/empacotar.py
+tools/auditor/bin/gravar-credencial.sh
+tools/auditor/bin/impressao.py
+tools/auditor/bin/isolamento.sh
+tools/auditor/bin/mcp_executor.py
+tools/auditor/bin/preparar-vendor.sh
+tools/auditor/bin/qualificacao.py
+tools/auditor/docs/original-do-mantenedor.md
+tools/auditor/docs/proposta-r2.md
+tools/auditor/imagem/base.txt
+tools/auditor/imagem/cargo-config.toml
+tools/auditor/imagem/entrada.sh
+tools/auditor/imagem/pacotes.txt
+tools/auditor/lancador/codex_isolado.py
+tools/auditor/lancador/politica.json
+tools/auditor/regras-inclusao.json
+tools/auditor/tests/test_ambiente.py
+tools/auditor/tests/test_analisar.py
+tools/auditor/tests/test_auditor.py
+tools/auditor/tests/test_broker.py
+tools/auditor/tests/test_congelar.py
+tools/auditor/tests/test_credencial.py
+tools/auditor/tests/test_empacotar.py
+tools/auditor/tests/test_lancador.py
+tools/auditor/tests/test_mcp.py
+tools/auditor/tests/test_qualificacao.py
+tools/auditor/tests/test_vendor.py
+## estado ignorado
+tools/auditor/.gitignore:3:.env	tools/auditor/.env
+tools/auditor/.gitignore:5:cache/	tools/auditor/cache
+tools/auditor/.gitignore:6:execucoes/	tools/auditor/execucoes
+tools/auditor/.gitignore:9:isolamento/	tools/auditor/isolamento
+tools/auditor/.gitignore:10:qualificacao.json	tools/auditor/qualificacao.json
+tools/auditor/.gitignore:14:lancador/estado/	tools/auditor/lancador/estado
+
+## Correção da verificação independente: estado de trabalho anterior à migração (2026-11-29T16:03:32-03:00)
+# O inventário acima foi feito depois de 8 fontes do kit já editadas (achado do verificador). A árvore de 25/11 foi
+# reconstruída desfazendo as edições de 29/11 e lacrada em arquivo privado/estado-anterior/ (somente leitura).
+{
+  "o_que": "fontes do kit antes da migração (25/11), reconstruídas desfazendo as edições de 29/11 e lacradas",
+  "arquivos": 36,
+  "conferidos_pela_impressao_de_2026-11-25": "22/22 sha256 iguais",
+  "sem_oraculo_de_hash": [
+    "README.md (18869 bytes, igual ao tamanho original)",
+    ".gitignore (backup do file-history, 187 bytes)",
+    "tests/test_ambiente.py",
+    "tests/test_qualificacao.py",
+    "tests/test_empacotar.py"
+  ],
+  "sha256sums": "0207f7ad46c0101c22c7b19e726b1045e6c06ee6122695d222e07d99db340fae"
+}
+conferência: SHA256SUMS: SUCESSO
+oráculo: impressão kit de tools/auditor/qualificacao/historico/20261129-152435-anterior.json (qualificação de 2026-11-25T19:20:40Z)
+coerência: suíte do kit na árvore reconstruída (cópia descartável) -> Ran 115 tests, OK (contagem da qualificação de 25/11)

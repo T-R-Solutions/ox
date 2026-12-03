@@ -1,0 +1,12 @@
+# Sensibilidade dos testes novos do empacotador (POL-11), 2026-11-29T15:28:13-03:00
+# Cópia descartável das fontes do kit em ~/.local/state/ox-lancador/mut-*; uma mutação por cópia;
+# python3 -I -m unittest discover -s tests -p test_empacotar.py -k <teste>
+mutação regra (remove tools/auditor/** de regras-inclusao.json) -> test_kit_dentro_do_checkout_nunca_entra: FAILED (failures=1)
+mutação copia (desliga a detecção de cópia renomeada em bin/empacotar.py) -> test_copia_do_kit_sob_outro_nome_sai_com_lacuna: FAILED (failures=1)
+mutação saida (desliga a recusa de saída dentro do checkout) -> test_saida_dentro_do_checkout_fora_do_kit_recusa: FAILED (failures=1)
+sem mutação (-k kit -k saida): Ran 5 tests, OK
+suíte completa do kit (python3 -I -m unittest discover -s tests): Ran 132 tests, OK
+# Correções da verificação independente (F-1, F-2), mesmas regras de mutação em cópia descartável:
+mutação f1 (semente volta a shutil.copy2, que segue symlink) -> test_symlink_plantado_no_codex_home_nao_e_seguido: FAILED (failures=1)
+mutação f2 (aplicar sem vínculo com a revisão e lendo com read_bytes) -> test_aplicar_exige_revisao_e_recusa_troca_depois_dela: FAILED (failures=1)
+suíte completa do kit depois das correções: Ran 137 tests, OK

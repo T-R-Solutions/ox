@@ -1,4 +1,4 @@
-# Modelo de `~/Projetos/ox-auditoria/pareceres/<ID>/conferencia-rN.md`
+# Modelo de `tools/auditor/pareceres/<ID>/conferencia-rN.md`
 
 pt-BR, frases curtas, tabelas onde comparam, `arquivo:linha` em toda afirmação. O leitor é o
 mantenedor e, por meio dele, o dono da task. Um arquivo por rodada do parecer conferido; um

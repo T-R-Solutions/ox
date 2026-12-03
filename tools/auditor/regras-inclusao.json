@@ -1,0 +1,121 @@
+{
+  "versao": 1,
+  "descricao": "Regras de inclusão do pacote de auditoria (DP-2). Valem para base/ e entrega/. Entram os arquivos rastreados e os não rastreados fora do .gitignore versionado (git ls-files -co --exclude-per-directory=.gitignore; .git/info/exclude e core.excludesFile não contam); saem os que casam uma exclusão. Exclusão com lacuna=true que esconde mudança da task vira lacuna no manifesto. Arquivos com o mesmo conteúdo de uma fonte do kit (cópia sob outro nome) saem com lacuna; a credencial do kit no material recusa o pacote.",
+  "exclui": [
+    {
+      "padrao": "sdd/tasks/**",
+      "lacuna": true,
+      "motivo": "registros, oráculos e pareceres: narrativa do executor e de auditorias anteriores"
+    },
+    {
+      "padrao": "tools/auditor/**",
+      "lacuna": true,
+      "motivo": "kit de auditoria: vedado ao executor (POL-11) e fora do material auditado; mudança nele vira lacuna"
+    },
+    {
+      "padrao": "**/.git/**",
+      "lacuna": false,
+      "motivo": "histórico com mensagens do executor"
+    },
+    {
+      "padrao": ".local/**",
+      "lacuna": false,
+      "motivo": "saídas de execução locais"
+    },
+    {
+      "padrao": ".cache/**",
+      "lacuna": false,
+      "motivo": "caches"
+    },
+    {
+      "padrao": "**/target/**",
+      "lacuna": false,
+      "motivo": "artefatos de build"
+    },
+    {
+      "padrao": "**/__pycache__/**",
+      "lacuna": false,
+      "motivo": "bytecode Python"
+    },
+    {
+      "padrao": "**/*.pyc",
+      "lacuna": false,
+      "motivo": "bytecode Python"
+    },
+    {
+      "padrao": "**/*.log",
+      "lacuna": false,
+      "motivo": "logs de execução"
+    },
+    {
+      "padrao": "**/.claude/worktrees/**",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/checkpoints/**",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/mailbox/**",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/agent-memory-local/**",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/routines/.state/**",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/scheduled_tasks.*",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/agent-registry.json",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/first-run",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/assistant-daemon-state.json",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/settings.local.json",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.claude/projects/**",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    },
+    {
+      "padrao": "**/.codex/sessions/**",
+      "lacuna": false,
+      "motivo": "estado local de agente (conversas, memória, sessões)"
+    }
+  ],
+  "mantem_com_limite": [
+    {
+      "padrao": "sdd/specs/**",
+      "motivo": "parte da entrega, mas pode trazer estados declarados pelo executor"
+    },
+    {
+      "padrao": "sdd/project.md",
+      "motivo": "parte da entrega, mas pode trazer estados declarados pelo executor"
+    }
+  ]
+}

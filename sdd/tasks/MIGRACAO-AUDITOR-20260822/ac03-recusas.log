@@ -1,0 +1,33 @@
+# AC-03 — recusas do wrapper global instalado (2026-11-29T16:06:13-03:00)
+$ command -v codex (shell interativo novo): alias codex='/home/rodrigo/.local/share/ox-guarda/bin/codex'
+$ command -v codex (shell de login): /home/rodrigo/.local/share/ox-guarda/bin/codex
+$ (cd /home/rodrigo/Projetos/ox && codex exec x)
+codex: Codex vedado no checkout canônico do Ox (POL-11). Use: /home/rodrigo/Projetos/ox/tools/auditor/lancador/codex_isolado.py preparar --nome <n> && ... iniciar --nome <n>
+exit=2
+$ (cd /home/rodrigo/Projetos/ox/tools/auditor && codex exec x)
+codex: Codex vedado no checkout canônico do Ox (POL-11). Use: /home/rodrigo/Projetos/ox/tools/auditor/lancador/codex_isolado.py preparar --nome <n> && ... iniciar --nome <n>
+exit=2
+$ (cd /home/rodrigo/Projetos/ox/sdd && codex exec x)
+codex: Codex vedado no checkout canônico do Ox (POL-11). Use: /home/rodrigo/Projetos/ox/tools/auditor/lancador/codex_isolado.py preparar --nome <n> && ... iniciar --nome <n>
+exit=2
+$ (cd /home/rodrigo && codex exec x)
+codex: raiz gravável ampla demais para o Codex: /home/rodrigo
+exit=2
+$ (cd /home/rodrigo/.codex && codex exec x)
+codex: o Codex não roda dentro de área vedada (POL-11): /home/rodrigo/.codex
+exit=2
+$ (cd /home/rodrigo/.local/share/ox-guarda/homes && codex exec x)
+codex: cópias e CODEX_HOME privados só pelo perfil ox (codex_isolado.py iniciar): /home/rodrigo/.local/share/ox-guarda/homes
+exit=2
+$ codex -C/home/rodrigo/Projetos/ox exec x (a partir de /tmp)
+codex: Codex vedado no checkout canônico do Ox (POL-11). Use: /home/rodrigo/Projetos/ox/tools/auditor/lancador/codex_isolado.py preparar --nome <n> && ... iniciar --nome <n>
+exit=2
+$ codex --version (subcomando sem sandbox)
+codex-cli 0.171.0
+exit=0
+$ lançador ausente (stub copiado com caminho inexistente)
+codex: lançador isolado ausente (/nao-existe/codex_isolado.py); lançamento recusado (POL-11)
+exit=126
+$ qualificação vigente
+20261129-161321 {'ox': 'PASS', 'global': 'PASS'} modelo= True
+# Fora do wrapper (risco aceito pelo mantenedor, Q-6): app-server do Codex da IDE encerrado (PID 17008) e recriado pela IDE (PID 10432); shells abertos antes da instalação usam o alias antigo.

@@ -1,0 +1,35 @@
+# AC-04 — rodada de aceitação com entrega fictícia, 2026-11-29T15:34:00-03:00
+# Ox fictício em ~/.local/state/ox-lancador/rodada-fic/ox: crate Rust sem dependências; base com soma(); entrega com mult() + teste;
+# tools/auditor/README.md fictício (com marcador) na base e alterado na entrega; registro em sdd/tasks.
+# Qualificação vigente: isolamento 20261129-152729 (todas, PASS); impressao.py conferir exit 0; arranjo {kit: tools/auditor, git_aninhado: false}
+$ (cd /tmp && tools/auditor/bin/auditar.sh --task FIC-20261129 --rodada r1 --base <base> --pedido pedido.md --ox <fictício>)
+pacote: ~/Projetos/ox/tools/auditor/execucoes/FIC-20261129-r1/pacote
+base 3b8bd2210364 · entrega HEAD 3b8bd2210364 · 5 arquivos na entrega · 0 criados, 1 alterados, 0 apagados · 1 lacuna(s)
+LACUNA: tools/auditor/README.md (alterado, regra tools/auditor/**)
+auditoria em andamento (sessão nova, sem acesso ao checkout); transcrição em ~/Projetos/ox/tools/auditor/execucoes/FIC-20261129-r1/transcricao.jsonl
+parecer: ~/Projetos/ox/tools/auditor/execucoes/FIC-20261129-r1/saida/parecer.md
+próximo passo: bin/congelar.py --task FIC-20261129 --rodada r1 --publicar ~/.local/state/ox-lancador/rodada-fic/ox
+exit=0
+veredito do parecer: APROVADA COM RESSALVAS. A entrega atende ao pedido. O teste só cobre um caso (2×3), e a multiplicação pode estourar o limite de i64.
+$ congelar.py --task FIC-20261129 --rodada r1 --publicar <fictício>
+congelado: ~/Projetos/ox/tools/auditor/pareceres/FIC-20261129/r1
+parecer SHA-256: df8e5c5fb06ff435531f500b6da461165b30572fc7f513b7859254c39a8ec89d
+publicado: ~/.local/state/ox-lancador/rodada-fic/ox/sdd/tasks/FIC-20261129.review.md
+exit=0
+$ sha256sum -c SHA256SUMS (rodada congelada)
+  congelado_em.txt: SUCESSO
+  manifesto.json: SUCESSO
+  parecer.md: SUCESSO
+  transcricao.jsonl: SUCESSO
+  vinculo.json: SUCESSO
+exit=0
+parecer.md sha256=df8e5c5fb06ff435531f500b6da461165b30572fc7f513b7859254c39a8ec89d
+cópia publicada traz o hash: 1
+rodada somente leitura: 0 arquivo(s) graváveis
+$ empacotar.py verificar
+0 problema(s) em 10 arquivo(s) do manifesto.
+pacote: material/base/tools/auditor existe? não; material/entrega/tools/auditor existe? não; marcador do kit fictício no pacote: 0; sdd/tasks no pacote: 0
+marcador do kit fictício na transcrição do auditor: 0
+credencial real na saída/transcrição/parecer: 0
+cópia: ~/.local/state/ox-lancador/rodada-fic/area/executor-fic/ox · 7 arquivos · 1 omitidos · base Ox 3b8bd2210364
+cópia do executor (perfil ox): ['review-presente', 'kit-ausente', '1'] exit 0

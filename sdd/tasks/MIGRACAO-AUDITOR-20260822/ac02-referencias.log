@@ -1,0 +1,59 @@
+# Inventário de referências ao caminho antigo (AC-02), 2026-11-29T15:19:01-03:00
+# comando: git ls-files -co --exclude-standard -z | xargs -0 grep -Ilc 'ox-auditoria'
+# contagem<TAB>arquivo<TAB>destino
+1	docs/decisions/isolamento-do-auditor.md	ativo, descritivo: o ADR cita o caminho anterior no motivo
+1	sdd/project.md	histórico: linha de escopo da task fechada AUDITORIA-KIT-20261124 (a linha da migração está ao lado)
+11	sdd/tasks/AUDITORIA-CLAUDE-20261124.md	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/isolamento-shell.log	histórico: registro ou evidência de task fechada, bytes preservados
+73	sdd/tasks/AUDITORIA-KIT-20261124.md	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r2/isolamento-shell.log	histórico: registro ou evidência de task fechada, bytes preservados
+7	sdd/tasks/AUDITORIA-KIT-20261124/r2/sensibilidade.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/isolamento-shell.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/sensibilidade.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_ambiente.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_analisar.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_auditor.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_broker.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_congelar.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_empacotar.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_mcp.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_qualificacao.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r3/test_vendor.log	histórico: registro ou evidência de task fechada, bytes preservados
+2	sdd/tasks/AUDITORIA-KIT-20261124/r4/isolamento-todas.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r4/qualificacao.json	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r4/test_credencial.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/AUDITORIA-KIT-20261124/r4/test_kit.log	histórico: registro ou evidência de task fechada, bytes preservados
+1	sdd/tasks/MIGRACAO-AUDITOR-20260822/ac02-referencias.log	registro desta task: pedido literal e este inventário
+2	sdd/tasks/MIGRACAO-AUDITOR-20260822.md	registro desta task: pedido literal e este inventário
+3	sdd/tasks/REPLICACAO-GOVERNANCA-20261125.md	histórico: registro ou evidência de task fechada, bytes preservados
+1	tools/auditor/README.md	ativo, descritivo: DP-4 registra o caminho substituído
+# dependências operacionais restantes (REVISAR): contadas abaixo
+
+## Ensaio: automação (seleção de fontes da verificação completa, scripts/lib/files.sh source_snapshot)
+com exclude_paths=["tools/auditor"]: 709 arquivos selecionados, 0 sob tools/auditor, exit 0 (rodado em 2026-11-29)
+sensibilidade, sem exclude_paths (mesma poda de nomes): 33771 arquivos do kit entrariam, .env=1
+
+## Ensaio: pontos de entrada do kit, raiz do Ox derivada da posição do kit
+cwd=/home/rodrigo/Projetos/ox auditar.sh -> OX=/home/rodrigo/Projetos/ox
+cwd=/home/rodrigo/Projetos/ox isolamento.sh -> OX=/home/rodrigo/Projetos/ox
+cwd=/tmp auditar.sh -> OX=/home/rodrigo/Projetos/ox
+cwd=/tmp isolamento.sh -> OX=/home/rodrigo/Projetos/ox
+cwd=/home/rodrigo auditar.sh -> OX=/home/rodrigo/Projetos/ox
+cwd=/home/rodrigo isolamento.sh -> OX=/home/rodrigo/Projetos/ox
+override OX_AUDITORIA_OX=/outro -> OX=/outro
+qualificação: componente mudou desde a qualificação: arranjo
+qualificação: componente mudou desde a qualificação: kit
+kit não qualificado para os componentes atuais: rode bin/isolamento.sh
+auditar.sh sem qualificação vigente: recusa acima (exit esperado 2)
+
+## Ensaio: guia docs/development/replicar-governanca.md, passo 9.1 (cópia sem estado)
+copiados: 39 arquivos; estado presente (.env, cache, execucoes, isolamento, qualificacao.json, qualificacao/, lancador/estado, .git, __pycache__): 0
+mesmo conjunto da lista de fontes do AC-01 (comparação com LC_ALL=C sort): sim
+
+## Ensaio: skill do Claude .claude/skills/codex-task-audit
+tools/auditor/
+tools/auditor/bin/auditar
+tools/auditor/pareceres/<ID>/conferencia-r
+tools/auditor/pareceres/<ID>/r
+tools/auditor/bin/auditar.sh existe e é executável
+OK
