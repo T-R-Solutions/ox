@@ -207,10 +207,13 @@ continua válida no seu escopo; não repetir confirmação já resolvida pelo us
 ### Commits, tags e publicação
 
 - Commit de task inclui só mudanças atribuíveis à task; commit de área inclui só a área
-  pedida. Pedido de todo o repositório cobre apenas material permitido: nunca amplia
-  POL-11 nem autoriza varredura do conteúdo vedado. Se a conferência integral não for
-  segura, delimitar material permitido e reportar a parte não conferida. Preservar
-  mudanças alheias, inclusive staged; usar paths explícitos, sem `git add -A` no Ox.
+  pedida. Pedido de todo o repositório, ou sem task nem área delimitada, cobre todos os
+  diretórios, inclusive `tools/auditor` e arquivos não versionados. Preservar mudanças
+  alheias, inclusive staged; usar paths explícitos, sem `git add -A` no Ox.
+- A exceção de commits e seus limites estão na
+  [POL-11](constitution.md#integridade-evidência-e-autorização). Operações cobertas: status,
+  diff, leitura de conferência, stage, commit e conferência do commit criado. Arquivo de
+  `tools/auditor` ignorado pelo Git não é lido nem adicionado (`git add -f` vedado ali).
 - Commit ou tag da task só depois de parecer APROVADA ou APROVADA COM RESSALVAS da
   auditoria independente, ou decisão registrada do usuário. Aceite SDD e validações
   mantêm seus estados reais; commit não prova funcionamento do produto.
@@ -299,7 +302,8 @@ registro da rota a partir do [template](templates/task.md) e nunca sobrescreve u
   falha do `validate.py`.
 - Auditoria independente: toda task fechada aguarda o parecer externo, feito por outra IA sem
   contato com o executor.
-  - O kit e suas representações são vedados ao executor e a tudo que ele aciona
+  - O kit e suas representações são vedados ao executor e a tudo que ele aciona, salvo a
+    [exceção de commits](#commits-tags-e-publicação)
     ([POL-11](constitution.md#integridade-evidência-e-autorização)). A separação vigente é
     por instruções, com [limites explícitos](decisions/coesao-governanca-separacao-instrucoes.md),
     sem lançador ou wrapper adicional. Isso não prova bloqueio técnico do ambiente (POL-10).
@@ -360,7 +364,7 @@ Fora do perfil: `gleam`, `kotlin` e `postgresql` não são instaladas.
 
 Perfis em `.codex/config.toml` (raiz) e `.codex/agents/ec_*.toml`, separados do Agent Runtime do
 produto e carregados por sessão nova `codex --strict-config`. A sessão roda no checkout e não acessa
-`tools/auditor` (POL-11). Modelo e esforço vivem só nos TOML;
+`tools/auditor`, salvo para criar commits pedidos pelo usuário (POL-11). Modelo e esforço vivem só nos TOML;
 cada perfil aponta para o seu papel abaixo.
 
 | Papel | Perfil | Alternativa e quando |

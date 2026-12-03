@@ -10,7 +10,7 @@ acompanham; o comportamento da IA, os gates e a auditoria são os mesmos.
   commitado**. Copie do working tree, não de `HEAD`, até as mudanças serem commitadas.
 - Leitor: mantenedor ou IA autorizada, no escopo permitido. O Codex pode atuar no núcleo
   de governança do checkout canônico; não replica nem acessa o kit, suas cópias ou
-  representações ([POL-11](../../sdd/constitution.md#integridade-evidência-e-autorização)).
+  representações, salvo para criar commits pedidos pelo usuário ([POL-11](../../sdd/constitution.md#integridade-evidência-e-autorização)).
 - Atualização de 2026-12-01: autoridade, rotas e separação seguem o
   [ADR vigente](../../sdd/decisions/coesao-governanca-separacao-instrucoes.md).
   Os procedimentos do kit nos passos 9–10 permanecem históricos, exclusivos do mantenedor

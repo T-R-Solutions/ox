@@ -7,7 +7,8 @@ Entrada operacional (GOV-03): [sdd/](sdd/) contém as autoridades, na ordem da
 
 Comece pela [entrada e triagem](sdd/workflow.md#entrada-e-leitura-comum): Consulta,
 Local ou Completa, com os papéis e gates aplicáveis. Instruções de subdiretórios
-seguem o SDD. A vedação ao auditor e ao acesso indireto é absoluta
+seguem o SDD. A vedação ao auditor e ao acesso indireto tem uma única exceção: criar
+commits pedidos explicitamente pelo usuário, e somente para isso
 ([POL-11](sdd/constitution.md#integridade-evidência-e-autorização)); ferramentas
 recebem escopo permitido explícito antes de executar.
 

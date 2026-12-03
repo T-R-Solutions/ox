@@ -1,5 +1,9 @@
 # Coesão da governança e separação por instruções
 
+> Atualização em 2026-12-03: a vedação ao kit passou a ter uma exceção única, para criar
+> commits pedidos pelo usuário ([ADR da exceção](excecao-commits-auditor.md)). Onde este
+> texto diz que a vedação é absoluta, vale com essa exceção.
+
 **Estado:** adotado em 2026-12-01 por autorização expressa do mantenedor no pedido da
 [COESAO-SDD-20261201](../tasks/COESAO-SDD-20261201.md). Implementação documental;
 aceite depende dos critérios e da evidência da task. Nenhum acesso ao kit é autorizado.

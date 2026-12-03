@@ -25,7 +25,7 @@ do lançador.
 
 Desde 2026-11-30, o Codex atua no checkout canônico sem lançador isolado. A separação
 por instruções está adotada no [ADR de coesão](decisions/coesao-governanca-separacao-instrucoes.md).
-Custódia e vedação: [regra constitucional](constitution.md#integridade-evidência-e-autorização).
+Custódia, vedação e exceção de commits: [regra constitucional](constitution.md#integridade-evidência-e-autorização).
 Resposta ao parecer: [workflow](workflow.md#evidência-e-retomada).
 
 ## Stack e organização
