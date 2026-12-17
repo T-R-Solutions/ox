@@ -1,0 +1,63 @@
+# AC-07 — reprodução diferencial: validador anterior à task (HEAD d974b893, 2026-12-03) x atual, mesmos registros, 2026-12-14
+# Não é a linha de base de 2026-12-10 (não retida); compara saídas por registro dos dois validadores sobre os bytes atuais.
+validador HEAD: git show HEAD:sdd/tools/validate.py sha256=1b84cb367e705f711dd485f9f36e29f6d97369f0f4303d7388095e107a7757e2; git show HEAD:sdd/tools/sddtask.py sha256=f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565
+validador atual: sdd/tools/validate.py sha256=f0ed1c8812f804a02a1fa049dbe82641c73e58a2143b74b55097fe4552c044d8; sdd/tools/sddtask.py sha256=5a86ddbd1d6f527e0f9f454a8eb08ef66f3c22d34d7a05f1d033da7f960e2056
+comando por registro: python3 -I <validador>/validate.py --root . --task <ID>  (saída combinada + exit)
+universo: 22 registros com data do ID anterior a 20261210; excluídos antes da execução, por critério léxico, os que têm célula de input com 'auditor', '../', '%xx' ou caminho absoluto (o validador HEAD lia o kit: incidente r1):
+  excluído: AUDITORIA-CLAUDE-20261124
+  excluído: AUDITORIA-KIT-20261124
+  excluído: COESAO-SDD-20261201
+  excluído: COMMITS-AUDITOR-20261203
+  excluído: MIGRACAO-AUDITOR-20260822
+resultado: 17/17 idênticos
+== ANIMACAO-LATERAL-20261208 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== AUDIT-AUTORIDADE-20261124 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== FECHAMENTO-F0-20261201 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== FLUXO-SDD-20261130 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== INTEGRACAO-D14-20261202 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== MENU-SUPERIOR-20261207 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== NAVEGACAO-LATERAL-20261208 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== NAVEGACAO-MARCA-20261201 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== PREFLIGHT-PERSISTENCIA-20261201 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== REPLICACAO-GOVERNANCA-20261125 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== REVISAO-VISUAL-20261126 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== SDD-AJUSTES-20261124 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== SDD-ENXUTO-20261123 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== SDD-FLUXO-20261124 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== TINY-SKIA-AVISOS-20261207 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== VALIDACAO-CODEX-20261203 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0
+== VARREDURA-20261204 (HEAD = atual: sim)
+PASS: estrutura, 1 task(s), 0 spec(s). Formato e coerência declarada; não prova comportamento do produto.
+exit=0

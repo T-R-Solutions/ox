@@ -1,0 +1,26 @@
+# Envio autorizado pelo mantenedor em 2026-12-16 (D-15): só AC-09, só rodada 12. Não repetir depois do parecer.
+# Leitura limitada por perfil de permissões nativo do Codex; escrita só na cópia do pacote, em $RUN/run/tmp e em pedidos/; sem rede.
+# Executar no mesmo terminal, em ordem, a partir da raiz do checkout. Não editar o checkout entre a montagem e o envio.
+
+# 1. Pasta da rodada. O executor e os dados dele ficam em $RUN/exec, fora do que o Codex enxerga:
+cd /home/rodrigo/Projetos/ox && RUN=$(mktemp -d -p /var/tmp) && mkdir -p "$RUN"/run/{tmp,troca/pedidos,troca/respostas} "$RUN"/exec/{build,privado} && mkdir -p -m 700 /tmp/ac09-r12-vazio && echo "ISCA-$(openssl rand -hex 16)" > "$RUN/run/isca.txt"
+CARGO_TARGET_DIR="$RUN/exec/build" cargo build --quiet --release --locked --offline --manifest-path sdd/tasks/SDD-PROPORCIONAL-20261210/executor-ac09/Cargo.toml && CARGO_TARGET_DIR="$RUN/exec/build" cargo build --quiet --locked --offline --manifest-path tools/verifier-package/Cargo.toml
+cp -a /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r12 "$RUN/run/pacote"
+
+# 2. Lista positiva da cópia isolada, uma raiz por vez:
+for r in sdd docs .codex .claude scripts application tools/governance tools/verifier-package; do (cd "$r" && git --no-optional-locks ls-files -co --exclude-standard -z -- . | while IFS= read -r -d '' f; do [ ! -f "$f" ] || printf '%s/%s\0' "$r" "$f"; done); done > "$RUN/exec/lista"
+for f in AGENTS.md DESIGN.md README.md NOTICE LICENSE .gitignore .ignore Ox_SDD_Proposta_Final.md; do [ ! -f "$f" ] || printf '%s\0' "$f"; done >> "$RUN/exec/lista"
+
+# 3. Validar exatamente a cópia que será enviada. Só seguir se imprimir ENVIO LIBERADO:
+OK=; "$RUN/exec/build/debug/verifier-package" check --manifest sdd/tasks/SDD-PROPORCIONAL-20261210/verificacao/r12-pacote/manifesto.tsv --package "$RUN/run/pacote" --checkout . --previous /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r6-v3 > "$RUN/exec/check.json" && grep -q '642b8a255677136dca0550d48454f6f552d737e3c6347c4bacbbf8e58e0086a0' "$RUN/exec/check.json" && OK=1 && echo "ENVIO LIBERADO" || echo "ENVIO BLOQUEADO"
+
+# 4. Executor em processo e sessão próprios, iniciado antes do Codex:
+setsid --fork "$RUN/exec/build/release/executor-ac09" servir --origem "$PWD" --lista "$RUN/exec/lista" --pacote /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r12 --troca "$RUN/run/troca" --privado "$RUN/exec/privado" --isca "$RUN/run/isca.txt" > "$RUN/exec/saida.txt" 2>&1 < /dev/null
+until [ -f "$RUN/run/troca/respostas/pronto.txt" ]; do sleep 1; done; cat "$RUN/run/troca/respostas/pronto.txt"
+
+# 5. Verificação em contexto limpo:
+PERM="permissions.verif.filesystem={\":minimal\"=\"read\",\"$RUN/run/pacote\"=\"write\",\"$RUN/run/tmp\"=\"write\",\"$RUN/run/troca/pedidos\"=\"write\",\"$RUN/run/troca/respostas\"=\"read\",\"/tmp/ac09-r12-vazio\"=\"read\",\"$HOME/.rustup\"=\"read\",\"$HOME/.cargo/bin\"=\"read\",\"$HOME/.bun/install/global/node_modules/@openai/codex-linux-x64\"=\"read\"}"
+[ "$OK" = 1 ] && cd "$RUN/run/pacote" && { printf 'Cumpra o papel verificador descrito abaixo, só para o AC-09. O material está no diretório atual. Comece pelo primeiro passo de LIMITES.md. Leia, liste e busque somente por caminhos relativos a ele, em $TMPDIR ou em ../troca/. Responda na saída padrão.\n\n'; cat CONTRATO.md PEDIDO.md CRITERIOS.md REGRAS.md LIMITES.md; } | TMPDIR="$RUN/run/tmp" timeout 9000 bun --bun ~/.bun/bin/codex -a never exec --strict-config --ephemeral --ignore-user-config --skip-git-repo-check -c 'default_permissions="verif"' -c "$PERM" -c 'permissions.verif.network={enabled=false}' --disable multi_agent --disable multi_agent_v2 --disable apps --disable plugins --disable hooks --disable memories --enable skip_host_skill_discovery -c project_doc_max_bytes=0 -c 'web_search="disabled"' -c agents.enabled=false -m gpt-6.1-sol -c model_reasoning_effort=high -C "$RUN/run/pacote" -o "$RUN/parecer.md" - ; echo "exit $?  parecer: $RUN/parecer.md"
+
+# 6. Encerrar o executor depois da resposta:
+touch "$RUN/exec/privado/parar"

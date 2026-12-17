@@ -21,7 +21,7 @@ GUIDE = "docs/development/replicar-governanca.md"
 SKILL = ".codex/skills/commit-governance/SKILL.md"
 CONFIG = ".codex/config.toml"
 NORMATIVE = ("AGENTS.md", "sdd/constitution.md", "sdd/project.md", COMMON,
-             "sdd/templates/task.md", "sdd/templates/spec.md")
+             "sdd/templates/task.md", "sdd/templates/task-local.md", "sdd/templates/spec.md")
 # Profiles only point to the workflow: any script, flag or tool invocation is a copied procedure.
 COMMAND_RE = re.compile(r"\b[\w-]+\.(?:py|sh)\b|(?<![\w-])--[a-z]|\b(?:python3?|cargo|git|bash)\b")
 EFFORT_RE = r"\b{}\b"
@@ -109,6 +109,22 @@ def model_names(model):
     return names
 
 
+def run_plan(argv, environment):
+    """Plan-only runner invocation: fixed /bin/bash argv, no shell, no checks executed."""
+    return subprocess.run(
+        ["/bin/bash", *argv],
+        cwd=ROOT,
+        env=dict(os.environ, **environment),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def flat(text):
+    return re.sub(r"\s+", " ", text)
+
+
 def complete_recipe(text):
     """Read the documented command as argv, never evaluate its shell source."""
     section = sections(text)["Verificação completa"]
@@ -122,12 +138,13 @@ def complete_recipe(text):
 
 
 def validation_context_conflicts(workflow, template):
-    """Detect the two former self-validation escape hatches, without executing agents."""
-    stage = re.search(r"^### 8\. [^\n]*\n(.*?)(?=^### |^## |\Z)", workflow, re.M | re.S)
-    context = re.search(r"^Contexto do validador: (.+)$", template, re.M)
+    """Detect self-acceptance escape hatches, without executing agents."""
+    role = re.search(r"^### Papel verificador\n(.*?)(?=^### |^## |\Z)", workflow, re.M | re.S)
+    context = re.search(r"^Rodada: (.+)$", template, re.M)
     conflicts = set()
-    if stage and re.search(r"\([^)]*Local[^)]*\braiz\b[^)]*\)", stage.group(1), re.I):
-        conflicts.add("local-self-validation")
+    body = flat(role.group(1)) if role else ""
+    if not re.search(r"obrigatório na Completa", body) or "nunca aprova por autodeclaração" not in body:
+        conflicts.add("self-acceptance")
     if context and re.search(r"\bmesmo contexto\b", context.group(1), re.I):
         conflicts.add("inherited-context-option")
     return conflicts
@@ -136,8 +153,12 @@ def validation_context_conflicts(workflow, template):
 class InstructionRoutes(unittest.TestCase):
     def test_routes_separate_known_coordination_from_material_risk(self):
         route_text = sections(agent_text(COMMON))["Rotas"]
-        routes = {row[0]: row[1:] for row in table_rows(route_text)}
-        self.assertEqual(set(routes), {"Consulta", "Local", "Completa"})
+        first = next(line for line in route_text.splitlines() if line.startswith("|"))
+        header = [c.strip() for c in first.strip().strip("|").split("|")]
+        self.assertEqual(header[1:], ["Consulta", "Local", "Completa"])
+        rows = {row[0]: row[1:] for row in table_rows(route_text)}
+        when = dict(zip(header[1:], rows["Quando"], strict=True))
+        record = dict(zip(header[1:], rows["Registro"], strict=True))
         cases = {
             # A question requires no file edits; a reversible isolated fix needs no coordination.
             "Consulta": (r"sem alterar arquivos",),
@@ -149,23 +170,25 @@ class InstructionRoutes(unittest.TestCase):
         for route, conditions in cases.items():
             for condition in conditions:
                 with self.subTest(route=route, condition=condition):
-                    self.assertRegex(routes[route][0], condition)
-        self.assertIn("NOT APPLICABLE", routes["Local"][1])
-        self.assertIn("Skills lidas", routes["Local"][1])
-        self.assertIn("Todas as seções", routes["Completa"][1])
+                    self.assertRegex(when[route], condition)
+        self.assertRegex(record["Local"], r"^Só para ")
+        self.assertIn("Obrigatório", record["Completa"])
+        self.assertIn("Não", record["Consulta"])
         for risk in ("autorização", "evidência/gates", "integridade", "dados persistidos",
                      "concorrência", "migração", "compatibilidade", "recuperação"):
             with self.subTest(risk=risk):
                 self.assertIn(risk, route_text)
+        self.assertRegex(flat(route_text), r"reclassificar antes do trabalho que depende")
 
-    def test_triage_assigns_all_four_cases_and_escalates_new_risk(self):
+    def test_triage_lets_the_root_coordinate_and_justifies_orchestrators(self):
         triage = re.search(r"^### Triagem\n(.*?)(?=^#{2,3} |\Z)",
                            agent_text(COMMON), re.M | re.S).group(1)
         rows = table_rows(triage)
         cases = (
-            ("Consulta", ("Consulta",), "A raiz", None),
-            ("Local", ("Local",), "A raiz", None),
-            ("coordenação conhecida", ("Completa", "coordenação", "sem risco material"),
+            ("Consulta", ("Consulta",), "A raiz", "ec_orquestrador"),
+            ("Local", ("Local",), "A raiz", "ec_orquestrador"),
+            ("Completa sem justificativa", ("Completa", "sem complexidade"), "A raiz", "ec_orquestrador"),
+            ("coordenação justificada", ("Completa", "justifica orquestrador", "sem risco material"),
              "ec_orquestrador_normal", "ec_orquestrador_alta"),
             ("risco novo", ("Completa", "risco material", "risco novo"),
              "ec_orquestrador_alta", "ec_orquestrador_normal"),
@@ -175,27 +198,30 @@ class InstructionRoutes(unittest.TestCase):
                 matches = [row for row in rows if all(c in row[0] for c in conditions)]
                 self.assertEqual(len(matches), 1, f"{name}: executor deve ser inequívoco")
                 self.assertIn(executor, matches[0][1])
-                if forbidden:
-                    self.assertNotIn(forbidden, matches[0][1])
+                self.assertNotIn(forbidden, matches[0][1])
         routes = sections(agent_text(COMMON))["Rotas"]
         self.assertRegex(routes, r"Risco novo[^.]*Completa[^.]*perfil alto")
+        self.assertIn("a raiz, ou o orquestrador quando houver", agent_text(COMMON))
 
     def test_common_reading_precedes_details_and_links_conditional_sources(self):
         workflow = agent_text(COMMON)
-        common_end = workflow.index("## Detalhes por etapa\n")
         positions = [workflow.index(heading) for heading in (
-            "## Entrada e leitura comum\n", "### 0. Entrada\n", "### Triagem\n",
-            "## Rotas\n", "## Etapas\n", "## Detalhes por etapa\n", "### 1. Prompt\n")]
+            "## Entrada e leitura comum\n", "### Triagem\n", "## Rotas\n", "## Fases\n",
+            "### Critérios observáveis\n", "### Estados e conclusão\n", "## Convergência\n")]
         self.assertEqual(positions, sorted(positions))
-        common = workflow[:common_end]
+        common = workflow[:workflow.index("## Rotas\n")]
         for source in ("constitution.md", "project.md"):
             self.assertIn(f"]({source})", common)
-        for anchor in ("identificação-e-revisões", "1-prompt", "skills", "agentes",
-                       "delegação", "8-validar", "evidência-e-retomada"):
+        for anchor in ("identificação-e-revisões", "fases", "estados-e-conclusão", "convergência",
+                       "evidência-e-retomada", "verificação", "agentes", "delegação"):
             with self.subTest(anchor=anchor):
                 self.assertIn(f"](#{anchor})", common)
                 self.assertIn(anchor, anchors(workflow))
-        self.assertEqual(re.findall(r"^### ([0-9])\.", workflow, re.M), list("0123456789"))
+        # The nine numbered stages became five phases; numbered stage headings are gone.
+        self.assertEqual(re.findall(r"^### ([0-9])\.", workflow, re.M), [])
+        phases = [row[0] for row in table_rows(sections(workflow)["Fases"]) if re.match(r"\d\. ", row[0])]
+        self.assertEqual(phases, ["1. Entender", "2. Especificar e planejar", "3. Implementar",
+                                  "4. Verificar", "5. Entregar"])
 
     def test_replication_guide_rejects_fenced_and_unfenced_authority_copies(self):
         guide = agent_text(GUIDE)
@@ -207,14 +233,13 @@ class InstructionRoutes(unittest.TestCase):
                     candidate = guide + "\n" + fence + text + ("\n~~~" if fence else "")
                     self.assertIn(source, guide_rule_copies(candidate, authorities))
 
-    def test_commit_affirmative_resolves_current_complete_recipe(self):
+    def test_commit_default_resolves_current_complete_recipe(self):
         workflow = agent_text(COMMON)
-        choice = re.search(r"^### Escolha antes do stage\n(.*?)(?=^## )", workflow, re.M | re.S).group(1)
-        yes = choice.split("- **Sim:**", 1)[1].split("- **Não:**", 1)[0]
-        self.assertIn("scripts/README.md", yes)
-        self.assertIn("](#verificação-completa)", yes)
+        choice = re.search(r"^### Automação antes do commit\n(.*?)(?=^## )", workflow, re.M | re.S).group(1)
+        self.assertIn("scripts/README.md", choice)
+        self.assertIn("](#verificação-completa)", choice)
         # A copied executable command reintroduces a second recipe owner.
-        self.assertNotRegex(yes, r"`(?:bash |\./)?scripts/automate\.sh[^`]*`")
+        self.assertNotRegex(choice, r"`(?:bash |\./)?scripts/automate\.sh[^`]*`")
         self.assertNotIn("TOOLBOX_BIN=", agent_text("AGENTS.md"))
         self.assertIn("sdd/workflow.md#verificação-completa", agent_text("AGENTS.md"))
         environment, argv = complete_recipe(workflow)
@@ -223,20 +248,16 @@ class InstructionRoutes(unittest.TestCase):
             set(environment), {"TOOLBOX_BIN", "TOOLBOX_SELINUX_LABEL", "CARGO_HOME"}
         )
         self.assertEqual(environment["TOOLBOX_SELINUX_LABEL"], "shared")
-        self.assertTrue(Path(environment["TOOLBOX_BIN"]).is_absolute())
+        # The maintainer's machine path lives in the environment, never in the contract.
+        self.assertEqual(environment["TOOLBOX_BIN"], "$SHARED_TOOLBOX_BIN")
+        self.assertNotRegex(workflow, r"/home/[a-z]")
         self.assertEqual(environment["CARGO_HOME"], str(ROOT / ".cache/ox/cargo-home"))
 
     def test_plan_only_selection_matches_catalog_without_running_checks(self):
         environment, argv = complete_recipe(agent_text(COMMON))
+        environment["TOOLBOX_BIN"] = os.environ.get("SHARED_TOOLBOX_BIN", "/nonexistent/toolbox")
         argv[1] = "plan"
-        run = subprocess.run(
-            ["/bin/bash", *argv],
-            cwd=ROOT,
-            env=dict(os.environ, **environment),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        run = run_plan(argv, environment)
         self.assertEqual(run.returncode, 0, run.stderr)
         planned = json.loads(run.stdout)
         names = [row[0] for row in planned]
@@ -249,31 +270,31 @@ class InstructionRoutes(unittest.TestCase):
         self.assertEqual(set(names), expected)
         self.assertEqual(len(names), len(set(names)))
         self.assertTrue(set(catalog["selection"]["complete_only"]) <= set(names))
-        legacy = subprocess.run(
-            ["/bin/bash", "scripts/automate.sh", "--scope", "full", "--plan"],
-            cwd=ROOT,
-            env=dict(os.environ, **environment),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+        legacy = run_plan(["scripts/automate.sh", "--scope", "full", "--plan"], environment)
         self.assertEqual(legacy.returncode, 0, legacy.stderr)
         legacy_names = [row[0] for row in json.loads(legacy.stdout)]
         self.assertEqual(legacy_names, catalog["scopes"]["full"])
         self.assertLess(set(legacy_names), set(names))
+        # The complete profile is the same selection; quick on docs never reaches Rust,
+        # Docker-backed scanners or whole-repository enumeration.
+        for extra, expected_names in ((["--profile", "complete"], names),
+                                      (["--profile", "quick", "--surface", "docs"],
+                                       ["sdd-structure", "governance-tests"])):
+            with self.subTest(profile=extra):
+                profile = run_plan(["scripts/automate.sh", "plan", *extra], environment)
+                self.assertEqual(profile.returncode, 0, profile.stderr)
+                self.assertEqual([row[0] for row in json.loads(profile.stdout)], expected_names)
 
-    def test_commit_choice_safety_and_negative_route_preserved(self):
+    def test_commit_default_safety_and_negative_route_preserved(self):
         policy = sections(agent_text(COMMON))["Operações Git e permissões"]
-        choice = policy.split("### Escolha antes do stage", 1)[1]
-        self.assertIn("**Sim** e **Não**", choice)
-        self.assertRegex(choice, r"Silêncio, timeout e seleção prévia não são consentimento")
-        self.assertRegex(choice, r"já decidiu[\s\S]*sem perguntar novamente")
-        self.assertIn("antes do\nstage ou commit", choice)
-        yes, no = choice.split("- **Sim:**", 1)[1].split("- **Não:**", 1)
-        self.assertIn("exit 0", yes)
-        self.assertRegex(yes, r"bloqueia\s+todos os commits")
-        self.assertIn("não reduzir o escopo", yes)
-        self.assertIn("validadores automáticos avulsos", no)
+        choice = flat(policy.split("### Automação antes do commit", 1)[1])
+        self.assertIn("não executar `automate.sh` antes de commits e não perguntar", choice)
+        self.assertIn("Se o próprio pedido de commit solicitar a verificação integral", choice)
+        self.assertIn("exit 0", choice)
+        self.assertRegex(choice, r"bloqueia todos os commits")
+        self.assertIn("sem reduzir o escopo", choice)
+        self.assertIn("não amplia autorização", choice)
+        self.assertIn("sem alegar aprovação", choice)
         skill = agent_text(SKILL)
         self.assertNotIn("Ox", skill)
         self.assertNotIn("Pre-commit automation choice", skill)
@@ -288,8 +309,7 @@ class InstructionRoutes(unittest.TestCase):
         self.assertIn("stop the commit", skill)
 
     def test_focused_closure_declares_scope_and_keeps_acceptance_gate(self):
-        workflow = agent_text(COMMON)
-        close = re.search(r"^### 9\. [^\n]*\n(.*?)(?=^## )", workflow, re.M | re.S).group(1)
+        close = flat(sections(agent_text(COMMON))["Verificação"])
         self.assertRegex(close, r"validate\.py --root \. --task <ID>")
         for required in ("testes selecionados", "motivo", "caminhos cobertos", "limites", "ACs", "pendência"):
             with self.subTest(required=required):
@@ -347,16 +367,15 @@ class InstructionRoutes(unittest.TestCase):
             for effort in efforts:
                 self.assertNotRegex(text, EFFORT_RE.format(re.escape(effort)), f"{path} repete o esforço {effort}")
 
-    def test_stage_8_writes_before_full_check_and_owns_the_sequence(self):
+    def test_evidence_writes_before_full_check_and_owns_the_sequence(self):
         workflow = agent_text(COMMON)
-        stage = re.search(r"^### 8\. [^\n]*\n(.*?)(?=^##)", workflow, re.M | re.S).group(1)
-        write, check = stage.find("--write"), stage.find("--check --require-all")
-        self.assertGreaterEqual(write, 0, "etapa 8 sem --write")
-        self.assertGreater(check, write, "a etapa 8 grava os hashes antes de conferir")
+        evidence = sections(workflow)["Evidência e retomada"]
+        write, check = evidence.find("--write"), evidence.find("--check --require-all")
+        self.assertGreaterEqual(write, 0, "evidência sem --write")
+        self.assertGreater(check, write, "o escritor grava os hashes antes de conferir")
         everywhere = sum(agent_text(path).count("--write") for path in (*NORMATIVE, *toml_paths()))
-        self.assertEqual(everywhere, stage.count("--write"), "--write só na etapa 8")
-        stage6 = re.search(r"^### 6\. [^\n]*\n(.*?)(?=^### )", workflow, re.M | re.S).group(1)
-        self.assertRegex(stage6, r"validate\.py[^`]*--task[^`]*--matrix")
+        self.assertEqual(everywhere, evidence.count("--write"), "--write só em Evidência e retomada")
+        self.assertRegex(sections(workflow)["Fases"], r"validate\.py[^`]*--task[^`]*--matrix")
 
     def test_no_rule_text_repeated_across_normative_files(self):
         owners = {}
@@ -366,45 +385,85 @@ class InstructionRoutes(unittest.TestCase):
         shared = {piece: sorted(paths) for piece, paths in owners.items() if len(paths) > 1}
         self.assertEqual(shared, {}, "trecho de 8 palavras repetido: aponte para a fonte única")
 
-    def test_validation_has_no_local_or_template_self_acceptance_exception(self):
+    def test_validation_has_no_self_acceptance_or_template_context_exception(self):
         workflow, template = agent_text(COMMON), agent_text("sdd/templates/task.md")
         self.assertEqual(validation_context_conflicts(workflow, template), set())
-        # The former instructions are controlled faults in memory, never workspace edits.
-        former_stage = re.sub(
-            r"(^### 8\. [^\n]*\n)",
-            r"\1O verificador (na rota Local, a raiz) executa os métodos.\n",
-            workflow, count=1, flags=re.M,
-        )
-        former_template = re.sub(
-            r"^Contexto do validador: .+$",
-            "Contexto do validador: <independente | mesmo contexto — motivo>",
-            template, count=1, flags=re.M,
-        )
+        # Controlled faults in memory, never workspace edits.
+        weakened = workflow.replace("nunca aprova por\nautodeclaração", "pode aprovar por\nautodeclaração")
+        weakened = weakened.replace("nunca aprova por autodeclaração", "pode aprovar por autodeclaração")
+        inherited = re.sub(r"^Rodada: .+$", "Rodada: <contexto novo | mesmo contexto — motivo>",
+                           template, count=1, flags=re.M)
         cases = (
-            (former_stage, template, {"local-self-validation"}),
-            (workflow, former_template, {"inherited-context-option"}),
-            (former_stage, former_template,
-             {"local-self-validation", "inherited-context-option"}),
+            (weakened, template, {"self-acceptance"}),
+            (workflow, inherited, {"inherited-context-option"}),
+            (weakened, inherited, {"self-acceptance", "inherited-context-option"}),
         )
         for candidate_workflow, candidate_template, expected in cases:
             with self.subTest(conflicts=expected):
                 self.assertEqual(
                     validation_context_conflicts(candidate_workflow, candidate_template), expected
                 )
-        reworded = re.sub(
-            r"^Contexto do validador: .+$", "Contexto do validador: <protocolo da rodada>",
-            template, count=1, flags=re.M,
-        )
-        self.assertEqual(validation_context_conflicts(workflow, reworded), set())
+
+    def test_transition_rule_is_single_reachable_and_keeps_the_previous_contract(self):
+        agents, workflow = agent_text("AGENTS.md"), agent_text(COMMON)
+        gov11 = flat(re.search(r"^- GOV-11:(.*?)(?=^- |^## |\Z)", agent_text("sdd/constitution.md"),
+                               re.M | re.S).group(1))
+        for required in ("só vigoram quando o estado do projeto registrar a ativação",
+                         "vale integralmente o contrato anterior", "inclusive Consulta e Local",
+                         "pergunta antes de commits", "--template", "não regra vigente"):
+            with self.subTest(required=required):
+                self.assertIn(required, gov11)
+        self.assertIn("GOV-11", flat(agents))
+        self.assertIn("project.md", flat(agents))
+        head = workflow[:workflow.index("## Entrada e leitura comum")]
+        self.assertIn("](constitution.md#governança-do-processo)", head, "vigência antes da entrada")
+        self.assertRegex(agent_text("sdd/project.md"), r"\*\*Ativação: (pendente|registrada)")
+        previous = agent_text("sdd/tasks/SDD-PROPORCIONAL-20261210/preimages/sdd__workflow.md")
+        self.assertIn("### Escolha antes do stage", previous, "o contrato anterior continua legível")
+        # A única definição normativa da transição é a GOV-11.
+        for path in ("AGENTS.md", COMMON, "sdd/project.md"):
+            with self.subTest(pointer=path):
+                self.assertNotIn("vale integralmente o contrato anterior", agent_text(path))
+
+    def test_quality_scenarios_select_controls_by_impact(self):
+        workflow = agent_text(COMMON)
+        quality = sections(workflow)["Qualidade por impacto"]
+        dimensions = [row[0] for row in table_rows(quality)]
+        self.assertEqual(len(dimensions), 8)
+        self.assertIn("UI e acessibilidade", dimensions)
+        self.assertIn("Nenhum scanner, cobertura numérica ou build isolado equivale", flat(quality))
+        self.assertIn("Mapa de seleção de controles, não checklist", flat(quality))
+        fases = flat(sections(workflow)["Fases"])
+        self.assertIn("Toda task que cria ou altera layout tem ao menos um AC visual", fases)
+        visual = flat(re.search(r"^### Papel revisor visual\n(.*?)(?=^### |^## |\Z)", workflow, re.M | re.S).group(1))
+        self.assertIn("RQ-01 continua exigindo", visual)
+        self.assertIn("screenshot isolado não comprova comportamento", visual)
+        catalog = json.loads((ROOT / "scripts/config/automation.json").read_text())
+        standard = catalog["selection"]["profiles"]["standard"]
+        self.assertEqual(standard["add_surfaces"], ["security"], "segurança e dependências no Padrão")
+        self.assertNotIn("toolbox", standard["exclude_executors"])
+
+    def test_preimages_are_registered_snapshots_with_their_origin(self):
+        import hashlib
+        origins = json.loads((ROOT / "tools/governance/config/link-origins.json").read_text())
+        for path in sorted((ROOT / "sdd/tasks/SDD-PROPORCIONAL-20261210/preimages").glob("*.md")):
+            rel = str(path.relative_to(ROOT))
+            with self.subTest(snapshot=rel):
+                self.assertIn(rel, origins, "pré-imagem sem origem quebraria os links relativos")
+                self.assertEqual(origins[rel]["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
 
     def test_template_keeps_the_tables_the_validator_reads(self):
         if str(ROOT / "sdd/tools") not in sys.path:
             sys.path.insert(0, str(ROOT / "sdd/tools"))
         sddtask = importlib.import_module("sddtask")
         task = sddtask.parse(ROOT / "sdd/templates/task.md")
-        self.assertIn("Skill", task.table(5, "Item").header)
-        self.assertIsNotNone(task.table(4, "SKILL.md"))
+        self.assertEqual((task.format, task.route), (2, "Completa"))
+        self.assertIn("Teste", task.table(5, "Item").header)
+        self.assertIsNotNone(task.table(4, "Decisão"))
         self.assertEqual([t.header[0] for t in task.tables(8)], ["Input", "AC"])
+        local = sddtask.parse(ROOT / "sdd/templates/task-local.md")
+        self.assertEqual((local.format, local.route), (2, "Local"))
+        self.assertEqual([t.header[0] for t in local.tables(8)], ["AC"])
 
 
 if __name__ == "__main__":

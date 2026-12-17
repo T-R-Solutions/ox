@@ -6,9 +6,10 @@ histórica de repository-maintenance. `.local/` contém
 incluindo stdout, stderr, resultados JSON e identidades de inputs, com extensão
 `.log`. Os bytes dos streams são preservados. Nomes incluem o identificador único
 da execução e o caminho interno escapado, evitando sobrescrever logs do mesmo dia.
-`.local/tasks/<ID>/` guarda saída bruta de task que a seção 8 do registro não cita; é
-descartável e fica fora da rotação abaixo. Log citado é versionado em `sdd/tasks/<ID>/`
-([workflow](../../sdd/workflow.md#evidência-e-retomada)).
+`.local/evidence/<ID>/` guarda o bruto de task (formato 2), retido por 30 dias e
+podado por `scripts/local.sh --apply`, salvo quando contém `.pin` (auditoria pendente ou
+retomada dependente). `.local/tasks/<ID>/` continua como saída não citada dos registros
+do formato 1. Destinos e orçamento: [workflow](../../sdd/workflow.md#evidência-e-retomada).
 
 São mantidas no máximo duas datas, pelo calendário local no encerramento da
 execução. Antes de criar a terceira, remove-se a mais antiga. Publicação e rotação

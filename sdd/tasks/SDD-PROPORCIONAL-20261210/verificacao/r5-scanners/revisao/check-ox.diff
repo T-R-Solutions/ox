@@ -1,0 +1,253 @@
+--- /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r6-v2/material/tools/governance/scripts/check-ox.py	2026-12-06 16:20:24.689519620 -0300
++++ tools/governance/scripts/check-ox.py	2026-12-15 09:31:07.715000531 -0300
+@@ -6,8 +6,10 @@
+ 2. Constituição: IDs POL/GOV/RQ únicos em sdd/constitution.md.
+ 3. Skills (GOV-04): os diretórios .codex/skills/*/SKILL.md são exatamente as skills da
+    tabela da seção "Skills" de sdd/workflow.md, e as excluídas não estão instaladas.
+-4. Links locais dos .md: arquivo e âncora existentes.
+-5. GOV-01: os estudos externos não estão na árvore, nem dentro de archives.
++4. Links locais dos .md: arquivo e âncora existentes. Em evidência de task presa por hash,
++   link-origins.json pode declarar uma ocorrência indisponível; a declaração não a resolve.
++5. GOV-01: os estudos externos não estão na árvore, nem dentro de archives. Membro não regular
++   só é aceito num archive de evidência, por hash e por nome, em sealed-archives.json.
+ 
+ Saída 0: PASS. Saída 1: linhas "FAIL: ...". Saída 2: erro de leitura ou configuração.
+ Um exit 0 não aceita o produto.
+@@ -17,9 +19,11 @@
+ import hashlib
+ import importlib.util
+ import json
++import posixpath
+ import re
+ import sys
+ import unicodedata
++from collections import Counter
+ from pathlib import Path, PurePosixPath
+ from urllib.parse import unquote, urlsplit
+ 
+@@ -35,6 +39,7 @@
+ CONSTITUTION = "sdd/constitution.md"
+ KIT_AUDITOR = "tools/auditor/"
+ LINK_ORIGINS = "tools/governance/config/link-origins.json"
++SEALED_ARCHIVES = "tools/governance/config/sealed-archives.json"
+ RULE_ID_RE = re.compile(r"^- ((?:POL|GOV|RQ)-\d+):", re.M)
+ LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+ INSPECTED_PREFIXES = ("sdd/", "docs/", ".codex/skills/", ".codex/", ".claude/", "tools/governance/", "scripts/")
+@@ -188,7 +193,36 @@
+     return destination, unquote(parsed.fragment).lower()
+ 
+ 
+-def link_origins(root: Path, files: list[str]) -> tuple[dict, dict]:
++def task_evidence(rel: PurePosixPath) -> bool:
++    """Only material inside a task evidence folder, never a live document or a task record."""
++    return rel.parts[:2] == ("sdd", "tasks") and len(rel.parts) > 3
++
++
++def unavailable_links(snapshot: PurePosixPath, entry) -> set[tuple[int, str]]:
++    """Occurrences of one hash-bound evidence file whose destination no longer exists.
++
++    The declaration never supplies a counterpart: the link stays unavailable. It covers files
++    of removed temporary packages and fragments quoted from another document; link_errors
++    rejects a declaration whose target does resolve.
++    """
++    if (not task_evidence(snapshot) or not isinstance(entry, dict) or
++            set(entry) != {"reason", "links"} or not isinstance(entry["reason"], str) or
++            not entry["reason"].strip() or not isinstance(entry["links"], list) or not entry["links"]):
++        raise ValueError("Invalid unavailable link declaration")
++    declared = set()
++    for link in entry["links"]:
++        if (not isinstance(link, dict) or set(link) != {"line", "target"} or
++                type(link["line"]) is not int or link["line"] < 1 or
++                not isinstance(link["target"], str) or not re.match(r"[^#/]|/[^/]|#.", link["target"])):
++            raise ValueError("Invalid unavailable link occurrence")
++        key = (link["line"], link["target"])
++        if key in declared:
++            raise ValueError("Duplicate unavailable link occurrence")
++        declared.add(key)
++    return declared
++
++
++def link_origins(root: Path, files: list[str]) -> tuple[dict, dict, set]:
+     """Only explicitly selected snapshots are read; origins supply a lexical base.
+ 
+     Origin documents may have evolved or disappeared. Their contents are never
+@@ -197,18 +231,18 @@
+     """
+     manifest = no_link_symlinks(root, link_path(LINK_ORIGINS))
+     if not manifest.exists():
+-        return {}, {}
++        return {}, {}, set()
+     if not manifest.is_file():
+         raise ValueError("Invalid link origins manifest file")
+     data = read_json(manifest)
+     if not isinstance(data, dict):
+         raise ValueError("Invalid link origins map")
+     selected = set(files)
+-    origins, references = {}, {}
++    origins, references, unavailable = {}, {}, set()
+     for snapshot, entry in data.items():
+         snapshot_rel = link_path(snapshot)
+         if (not isinstance(entry, dict) or
+-                set(entry) not in ({"origin", "sha256"}, {"origin", "sha256", "links"}) or
++                set(entry) - {"links", "unavailable"} != {"origin", "sha256"} or
+                 not isinstance(entry["sha256"], str) or
+                 not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])):
+             raise ValueError("Invalid link origin binding")
+@@ -232,7 +266,11 @@
+             if key in references:
+                 raise ValueError("Duplicate link reference occurrence")
+             references[key] = destination
+-    return origins, references
++        if "unavailable" in entry:
++            unavailable |= {(snapshot, *key) for key in unavailable_links(snapshot_rel, entry["unavailable"])}
++    if unavailable & references.keys():
++        raise ValueError("Link reference declared both bound and unavailable")
++    return origins, references, unavailable
+ 
+ 
+ def local_link_destination(root: Path, source: Path, target: str) -> Path:
+@@ -254,12 +292,35 @@
+     return no_link_symlinks(root, rel)
+ 
+ 
++def link_target_exists(root: Path, source: Path, path: Path, target: str, fragment: str, cache: dict) -> bool:
++    try:
++        if not target:
++            dest = path
++        elif PurePosixPath(target).is_relative_to(root.as_posix()):
++            dest = no_link_symlinks(root, link_path(PurePosixPath(target).relative_to(root.as_posix()).as_posix()))
++        else:
++            dest = local_link_destination(root, source, target)
++    except ValueError:
++        return False
++    return dest.exists() and (not fragment or dest.suffix != ".md" or fragment in anchors(dest, cache))
++
++
++def link_resolves(root: Path, source: Path, path: Path, parsed, cache: dict) -> bool:
++    """Would the target, also without a line suffix or the checkout prefix, name a real file?"""
++    fragment = re.sub(r"^l[0-9]+(-l?[0-9]+)?$", "", unquote(parsed.fragment).lower())
++    text = unquote(parsed.path)
++    if text.startswith("/"):
++        text = posixpath.normpath(text)
++    targets = {text, re.sub(r"(:[0-9]+(-[0-9]+)?)+$", "", text)}
++    return any(link_target_exists(root, source, path, target, fragment, cache) for target in targets)
++
++
+ def link_errors(root: Path, files: list[str]) -> list[str]:
+     sys.path.insert(0, str(root / "sdd/tools"))
+     import sddtask
+     errors, cache = [], {}
+-    origins, references = link_origins(root, files)
+-    used_references = set()
++    origins, references, unavailable = link_origins(root, files)
++    used_references, used_unavailable = set(), set()
+     for rel in files:
+         if not rel.endswith(".md") or rel.startswith(KIT_AUDITOR):
+             continue
+@@ -278,8 +339,13 @@
+                 parsed = urlsplit(target.strip("<>"))
+                 if parsed.scheme or parsed.netloc:
+                     continue
++                key = (rel, number, target)
++                if key in unavailable:
++                    if link_resolves(root, source, path, parsed, cache):
++                        raise ValueError(f"Link declared unavailable resolves: {rel}: {target}")
++                    used_unavailable.add(key)
++                    continue
+                 try:
+-                    key = (rel, number, target)
+                     if key in references:
+                         if key in used_references:
+                             raise ValueError("Repeated link reference occurrence")
+@@ -299,26 +365,80 @@
+                         errors.append(f"Broken/escaping link: {rel}: {target}")
+     if used_references != references.keys():
+         raise ValueError("Missing link reference occurrence")
++    if used_unavailable != unavailable:
++        raise ValueError("Missing unavailable link occurrence")
+     return errors
+ 
+ 
++def sealed_archives(root: Path) -> dict[str, dict]:
++    """Nonregular members accepted only inside an exact, hash-bound evidence archive."""
++    manifest = no_link_symlinks(root, link_path(SEALED_ARCHIVES))
++    if not manifest.exists():
++        return {}
++    data = read_json(manifest)
++    if not isinstance(data, dict):
++        raise ValueError("Invalid sealed archives map")
++    for name, entry in data.items():
++        if (not task_evidence(link_path(name)) or not isinstance(entry, dict) or
++                set(entry) != {"sha256", "reason", "nonregular"} or
++                not isinstance(entry["sha256"], str) or not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]) or
++                not isinstance(entry["reason"], str) or not entry["reason"].strip() or
++                not isinstance(entry["nonregular"], list) or not entry["nonregular"] or
++                not all(isinstance(member, str) and member for member in entry["nonregular"]) or
++                len(set(entry["nonregular"])) != len(entry["nonregular"])):
++            raise ValueError("Invalid sealed archive declaration")
++    return data
++
++
++def sealed_errors(rel: str, data: bytes, entry: dict, errors: list[str]) -> list[str]:
++    """Drop exactly the declared members; a changed archive or an unused exception fails."""
++    if hashlib.sha256(data).hexdigest() != entry["sha256"]:
++        return [*errors, f"Sealed archive changed: {rel}"]
++    expected = Counter(f"Archive nonregular member: {rel}::{member}" for member in entry["nonregular"])
++    observed = Counter(errors)  # a repeated member name needs its own declaration, so it fails
++    unused = [f"Unused sealed archive exception: {e}" for e in sorted((expected - observed).elements())]
++    return list((observed - expected).elements()) + unused
++
++
+ def external_errors(root: Path, files: list[str]) -> list[str]:
+     fingerprints = read_json(root / FINGERPRINTS)
+-    errors = []
++    sealed = sealed_archives(root)
++    errors = [f"Missing sealed archive: {rel}" for rel in sorted(sealed.keys() - set(files))]
+     for rel in files:
+         if not (rel.startswith(INSPECTED_PREFIXES) or rel in INSPECTED_ROOT):
+             continue
+         path = root / rel
+         if path.is_symlink():
++            if rel in sealed:
++                errors.append(f"Sealed archive changed: {rel}")
+             continue
+-        errors += inspect_bytes(rel, path.read_bytes(), fingerprints)
++        data = path.read_bytes()
++        found = inspect_bytes(rel, data, fingerprints)
++        errors += sealed_errors(rel, data, sealed[rel], found) if rel in sealed else found
+     return errors
+ 
+ 
+ def check(root: Path) -> list[str]:
+     files = governance_files(root)
+     return (sdd_errors(root) + normative_errors(root) + skill_errors(root)
+-            + link_errors(root, files) + external_errors(root, files))
++            + link_errors(root, files) + declaration_errors(root, files) + external_errors(root, files))
++
++
++def declaration_errors(root: Path, files: list[str]) -> list[str]:
++    """A declaration outside the inventory is never checked against bytes, so it fails."""
++    manifest = root / LINK_ORIGINS
++    entries = read_json(manifest) if manifest.is_file() else {}
++    declared = {name for name, entry in entries.items() if isinstance(entry, dict) and "unavailable" in entry}
++    return [f"Missing unavailable link source: {name}" for name in sorted(declared - set(files))]
++
++
++def declared_limits(root: Path) -> str:
++    """Accepted exceptions stay visible in a passing result."""
++    origins = root / LINK_ORIGINS
++    entries = read_json(origins).values() if origins.is_file() else []
++    links = sum(len(e["unavailable"]["links"]) for e in entries if "unavailable" in e)
++    members = sum(len(e["nonregular"]) for e in sealed_archives(root).values())
++    return f"Declared limits: {links} unavailable evidence links, {members} nonregular sealed members."
+ 
+ 
+ def main(argv: list[str]) -> int:
+@@ -335,6 +455,7 @@
+     if not errors:
+         print("PASS: SDD, normative IDs, skill map, local links and external-content inspection. "
+               "No product acceptance.")
++        print(declared_limits(root))
+     return int(bool(errors))
+ 
+ 

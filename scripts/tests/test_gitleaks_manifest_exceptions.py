@@ -8,13 +8,12 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import tempfile
 import tomllib
 import unittest
 from pathlib import Path
 
-from support import environment
+from support import run
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICY = ROOT / "scripts/config/native/gitleaks/gitleaks.toml"
@@ -25,6 +24,12 @@ MANIFEST = Path("sdd/tasks/VARREDURA-20261204/r4/rust/inputs.json")
 SOURCES = (
     "application/crates/ox-ui/src/tokens.rs",
     "application/vendor/png-0.18.1/src/benchable_apis.rs",
+)
+# Digests reviewed for the two exceptions, in SOURCES order. The manifest is a historical
+# observation: live product sources may change without changing what was reviewed.
+REVIEWED_DIGESTS = (
+    "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",
+    "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",
 )
 SCANNER = ROOT / ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks"
 
@@ -44,8 +49,7 @@ def scan(lines, path=MANIFEST, policy=POLICY):
                    "--redact", "--ignore-gitleaks-allow", "--gitleaks-ignore-path",
                    str(directory / "no-ignore-file"), "--report-format", "json", "--report-path",
                    "-", "."]
-        result = subprocess.run(command, cwd=directory, text=True, capture_output=True,
-                                timeout=30, check=False, env=environment())
+        result = run(command, cwd=directory, text=True, capture_output=True, timeout=30, check=False)
         if result.returncode not in (0, 1):
             raise AssertionError(f"Scanner failed ({result.returncode}): {result.stderr}")
         return result.returncode, json.loads(result.stdout)
@@ -71,10 +75,17 @@ class ManifestExceptionTests(unittest.TestCase):
             self.assertIsNotNone(re.fullmatch(item["paths"][0], "/project/" + str(MANIFEST)))
             self.assertIsNotNone(re.fullmatch(item["regexes"][0], line))
 
-    def test_manifest_hashes_match_current_rust_bytes(self):
+    def test_manifest_keeps_the_reviewed_digests(self):
         manifest = json.loads((ROOT / MANIFEST).read_bytes())
-        for key in SOURCES:
-            self.assertEqual(manifest[key], hashlib.sha256((ROOT / key).read_bytes()).hexdigest())
+        self.assertEqual(tuple(manifest[key] for key in SOURCES), REVIEWED_DIGESTS)
+
+    def test_policy_accepts_only_the_reviewed_digests(self):
+        current = tomllib.loads(POLICY.read_text())
+        for item, line, digest in zip(current["allowlists"][195:197], reviewed_lines(),
+                                      REVIEWED_DIGESTS, strict=True):
+            self.assertIn(digest, line)
+            changed = line.replace(digest, hashlib.sha256(digest.encode()).hexdigest())
+            self.assertIsNone(re.fullmatch(item["regexes"][0], changed))
 
     def test_original_policy_detects_both_occurrences(self):
         code, findings = scan(reviewed_lines(), policy=ORIGINAL)

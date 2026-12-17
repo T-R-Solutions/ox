@@ -19,9 +19,11 @@ Saída 2: uso inválido, task inexistente ou arquivo ilegível.
 from __future__ import annotations
 
 import argparse
+import html
 import importlib
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -43,7 +45,20 @@ INHERITED = "(herdado)"
 SKILL_COLUMN_SINCE = "2026-11-24"
 # Em task concluída, arquivo de input alterado ou removido depois do fechamento é caso de
 # retomada (sdd/workflow.md, Evidência e retomada), não falha estrutural do registro.
-POST_CLOSE_DRIFT = {"stale", "missing"}
+POST_CLOSE_DRIFT = {"stale", "missing", "unavailable"}
+# Registros abertos a partir desta data precisam do selo de fechamento para tolerar perda
+# posterior de evidência (F-1); registros anteriores não são reinterpretados.
+SEAL_SINCE = "2026-12-10"
+# Formato 2 (sdd/workflow.md, Convergência e Evidência e retomada).
+ROUND_LIMITS = {"Local": 2, "Completa": 3}
+ROUNDS_KEY = "Rodadas de correção"
+CONTINUATION = "Continuação autorizada:"
+EVIDENCE_BUDGET = 5 * 1024 * 1024
+BUDGET_EXCEPTION = "Exceção de evidência:"
+V2_CLOSURE = {"Completa": ("Estado final", "Checks executados", "Auditoria", "Documentação",
+                           "Pendências e retomada"),
+              "Local": ("Pendências e retomada", "Estado final")}
+LOCAL_OBS_HEADER = ["AC", "Referência e observado", "Estado", "Limites"]
 LOCAL_DIR = ".local"  # ignorado pelo Git: evidência citada ali não é conferível em outro checkout
 LOCAL_RE = re.compile(r"(?<![\w.-])\.local/")
 # Tabelas das etapas 4 e 5: primeiro cabeçalho → nome usado nas mensagens.
@@ -238,10 +253,416 @@ def drifted_after_close(root: Path, task: T.Task, inp: dict[str, str]) -> bool:
     return target is not None and not target.is_symlink()
 
 
+CONTINUATION_RE = re.compile(r"^(?:- )?Continuação autorizada: até (\d+) rodadas — (.*\w.*)$")
+
+
+def rounds_errors(task: T.Task) -> list[str]:
+    """Convergência: rodadas registradas não passam do limite da rota sem decisão do usuário.
+
+    A continuação vale só como linha estrutural (fora de blocos cercados e comentários),
+    com novo teto numérico e decisão preenchida; placeholder `<…>` não autoriza.
+    """
+    raw = task.meta.get(ROUNDS_KEY)
+    if raw is None:
+        return [f"metadado '{ROUNDS_KEY}' ausente"] if task.format == 2 else []
+    m = re.match(r"^(\d+)\b", raw.strip())
+    if not m:
+        return [f"metadado '{ROUNDS_KEY}' deve começar com um número"]
+    limit = ROUND_LIMITS.get(task.route)
+    if limit is None:
+        return []
+    lines = T.unfenced(task.path.read_text(encoding="utf-8").splitlines())
+    ceilings = [int(c.group(1)) for _, line in lines if (c := CONTINUATION_RE.match(line.strip()))
+                and not re.search(r"<[^>]*>", c.group(2))]
+    allowed = max([limit, *ceilings])
+    if int(m.group(1)) > allowed:
+        return [f"{ROUNDS_KEY} {m.group(1)} acima do limite {allowed} da rota {task.route} "
+                f"sem '{CONTINUATION} até <N> rodadas — <decisão do usuário>' que o cubra"]
+    return []
+
+
+def evidence_bytes(root: Path, tid: str) -> int:
+    """Bytes de evidência no diretório da task (o que seria versionado com ela)."""
+    base = root / "sdd" / "tasks" / tid
+    if not base.is_dir() or base.is_symlink():
+        return 0
+    return sum(q.stat().st_size for q in base.rglob("*") if q.is_file() and not q.is_symlink()
+               and "__pycache__" not in q.parts)
+
+
+def budget_errors(root: Path, task: T.Task) -> list[str]:
+    if task.format != 2 or not task.id:
+        return []
+    size = evidence_bytes(root, task.id)
+    text = "\n".join(line for _, line in T.unfenced(task.path.read_text(encoding="utf-8").splitlines()))
+    if size > EVIDENCE_BUDGET and not re.search(rf"{re.escape(BUDGET_EXCEPTION)}\s*\w{{3}}", text):
+        return [f"evidência em sdd/tasks/{task.id}/ com {size} bytes, acima de {EVIDENCE_BUDGET} "
+                f"sem '{BUDGET_EXCEPTION} <motivo>'"]
+    return []
+
+
+def v2_errors(root: Path, task: T.Task, pattern: re.Pattern[str] | None) -> list[str]:
+    """Formato 2: Completa (cinco seções) ou Local (três seções), com o mesmo núcleo de regras."""
+    errs: list[str] = []
+    add = errs.append
+    route = task.route
+    names = T.V2_SECTIONS.get(route, {})
+    for num, name in names.items():
+        if num not in task.physical:
+            add(f"seção '## {num}. {name}' ausente")
+    for num in sorted(set(task.physical) - set(names)):
+        add(f"seção '## {num}.' fora do formato 2 da rota {route}")
+    pedido = "\n".join(text for _, text in task.physical.get(1, []))
+    if "Pedido original" not in pedido:
+        add("seção 1: 'Pedido original' ausente")
+    if not task.criteria:
+        add("critérios: nenhum '- AC-n: …'")
+    for c in task.criteria:
+        if not c.pending and not (c.method and c.expected):
+            add(f"critérios: {c.id} (linha {c.lineno}) sem 'método:' e 'esperado:' nem 'PENDENTE: Q-n'")
+    crit_lines = [(n, line) for n, line in task.sections.get(1, []) if line.startswith(("- AC-", "- REQ-"))]
+    crit_lines += [(n, line) for n, line in task.sections.get(3, []) if line.startswith("- REQ-")]
+    for n, term in subjective_hits(crit_lines, pattern):
+        add(f"critérios: termo subjetivo sem métrica '{term}' nem oráculo explícito (linha {n})")
+    q_text = "\n".join(line for _, line in task.physical.get(1, []) + task.physical.get(2, []))
+    for c in task.criteria:
+        if c.pending and not re.search(rf"\b{re.escape(c.pending)}\b", q_text.replace(c.line, "")):
+            add(f"critérios: {c.id} pendente de {c.pending}, que não está registrada")
+    errs += rounds_errors(task) + budget_errors(root, task)
+    errs += [f"critérios: {e}" for e in conclusion_rule_errors(task)]
+    if route == "Completa":
+        errs += v2_plan_errors(root, task)
+        errs += evidence_errors(root, task)
+    else:
+        errs += local_observation_errors(task)
+    concluded = task.meta.get("Estado", "").startswith("concluída")
+    if concluded:
+        observations, _ = T.effective_observations(task)
+        for c in task.criteria:
+            st = observations.get(c.id, {}).get("Estado", "").split("(")[0].strip()
+            if st not in ("APPROVED", "NOT APPLICABLE"):
+                add(f"entrega: task concluída com {c.id} em '{st or 'sem observação'}'")
+        closing = task.section_text(9)
+        delivery = "\n".join(line for line in closing.splitlines() if line.startswith("- "))
+        if re.search(r"<[^>\n]+>", delivery):
+            add("entrega: campo com marcador de template '<…>'")
+        for fieldname in V2_CLOSURE.get(route, ()):
+            m = re.search(rf"^- {re.escape(fieldname)}: *(.*)$", closing, re.M)
+            if not m or m.group(1).strip() in EMPTY:
+                add(f"entrega: campo '{fieldname}' ausente ou vazio")
+        finals = re.findall(r"^- Estado final: *(\S+)", closing, re.M)
+        if finals and not finals[-1].startswith("concluída"):
+            add("entrega: 'Estado final' difere do metadado 'Estado: concluída'")
+    errs += pin_errors(root, task) + seal_errors(task)
+    return errs
+
+
+def pin_errors(root: Path, task: T.Task) -> list[str]:
+    """Auditoria pendente ou retomada dependente (incompleta/bloqueada) fixam o bruto retido:
+    `.local/evidence/<ID>/` precisa de `.pin`."""
+    audit = re.findall(r"^- Auditoria: *(.*)$", task.section_text(9), re.M)
+    pending = bool(audit) and "pendente" in audit[-1].lower()
+    resuming = task.meta.get("Estado", "").startswith(("incompleta", "bloqueada"))
+    if not task.id or not (pending or resuming):
+        return []
+    retained = root / ".local" / "evidence" / task.id
+    if retained.is_dir() and not retained.is_symlink() and not (retained / ".pin").is_file():
+        return [f"entrega: auditoria pendente com bruto em .local/evidence/{task.id}/ sem '.pin'"]
+    return []
+
+
+def v2_plan_errors(root: Path, task: T.Task) -> list[str]:
+    """Completa do formato 2: REQ ↔ AC, decisões, itens e matriz derivada (seção 2)."""
+    errs: list[str] = []
+    add = errs.append
+    ac_ids = {c.id for c in task.criteria}
+    for ac in sorted(ac_ids - set(task.ac_req)):
+        add(f"plano: {ac} sem REQ ('- {ac} → REQ-n')")
+    for req in sorted(set(task.reqs) - {r for rs in task.ac_req.values() for r in rs}):
+        add(f"plano: {req} sem AC")
+    for ac, rs in sorted(task.ac_req.items()):
+        for r in rs:
+            if ac not in ac_ids or r not in task.reqs:
+                add(f"plano: mapeamento {ac} → {r} com ID inexistente")
+    known = {"Decisão": "decisão", "Item": "item", "SKILL.md": "skill"}
+    for t in task.stage_tables(4):
+        if t.header and t.header[0] not in known:
+            add(f"plano: tabela '{t.header[0]}' não reconhecida; a primeira coluna é "
+                + " ou ".join(f"'{h}'" for h in known))
+    for first, label in known.items():
+        merged = task.table(4, first)
+        for dup in dict.fromkeys(merged.duplicates if merged else []):
+            add(f"plano: {label} com ID {dup or '(vazio)'} repetido na mesma camada")
+        for row in (merged.rows if merged else []):
+            if T.strip_code(row.get(first, "")) in EMPTY:
+                add(f"plano: linha de {label} sem ID")
+    skills = task.table(4, "SKILL.md")
+    for row in (skills.rows if skills else []):
+        name = recorded_skill_name(row.get("SKILL.md", ""))
+        if name is None or not (root / ".codex/skills" / name / "SKILL.md").is_file():
+            add(f"plano: skill citada inexistente '{T.strip_code(row.get('SKILL.md', ''))}'")
+    decisions = task.table(4, "Decisão")
+    dec_ids = {T.strip_code(r["Decisão"]) for r in decisions.rows} if decisions else set()
+    dec_reqs = {T.strip_code(r["Decisão"]): set(cell_ids(r.get("REQ", ""), "REQ"))
+                for r in (decisions.rows if decisions else [])}
+    covered = {r for rs in dec_reqs.values() for r in rs}
+    for req in sorted(set(task.reqs) - covered):
+        add(f"plano: {req} sem decisão")
+    items = task.table(5, "Item")
+    if items is None:
+        add("plano: tabela de itens ausente")
+        return errs
+    item_acs, item_d = plan_items(task)
+    for row in items.rows:
+        tid = T.strip_code(row.get("Item", ""))
+        acs = item_acs[tid]
+        if row.get("Teste", "").strip() in EMPTY:
+            add(f"plano: {tid} sem teste")
+        for ac in sorted(acs - ac_ids):
+            add(f"plano: {tid} testa {ac}, que não existe")
+        if item_d[tid] not in EMPTY and item_d[tid] not in dec_ids:
+            add(f"plano: {tid} cita {item_d[tid]}, que não está nas decisões")
+        elif item_d[tid] in dec_ids:
+            for ac in sorted(acs & ac_ids):
+                for req in task.ac_req.get(ac, []):
+                    if req not in dec_reqs[item_d[tid]]:
+                        add(f"plano: {tid} usa {item_d[tid]}, que não atende {req} (de {ac})")
+        if row.get("Pronto quando", "").strip() in EMPTY:
+            add(f"plano: {tid} sem condição de pronto")
+    for ac in sorted(ac_ids - set().union(*item_acs.values())):
+        add(f"plano: {ac} não é coberto por nenhum item")
+    for d in sorted(dec_ids - set(item_d.values())):
+        add(f"plano: {d} não é coberto por nenhum item")
+    for req, _, tids, _ in coherence_matrix(task):
+        if not tids:
+            add(f"matriz: {req} sem item que teste seus AC")
+    return errs
+
+
+def local_observation_errors(task: T.Task) -> list[str]:
+    """Local do formato 2: uma linha por AC com referência, estado e limites; sem hashes."""
+    errs: list[str] = []
+    for t in task.stage_tables(8):
+        if t.header and t.header[0] == "AC" and t.header != LOCAL_OBS_HEADER:
+            errs.append("verificação: tabela de ACs deve ter as colunas " + " | ".join(LOCAL_OBS_HEADER))
+    observations, issues = T.effective_observations(task)
+    for issue in issues:
+        errs.append(f"verificação: {issue['kind']} {issue['id']} (linha {issue['line']})")
+    by_id = {c.id: c for c in task.criteria}
+    for ac, row in sorted(observations.items()):
+        state = row.get("Estado", "").split("(")[0].strip()
+        if ac not in by_id:
+            errs.append(f"verificação: {ac} não está nos critérios")
+        if state not in T.STATES:
+            errs.append(f"verificação: {ac} com estado '{state}' fora dos cinco estados")
+        elif ac in by_id and by_id[ac].pending:
+            errs.append(f"verificação: {ac} observado enquanto PENDENTE")
+        elif state != "UNVERIFIED" and row.get("Referência e observado", "").strip() in EMPTY:
+            errs.append(f"verificação: {ac} {state} sem referência ou motivo")
+    return errs
+
+
+RULE_LABEL_RE = re.compile(r"^(?:- )?Regra de conclusão(?: \([^)]*\))?:")
+RULE_RANGE_RE = re.compile(r"AC-(\d+)…AC-(\d+)")
+RULE_REF_RE = re.compile(r"\bac(?:\W{1,3}[0-9a-z]+|\d+)")
+BLOCK_START_RE = re.compile(r"\s*(?:$|[-*+>#|]|\d+[.)]\s)")
+# Estes e RULE_REF_RE valem sobre o texto de `plain_start`. Intervalo de ACs, em qualquer
+# grafia: na seção dos critérios só cabe na regra, seja qual for o rótulo.
+AC_SPAN_RE = re.compile(r"\bac\W{0,3}\d+\W*?(?:\.\.+|[-\u2013\u2014\u2212\u2192~]|\b(?:a|ao|ate|to|through)\b)"
+                        r"\W*(?:ac\W{0,3}\d+|\d{1,3}\b(?!-?\d))")
+# Rótulo seguido de separador, fim de linha ou um AC.
+RULE_LIKE_RE = re.compile(r"(?:\w+ ){0,2}regras?(?: \w+){0,2} conclusao(?:(?: \w+){0,3}(?: ?\([^)]*\))? ?"
+                          r"(?:$|[:|=\u2013\u2014-])| ?(?:[^\w\s(]|.*\bac-))")
+# Letras cirílicas e gregas com a forma das latinas usadas no rótulo e em `AC`.
+LOOKALIKES = str.maketrans("аеорсѕіασοερνυι", "aeopcsiaooepvui")
+
+
+def plain_start(line: str) -> str:
+    """Texto que o leitor vê, sem marcação, marcador inicial, acento, caixa nem invisíveis."""
+    text = re.sub(r"<[^>]*>|[*_~`\\]", "", html.unescape(line))
+    text = "".join(c for c in unicodedata.normalize("NFKD", text)
+                   if unicodedata.category(c) not in ("Mn", "Cf"))
+    text = text.casefold().translate(LOOKALIKES)
+    return " ".join(re.sub(r"^(?:\W+|\w{1,3}[.)\]])+", "", text).split())
+
+
+def declares_rule(line: str) -> bool:
+    """A linha declara a regra, ainda que fora da forma canônica; critério não declara."""
+    text = plain_start(line)
+    return not T.parse_criterion(line, 0) and bool(
+        AC_SPAN_RE.search(text) or RULE_LIKE_RE.match(text))
+
+
+def rule_declarations(layer: T.Lines) -> T.Lines:
+    """Declarações da camada, por parágrafo: a continuação se lê com a linha anterior."""
+    blocks: T.Lines = []
+    last = 0
+    for n, line in layer:
+        if (blocks and n == last + 1 and not BLOCK_START_RE.match(line) and not declares_rule(line)
+                and not T.parse_criterion(blocks[-1][1], 0)):
+            blocks[-1] = (blocks[-1][0], f"{blocks[-1][1]} {line.strip()}")
+        else:
+            blocks.append((n, line))
+        last = n
+    return [(n, text) for n, text in blocks if declares_rule(text)]
+
+
+def rule_layers(task: T.Task) -> list[T.Lines]:
+    """Camadas onde a regra se declara: a original e o `### 1.` de cada revisão, em ordem.
+
+    No formato 1, a original são os critérios (`### 4`) e a entrega (`### 5`) do prompt.
+    """
+    first = (task.divisions.get(4, []) + task.divisions.get(5, []) if task.format == 1
+             else task.sections.get(1, []))
+    return [first] + [r.stages.get(1, []) for r in task.revisions]
+
+
+def conclusion_rule_errors(task: T.Task) -> list[str]:
+    """F-3/M1: uma linha canônica `Regra de conclusão: … AC-NN…AC-NN …` delimita os ACs.
+
+    Vale a camada mais recente que declara a regra, em qualquer forma: linha que cita
+    um intervalo de ACs, ou se apresenta como a regra, fora da forma canônica conta como
+    declaração e não é reconhecida.
+    Ausente, duplicada na mesma camada, sem exatamente um intervalo `AC-NN…AC-NN`, com
+    outro AC citado na linha ou sem coincidir com o primeiro e o último critério falha.
+    Só para registros sob as regras atuais (`sealed_rules`); os anteriores não são
+    reinterpretados.
+    """
+    if not sealed_rules(task):
+        return []
+    declared = [rule_declarations(layer) for layer in rule_layers(task)]
+    current = next((rules for rules in reversed(declared) if rules), [])
+    if not current:
+        return ["regra de conclusão ausente: declarar `Regra de conclusão: AC-01…AC-NN`"]
+    if len(current) > 1:
+        return ["regra de conclusão duplicada na mesma camada (linhas "
+                + ", ".join(str(n) for n, _ in current) + ")"]
+    n, line = current[0]
+    ranges, refs = RULE_RANGE_RE.findall(line), RULE_REF_RE.findall(plain_start(line))
+    if not RULE_LABEL_RE.match(line) or not ranges or int(ranges[0][0]) > int(ranges[0][1]):
+        return [f"regra de conclusão em formato não reconhecido (linha {n}): "
+                "usar `Regra de conclusão: … AC-NN…AC-NN`"]
+    if len(ranges) > 1 or len(refs) != 2:
+        return [f"regra de conclusão ambígua (linha {n}): um único intervalo e nenhum outro AC"]
+    ids = sorted(int(c.id.split("-")[1]) for c in task.criteria)
+    if not ids:
+        return []
+    low, high = int(ranges[0][0]), int(ranges[0][1])
+    errs = []
+    missing = [i for i in ids if not low <= i <= high]
+    if missing:
+        errs.append("regra de conclusão omite " + ", ".join(f"AC-{i:02d}" for i in missing))
+    if low < ids[0] or high > ids[-1]:
+        errs.append(f"regra de conclusão cita AC inexistente (linha {n}): critérios vão de "
+                    f"AC-{ids[0]:02d} a AC-{ids[-1]:02d}")
+    return errs
+
+
+def sealed_rules(task: T.Task) -> bool:
+    """Formato 2, ou formato 1 aberto a partir de SEAL_SINCE (ID e metadado)."""
+    dates = opened_dates(task)
+    return task.format == 2 or (bool(dates) and min(dates) >= SEAL_SINCE)
+
+
+def seal_errors(task: T.Task) -> list[str]:
+    """F-1: `concluída` exige o selo gravado por `evidence --close` e ainda igual à evidência."""
+    if not task.meta.get("Estado", "").startswith("concluída") or not sealed_rules(task):
+        return []
+    observations, _ = T.effective_observations(task)
+    if not any(T.INPUT_ID_RE.search(row.get("Inputs", "")) for row in observations.values()):
+        return []  # sem evidência obrigatória registrada (ex.: Local com oráculo na resposta)
+    recorded = T.recorded_seal(task)
+    if recorded is None:
+        return [f"fechamento: task concluída sem '{T.SEAL_LABEL}' (sddtask.py evidence --close)"]
+    if recorded != T.evidence_seal(task):
+        return ["fechamento: selo não corresponde à evidência registrada; refazer a conferência"]
+    return []
+
+
+def evidence_errors(root: Path, task: T.Task) -> list[str]:
+    """Evidência vigente com hashes (formato 1 e Completa do formato 2)."""
+    errs: list[str] = []
+    add = errs.append
+    label = "etapa 8" if task.format == 1 else "verificação"
+    observations, obs_issues = T.effective_observations(task)
+    # Tolerância a perda posterior só depois de um fechamento conferido (selo válido).
+    concluded = task.meta.get("Estado", "").startswith("concluída") and (
+        not sealed_rules(task) or T.recorded_seal(task) == T.evidence_seal(task))
+    inputs, input_issues = T.recorded_inputs(task)
+    status = {(r["kind"], r["id"]): r["status"] for r in T.freshness(task, root)}
+    for issue in task.issues + obs_issues + input_issues:
+        add(f"{label}: {issue['kind']} {issue['id']} (linha {issue['line']})")
+    by_id = {c.id: c for c in task.criteria}
+    for ac, row in sorted(observations.items()):
+        state = row.get("Estado", "").split("(")[0].strip()
+        if state not in T.STATES:
+            add(f"{label}: {ac} com estado '{state}' fora dos cinco estados")
+            continue
+        if ac in by_id and by_id[ac].pending:
+            add(f"{label}: {ac} observado enquanto PENDENTE")
+        if state == "NOT APPLICABLE" and row.get("Resultado observado", "").strip() in EMPTY:
+            add(f"{label}: {ac} NOT APPLICABLE sem motivo")
+        if state not in T.DECIDED:
+            continue
+        crit = status.get(("criterion", ac))
+        if crit != "fresh":
+            add(f"{label}: {ac} {state} com critério {crit}")
+        refs = T.INPUT_ID_RE.findall(row.get("Inputs", ""))
+        if not refs:
+            add(f"{label}: {ac} {state} sem inputs I-n")
+        for ref in refs:
+            if ref in inputs and T.prohibited(inputs[ref]["source"], task.path.parent, root):
+                # POL-11: nunca resolvido nem lido. Registro concluído conserva a observação
+                # histórica sem conferência; registro aberto não pode depender dele.
+                if not concluded:
+                    add(f"{label}: {ac} {state} com input {ref} sob tools/auditor (vedado, POL-11)")
+                continue
+            if ref in inputs and local_input(root, task, inputs[ref]) and not (
+                    task.format == 2 and retained_input(root, task, inputs[ref])):
+                add(f"{label}: {ac} {state} com input {ref} em {LOCAL_DIR}/, fora do Git; versione em sdd/tasks/<ID>/")
+            st = status.get(("input", ref), "missing") if ref in inputs else "missing"
+            if concluded and ref in inputs and st in POST_CLOSE_DRIFT and drifted_after_close(root, task, inputs[ref]):
+                continue  # input mudou depois do fechamento: retomada (`evidence --check`), não falha
+            if st in T.PROBLEM_STATUSES or st == "unavailable":
+                add(f"{label}: {ac} {state} com input {ref} {st}")
+        roles = {inputs[r]["role"] for r in refs if r in inputs}
+        if refs and "material" not in roles:
+            add(f"{label}: {ac} {state} sem input 'material'")
+        justified = re.search(re.escape(NO_ORACLE) + r"\s*([^;|]*)", row.get("Inputs", ""))
+        if "oráculo" not in roles and not (justified and re.search(r"\w{3}", justified.group(1))):
+            add(f"{label}: {ac} {state} sem input 'oráculo' nem '{NO_ORACLE} <motivo>'")
+        for column in ("Método executado", "Resultado observado"):
+            if row.get(column, "").strip() in EMPTY:
+                add(f"{label}: {ac} {state} com '{column}' vazio")
+    return errs
+
+
+def retained_input(root: Path, task: T.Task, inp: dict[str, str]) -> bool:
+    """Formato 2: bruto em `.local/evidence/<ID>/` é aceito como referência retida."""
+    target = T.single_path(inp["source"], task.path.parent, root)
+    return (target is not None and T.contained(target, root) and task.id is not None
+            and (root / ".local" / "evidence" / task.id).resolve() in target.resolve().parents)
+
+
 def task_errors(root: Path, path: Path, pattern: re.Pattern[str] | None) -> list[str]:
     task = T.parse(path)
     errs: list[str] = []
     add = errs.append
+    if task.format == 2:
+        if not task.id or not task.title:
+            add("primeira linha deve ser '# <ID> — <título>'")
+        elif task.id != path.stem:
+            add(f"ID '{task.id}' difere do nome do arquivo '{path.stem}'")
+        elif not ID_RE.match(task.id):
+            add(f"ID '{task.id}' fora do formato <TEMA>-<AAAAMMDD>")
+        if task.route not in ROUTES:
+            add("metadado 'Rota' deve começar com Local ou Completa")
+            return errs
+        if not task.meta.get("Estado", "").startswith(TASK_STATES):
+            add("metadado 'Estado' deve começar com " + ", ".join(TASK_STATES))
+        if "Revisão atual" not in task.meta:
+            add("metadado 'Revisão atual' ausente")
+        return errs + v2_errors(root, task, pattern)
 
     # Cabeçalho e metadados
     if not task.id or not task.title:
@@ -270,6 +691,7 @@ def task_errors(root: Path, path: Path, pattern: re.Pattern[str] | None) -> list
         add("etapa 1: '3 - Restrições' sem guardrail listado")
     if 5 in task.divisions and "Regra de conclusão" not in "\n".join(text for _, text in task.divisions[5]):
         add("etapa 1: '5 - Entrega' sem 'Regra de conclusão'")
+    errs += [f"etapa 1: {e}" for e in conclusion_rule_errors(task)]
     if not task.criteria:
         add("etapa 1: nenhum critério '- AC-n: …' em '4 - Critérios de Aceitação'")
     for c in task.criteria:
@@ -359,47 +781,11 @@ def task_errors(root: Path, path: Path, pattern: re.Pattern[str] | None) -> list
             errs += item_skill_errors(root, task, items, skills)
 
     # Etapa 8 — evidência vigente
-    observations, obs_issues = T.effective_observations(task)
-    concluded = task.meta.get("Estado", "").startswith("concluída")
-    inputs, input_issues = T.recorded_inputs(task)
-    status = {(r["kind"], r["id"]): r["status"] for r in T.freshness(task, root)}
-    for issue in task.issues + obs_issues + input_issues:
-        add(f"etapa 8: {issue['kind']} {issue['id']} (linha {issue['line']})")
-    by_id = {c.id: c for c in task.criteria}
-    for ac, row in sorted(observations.items()):
-        state = row.get("Estado", "").split("(")[0].strip()
-        if state not in T.STATES:
-            add(f"etapa 8: {ac} com estado '{state}' fora dos cinco estados")
-            continue
-        if ac in by_id and by_id[ac].pending:
-            add(f"etapa 8: {ac} observado enquanto PENDENTE")
-        if state == "NOT APPLICABLE" and row.get("Resultado observado", "").strip() in EMPTY:
-            add(f"etapa 8: {ac} NOT APPLICABLE sem motivo")
-        if state not in T.DECIDED:
-            continue
-        crit = status.get(("criterion", ac))
-        if crit != "fresh":
-            add(f"etapa 8: {ac} {state} com critério {crit}")
-        refs = T.INPUT_ID_RE.findall(row.get("Inputs", ""))
-        if not refs:
-            add(f"etapa 8: {ac} {state} sem inputs I-n")
-        for ref in refs:
-            if ref in inputs and local_input(root, task, inputs[ref]):
-                add(f"etapa 8: {ac} {state} com input {ref} em {LOCAL_DIR}/, fora do Git; versione em sdd/tasks/<ID>/")
-            st = status.get(("input", ref), "missing") if ref in inputs else "missing"
-            if concluded and ref in inputs and st in POST_CLOSE_DRIFT and drifted_after_close(root, task, inputs[ref]):
-                continue  # input mudou depois do fechamento: retomada (`evidence --check`), não falha
-            if st in T.PROBLEM_STATUSES:
-                add(f"etapa 8: {ac} {state} com input {ref} {st}")
-        roles = {inputs[r]["role"] for r in refs if r in inputs}
-        if refs and "material" not in roles:
-            add(f"etapa 8: {ac} {state} sem input 'material'")
-        justified = re.search(re.escape(NO_ORACLE) + r"\s*([^;|]*)", row.get("Inputs", ""))
-        if "oráculo" not in roles and not (justified and re.search(r"\w{3}", justified.group(1))):
-            add(f"etapa 8: {ac} {state} sem input 'oráculo' nem '{NO_ORACLE} <motivo>'")
-        for column in ("Método executado", "Resultado observado"):
-            if row.get(column, "").strip() in EMPTY:
-                add(f"etapa 8: {ac} {state} com '{column}' vazio")
+    errs += evidence_errors(root, task)
+    errs += rounds_errors(task)
+    if sealed_rules(task):
+        errs += seal_errors(task) + pin_errors(root, task)
+    observations, _ = T.effective_observations(task)
 
     # Etapa 9 — fechamento
     if task.meta.get("Estado", "").startswith("concluída"):
@@ -421,6 +807,15 @@ def task_errors(root: Path, path: Path, pattern: re.Pattern[str] | None) -> list
     return errs
 
 
+# Critério de spec: um ou mais REQ separados por ', '. Linha que liga AC a REQ, ou item de lista que
+# começa por um único AC, e foge disso falha em vez de ser ignorada. Intervalo sem REQ
+# (`- AC-17…AC-21 (task): …`) é texto de estado, não critério.
+SPEC_AC_RE = re.compile(r"^- (AC-\d+) → (REQ-\d+(?:, REQ-\d+)*): (.+)$")
+SPEC_AC_LINE_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?[*_`(\[]*AC-\d+(?![\d…])"
+                             r"|AC-\d+\S*\s*(?:→|->|=>)\s*[*_`(\[]*REQ-\d"
+                             r"|^\s*[-*+]\s+AC-\d+…AC-\d+.*\|\s*m[ée]todo:", re.IGNORECASE)
+
+
 def spec_errors(path: Path) -> list[str]:
     lines = T.unfenced(path.read_text(encoding="utf-8").splitlines())
     errs = []
@@ -429,14 +824,19 @@ def spec_errors(path: Path) -> list[str]:
     reqs = {m.group("id") for _, text in lines if (m := T.REQ_RE.match(text))}
     acs: dict[str, list[str]] = {}
     for n, line in lines:
-        m = re.match(r"^- (AC-\d+) → (REQ-\d+): (.+)$", line)
+        m = SPEC_AC_RE.match(line)
+        if m is None and SPEC_AC_LINE_RE.search(line):
+            errs.append(f"linha {n}: AC em formato não reconhecido ('- AC-n → REQ-n[, REQ-n]: …')")
         if m:
-            acs[m.group(1)] = [m.group(2)]
+            if m.group(1) in acs:
+                errs.append(f"{m.group(1)} (linha {n}) repetido")
+            acs[m.group(1)] = m.group(2).split(", ")
             inherited = line.rstrip().endswith(INHERITED)
             if not inherited and not (" | método:" in line and " | esperado:" in line):
                 errs.append(f"{m.group(1)} (linha {n}) sem 'método:' e 'esperado:'")
-            if m.group(2) not in reqs:
-                errs.append(f"{m.group(1)} → {m.group(2)}: REQ inexistente")
+            for req in acs[m.group(1)]:
+                if req not in reqs:
+                    errs.append(f"{m.group(1)} → {req}: REQ inexistente")
     for req in sorted(reqs - {r for rs in acs.values() for r in rs}):
         errs.append(f"{req} sem AC")
     for table in T.parse_tables(lines):

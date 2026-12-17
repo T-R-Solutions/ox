@@ -1,0 +1,12 @@
+import sys
+root, name = sys.argv[1], sys.argv[2]
+muts = {
+ "a-ignora-inesperado": ("src/tree.rs", '.filter(|rel| !declared.contains(rel.as_str()))', '.filter(|_| false)'),
+ "b-ignora-hash": ("src/tree.rs", 'if sha256::hex(&sha256::digest(&content)) != entry.sha256 {', 'if false && sha256::hex(&sha256::digest(&content)) != entry.sha256 {'),
+ "c-sem-veto-kit": ("src/origin.rs", 'if first == Some("tools") && second == Some("auditor") {', 'if false && first == Some("tools") && second == Some("auditor") {'),
+}
+path, old, new = muts[name]
+p = f"{root}/{path}"
+s = open(p, encoding="utf-8").read()
+assert s.count(old) == 1, (name, s.count(old))
+open(p, "w", encoding="utf-8").write(s.replace(old, new))

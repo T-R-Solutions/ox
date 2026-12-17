@@ -7,6 +7,7 @@ import io
 import json
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 import zipfile
@@ -370,6 +371,151 @@ class LinkReferenceTests(LinkOriginTests):
                        fragment="#external")
         (self.root / "sdd/canonical.md").unlink()
         self.assertEqual(OX.link_errors(self.root, ["sdd/workflow.md"]), [])
+
+
+class UnavailableLinkTests(LinkOriginTests):
+    SNAPSHOT = "sdd/tasks/T-20261215/verificacao/parecer.md"
+    TARGET = "/removed/package/desktop.rs:10"
+
+    def declare(self, text, links, **entry):
+        self.bind(text, origin=self.SNAPSHOT)
+        manifest = json.loads((self.root / OX.LINK_ORIGINS).read_text())
+        manifest[self.SNAPSHOT]["unavailable"] = {"reason": "pacote removido", "links": links} | entry
+        self.write(OX.LINK_ORIGINS, json.dumps(manifest))
+
+    def test_declared_occurrence_is_accepted_and_every_other_link_still_fails(self):
+        link = {"line": 1, "target": self.TARGET}
+        self.declare(f"[a]({self.TARGET})\n", [link])
+        self.assertEqual(self.check_snapshot(), [])
+        for extra in (f"[b]({self.TARGET})", "[b](/removed/other.rs:1)", "[b](missing.md)"):
+            with self.subTest(extra=extra):
+                self.declare(f"[a]({self.TARGET})\n{extra}\n", [link])
+                self.assertEqual(len(self.check_snapshot()), 1)
+
+    def test_changed_file_unused_or_resolvable_declaration_fails(self):
+        link = {"line": 1, "target": self.TARGET}
+        self.declare(f"[a]({self.TARGET})\n", [link])
+        self.write(self.SNAPSHOT, f"[a]({self.TARGET})\nnovo\n")
+        with self.assertRaisesRegex(ValueError, "snapshot changed"):
+            self.check_snapshot()
+        self.declare("sem link\n", [link])
+        with self.assertRaisesRegex(ValueError, "Missing unavailable link"):
+            self.check_snapshot()
+        self.declare("# Local\n[a](#local)\n", [{"line": 2, "target": "#local"}])
+        with self.assertRaisesRegex(ValueError, "resolves"):
+            self.check_snapshot()
+        self.write("sdd/tasks/T-20261215/verificacao/material/base.md", "# Base\n")
+        for target in ("material/base.md", "material/base.md#base"):
+            with self.subTest(target=target):
+                self.declare(f"[a]({target})\n", [{"line": 1, "target": target}])
+                with self.assertRaisesRegex(ValueError, "resolves"):
+                    self.check_snapshot()
+        self.write("sdd/tasks/T-20261215/verificacao/base.rs", "x\n")
+        absolute = f"{self.root.as_posix()}/sdd/tasks/T-20261215/verificacao/base.rs"
+        for target in ("./base.rs:1", "./base.rs:1:2", "./base.rs:1-2", "base.rs#L1", "base.rs#L1-L2", absolute,
+                       f"{absolute}:1", absolute.replace("/sdd/", "/docs/../sdd/")):
+            with self.subTest(target=target):
+                self.declare(f"[a]({target})\n", [{"line": 1, "target": target}])
+                with self.assertRaisesRegex(ValueError, "resolves"):
+                    self.check_snapshot()
+        for target in ("#outra", "material/ausente.txt", "material/base.md#outra", "../../../../tools/auditor/x.md"):
+            with self.subTest(target=target):
+                self.declare(f"[a]({target})\n", [{"line": 1, "target": target}])
+                self.assertEqual(self.check_snapshot(), [])
+
+    def test_invalid_declarations_fail(self):
+        link = {"line": 1, "target": self.TARGET}
+        text = f"[a]({self.TARGET})\n"
+        for links in ([], [link, link], [link | {"line": 0}], [link | {"line": True}], [link | {"extra": 1}],
+                      [{"line": 1, "target": ""}], [{"line": 1, "target": "//host/x"}], [{"line": 1, "target": "#"}], "links"):
+            with self.subTest(links=links):
+                self.declare(text, links)
+                with self.assertRaisesRegex(ValueError, "unavailable link"):
+                    self.check_snapshot()
+        for entry in ({"reason": " "}, {"reason": None}, {"destination": "sdd/workflow.md"}):
+            with self.subTest(entry=entry):
+                self.declare(text, [link], **entry)
+                with self.assertRaisesRegex(ValueError, "Invalid unavailable link"):
+                    self.check_snapshot()
+
+    def test_declaration_outside_the_inventory_fails(self):
+        self.declare(f"[a]({self.TARGET})\n", [{"line": 1, "target": self.TARGET}])
+        self.assertEqual(OX.declaration_errors(self.root, [self.SNAPSHOT]), [])
+        self.assertEqual(OX.declaration_errors(self.root, []),
+                         [f"Missing unavailable link source: {self.SNAPSHOT}"])
+
+    def test_live_documents_and_task_records_cannot_declare(self):
+        entry = {"reason": "x", "links": [{"line": 1, "target": self.TARGET}]}
+        for rel in ("sdd/workflow.md", "docs/a.md", "sdd/tasks/T-20261215.md", ".claude/skills/x/SKILL.md"):
+            with self.subTest(rel=rel), self.assertRaisesRegex(ValueError, "Invalid unavailable link"):
+                OX.unavailable_links(OX.link_path(rel), entry)
+
+
+class SealedArchiveTests(TempRoot):
+    ARCHIVE = "sdd/tasks/T-20261215/r1/sealed.tar"
+    MEMBERS = ("cases/leaf", "cases/other")
+
+    def setUp(self):
+        super().setUp()
+        self.write(OX.FINGERPRINTS, "{}")
+
+    def pack(self, links):
+        buffer = io.BytesIO()
+        with tarfile.open(fileobj=buffer, mode="w", format=tarfile.USTAR_FORMAT) as archive:
+            for name in links:
+                member = tarfile.TarInfo(name)
+                member.type, member.linkname = tarfile.SYMTYPE, "data"
+                archive.addfile(member)
+        self.write(self.ARCHIVE, buffer.getvalue())
+        return sha(buffer.getvalue())
+
+    def declare(self, digest, members=MEMBERS, name=ARCHIVE, **entry):
+        record = {"sha256": digest, "reason": "fixture", "nonregular": list(members)} | entry
+        self.write(OX.SEALED_ARCHIVES, json.dumps({name: record}))
+
+    def errors(self):
+        return OX.external_errors(self.root, [self.ARCHIVE])
+
+    def test_only_the_exact_archive_and_members_are_accepted(self):
+        digest = self.pack(self.MEMBERS)
+        self.assertEqual(len(self.errors()), 2, "sem declaração, os dois membros falham")
+        self.declare(digest)
+        self.assertEqual(self.errors(), [])
+        self.declare(digest, self.MEMBERS[:1])
+        self.assertEqual(self.errors(), [f"Archive nonregular member: {self.ARCHIVE}::cases/other"])
+        self.declare(digest, (*self.MEMBERS, "cases/ghost"))
+        self.assertEqual(len(self.errors()), 1)
+        self.assertIn("Unused sealed archive exception", self.errors()[0])
+
+    def test_changed_or_missing_archive_fails_with_its_members(self):
+        self.declare(self.pack(self.MEMBERS))
+        self.pack((*self.MEMBERS, "cases/new"))
+        errors = self.errors()
+        self.assertIn(f"Sealed archive changed: {self.ARCHIVE}", errors)
+        self.assertEqual(sum("nonregular member" in e for e in errors), 3)
+        self.assertEqual(OX.external_errors(self.root, []), [f"Missing sealed archive: {self.ARCHIVE}"])
+        archive = self.root / self.ARCHIVE
+        archive.rename(archive.with_name("other.tar"))
+        archive.symlink_to("other.tar")
+        self.assertEqual(self.errors(), [f"Sealed archive changed: {self.ARCHIVE}"])
+
+    def test_repeated_member_name_is_not_covered_by_one_declaration(self):
+        self.declare(self.pack((*self.MEMBERS, self.MEMBERS[0])))
+        self.assertEqual(self.errors(), [f"Archive nonregular member: {self.ARCHIVE}::{self.MEMBERS[0]}"])
+
+    def test_invalid_declarations_fail(self):
+        digest = self.pack(self.MEMBERS)
+        for change in ({"sha256": "x"}, {"reason": ""}, {"nonregular": []}, {"nonregular": ["a", "a"]},
+                       {"nonregular": "a"}, {"extra": 1}):
+            with self.subTest(change=change):
+                self.declare(digest, **change)
+                with self.assertRaisesRegex(ValueError, "Invalid sealed archive"):
+                    self.errors()
+        for name in ("docs/a.tar", "sdd/tasks/a.tar", "tools/auditor/a.tar", "../a.tar"):
+            with self.subTest(name=name):
+                self.declare(digest, name=name)
+                with self.assertRaises(ValueError):
+                    self.errors()
 
 
 class ExternalContentTests(TempRoot):

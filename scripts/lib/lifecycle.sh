@@ -52,6 +52,7 @@ finalize_run() {
         progress_field 'Resultado:' 'publicação dos logs não confirmada.'
         printf 'Problemas:\n' >&2
         progress_problem 1 'Falha ao publicar os logs; diagnóstico emergencial preservado' 'publicação dos logs' 'causa não determinada' "${publication_code}" "${publication_log}"
+        if [[ ${OX_COMPACT:-false} == true ]]; then printf 'error - publication %s\n' "${publication_log}"; fi
         printf 'total: %d%% | Execução incompleta.\n' "${PROGRESS_LAST}" >&2
         exit 2
     fi
@@ -87,6 +88,10 @@ finalize_run() {
     printf '\n' >&2
     progress_heading 'RESUMO DA EXECUÇÃO'
     printf '\n' >&2
+    if [[ ${OX_COMPACT:-false} == true ]] && declare -F compact_summary >/dev/null; then
+        compact_summary "${published_result}" "${PROGRESS_PUBLISHED}" "${PROGRESS_RUN##*/}" || \
+            printf 'error - compact-summary %s\n' "${published_result}"
+    fi
     if ${PROGRESS_CANCELLED}; then
         progress_field WARNING 'Execução CANCELADA.'
         printf 'total: %d%% | Execução CANCELADA; fases restantes não executadas.\n' "${PROGRESS_LAST}" >&2

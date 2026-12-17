@@ -1,0 +1,325 @@
+--- /tmp/claude-1000/s/145981092451/scratchpad/rev/base/validate.py	2026-12-15 08:47:00.788921416 -0300
++++ sdd/tools/validate.py	2026-12-15 08:54:40.548191994 -0300
+@@ -757,6 +757,15 @@
+     return errs
+ 
+ 
++# Critério de spec: um ou mais REQ separados por ', '. Linha que liga AC a REQ, ou item de lista que
++# começa por um único AC, e foge disso falha em vez de ser ignorada. Intervalo sem REQ
++# (`- AC-17…AC-21 (task): …`) é texto de estado, não critério.
++SPEC_AC_RE = re.compile(r"^- (AC-\d+) → (REQ-\d+(?:, REQ-\d+)*): (.+)$")
++SPEC_AC_LINE_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?[*_`(\[]*AC-\d+(?![\d…])"
++                             r"|AC-\d+\S*\s*(?:→|->|=>)\s*[*_`(\[]*REQ-\d"
++                             r"|^\s*[-*+]\s+AC-\d+…AC-\d+.*\|\s*m[ée]todo:", re.IGNORECASE)
++
++
+ def spec_errors(path: Path) -> list[str]:
+     lines = T.unfenced(path.read_text(encoding="utf-8").splitlines())
+     errs = []
+@@ -765,14 +774,19 @@
+     reqs = {m.group("id") for _, text in lines if (m := T.REQ_RE.match(text))}
+     acs: dict[str, list[str]] = {}
+     for n, line in lines:
+-        m = re.match(r"^- (AC-\d+) → (REQ-\d+): (.+)$", line)
++        m = SPEC_AC_RE.match(line)
++        if m is None and SPEC_AC_LINE_RE.search(line):
++            errs.append(f"linha {n}: AC em formato não reconhecido ('- AC-n → REQ-n[, REQ-n]: …')")
+         if m:
+-            acs[m.group(1)] = [m.group(2)]
++            if m.group(1) in acs:
++                errs.append(f"{m.group(1)} (linha {n}) repetido")
++            acs[m.group(1)] = m.group(2).split(", ")
+             inherited = line.rstrip().endswith(INHERITED)
+             if not inherited and not (" | método:" in line and " | esperado:" in line):
+                 errs.append(f"{m.group(1)} (linha {n}) sem 'método:' e 'esperado:'")
+-            if m.group(2) not in reqs:
+-                errs.append(f"{m.group(1)} → {m.group(2)}: REQ inexistente")
++            for req in acs[m.group(1)]:
++                if req not in reqs:
++                    errs.append(f"{m.group(1)} → {req}: REQ inexistente")
+     for req in sorted(reqs - {r for rs in acs.values() for r in rs}):
+         errs.append(f"{req} sem AC")
+     for table in T.parse_tables(lines):
+--- /tmp/claude-1000/s/145981092451/scratchpad/rev/base/test_validate.py	2026-12-15 08:47:00.802820675 -0300
++++ sdd/tools/tests/test_validate.py	2026-12-15 08:54:40.548381294 -0300
+@@ -639,6 +639,36 @@
+         self.assertTrue(any("REQ-02: REQ inexistente" in e for e in errs), errs)
+         self.assertTrue(any("AC-02 (linha" in e for e in errs), errs)
+ 
++    def test_spec_criterion_may_list_requirements_and_every_one_is_checked(self) -> None:
++        spec = self.root / "sdd/specs/cap.md"
++        head = "# Spec — cap\n\n- REQ-01: a\n- REQ-02: b\n\n"
++        spec.write_text(head + "- AC-01 → REQ-01, REQ-02: x | método: y | esperado: z\n- AC-01…AC-02 (task): texto\n")
++        self.assertEqual(V.spec_errors(spec), [])
++        spec.write_text(head + "- AC-01 → REQ-01, REQ-02, REQ-09: x\n")
++        errs = V.spec_errors(spec)
++        self.assertTrue(any("REQ-09: REQ inexistente" in e for e in errs), errs)
++        self.assertTrue(any("AC-01 (linha" in e for e in errs), errs)
++
++    def test_repeated_spec_criterion_fails(self) -> None:
++        spec = self.root / "sdd/specs/cap.md"
++        line = "- AC-01 → REQ-01: x | método: y | esperado: z\n"
++        spec.write_text("# Spec — cap\n\n- REQ-01: a\n\n" + line + line)
++        self.assertEqual(V.spec_errors(spec), ["AC-01 (linha 6) repetido"])
++
++    def test_unrecognized_spec_criterion_fails_instead_of_being_skipped(self) -> None:
++        spec = self.root / "sdd/specs/cap.md"
++        tail = "x | método: y | esperado: z\n"
++        for line in ("- AC-02 → REQ-01 e REQ-02: ", "- AC-02 → REQ-01,REQ-02: ", "- AC-02 -> REQ-01: ", "- AC-02: ",
++                     "* AC-02 → REQ-01: ", "  - AC-02 → REQ-01: ", "- AC-02 → REQ-01 ", "- **AC-02** → REQ-01: ",
++                     "- `AC-02` → REQ-01: ", "1. AC-02 → REQ-01: ", "- [ ] AC-02 → REQ-01: ", "AC-02 → REQ-01: ",
++                     "- AC-02…AC-03 → REQ-01: ", "- (AC-02) → REQ-01: ", "- [AC-02](#x) → REQ-01: ",
++                     "- ac-02 → REQ-01: ", "- AC-02…AC-03: "):
++            with self.subTest(line=line):
++                spec.write_text("# Spec — cap\n\n- REQ-01: a\n\n- AC-01 → REQ-01: " + tail + line + tail)
++                errs = V.spec_errors(spec)
++                self.assertEqual(len(errs), 1, errs)
++                self.assertIn("linha 6: AC em formato não reconhecido", errs[0])
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+--- /tmp/claude-1000/s/145981092451/scratchpad/rev/base/test_check_ox.py	2026-12-15 08:47:00.834034466 -0300
++++ tools/governance/tests/test_check_ox.py	2026-12-15 08:54:40.547971404 -0300
+@@ -7,6 +7,7 @@
+ import json
+ import subprocess
+ import sys
++import tarfile
+ import tempfile
+ import unittest
+ import zipfile
+@@ -372,6 +373,151 @@
+         self.assertEqual(OX.link_errors(self.root, ["sdd/workflow.md"]), [])
+ 
+ 
++class UnavailableLinkTests(LinkOriginTests):
++    SNAPSHOT = "sdd/tasks/T-20261215/verificacao/parecer.md"
++    TARGET = "/removed/package/desktop.rs:10"
++
++    def declare(self, text, links, **entry):
++        self.bind(text, origin=self.SNAPSHOT)
++        manifest = json.loads((self.root / OX.LINK_ORIGINS).read_text())
++        manifest[self.SNAPSHOT]["unavailable"] = {"reason": "pacote removido", "links": links} | entry
++        self.write(OX.LINK_ORIGINS, json.dumps(manifest))
++
++    def test_declared_occurrence_is_accepted_and_every_other_link_still_fails(self):
++        link = {"line": 1, "target": self.TARGET}
++        self.declare(f"[a]({self.TARGET})\n", [link])
++        self.assertEqual(self.check_snapshot(), [])
++        for extra in (f"[b]({self.TARGET})", "[b](/removed/other.rs:1)", "[b](missing.md)"):
++            with self.subTest(extra=extra):
++                self.declare(f"[a]({self.TARGET})\n{extra}\n", [link])
++                self.assertEqual(len(self.check_snapshot()), 1)
++
++    def test_changed_file_unused_or_resolvable_declaration_fails(self):
++        link = {"line": 1, "target": self.TARGET}
++        self.declare(f"[a]({self.TARGET})\n", [link])
++        self.write(self.SNAPSHOT, f"[a]({self.TARGET})\nnovo\n")
++        with self.assertRaisesRegex(ValueError, "snapshot changed"):
++            self.check_snapshot()
++        self.declare("sem link\n", [link])
++        with self.assertRaisesRegex(ValueError, "Missing unavailable link"):
++            self.check_snapshot()
++        self.declare("# Local\n[a](#local)\n", [{"line": 2, "target": "#local"}])
++        with self.assertRaisesRegex(ValueError, "resolves"):
++            self.check_snapshot()
++        self.write("sdd/tasks/T-20261215/verificacao/material/base.md", "# Base\n")
++        for target in ("material/base.md", "material/base.md#base"):
++            with self.subTest(target=target):
++                self.declare(f"[a]({target})\n", [{"line": 1, "target": target}])
++                with self.assertRaisesRegex(ValueError, "resolves"):
++                    self.check_snapshot()
++        self.write("sdd/tasks/T-20261215/verificacao/base.rs", "x\n")
++        absolute = f"{self.root.as_posix()}/sdd/tasks/T-20261215/verificacao/base.rs"
++        for target in ("./base.rs:1", "./base.rs:1:2", "./base.rs:1-2", "base.rs#L1", "base.rs#L1-L2", absolute,
++                       f"{absolute}:1", absolute.replace("/sdd/", "/docs/../sdd/")):
++            with self.subTest(target=target):
++                self.declare(f"[a]({target})\n", [{"line": 1, "target": target}])
++                with self.assertRaisesRegex(ValueError, "resolves"):
++                    self.check_snapshot()
++        for target in ("#outra", "material/ausente.txt", "material/base.md#outra", "../../../../tools/auditor/x.md"):
++            with self.subTest(target=target):
++                self.declare(f"[a]({target})\n", [{"line": 1, "target": target}])
++                self.assertEqual(self.check_snapshot(), [])
++
++    def test_invalid_declarations_fail(self):
++        link = {"line": 1, "target": self.TARGET}
++        text = f"[a]({self.TARGET})\n"
++        for links in ([], [link, link], [link | {"line": 0}], [link | {"line": True}], [link | {"extra": 1}],
++                      [{"line": 1, "target": ""}], [{"line": 1, "target": "//host/x"}], [{"line": 1, "target": "#"}], "links"):
++            with self.subTest(links=links):
++                self.declare(text, links)
++                with self.assertRaisesRegex(ValueError, "unavailable link"):
++                    self.check_snapshot()
++        for entry in ({"reason": " "}, {"reason": None}, {"destination": "sdd/workflow.md"}):
++            with self.subTest(entry=entry):
++                self.declare(text, [link], **entry)
++                with self.assertRaisesRegex(ValueError, "Invalid unavailable link"):
++                    self.check_snapshot()
++
++    def test_declaration_outside_the_inventory_fails(self):
++        self.declare(f"[a]({self.TARGET})\n", [{"line": 1, "target": self.TARGET}])
++        self.assertEqual(OX.declaration_errors(self.root, [self.SNAPSHOT]), [])
++        self.assertEqual(OX.declaration_errors(self.root, []),
++                         [f"Missing unavailable link source: {self.SNAPSHOT}"])
++
++    def test_live_documents_and_task_records_cannot_declare(self):
++        entry = {"reason": "x", "links": [{"line": 1, "target": self.TARGET}]}
++        for rel in ("sdd/workflow.md", "docs/a.md", "sdd/tasks/T-20261215.md", ".claude/skills/x/SKILL.md"):
++            with self.subTest(rel=rel), self.assertRaisesRegex(ValueError, "Invalid unavailable link"):
++                OX.unavailable_links(OX.link_path(rel), entry)
++
++
++class SealedArchiveTests(TempRoot):
++    ARCHIVE = "sdd/tasks/T-20261215/r1/sealed.tar"
++    MEMBERS = ("cases/leaf", "cases/other")
++
++    def setUp(self):
++        super().setUp()
++        self.write(OX.FINGERPRINTS, "{}")
++
++    def pack(self, links):
++        buffer = io.BytesIO()
++        with tarfile.open(fileobj=buffer, mode="w", format=tarfile.USTAR_FORMAT) as archive:
++            for name in links:
++                member = tarfile.TarInfo(name)
++                member.type, member.linkname = tarfile.SYMTYPE, "data"
++                archive.addfile(member)
++        self.write(self.ARCHIVE, buffer.getvalue())
++        return sha(buffer.getvalue())
++
++    def declare(self, digest, members=MEMBERS, name=ARCHIVE, **entry):
++        record = {"sha256": digest, "reason": "fixture", "nonregular": list(members)} | entry
++        self.write(OX.SEALED_ARCHIVES, json.dumps({name: record}))
++
++    def errors(self):
++        return OX.external_errors(self.root, [self.ARCHIVE])
++
++    def test_only_the_exact_archive_and_members_are_accepted(self):
++        digest = self.pack(self.MEMBERS)
++        self.assertEqual(len(self.errors()), 2, "sem declaração, os dois membros falham")
++        self.declare(digest)
++        self.assertEqual(self.errors(), [])
++        self.declare(digest, self.MEMBERS[:1])
++        self.assertEqual(self.errors(), [f"Archive nonregular member: {self.ARCHIVE}::cases/other"])
++        self.declare(digest, (*self.MEMBERS, "cases/ghost"))
++        self.assertEqual(len(self.errors()), 1)
++        self.assertIn("Unused sealed archive exception", self.errors()[0])
++
++    def test_changed_or_missing_archive_fails_with_its_members(self):
++        self.declare(self.pack(self.MEMBERS))
++        self.pack((*self.MEMBERS, "cases/new"))
++        errors = self.errors()
++        self.assertIn(f"Sealed archive changed: {self.ARCHIVE}", errors)
++        self.assertEqual(sum("nonregular member" in e for e in errors), 3)
++        self.assertEqual(OX.external_errors(self.root, []), [f"Missing sealed archive: {self.ARCHIVE}"])
++        archive = self.root / self.ARCHIVE
++        archive.rename(archive.with_name("other.tar"))
++        archive.symlink_to("other.tar")
++        self.assertEqual(self.errors(), [f"Sealed archive changed: {self.ARCHIVE}"])
++
++    def test_repeated_member_name_is_not_covered_by_one_declaration(self):
++        self.declare(self.pack((*self.MEMBERS, self.MEMBERS[0])))
++        self.assertEqual(self.errors(), [f"Archive nonregular member: {self.ARCHIVE}::{self.MEMBERS[0]}"])
++
++    def test_invalid_declarations_fail(self):
++        digest = self.pack(self.MEMBERS)
++        for change in ({"sha256": "x"}, {"reason": ""}, {"nonregular": []}, {"nonregular": ["a", "a"]},
++                       {"nonregular": "a"}, {"extra": 1}):
++            with self.subTest(change=change):
++                self.declare(digest, **change)
++                with self.assertRaisesRegex(ValueError, "Invalid sealed archive"):
++                    self.errors()
++        for name in ("docs/a.tar", "sdd/tasks/a.tar", "tools/auditor/a.tar", "../a.tar"):
++            with self.subTest(name=name):
++                self.declare(digest, name=name)
++                with self.assertRaises(ValueError):
++                    self.errors()
++
++
+ class ExternalContentTests(TempRoot):
+     STUDY = "linha um do estudo\nlinha dois\nlinha tres\nlinha quatro\nlinha cinco\nlinha seis\n"
+ 
+--- /tmp/claude-1000/s/145981092451/scratchpad/rev/base/test_gitleaks_manifest_exceptions.py	2026-12-15 08:47:00.847724284 -0300
++++ scripts/tests/test_gitleaks_manifest_exceptions.py	2026-12-15 08:41:48.116869192 -0300
+@@ -8,13 +8,12 @@
+ import json
+ import os
+ import re
+-import subprocess
+ import tempfile
+ import tomllib
+ import unittest
+ from pathlib import Path
+ 
+-from support import environment
++from support import run
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ POLICY = ROOT / "scripts/config/native/gitleaks/gitleaks.toml"
+@@ -26,6 +25,12 @@
+     "application/crates/ox-ui/src/tokens.rs",
+     "application/vendor/png-0.18.1/src/benchable_apis.rs",
+ )
++# Digests reviewed for the two exceptions, in SOURCES order. The manifest is a historical
++# observation: live product sources may change without changing what was reviewed.
++REVIEWED_DIGESTS = (
++    "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",
++    "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",
++)
+ SCANNER = ROOT / ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks"
+ 
+ 
+@@ -44,8 +49,7 @@
+                    "--redact", "--ignore-gitleaks-allow", "--gitleaks-ignore-path",
+                    str(directory / "no-ignore-file"), "--report-format", "json", "--report-path",
+                    "-", "."]
+-        result = subprocess.run(command, cwd=directory, text=True, capture_output=True,
+-                                timeout=30, check=False, env=environment())
++        result = run(command, cwd=directory, text=True, capture_output=True, timeout=30, check=False)
+         if result.returncode not in (0, 1):
+             raise AssertionError(f"Scanner failed ({result.returncode}): {result.stderr}")
+         return result.returncode, json.loads(result.stdout)
+@@ -71,10 +75,17 @@
+             self.assertIsNotNone(re.fullmatch(item["paths"][0], "/project/" + str(MANIFEST)))
+             self.assertIsNotNone(re.fullmatch(item["regexes"][0], line))
+ 
+-    def test_manifest_hashes_match_current_rust_bytes(self):
++    def test_manifest_keeps_the_reviewed_digests(self):
+         manifest = json.loads((ROOT / MANIFEST).read_bytes())
+-        for key in SOURCES:
+-            self.assertEqual(manifest[key], hashlib.sha256((ROOT / key).read_bytes()).hexdigest())
++        self.assertEqual(tuple(manifest[key] for key in SOURCES), REVIEWED_DIGESTS)
++
++    def test_policy_accepts_only_the_reviewed_digests(self):
++        current = tomllib.loads(POLICY.read_text())
++        for item, line, digest in zip(current["allowlists"][195:197], reviewed_lines(),
++                                      REVIEWED_DIGESTS, strict=True):
++            self.assertIn(digest, line)
++            changed = line.replace(digest, hashlib.sha256(digest.encode()).hexdigest())
++            self.assertIsNone(re.fullmatch(item["regexes"][0], changed))
+ 
+     def test_original_policy_detects_both_occurrences(self):
+         code, findings = scan(reviewed_lines(), policy=ORIGINAL)
+--- /tmp/claude-1000/s/145981092451/scratchpad/rev/base/test_snapshots.py	2026-12-15 08:47:00.861224382 -0300
++++ scripts/tests/test_snapshots.py	2026-12-15 08:41:48.116690201 -0300
+@@ -5,7 +5,6 @@
+ import os
+ import shutil
+ import stat
+-import subprocess
+ import sys
+ import tempfile
+ import unittest
+@@ -63,8 +62,8 @@
+ def shell(root, code, *args, extra_env=None):
+     environment = S.environment(PYTHONDONTWRITEBYTECODE="1")
+     environment.update(extra_env or {})
+-    return subprocess.run(["/bin/bash", "-c", code, "_", str(root), *map(str, args)],
+-                          env=environment, capture_output=True, timeout=30, check=False)
++    return S.run(["/bin/bash", "-c", code, "_", str(root), *map(str, args)],
++                 env=environment, capture_output=True, timeout=30, check=False)
+ 
+ 
+ PRELUDE = '''source "$1/scripts/lib/common.sh"

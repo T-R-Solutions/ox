@@ -1,0 +1,15 @@
+Pacote: /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r11
+Formato: ox-verifier-package/2, rodada 11, 831 arquivos
+digest_pacote: f24131e0082a725b285c1f03e732bec6314b24d3f25abda84951d7d81db3e1b7
+digest_manifesto: 20efb270de7431ea2512d525d72f5efde6b66670e45a51e4786ac046692efe21
+status: valid, 0 violações
+Documentos redigidos: gerados.tar.gz, com a lista em gerados.sha256. O executável do Gitleaks consta da lista, mas não do
+arquivo compactado: está no pacote e em .local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/.
+Ensaio no sandbox nativo do Codex, com as mesmas opções e sem modelo:
+- árvore do HEAD recalculada até a raiz, 25 de 25 amostras presas a ela;
+- conclusion_rule.rs: 10 de 10;
+- sdd/tools/tests, sem os seis registros com input ausente: antes 89 OK, depois 125 OK;
+- tools/governance/tests, idem: antes 51 e depois 107, com a única falha test_real_repository_passes nas duas árvores;
+- scripts/tests, com o Gitleaks: antes 140 OK, depois 181 OK, um teste ignorado em cada (RealSecurity, por OX_REAL_SECURITY);
+- check-ox.py em material/: 95 falhas, todas por item ausente listado em falhas-check-ox.tsv;
+- perfil Rápido real numa cópia com Git novo: exit 0, 2 checks passed.

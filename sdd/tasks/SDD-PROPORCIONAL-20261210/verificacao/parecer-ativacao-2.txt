@@ -1,0 +1,104 @@
+**AC-14: NOT APPLICABLE. AC-24: APPROVED.** O parágrafo sobre a VARREDURA confere com as contagens e atende ao pedido. Nenhum achado reprova um critério, mas há dois textos normativos que a ativação deixou desatualizados (A1 e A2).
+
+## AC-14: NOT APPLICABLE (a partir da ativação)
+
+**Teste:** o nomeado deu exit 0 (1 teste, ok).
+
+**Percurso de leitura:**
+- AGENTS.md:13-14 manda seguir a GOV-11 se a ativação estiver pendente.
+- workflow.md:7-8 repete a mesma condição e aponta para a GOV-11.
+- constitution.md:95-107 (GOV-11) é a única definição da transição entre os arquivos do percurso. Cobre "toda rota, inclusive Consulta e Local", a pergunta antes de commits e o template anterior.
+- project.md:117-119 diz "Ativação: registrada" em 2026-12-16 e "Encerra a transição da GOV-11".
+
+**Esperado versus observado:** o esperado é "contrato anterior vigente", e o critério só vale "até a ativação". Esse período acabou, e hoje valem as regras novas. As cópias do contrato anterior continuam legíveis (preimages/sdd__workflow.md:52 para Consulta, :251-264 para commits).
+
+**O que sustentaria outro estado:**
+- **APPROVED:** evidência colhida com a ativação ainda pendente. Não a observei. O teste de hoje não serve, porque aceita `pendente|registrada` (test_instruction_routes.py:420) e passa nos dois casos.
+- **REJECTED:** ativação ainda pendente com regra duplicada, inalcançável ou contraditória. Aplicar o esperado literal ao estado de hoje também reprovaria, mas ignoraria o "até a ativação".
+- **INCONCLUSIVE:** `project.md` ambíguo sobre a ativação. Não é o caso.
+- **UNVERIFIED:** não ter feito o percurso nem rodado o teste.
+
+Uma aprovação anterior deve ficar como histórica, não como renovada por esta conferência.
+
+## AC-24: APPROVED
+
+**Registro da VARREDURA:** "Estado: incompleta" no cabeçalho (linha 7) e "Estado final: incompleta" na r25 (linha 3571), com pendências por AC e retomada. `project.md:105-108` diz o mesmo.
+
+**Diff da pré-imagem com o atual** (`diff -U0`, exit 1, ou seja, há diferenças):
+
+| Trecho da pré-imagem | Classificação |
+|---|---|
+| 97-141 (45 linhas) | Só o relato da VARREDURA, condensado em 105-112 |
+| 153 (1 linha) | Ponteiro de verificação completa, trocado por um que cobre Rápido, Padrão e completa (atual 146) |
+| Demais linhas | Nenhuma retirada ou alterada |
+
+**Acréscimos:**
+- três linhas na tabela de escopo (15-17);
+- AC-17–21 de `ide-shell` (83-87);
+- SDD proporcional e ativação (114-119);
+- moratória e atritos (121-134).
+
+**Itens que deviam ser preservados:**
+- Pendência: 106-108.
+- Condição de retomada: 108.
+- Estado da ativação: 117-119.
+- Decisões pendentes: 149-151, sem mudança.
+
+As 53 raízes ausentes, o recibo completo e a auditoria posterior saíram de `project.md`, mas continuam na r25 do registro.
+
+## Contagens do Bandit (script próprio, exit 0)
+
+| Afirmação | Apurado |
+|---|---|
+| 445 da VARREDURA | 498 classificadas − 53 novas = 445 |
+| 2 corrigidas | 2 `corrigido-no-codigo`, ausentes da baseline |
+| 443 mantidas | 443, todas na baseline por regra, arquivo e linha |
+| 52 posteriores | 53 novas − 1 arquivada (`mutate.py:11`) = 52, todas na baseline |
+| Total 495 | 443 + 52 = 495 |
+
+- **Severidade:** as 443 são 329 médias e 114 baixas. Com as 2 corrigidas, o total é compatível com as 329 médias e 116 baixas da r25.
+- **Pedido do mantenedor:** está atendido. `project.md` registra a ativação, o início da moratória, o tratamento posterior das 445, a aceitação das 495 e a r3 REPROVADA. Também diz que o AC-03 da varredura não foi reavaliado, sem sugerir aprovação.
+
+## Achados
+
+- **A1, média:** sdd/decisions/sdd-proporcional.md:4 ainda diz "ativação condicionada ao aceite e à auditoria externa". Isso conflita com a ativação registrada apesar da r3 REPROVADA. A GOV-11 só exige o registro em `project.md`, então a ativação não fica inválida, mas o ADR, citado pela GOV-11 e por `project.md`, está desatualizado.
+- **A2, baixa a média:** sdd/constitution.md:107 termina com "o texto atual é material da task, não regra vigente", sem limite de tempo na própria frase. Lida isolada após a ativação, contradiz a vigência. O contexto ("Até lá") e project.md:118-119 resolvem. Corrigir é mudança normativa; a moratória a suspende, salvo exceção ou decisão do mantenedor.
+- **A3, baixa:** sdd/project.md:110-112, "mantidas na baseline (...) num total de 495", pode ser lido como o tamanho da baseline. Ela tem 680 entradas: as 495 e outras 185 fora dessa classificação.
+- **A4, baixa:** sdd/project.md:117-119 não diz literalmente que as regras novas estão ativas. Isso se deduz de "Ativação: registrada" e do fim da transição.
+- **A5, informativa:** entre as 52 posteriores há uma de severidade HIGH (B324, `sdd/tasks/REDESIGN-CANVAS-20261212/verificacao/restricoes.py:117`), que o parágrafo não menciona.
+
+## Não verificado
+
+- As revisões r28, r30, r31 e r32, o parecer r3 e o aceite do mantenedor: o registro e o `.review.md` estavam vedados. Usei o relato do pedido.
+- A correção das 2 ocorrências no código-fonte: só vi a classificação e a ausência na baseline.
+- A coleta r21 original: as 445 saem por subtração, e `bandit-novos.tsv` compara por arquivo e regra, não por linha.
+- O estado de `project.md` enquanto a ativação estava pendente.
+
+## Inputs (sha256)
+
+| Arquivo | Papel | sha256 |
+|---|---|---|
+| sdd/project.md | material AC-14/24 | d5be5a8430a63dd107bb0ba451f7501a28f5514b5a33a02821d89fd0bc13f42e |
+| sdd/constitution.md | material AC-14 | bbf7a3707c1f388bd8013bc08b915a209c44b8b159f2e1fe9b312d445eebe860 |
+| sdd/workflow.md | material AC-14 | 298f3c6afc1ac20c694b4cc1186f101571aa7170a0444ed007a8c19daaae6607 |
+| AGENTS.md | material AC-14 | 2038bad4b71e19a362b3416627a24a00907bf24bde5c4a0f45690c7a2d3956bb |
+| tools/governance/tests/test_instruction_routes.py | oráculo AC-14 | 4ef0ef03db2b3b985da98bc097ae1a9dae1da88e2322fe3bb6805054bc428559 |
+| preimages/sdd__workflow.md | oráculo AC-14 | 65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3 |
+| preimages/sdd__project.md | oráculo AC-24 | b85f19192eee965a9be698a8352ffcf1e308b55d8cfea70019cf2daecee0b2a6 |
+| sdd/tasks/VARREDURA-20261204.md | material AC-24 | 71337130e0e565870d71de08d320198e67a0cc5da1ce395edb18a9e9332c6080 |
+| sdd/decisions/sdd-proporcional.md | contexto | 99efe1cda7cf04729f41c4813d2fdcb3894f368282cdd6bfe8b3b1c6d615b0d8 |
+| preimages/AGENTS.md | contexto | 246c0f4a76e742d19eb49efaa75add4264edff3b94eec12d6cdafd450851ba98 |
+| preimages/sdd__constitution.md | não lido, só hash | b9ee05a441365324f7c6b6f4182a1c9ac2df4c55ec6a146e41ef4482bdf889ee |
+| preimages/sdd__templates__task.md | não lido, só hash | 4e9786bb9c22fe1a553824e4b730e081b569c21840c090d6285b117b0904ebfa |
+| r5-scanners/bandit-classes.tsv | contagem | 1747de506ff3a990003ecbafc215f39c596b91341117bde5308d102102eb8872 |
+| r5-scanners/bandit-novos.tsv | contagem | 4bd375358daaeb0fa03ac958dd0fd8af1c10fe72e14098abd58e0a1dbd50617d |
+| scripts/config/native/bandit/bandit-baseline.json | contagem | a3e74a613564573d3297c0b52cf745a60923b3a5b5508138e9b75d9c8a808cb3 |
+
+`preimages/` fica em `/home/rodrigo/Projetos/ox/sdd/tasks/SDD-PROPORCIONAL-20261210/`, e `r5-scanners/` na subpasta `verificacao/` dessa mesma task.
+
+**Comandos:**
+- `python3 -B -m unittest discover -v -s tools/governance/tests -p test_instruction_routes.py -k test_transition_rule_is_single_reachable_and_keeps_the_previous_contract`: exit 0.
+- `diff -U0 <pré-imagem> sdd/project.md`: exit 1, há diferenças.
+- `python3 -B -I /tmp/claude-1000/s/215316644226/scratchpad/verificador2/c.py`: exit 0.
+
+Não alterei nada no repositório. Repeti no fim o hash de `project.md`, `constitution.md`, `workflow.md` e `AGENTS.md`, sem mudança.

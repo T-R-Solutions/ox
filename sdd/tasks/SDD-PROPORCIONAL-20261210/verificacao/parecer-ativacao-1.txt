@@ -1,0 +1,114 @@
+# Verificação AC-14 e AC-24 (contexto novo, 2026-12-16)
+
+**Resumo**
+- **AC-14: INCONCLUSIVE.** O período do critério acabou. O teste passa, mas o esperado "contrato anterior vigente" não é observável hoje.
+- **AC-24: APPROVED** no texto literal.
+- **Pedido do mantenedor: cobertura parcial.** Ativação e moratória estão escritas. O esclarecimento sobre as 445 ocorrências não diz que elas foram tratadas: fala de outras 495 e não explica a relação (A1).
+
+## Comandos e exits
+| Comando | Resultado |
+|---|---|
+| `python3 -B -m unittest discover -v -s tools/governance/tests -p test_instruction_routes.py -k test_transition_rule_is_single_reachable_and_keeps_the_previous_contract` | 1 teste, exit 0 |
+| O mesmo, sem `-k` | 20 testes, exit 0 |
+| `diff preimages/sdd__project.md sdd/project.md` | exit 1 (há diferenças, classificadas no AC-24) |
+
+**Conflito entre as suas instruções.** Você proibiu `scripts/automate.sh`, mas a suíte inteira que pediu o aciona em modo de plano (`plan` e `--plan`, `test_instruction_routes.py:256-286`). Só percebi ao ler o teste, que já tinha rodado. Pelo teste, nenhum check é executado. Não inspecionei o alcance do runner: o workflow diz que o perfil Rápido consulta o status Git nas raízes permitidas, então pode ter havido Git indireto. O teste nomeado do AC-14 não aciona o runner.
+
+## AC-14: INCONCLUSIVE
+**Esperado:** exit 0; contrato anterior vigente, inclusive Consulta, Local e commits, definido só na GOV-11.
+
+**O que o teste prova**
+- A GOV-11 contém as frases exigidas.
+- `AGENTS.md` cita "GOV-11" e "project.md" em algum ponto.
+- O cabeçalho do workflow aponta para a constituição.
+- A pré-imagem do workflow tem "### Escolha antes do stage".
+- A frase "vale integralmente o contrato anterior" não se repete em AGENTS, workflow e project.
+
+**O que o teste não prova**
+- Qual contrato vale. A linha 420 aceita `pendente|registrada`, então o teste passa antes e depois da ativação.
+- Ausência de ambiguidade.
+- Unicidade em outros arquivos, pois o ADR não é examinado.
+
+**O que a leitura prova**
+1. `AGENTS.md:13-14` manda seguir a GOV-11 se a ativação estiver pendente.
+2. `workflow.md:7-9` repete a mesma condição.
+3. `constitution.md:99-107` condiciona as regras novas ao registro da ativação.
+4. `project.md:116-117` diz "Ativação: registrada" e "Encerra a transição da GOV-11".
+
+**Conclusão da leitura:** a condição é falsa hoje, e o contrato novo vale. O percurso leva a isso, com uma ressalva de redação (A2). O mecanismo condicional existe e é alcançável.
+
+**Por que não os outros estados**
+- **APPROVED:** metade do esperado não ocorre no estado atual, e exit 0 não supre isso.
+- **REJECTED:** não observei não conformidade. O contrato anterior deixou de valer porque a condição prevista se cumpriu.
+- **NOT APPLICABLE:** serve só para o estado posterior à ativação. O critério foi aplicável durante a transição, e usar esse estado para tudo apagaria a obrigação.
+
+**O que resolveria:** uma observação feita durante a transição, com os hashes daquele momento, preservada como histórica. Não a vi, pois está no material que você excluiu. Não há como refazê-la sobre o `project.md` atual.
+
+**Limite:** pelo mtime, constituição e workflow mudaram em 14/12. Uma observação anterior a isso não cobre os bytes atuais deles.
+
+## AC-24: APPROVED
+**Esperado:** estado incompleta nos dois lugares; linhas retiradas só do relato da VARREDURA e do ponteiro de verificação substituído.
+
+**Estado no registro:** `VARREDURA-20261204.md:5,7` (r25, incompleta) e `:3571` (estado final incompleta). **Em project.md:** `:105-108`.
+
+| Pré-imagem | Atual | Classificação |
+|---|---|---|
+| — | 15-17 | Acréscimo: três linhas de escopo |
+| — | 83-87 | Acréscimo: ACs 17–21 do `ide-shell` |
+| 97-141 | 105-132 | Relato da VARREDURA retirado e condensado; somam-se SDD proporcional, ativação, moratória e atritos |
+| 153 | 144 | Ponteiro de verificação substituído |
+
+Nenhuma outra linha foi retirada ou alterada.
+
+**Itens que não podiam se perder**
+- **Pendência:** AC-03 rejeitado, AC-01/04/10 inconclusivos e demais sem observação atual. Confere com `VARREDURA:3573-3581`.
+- **Retomada:** decisão expressa do usuário e task nova. Confere com `:3582-3585`.
+- **Ativação:** registrada, com data e autoria.
+- **Decisões pendentes:** seção intacta, D5/D6 mantidas (`project.md:72`) e `open-questions.md` existe.
+
+**Limites**
+- Detalhes como as 53 raízes ausentes, o recibo do AC-09 e a auditoria posterior pendente (`VARREDURA:3580-3586`) ficaram só no registro, acessível pelo link. O critério permite.
+- A autenticidade da pré-imagem se apoia no hash em `link-origins.json`, conferido pelo teste. Não comparei com o Git.
+
+## Coerência dos acréscimos
+- **495 ocorrências:** não escondem a pendência, pois o texto diz que o AC-03 não foi reavaliado. Ver A1.
+- **Ativação:** declara abertamente a auditoria r3 REPROVADA. Conflita com o cabeçalho do ADR (A3).
+- **Moratória:** data inicial e revisão em 2027-01-31 batem com o item 7 do ADR.
+
+## Achados adicionais
+- **A1, média, `project.md:109-111`.** O mantenedor pediu para dizer que as 445 foram tratadas depois. O texto dá disposição a 495 "dos scripts históricos de `sdd/tasks/`" sem dizer se incluem as 445 nem por que o número mudou. Também atribui ao mantenedor o aceite dessas ocorrências; o contexto que recebi só traz o aceite da task. Nenhum dos dois ACs cobre esse trecho do pedido, e pelo papel verificador (`workflow.md:506-507`) requisito omitido nos ACs impede o aceite do pedido.
+- **A2, média, `constitution.md:105-107`.** "A versão copiada prevalece sobre o arquivo atual" e "Fora desta cláusula, o texto atual é material da task, não regra vigente" não têm limite de tempo próprio. Dentro do trecho de transição, entende-se que caducaram. Lidas isoladamente, ainda negam a vigência do texto atual. É a única frase normativa que encontrei nesse sentido.
+- **A3, média, `decisions/sdd-proporcional.md:4`.** Continua "ativação condicionada ao aceite e à auditoria externa". Não diz se bastava auditar ou se era preciso aprovar, nem registra que o mantenedor ativou apesar da reprovação. `project.md` mostra a exceção; o ADR ficou desatualizado.
+- **A4, média, `project.md:113-117`.** Cita "pendências registradas" sem dizer quais nem onde, e não informa se a SDD-PROPORCIONAL está concluída ou incompleta. "Implementado" não é estado de conclusão.
+- **A5, baixa, `project.md:127-132`.** A lista é de atritos "observados durante a moratória", mas a única entrada é de 12/12, antes do início em 16/12.
+- **A6, baixa, `project.md:18`.** A VARREDURA segue na tabela de escopo "vigente", com "retomada de evidências", embora encerrada e com retomada condicionada. A linha já existia na pré-imagem.
+
+Corrigir A2 ou A3 altera texto de governança com a moratória em vigor. Convém o mantenedor decidir se cabe nas exceções do item 7.
+
+## Inputs (sha256)
+| Papel | Arquivo | sha256 |
+|---|---|---|
+| material, AC-14 | `AGENTS.md` | `2038bad4b71e19a362b3416627a24a00907bf24bde5c4a0f45690c7a2d3956bb` |
+| material, AC-14 | `sdd/constitution.md` | `bbf7a3707c1f388bd8013bc08b915a209c44b8b159f2e1fe9b312d445eebe860` |
+| material, AC-14 | `sdd/workflow.md` | `298f3c6afc1ac20c694b4cc1186f101571aa7170a0444ed007a8c19daaae6607` |
+| material, ambos | `sdd/project.md` | `645cf6e46a82a3ba11a431ee7b8143cda94386abdff9d45e752dac00b6785511` |
+| material, AC-24 | `sdd/tasks/VARREDURA-20261204.md` | `71337130e0e565870d71de08d320198e67a0cc5da1ce395edb18a9e9332c6080` |
+| oráculo, AC-24 | `preimages/sdd__project.md` | `b85f19192eee965a9be698a8352ffcf1e308b55d8cfea70019cf2daecee0b2a6` |
+| oráculo, AC-14 | `preimages/sdd__workflow.md` | `65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3` |
+| oráculo, AC-14 | `tools/governance/tests/test_instruction_routes.py` | `4ef0ef03db2b3b985da98bc097ae1a9dae1da88e2322fe3bb6805054bc428559` |
+| oráculo, apoio | `sdd/decisions/sdd-proporcional.md` | `99efe1cda7cf04729f41c4813d2fdcb3894f368282cdd6bfe8b3b1c6d615b0d8` |
+| oráculo, apoio | `docs/decisions/open-questions.md` | `6dbf90911fc1562c9cfbb8c076a9ec9d194712cb326db2832e2ec50a3c1d82e5` |
+| configuração | `tools/governance/config/link-origins.json` | `f0ae30eae2f6e11a787c6c885deafbe41fd99336e177eb4bc56208e667db3e78` |
+| leitura | `preimages/AGENTS.md` | `246c0f4a76e742d19eb49efaa75add4264edff3b94eec12d6cdafd450851ba98` |
+| só hash | `preimages/sdd__constitution.md` | `b9ee05a441365324f7c6b6f4182a1c9ac2df4c55ec6a146e41ef4482bdf889ee` |
+| só hash | `preimages/sdd__templates__task.md` | `4e9786bb9c22fe1a553824e4b730e081b569c21840c090d6285b117b0904ebfa` |
+
+As pré-imagens ficam em `/home/rodrigo/Projetos/ox/sdd/tasks/SDD-PROPORCIONAL-20261210/`. Os seis primeiros arquivos de `sdd/`/raiz usados como material ou apoio e o teste foram recalculados no fim, sem mudança. A suíte completa também lê arquivos fora da sua lista (`.codex/`, templates, guia de replicação, catálogo do runner); não calculei os hashes deles.
+
+## O que não pude verificar
+- Se as 495 ocorrências têm mesmo disposição, se incluem as 445 e o que dizem r28, r30 e r31.
+- A existência e o conteúdo do `baseline.json` citado em `project.md:123`.
+- O veredito r3, suas pendências e o aceite do mantenedor, além do que você informou.
+- A vigência efetiva do contrato anterior durante a transição.
+
+Não editei nada no repositório, não li nem listei `tools/auditor` e não abri o material que você excluiu. Da VARREDURA, li o cabeçalho e o início do registro (até a linha 60), o fechamento da r24 e a r25; uma busca também mostrou títulos e linhas de estado de outras revisões.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Inspect or apply the two-date log retention policy.
+# Inspect or apply the two-date log retention and the task evidence retention.
 source "$(dirname -- "${BASH_SOURCE[0]}")/lib/common.sh"
 main() {
     local action=inspect category='' action_seen=false
@@ -27,5 +27,8 @@ main() {
     local apply=false
     [[ ${action} != prune ]] || apply=true
     retain_logs "${ROOT}" "" "${apply}"
+    local days
+    days=$(jq -r '.retention.evidence_days // 30' "${SCRIPTS_DIR}/config/automation.json") || die 'Invalid retention'
+    retain_evidence "${ROOT}" "${apply}" "${days}"
 }
 main "$@"

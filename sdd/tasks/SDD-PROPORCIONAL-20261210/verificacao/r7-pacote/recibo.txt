@@ -1,0 +1,24 @@
+Pacote: /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r7
+Formato: ox-verifier-package/2, rodada 7, 704 arquivos, 19M
+digest_pacote: 588aa68e91a59bb7bd73c43eee9b0cdc91b45340472dafe9a2b03bbb43eaf912
+digest_manifesto: cdc6e27c5881561667e2922dc6e65e97e17d9d2db2bfffbaf1c4a8095ea8be41
+status: valid, 0 violações; três validações iguais, a última depois do perfil Rápido (check.json)
+Receita: receita.tsv; documentos redigidos: gerados/; manifesto: manifesto.tsv; lista sha256: ../pacote-r7-manifesto.sha256
+
+Completude: registros equivalentes nos 25 registros com os dois validadores (equivalencia.tsv); suítes iguais às da r6-v3 em cópia temporária (suites.txt); 215 fontes fixadas de automation.json conferem dentro do pacote.
+Limites já declarados ao verificador em LIMITES.md: 34 inputs ausentes, destinos de link ausentes e dois arquivos exigidos por test_gitleaks_manifest_exceptions.py.
+Isolamento: nenhum link simbólico, nenhum caminho do auditor; campo reviews.static.reason omitido.
+Teste negativo: a automation.json integral recolocada numa cópia do pacote é recusada (conteudo-nao-omitido, marcador-excluido, hash-divergente, representacao-divergente).
+Versões anteriores: r6, r6-v2 e r6-v3 conferem com os respectivos manifestos.
+Original de automation.json: sha256 ae74f4a525fd59c71af0dbbe6d57568e33b1271c4d0b54b1459b749a3c0c3a11, igual ao entregue na r6-v3; não alterado.
+Comando ../codex-r7-comando.txt: blocos 1 e 2 executados em ensaio e bloco 3 com o Codex trocado por wc; o Codex não foi acionado.
+
+Perfil Rápido no checkout (automate.sh run --profile quick), depois da montagem: exit 0, 7 checks passed:
+  sdd-structure 0s
+  governance-tests 23.8s
+  scripts-syntax 0s
+  scripts-tests 248.9s
+  rust-fmt 0.2s
+  rust-test 21.5s
+  rust-clippy 8s
+O perfil não cobre tools/verifier-package, que tem gates próprios (../../../VALIDADOR-PACOTE-20261214/execucao/r4/rust.out). Não executados: perfil Padrão, scanners, check-ox.py e run-tests.py --group all no checkout real (POL-11).

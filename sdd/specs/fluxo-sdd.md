@@ -19,6 +19,9 @@ e reduzir repetição na entrada operacional, conforme GOV-02, GOV-04 e GOV-10.
 | Replicar governança | Mantenedor | Autoridades disponíveis | Usar [guia](../../docs/development/replicar-governanca.md) | Procedimento ligado às autoridades atuais |
 | Avaliar uma entrega | Validador Codex | Pacote autorizado disponível | Examinar o pedido e executar seus métodos | Cobertura explícita, achados e estado de aceite |
 | Retomar uma entrega parcial | Controlador do fluxo | Pendência observada | Encaminhar à análise e percorrer as etapas aplicáveis | Nova entrega submetida a outra rodada de validação |
+| Corrigir algo trivial | Raiz | Mudança Local com oráculo determinístico | Aplicar a [rota Local](../workflow.md#rotas) | Resultado e critérios na resposta, sem registro nem segundo agente |
+| Esgotar o orçamento | Controlador do fluxo | Limite de rodadas atingido | Aplicar a [convergência](../workflow.md#convergência) | Estado incompleta ou bloqueada com retomada |
+| Verificar durante a execução | Agente | Arquivos alterados | Rodar o perfil Rápido | Só os checks das superfícies alteradas, uma linha por check |
 
 Cenários rejeitados: descoberta presumida não autoriza corte; alteração de fonte não autoriza
 reescrita de evidência histórica; simplificação de leitura não elimina gates.
@@ -38,6 +41,10 @@ reescrita de evidência histórica; simplificação de leitura não elimina gate
 - REQ-08: avaliar a entrega em contexto Codex próprio, com insumos restritos e limites de acesso observados.
 - REQ-09: verificar o atendimento ao pedido mediante inspeção e testes do validador, inclusive lacunas na lista de critérios.
 - REQ-10: conduzir achados de validação de volta à análise e repetir o trabalho necessário até o aceite sustentado por evidência atual.
+- REQ-11: rotas proporcionais ao risco em cinco fases, com registro condicional na Local e registro de cinco seções na Completa, compatível com registros históricos.
+- REQ-12: limitar ciclos de correção por rota e encerrar o esgotamento com estado e retomada, sem aprovar.
+- REQ-13: identificar inputs materiais, reusar por impacto e reter evidência bruta fora do Git com recuperação do que foi retirado.
+- REQ-14: selecionar verificações por perfil e superfície alterada no runner existente, com saída compacta e reuso.
 
 ## Critérios de aceitação
 
@@ -52,6 +59,10 @@ reescrita de evidência histórica; simplificação de leitura não elimina gate
 - AC-08 → REQ-08: validação Codex por rodada com pacote restrito | método: qualificar sessão nova e conferir contexto recebido | esperado: histórico e identidades operacionais da execução ausentes, com limites declarados.
 - AC-09 → REQ-09: cobertura do pedido verificada pelo validador | método: casos de requisito omitido e entrega corrigida com testes próprios | esperado: omissão recusa aceite e atendimento aos requisitos enumerados permite aprovação.
 - AC-10 → REQ-10: pendência percorre novamente o fluxo | método: observar rejeição, análise, planejamento aplicável, execução, testes e validação, incluindo impedimento externo | esperado: aceite exige evidência atual e impedimento conserva condição de retomada.
+- AC-11 → REQ-11: formatos 1 e 2 validados | método: `sdd/tools/tests/test_format2.py` e validação dos registros históricos | esperado: exit 0 e resultado histórico igual à linha de base.
+- AC-12 → REQ-12: limite de rodadas aplicado | método: casos de convergência do validador | esperado: valor acima do limite falha sem decisão registrada do usuário.
+- AC-13 → REQ-13: identidade, retenção e inventário | método: testes de input não commitado, `.local/evidence` ausente, retenção com `.pin` e inventário em repositório descartável | esperado: só o AC dependente reabre, ausência declarada e candidato recuperável por `git show`.
+- AC-14 → REQ-14: perfis do runner | método: `scripts/tests/test_profiles.py` | esperado: documentação sem Rust, sem Docker no Rápido, `product_acceptance` falso e reuso só com identidade igual.
 
 ## Estado atual
 
@@ -61,14 +72,25 @@ reescrita de evidência histórica; simplificação de leitura não elimina gate
 | AC-02 | APPROVED | [FLUXO-SDD-20261130, r2](../tasks/FLUXO-SDD-20261130.md) | 2026-11-30 |
 | AC-03 | UNVERIFIED | [FLUXO-SDD-20261130, r4](../tasks/FLUXO-SDD-20261130.md) | 2026-12-04 |
 | AC-04 | UNVERIFIED | [FLUXO-SDD-20261130, r4](../tasks/FLUXO-SDD-20261130.md) | 2026-12-04 |
-| AC-05 | APPROVED | [COESAO-SDD-20261201](../tasks/COESAO-SDD-20261201.md) | 2026-12-01 |
-| AC-06 | APPROVED | [COESAO-SDD-20261201](../tasks/COESAO-SDD-20261201.md) | 2026-12-01 |
-| AC-07 | APPROVED | [COESAO-SDD-20261201](../tasks/COESAO-SDD-20261201.md) | 2026-12-01 |
-| AC-08 | APPROVED | [VALIDACAO-CODEX-20261203](../tasks/VALIDACAO-CODEX-20261203.md) | 2026-12-03 |
-| AC-09 | APPROVED | [VALIDACAO-CODEX-20261203](../tasks/VALIDACAO-CODEX-20261203.md) | 2026-12-03 |
-| AC-10 | APPROVED | [VALIDACAO-CODEX-20261203](../tasks/VALIDACAO-CODEX-20261203.md) | 2026-12-03 |
+| AC-05 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-06 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-07 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-08 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-09 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-10 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-11 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-12 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-13 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
+| AC-14 | UNVERIFIED | [SDD-PROPORCIONAL-20261210](../tasks/SDD-PROPORCIONAL-20261210.md) | 2026-12-10 |
 
 ## Limites e questões abertas
+
+- A SDD-PROPORCIONAL-20261210 reescreveu o workflow; as aprovações de AC-05–10
+  (COESAO-SDD-20261201 e VALIDACAO-CODEX-20261203) dependiam dos bytes anteriores, que
+  estão preservados em `sdd/tasks/SDD-PROPORCIONAL-20261210/preimages/`. Elas permanecem
+  como observação histórica nos registros de origem e aguardam nova observação.
+  AC-11–14 tiveram métodos equivalentes aprovados na rodada final da task, que terminou
+  incompleta; os estados ficam UNVERIFIED até o aceite.
 
 - A r4 de FLUXO-SDD retomou AC-01/03/04 por mudança dos inputs, preservando os
   pareceres e hashes anteriores. AC-02 conserva a observação de descoberta;

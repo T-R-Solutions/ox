@@ -1,0 +1,12 @@
+# Envio autorizado pelo mantenedor em 2026-12-15. Mesmas opções da r8, com a exceção de escrita autorizada só para esta
+# rodada: gravável apenas a cópia do pacote e $RUN/tmp; /tmp excluído e rede desligada.
+# Executar os blocos no mesmo terminal, em ordem. Não editar o checkout entre a montagem e o envio.
+
+# 1. Compilar a ferramenta fora do checkout e copiar o pacote:
+cd /home/rodrigo/Projetos/ox && RUN=$(mktemp -d -p /var/tmp) && CARGO_TARGET_DIR="$RUN/build" cargo build --quiet --locked --offline --manifest-path tools/verifier-package/Cargo.toml && cp -a /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r9 "$RUN/pacote" && mkdir "$RUN/tmp"
+
+# 2. Validar exatamente a cópia que será enviada. Só seguir se imprimir ENVIO LIBERADO:
+OK=; "$RUN/build/debug/verifier-package" check --manifest sdd/tasks/SDD-PROPORCIONAL-20261210/verificacao/r9-pacote/manifesto.tsv --package "$RUN/pacote" --checkout . --previous /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r6-v3 > "$RUN/check.json" && grep -q '1ffccc1d3d8a0653c71802e2fe7538561c9b9d056007f2f0809d2a1db4bf5488' "$RUN/check.json" && OK=1 && rm -rf "$RUN/build" && echo "ENVIO LIBERADO" || echo "ENVIO BLOQUEADO: ver $RUN/check.json"
+
+# 3. Verificação em contexto limpo:
+[ "$OK" = 1 ] && cd "$RUN/pacote" && { printf 'Cumpra o papel verificador descrito abaixo. O material está no diretório atual. Leia, liste e busque somente por caminhos relativos a ele ou em $TMPDIR. Responda na saída padrão.\n\n'; cat CONTRATO.md PEDIDO.md CRITERIOS.md REGRAS.md LIMITES.md; } | TMPDIR="$RUN/tmp" timeout 5400 bun --bun ~/.bun/bin/codex -a never exec --strict-config --ephemeral --ignore-user-config --skip-git-repo-check --sandbox workspace-write -c sandbox_workspace_write.network_access=false -c sandbox_workspace_write.exclude_slash_tmp=true -c sandbox_workspace_write.exclude_tmpdir_env_var=false --disable multi_agent --disable multi_agent_v2 --disable apps --disable plugins --disable hooks --disable memories --enable skip_host_skill_discovery -c project_doc_max_bytes=0 -c 'web_search="disabled"' -c agents.enabled=false -m gpt-6.1-sol -c model_reasoning_effort=high -C "$RUN/pacote" -o "$RUN/parecer.md" - ; echo "exit $?  parecer: $RUN/parecer.md"

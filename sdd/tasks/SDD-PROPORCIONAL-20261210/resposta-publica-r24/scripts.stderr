@@ -1,0 +1,119 @@
+.......................................................EE.E...E...............E..E..........................s.........................s..............................................
+======================================================================
+ERROR: test_clippy_and_trivy_plans_enable_the_ec_policies (test_defaults.DefaultParityTests.test_clippy_and_trivy_plans_enable_the_ec_policies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/material/scripts/tests/test_defaults.py", line 196, in test_clippy_and_trivy_plans_enable_the_ec_policies
+    clippy = self.plan('--check', 'clippy')[-1][2]
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 16, in plan
+    return json.loads(self.invoke('plan', *args))
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 13, in invoke
+    return S.shell('bash "$1" "${@:2}"', S.ROOT / 'scripts/automate.sh', *args, root=root)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/support.py", line 91, in shell
+    raise ShellError(result.returncode, result.stderr, result.stdout)
+support.ShellError: shell exited 2: Missing Ox input: AGENTS.md
+
+
+======================================================================
+ERROR: test_default_and_complete_match_ec_complementary_selection (test_defaults.DefaultParityTests.test_default_and_complete_match_ec_complementary_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/material/scripts/tests/test_defaults.py", line 22, in test_default_and_complete_match_ec_complementary_selection
+    default = self.names()
+  File "/material/scripts/tests/test_defaults.py", line 19, in names
+    return [row[0] for row in self.plan(*args)]
+                              ~~~~~~~~~^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 16, in plan
+    return json.loads(self.invoke('plan', *args))
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 13, in invoke
+    return S.shell('bash "$1" "${@:2}"', S.ROOT / 'scripts/automate.sh', *args, root=root)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/support.py", line 91, in shell
+    raise ShellError(result.returncode, result.stderr, result.stdout)
+support.ShellError: shell exited 2: Missing Ox input: AGENTS.md
+
+
+======================================================================
+ERROR: test_filters_keep_governance_and_deduplicate (test_defaults.DefaultParityTests.test_filters_keep_governance_and_deduplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/material/scripts/tests/test_defaults.py", line 32, in test_filters_keep_governance_and_deduplicate
+    self.assertEqual(self.names('--check', 'ruff', '--check', 'ruff'), mandatory + ['ruff'])
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 19, in names
+    return [row[0] for row in self.plan(*args)]
+                              ~~~~~~~~~^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 16, in plan
+    return json.loads(self.invoke('plan', *args))
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 13, in invoke
+    return S.shell('bash "$1" "${@:2}"', S.ROOT / 'scripts/automate.sh', *args, root=root)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/support.py", line 91, in shell
+    raise ShellError(result.returncode, result.stderr, result.stdout)
+support.ShellError: shell exited 2: Missing Ox input: AGENTS.md
+
+
+======================================================================
+ERROR: test_run_uses_same_selection_defaults_and_aggregate_errors (test_defaults.DefaultParityTests.test_run_uses_same_selection_defaults_and_aggregate_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/material/scripts/tests/test_defaults.py", line 98, in test_run_uses_same_selection_defaults_and_aggregate_errors
+    self.assertEqual([r['check'] for r in rows], self.names('--surface', 'docs'))
+                                                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 19, in names
+    return [row[0] for row in self.plan(*args)]
+                              ~~~~~~~~~^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 16, in plan
+    return json.loads(self.invoke('plan', *args))
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/test_defaults.py", line 13, in invoke
+    return S.shell('bash "$1" "${@:2}"', S.ROOT / 'scripts/automate.sh', *args, root=root)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/support.py", line 91, in shell
+    raise ShellError(result.returncode, result.stderr, result.stdout)
+support.ShellError: shell exited 2: Missing Ox input: AGENTS.md
+
+
+======================================================================
+ERROR: test_original_policy_detects_both_occurrences (test_gitleaks_manifest_exceptions.ManifestExceptionTests.test_original_policy_detects_both_occurrences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/material/scripts/tests/test_gitleaks_manifest_exceptions.py", line 91, in test_original_policy_detects_both_occurrences
+    code, findings = scan(reviewed_lines(), policy=ORIGINAL)
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/material/scripts/tests/test_gitleaks_manifest_exceptions.py", line 55, in scan
+    return result.returncode, json.loads(result.stdout)
+                              ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib64/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_policy_preserves_195_entries_and_defaults (test_gitleaks_manifest_exceptions.ManifestExceptionTests.test_policy_preserves_195_entries_and_defaults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/material/scripts/tests/test_gitleaks_manifest_exceptions.py", line 60, in test_policy_preserves_195_entries_and_defaults
+    original = ORIGINAL.read_bytes()
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/material/sdd/tasks/VARREDURA-20261204/r5/gitleaks/originals/gitleaks.toml'
+
+----------------------------------------------------------------------
+Ran 181 tests in 248.389s
+
+FAILED (errors=6, skipped=2)

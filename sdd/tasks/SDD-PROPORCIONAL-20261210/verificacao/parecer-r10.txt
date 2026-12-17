@@ -1,0 +1,88 @@
+**Parecer: REJECTED.** O AC-20 apresenta uma não conformidade reproduzida. AC-07, AC-09, AC-10 e AC-24 permanecem `INCONCLUSIVE`. Não há cobertura integral nem condição de fechamento ou ativação.
+
+A avaliação considera as mudanças como material proposto; o contrato anterior continua vigente pela GOV-11.
+
+O achado impeditivo está em [validate.py:471](/var/tmp/tmp.dkNkM5dPV2/pacote/material/sdd/tools/validate.py:471). Esta dupla de declarações foi aceita com **exit 0**:
+
+```markdown
+- Regra de conclusão: AC-01…AC-01
+- Regra de conclus&atilde;o: AC-01…AC-02
+```
+
+A entidade HTML apresenta visualmente o mesmo rótulo, mas o reconhecimento ignora essa declaração. Em outra reprodução, uma revisão mais recente contendo a segunda linha também foi ignorada, mantendo a regra anterior. Esperado: rejeitar a duplicidade ou a declaração fora do formato canônico. Observado: `PASS` nos dois casos.
+
+Os dois testes adicionais foram escritos em Rust, somente em `$TMPDIR`. Ambos falharam, com exit 101. Os sete testes Rust fornecidos passaram.
+
+A matriz pedido → critério → observação é:
+
+| Pedido / requisito | AC | Estado | Método, observado e esperado |
+|---|---|---|---|
+| Local proporcional — REQ-01 | AC-01 | APPROVED | Inspeção e teste sem registro: dispensa explícita e validação de zero registros com sucesso. |
+| Reclassificação — REQ-01 | AC-02 | APPROVED | Workflow exige reclassificar antes do trabalho dependente, preservando evidência e orçamento consumido. |
+| Completa rastreável — REQ-02 | AC-03 | APPROVED | Testes de formato 2 passaram; matriz gerada com exit 0. Verificador independente e auditoria por gatilho preservados. |
+| Convergência — REQ-03 | AC-04 | APPROVED | Testes rejeitam excesso de rodadas sem autorização e aceitam continuação limitada válida. Estados e retomada explícitos. |
+| Garantias preservadas — REQ-04 | AC-05 | APPROVED | Os 14 blocos POL/RQ são byte-idênticos à pré-imagem. Cinco estados, permissões e delimitação de ferramentas preservados. |
+| Identidade e invalidação — REQ-05 | AC-06 | APPROVED | Testes passaram para alteração não commitada, invalidação seletiva e bruto ausente como `unavailable`. |
+| Preservação e recuperação — REQ-06 | AC-07 | INCONCLUSIVE | As 25 amostras têm hashes idênticos entre cópias atual e de recuperação. Os 22 registros históricos produziram saídas iguais nos dois validadores. A preservação dos 9.259 itens e a origem Git da recuperação permanecem parcialmente declaradas, sem confronto integral observável. |
+| Perfis e reuso — REQ-07 | AC-08 | APPROVED | Todos os casos de `test_profiles.py` passaram: seleção, identidade, reuso, falhas explícitas e `product_acceptance=false`. |
+| Ausência de regressão — REQ-08 | AC-09 | INCONCLUSIVE | Suítes antes/depois executadas. Falhas atribuídas aos inputs e ferramentas ausentes; permanecem casos impedidos. A declaração do mantenedor não substitui essa observação. |
+| Entrada e referências — REQ-09 | AC-10 | INCONCLUSIVE | Testes de rotas e anti-duplicação passaram. Auditoria de 530 links: 457 conferidos no material e 73 sustentados somente por atestado, sem fragmentos. Nenhuma âncora inexistente observada. |
+| Qualidade por impacto — REQ-10 | AC-11 | APPROVED | Cenários pertinentes passaram; Rápido real passou na cópia delimitada. RQ-01 e observação visual nativa continuam exigidos. |
+| Moratória e medição — REQ-11 | AC-12 | APPROVED | ADR contém início, revisão, exceções e permissão para documentação de produto. Métricas distinguem medição, estimativa e indisponibilidade, sem afirmar economia comprovada. |
+| Política Git — REQ-12 | AC-13 | APPROVED | Inspeção e testes confirmam padrão sem pergunta, receita integral condicionada a pedido explícito e ausência de autorização implícita. |
+| Transição — REQ-13 | AC-14 | APPROVED | Percurso AGENTS → workflow → GOV-11 → project conferido; teste passou. Ativação permanece pendente e transição definida na GOV-11. |
+| Gates de scanner — REQ-14 | AC-15 | APPROVED | Guarda simulado: 217 hashes conferem. As 495 ocorrências acrescentadas têm disposição correspondente. As 247 fragilidades históricas aparecem como risco residual. Execução nativa de Ruff/Bandit permanece pendente, conforme o método do critério. |
+| Fechamento com evidência — REQ-05 | AC-16 | APPROVED | Testes passaram para evidência ausente, alterada, inválida e indisponível, retenção posterior e `.pin`. Selo avaliado como integridade procedimental. |
+| Coordenação proporcional — REQ-01 | AC-17 | APPROVED | Inspeção e teste confirmam coordenação pela raiz e justificativa necessária para orquestrador. |
+| Alcance do runner — REQ-07 | AC-18 | APPROVED | Testes passaram para diretórios não mapeados, exclusão do kit e entradas declaradas de `tools/`; implementação examinada. |
+| Cobertura da conclusão — REQ-02 | AC-19 | APPROVED | Regra vigente cobre AC-01…AC-25; validação da task e matriz terminaram com exit 0. |
+| Regra canônica — REQ-15 | AC-20 | **REJECTED** | Declarações com entidade HTML escapam do reconhecimento. Duplicidade e revisão inválida receberam exit 0. |
+| Seleção Python — REQ-16 | AC-21 | APPROVED | Testes confirmam Ruff omitido explicitamente no Rápido, Ruff/Bandit no Padrão e rejeição de caminhos proibidos. |
+| Linguagens autorizadas — REQ-17 | AC-22 | APPROVED | Comparação de hashes, AST e diffs contra os bytes datados: acréscimos dentro das exceções declaradas; somente os três Bash autorizados mudaram após a base de 14/12. |
+| Constituição delimitada — REQ-18 | AC-23 | APPROVED | Diff limitado a GOV-03/04/05/09/10 e inclusão de GOV-11. |
+| VARREDURA e project — REQ-18 | AC-24 | INCONCLUSIVE | Estado `incompleta`, pendência, retomada e ativação preservados nos trechos visíveis. O mapa registra 39 linhas retiradas nos intervalos permitidos; a classificação e preservação das linhas omitidas dependem de declaração. |
+| Skills preservadas — REQ-18 | AC-25 | APPROVED | Os 186 arquivos atuais correspondem ao conjunto inventariado e aos hashes HEAD fornecidos, sem extras ou ausentes. Origem histórica dos hashes declarada no pacote. |
+
+Os comandos de teste e seus exits efetivos foram:
+
+| Comando | Antes | Depois |
+|---|---|---|
+| `python3 -B -m unittest discover -s sdd/tools/tests -v` | 89 testes; exit 1; quatro falhas | 125 testes; exit 1; seis falhas |
+| `python3 -B -m unittest discover -s tools/governance/tests -v` | 51 testes; exit 1; uma falha | 107 testes; exit 1; uma falha |
+| `python3 -B -m unittest discover -s scripts/tests -v` | 140 testes; exit 0; um skip | 181 testes; exit 1; 14 erros e um skip |
+
+As falhas de SDD correspondem aos inputs ausentes. `validate.py --root material` terminou com exit 1, contendo exclusivamente 64 acusações `missing` referentes aos **34 inputs atestados**, sem `stale` ou outra acusação. Os 14 erros de scripts correspondem ao Gitleaks ausente. O skip foi o teste de scanners reais condicionado a Docker e habilitação explícita.
+
+Outras execuções:
+
+| Comando / método | Resultado |
+|---|---|
+| `validate.py --root material --task SDD-PROPORCIONAL-20261210 --matrix` | Exit 0 |
+| Validador anterior × atual, por registro histórico | 22 saídas idênticas; em cada versão, 18 exits 0 e quatro exits 1 |
+| `rustc --edition 2024 --test …/conclusion_rule.rs` | Exit 0 |
+| Binário Rust fornecido, com `OX_ROOT` | Exit 0; sete testes passaram |
+| Binário Rust adicional, filtro `verifier_html_entities` | Exit 101; dois testes falharam |
+| Reprodução direta da CLI nos dois casos adicionais | Exit 0 indevido em ambos |
+| `./scripts/automate.sh run --profile quick --root .` | Exit 0; dois checks passaram; 231 testes passaram; `product_acceptance=false` |
+
+O Rápido foi executado em repositório novo de teste, retirando previamente os seis registros autorizados por `LIMITES.md`. Esse resultado cobre essa cópia delimitada.
+
+Os inputs tiveram estes papéis: pedido e critérios como oráculos normativos; implementação e documentos vivos como material julgado; configurações do runner e das representações como configuração; pré-imagens e versões datadas como bases comparativas; testes existentes como oráculos examinados criticamente; reproduções Rust como observações próprias. Os hashes entregues das 36 representações conferem.
+
+As identidades por arquivo, com hashes observados separados dos hashes originais declarados, estão no [manifesto de verificação](/var/tmp/tmp.dkNkM5dPV2/tmp/identidades-verificacao.tsv), SHA-256:
+
+```text
+24f8a978ba345a86c67ab397d13a69ee7278e135bcc7ddd40539979c42016d3d
+```
+
+O validador examinado tem SHA-256 `29048bbeb57a7347a95ec5923da1d6ba7504cc3a2af9cb4c59420e64d53a23d3`. A [reprodução Rust](/var/tmp/tmp.dkNkM5dPV2/tmp/conclusion_rule_additional.rs) e o [resultado dos casos negativos](/var/tmp/tmp.dkNkM5dPV2/tmp/conclusion-rule-additional.log) permanecem em `$TMPDIR`. Uma execução paralela do auxiliar de diagnóstico encontrou colisão de temporários; sua repetição isolada confirmou os dois exits 0 indevidos.
+
+Não identifiquei requisito funcional adicional sem critério. O histórico operacional da entrega não foi atestado por esta rodada. O pacote permaneceu sem edição; escritas e Git ocorreram somente nos temporários autorizados.
+
+Para retomada:
+
+- **AC-20:** corrigir o reconhecimento sem flexibilizar a forma canônica e demonstrar rejeição dos dois casos reproduzidos.
+- **AC-07:** permitir confronto suficiente entre inventário, preservação e origem da recuperação, dentro do pacote autorizado.
+- **AC-09:** permitir observação atual dos casos impedidos por inputs e ferramenta ausentes.
+- **AC-10:** complementar a confirmação dos 73 destinos disponíveis somente por atestado.
+- **AC-24:** fornecer representação autorizada suficiente para concluir a comparação das linhas omitidas, preservando o contrato de separação.

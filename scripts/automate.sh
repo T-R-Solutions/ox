@@ -14,7 +14,11 @@ source "${LIB_DIR}/registry.sh"
 source "${LIB_DIR}/backends.sh"
 usage() {
     cat <<'HELP'
-Usage: ./scripts/automate.sh plan|run [--root PATH] [--scope complete] [--surface NAME] [--check NAME]
+Usage: ./scripts/automate.sh plan|run [--root PATH] [--profile quick|standard|complete]
+                              [--scope complete] [--surface NAME] [--check NAME] [--reuse-from RESULTS]
+Profiles: quick (changed surfaces, no Docker), standard (changed surfaces plus security),
+complete (same as --scope complete). quick/standard print one line per check on stdout.
+--reuse-from reuses passed results whose check and inputs_sha256 are unchanged.
 Surfaces: docs scripts application security (default: all).
 complete includes Grype, Bandit, Syft and YARA-X; it cannot be combined with filters.
 --surface and --check are repeatable; docs/governance remains mandatory.
@@ -24,8 +28,10 @@ Legacy: --scope governance|rust|security|quality|full|complete [--check NAME] [-
 HELP
 }
 main() {
-scope='' plan=false legacy=false scope_seen=false
+scope='' plan=false legacy=false scope_seen=false profile='' REUSE_FROM=''
 requested=() requested_surfaces=() OPTIONAL=()
+PROFILE_JSON='' PROFILE_OMITTED='[]' PROFILE_SURFACE_SOURCE=''
+declare -gA CHECK_IDENTITY=()
 (($#)) || { usage >&2; exit 2; }
 case $1 in
     plan) plan=true; scope=default; shift;;
@@ -36,7 +42,7 @@ case $1 in
 esac
 while (($#)); do
     case $1 in
-        --scope|--root|--check|--surface)
+        --scope|--root|--check|--surface|--profile|--reuse-from)
             (($#>=2)) && [[ -n $2 && $2 != --* ]] || die "Missing value: $1"
             case $1 in
                 --scope)
@@ -46,6 +52,14 @@ while (($#)); do
                 --root) ROOT=$2;;
                 --check) requested+=("$2");;
                 --surface) ! ${legacy} || die '--surface requires plan or run'; requested_surfaces+=("$2");;
+                --profile)
+                    ! ${legacy} || die '--profile requires plan or run'
+                    [[ -z ${profile} ]] || die 'Repeated --profile'
+                    profile=$2;;
+                --reuse-from)
+                    ! ${legacy} || die '--reuse-from requires plan or run'
+                    [[ -f $2 && ! -L $2 ]] || die "Reuse results missing: $2"
+                    REUSE_FROM=$(cd -- "$(dirname -- "$2")" && pwd -P)/${2##*/};;
                 *) :;; # Other validated classifications require no action.
             esac
             shift 2;;
@@ -59,8 +73,21 @@ if ! ${legacy} && [[ ${scope} == complete ]] && ((${#requested[@]} + ${#requeste
     die '--scope complete cannot be combined with --surface or --check'
 fi
 if ${legacy}; then scope_checks "${scope}"; else catalog_load; fi
+if [[ -n ${profile} ]]; then
+    if ${scope_seen} && [[ ${profile} != complete ]]; then die "--scope complete conflicts with --profile ${profile}"; fi
+    # shellcheck source=lib/profiles.sh
+    source "${LIB_DIR}/profiles.sh"
+    profile_prepare "${profile}"
+fi
+if [[ -n ${REUSE_FROM} ]]; then
+    [[ -n ${profile} && ${profile} != complete ]] || die '--reuse-from requires --profile quick or standard'
+    # shellcheck disable=SC2310 # strict_json returns the status of every step explicitly.
+    strict_json "${REUSE_FROM}" || die "Invalid reuse results: ${REUSE_FROM}"
+fi
 GROUP=all
 if ${legacy} && [[ ${scope} != full && ${scope} != complete ]]; then GROUP=fast; fi
+# Agent profiles never run integration tests that enumerate the real checkout (POL-11).
+if [[ ${profile} == quick || ${profile} == standard ]]; then GROUP=fast; fi
 for rel in AGENTS.md sdd/tools/validate.py tools/governance/scripts/check-ox.py tools/governance/scripts/run-tests.py; do
     [[ -f ${ROOT}/${rel} ]] || die "Missing Ox input: ${rel}"
 done
@@ -86,6 +113,7 @@ else
     # shellcheck source=lib/selection.sh
     source "${LIB_DIR}/selection.sh"
     select_checks
+    if [[ -n ${profile} ]]; then profile_python_checks; profile_filter; fi
 fi
 needs_cargo=false
 for name in "${selected[@]}"; do
@@ -107,6 +135,10 @@ if ${plan}; then
         jq -cn --arg name "${name}" --arg cwd "${cwd}" --argjson argv "${argv_json}" '[$name,$cwd,$argv]'
     done | jq -s .
     exit 0
+fi
+if [[ -n ${profile} ]]; then
+    if jq -e .compact <<<"${PROFILE_JSON}" >/dev/null; then export OX_COMPACT=true; fi
+    [[ ${profile} == complete ]] || profile_identities
 fi
 # Capture the operator preference before scanner defaults set NO_COLOR.
 PROGRESS_USER_NO_COLOR=${NO_COLOR:-}
@@ -144,7 +176,10 @@ for name in "${selected[@]}"; do
     progress_begin "${name}" "${d}"
     PROCESS_CANCELLED=false
     # shellcheck disable=SC2310 # check_properties is an explicit status predicate.
-    if [[ ${name} == rust-* && ${toolchain_code} != 0 ]]; then
+    # shellcheck disable=SC2310 # reuse_result is an explicit status predicate.
+    if [[ -n ${REUSE_FROM} ]] && reuse_result "${name}" "${d}"; then
+        :
+    elif [[ ${name} == rust-* && ${toolchain_code} != 0 ]]; then
         mkdir -- "${d}"
         jq -n --arg check "${name}" --argjson code "${toolchain_code}" \
           '{check:$check,argv_recorded:false,exit_code:$code,state:"blocked",reason:"Required installed toolchain unavailable"}' >"${d}/process.json"
@@ -162,7 +197,8 @@ for name in "${selected[@]}"; do
         check_command "${name}" "${d}"
         execute "${d}" "${CWD}" "${CMD[@]}"
     fi
-    jq --arg check "${name}" '.+{check:$check}' "${d}/process.json" >"${d}/result.json"
+    jq --arg check "${name}" --arg id "${CHECK_IDENTITY[${name}]:-}" \
+      '.+{check:$check}+(if $id=="" then {} else {inputs_sha256:$id} end)' "${d}/process.json" >"${d}/result.json"
     jq --slurpfile row "${d}/result.json" '.+[$row[0]]' "${run}/results.rows.json" >"${run}/results.next"
     mv -- "${run}/results.next" "${run}/results.rows.json"
     progress_end "${d}/result.json" "${d}/assessment.json"
@@ -174,10 +210,16 @@ base_json=$(json_args "${BASE[@]}") || exit 2
 selected_json=$(json_args "${selected[@]}") || exit 2
 # shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.
 entry_sha=$(hash_file "${BASH_SOURCE[0]}") || exit 2
+generated_epoch=$(date +%s) || exit 2
 jq -n --arg scope "${scope}" --slurpfile results "${run}/results.rows.json" \
   --argjson base "${base_json}" --argjson selected "${selected_json}" --arg hash "${entry_sha}" \
-  '{scope:$scope,results:$results[0],product_acceptance:false,entry_sha256:$hash,
-    omitted:[$base[] as $n|select($selected|index($n)|not)|{check:$n,reason:"not selected by scope/check filter; applicability must be recorded by the task"}],
+  --argjson generated "${generated_epoch}" --arg profile "${profile}" --argjson profile_omitted "${PROFILE_OMITTED}" --arg surfaces "${PROFILE_SURFACE_SOURCE}" \
+  '{scope:$scope,generated_epoch:$generated,profile:(if $profile=="" then null else $profile end),
+    surface_source:(if $surfaces=="" then null else $surfaces end),profile_omitted:$profile_omitted,
+    results:$results[0],product_acceptance:false,entry_sha256:$hash,
+    omitted:[$base[] as $n|select($selected|index($n)|not)|
+      {check:$n,reason:(([$profile_omitted[]|select(.check==$n)|.reason][0]) //
+        "not selected by scope/check filter; applicability must be recorded by the task")}],
     not_selected:["Surfaces outside the chosen scope need explicit applicability review"],not_applicable:[],
     manual_evidence:["Graphical X11/Wayland acceptance: separate applicable protocol required"],
     limits:["Successful checks do not approve the product.","Offline flags are not OS isolation."]}' >"${run}/results.json"

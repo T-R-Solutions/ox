@@ -23,3 +23,6 @@ ignore = ["RUF005", "UP038"]
 # Authenticated preserved core/runner: changing these bytes violates the existing
 # SDD/transition succession contract. Exact source hashes are required by the adapter.
 "sdd/tools/validate.py" = ["I001"]
+# Oráculo I-21 da REDESIGN-CANVAS-20261212, preso por hash no registro e em automation.json: os
+# bytes não mudam. Estilo (I001, RUF100) e B023 falso positivo (função usada na mesma iteração).
+"sdd/tasks/REDESIGN-CANVAS-20261212/verificacao/restricoes.py" = ["I001", "RUF100", "B023"]

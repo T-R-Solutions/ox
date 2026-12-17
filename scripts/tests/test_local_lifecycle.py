@@ -84,3 +84,47 @@ class Lifecycle(unittest.TestCase):
             for future in futures:
                 future.result()
         self.assertEqual(len(list((self.root / '.local/logs/2026-11-11').iterdir())), 16)
+
+
+class EvidenceRetention(unittest.TestCase):
+    """`.local/evidence/<ID>/`: 30-day retention, `.pin` keeps pending audit evidence."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.script = Path(__file__).resolve().parents[1] / 'lib/logs.sh'
+
+    def evidence(self, tid, age_days, pinned=False):
+        directory = self.root / '.local/evidence' / tid
+        directory.mkdir(parents=True)
+        raw = directory / 'raw.json'
+        raw.write_text('{}')
+        if pinned:
+            (directory / '.pin').write_text('auditoria pendente\n')
+        S.run(['touch', '-d', f'{age_days} days ago', str(raw)] +
+              ([str(directory / '.pin')] if pinned else []), check=True)
+        return directory
+
+    def retain(self, apply):
+        return S.run(['/bin/bash', '-c', 'source "$1"; retain_evidence "$2" "$3" 30',
+                      '_', str(self.script), str(self.root), str(apply).lower()], capture_output=True)
+
+    def test_expired_unpinned_evidence_is_removed_only_on_apply(self):
+        old = self.evidence('OLD-20261101', 45)
+        pinned = self.evidence('AUDIT-20261101', 45, pinned=True)
+        recent = self.evidence('NEW-20261205', 2)
+        dry = self.retain(False)
+        self.assertEqual(dry.returncode, 0, dry.stderr)
+        self.assertIn(b'Removing expired evidence', dry.stdout)
+        self.assertTrue(old.exists(), 'dry run never removes')
+        applied = self.retain(True)
+        self.assertEqual(applied.returncode, 0, applied.stderr)
+        self.assertFalse(old.exists())
+        self.assertTrue(pinned.exists(), 'pinned evidence is never pruned')
+        self.assertTrue(recent.exists())
+        self.assertIn(b'Pinned evidence kept', applied.stdout)
+
+    def test_unexpected_entries_are_refused(self):
+        (self.root / '.local/evidence/not-a-task').mkdir(parents=True)
+        self.assertEqual(self.retain(True).returncode, 2)

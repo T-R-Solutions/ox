@@ -56,19 +56,21 @@ para ele. Conflitos se resolvem pela autoridade normativa e autorização efetiv
   nem skills.
 - GOV-03: [AGENTS.md](../AGENTS.md) é a entrada operacional: encaminha ao SDD e destaca
   limites imediatos sem redefinir política.
-  Retomada exige artefatos e inputs atuais; preservar trabalho preexistente e
-  invalidar somente observações dependentes dos inputs alterados.
+  Retomada exige artefatos e inputs atuais; preservar trabalho preexistente e observações
+  históricas, e invalidar somente as observações que dependem dos inputs alterados.
 - GOV-04: Skills ensinam método e permanecem reutilizáveis; não contêm política do
-  Ox. A seção [Skills](workflow.md#skills) do workflow é o único catálogo e mapa
-  etapa → skill e deve concordar com `.codex/skills/`; adicionar ou remover skill exige
-  ADR. Disponibilidade, seleção e uso são distintos: só conta como usada a skill lida e
-  registrada na tabela **Skills lidas** do registro da task, obrigatória em toda rota
-  com registro.
+  Ox. A seção [Skills](workflow.md#skills) do workflow é o único catálogo e deve concordar
+  com `.codex/skills/`. Seleção é contextual, pela necessidade da fase. Na rota Completa,
+  o registro cita só as skills que influenciaram decisão ou evidência. Manutenção
+  ordinária do catálogo não exige ADR; criar, fundir ou remover skill é decisão material
+  e exige ADR.
 - GOV-05: Aceitação usa cinco estados (APPROVED, REJECTED, UNVERIFIED, INCONCLUSIVE,
-  NOT APPLICABLE) com método, inputs e seus sha256 calculados por ferramenta, resultado
-  observado e limites.
+  NOT APPLICABLE) com método, resultado observado, limites e identidade dos inputs
+  materiais calculada por ferramenta, proporcional à rota e incluindo estado não commitado
+  pertinente; commit é referência histórica, não prova do estado testado.
   Tarefas, checkboxes e declarações de agente não aprovam critérios; ausência de
-  evidência não aprova. Input alterado exige nova observação, preservando a anterior.
+  evidência não aprova. Input alterado exige nova observação dos critérios dependentes,
+  preservando a anterior.
 - GOV-06: Features de skill e de produto têm critérios e evidências independentes.
   Estrutura, respostas textuais e uma skill aprovada não provam funcionamento do
   aplicativo. Cenário sem verificação efetiva permanece UNVERIFIED.
@@ -78,13 +80,28 @@ para ele. Conflitos se resolvem pela autoridade normativa e autorização efetiv
   estão adotados como direção de produto. O desenvolvimento ocorre só no escopo
   autorizado em [sdd/project.md](project.md); autorização de desenvolvimento não é
   validação, publicação ou permissão irrestrita.
-- GOV-09: Pedidos com execução nas rotas Local e Completa são convertidos num prompt
-  objetivo, com escopo, guardrails, critérios de aceitação verificáveis e regra de
-  conclusão. Consulta é isenta de etapas 1–9, registro e skills obrigatórias.
+- GOV-09: Todo pedido com alteração preserva o pedido literal (ou referência estável
+  autorizada), escopo, restrições e critérios de aceitação verificáveis. A rota Local
+  dispensa prompt formal; a Completa formaliza esses elementos no próprio registro, sem
+  cópia paralela do pedido. Consulta é isenta de registro e skills obrigatórias.
   Critério qualitativo é admissível com condição observável, oráculo explícito,
   método e esperado; números só quando pertinentes e fundamentados. Adjetivo sem
   condição verificável não aprova. Ambiguidade que muda o resultado é perguntada
   ao usuário antes do trabalho que depende dela.
-- GOV-10: Cada task tem um único registro versionado, `sdd/tasks/<ID>.md`. Capacidades
+- GOV-10: Registro de task é obrigatório na rota Completa e condicional na Local; quando
+  existe, é único e versionado em `sdd/tasks/<ID>.md`, com um só escritor. Capacidades
   duradouras têm spec viva em `sdd/specs/`. Não há registro paralelo de tasks nem
   histórico congelado no repositório; o histórico é o do Git.
+- GOV-11: Rigor é proporcional ao risco: verificar sempre o resultado pertinente e
+  formalizar somente o necessário. Todo ciclo de correção tem limite definido no
+  workflow; esgotamento ou bloqueio interrompe o trabalho dependente com estado e
+  retomada, nunca aprova nem reduz requisitos
+  ([ADR](decisions/sdd-proporcional.md)). Transição (esta cláusula vigora desde a sua
+  inclusão): o restante desta regra, as redações atuais de GOV-03, GOV-04, GOV-05, GOV-09
+  e GOV-10, o workflow, o AGENTS e os templates atuais só vigoram quando o estado do
+  projeto registrar a ativação. Até lá vale integralmente o contrato anterior
+  ([cópias](tasks/SDD-PROPORCIONAL-20261210/preimages/)) em toda rota, inclusive Consulta
+  e Local: registro, verificador, pergunta antes de commits e criação de registros pelo
+  template anterior (`sddtask.py new … --template <cópia do template>`). Nas cópias, links
+  relativos apontam para o local de origem; a versão copiada prevalece sobre o arquivo
+  atual. Fora desta cláusula, o texto atual é material da task, não regra vigente.

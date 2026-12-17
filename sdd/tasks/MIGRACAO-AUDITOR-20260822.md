@@ -2,7 +2,7 @@
 
 - Data de abertura: 2026-08-22
 - Rota: Completa — transição de repositório, preservação de dados e mudança da fronteira de autorização
-- Revisão atual: r1
+- Revisão atual: r2
 - Spec(s): `sdd/specs/auditoria-independente.md`
 - Estado: bloqueada
 
@@ -290,4 +290,37 @@ Contexto do validador: independente — subagente Claude em contexto novo, duas 
   - R-2 a R-4: corrigidos sem reverificação independente.
   - Stage e commit ficam com o mantenedor (Q-2), depois do parecer independente. Antes do primeiro push com o kit, confirmar que o remoto é privado.
   - Auditoria independente da migração pendente, em sessão separada.
+- Estado final: bloqueada
+
+## Revisão r2 — 2026-12-15
+
+Motivo: retomada documental (GOV-03, GOV-05): quatro inputs das observações de AC-02 e AC-03 mudaram depois da validação. Nenhum critério ou hash registrado mudou nesta revisão, e nada de `tools/auditor` foi acessado.
+
+### 7. Execução
+
+Autorização: decisão S5 da [solicitação](SDD-PROPORCIONAL-20261210/verificacao/r5-scanners/solicitacao-ao-mantenedor.md), aprovada pelo mantenedor em 2026-12-15. Rastreabilidade: os quatro arquivos já diferiam do registrado no HEAD `d974b893` (2026-12-03), antes da SDD-PROPORCIONAL-20261210 ([atribuição](SDD-PROPORCIONAL-20261210/verificacao/r4-reproducao/ac09-atribuicao-das-falhas.txt)). Os três primeiros mudaram, no mais tardar, no commit `096844f1` (2026-12-02), e o último, em `bd13a5a4` (2026-12-03). `check-ox.py`, `validate.py` e a constituição mudaram de novo naquela task.
+
+| Input alterado | Caminho | Registrado na r1 | HEAD `d974b893` |
+|---|---|---|---|
+| I-03 | `tools/governance/scripts/check-ox.py` | `880fda29e73f…` | `4a3b3b7caef5…` |
+| I-04 | `sdd/tools/validate.py` | `3908e9d5371c…` | `1b84cb367e70…` |
+| I-15 | `docs/decisions/isolamento-do-auditor.md` | `19432f3ba6f5…` | `2b26ffaf1e31…` |
+| I-16 | `sdd/constitution.md` | `3d03951eb615…` | `b9ee05a44136…` |
+
+### 8. Validação
+
+A reabertura não busca aprovação. AC-02 perde o APPROVED. AC-03 estava REJECTED: UNVERIFIED não o reabilita, e o isolamento que ele media foi substituído como requisito pelo ADR de coesão (ver `sdd/specs/auditoria-independente.md`). Parte dos métodos alcança o kit e só pode ser refeita pelo mantenedor ou por quem ele designar (POL-11).
+
+| AC | Critério (SHA-256) | Método executado | Inputs | Resultado observado | Estado |
+|---|---|---|---|---|---|
+| AC-02 | `f85f5da62ea05e334731fa8952a10fbab766e0b46649a6784fc6b7a488011554` | Nenhum nesta revisão; aguarda nova observação independente | reabrem: I-03, I-04, I-15 | Sem observação atual; a da r1 (APPROVED) fica preservada na seção 8 | UNVERIFIED |
+| AC-03 | `0df0e650416b9b805ff99b7850e5b256046434368cae8560cf897f7dd4c3bf62` | Nenhum nesta revisão; aguarda nova observação independente | reabre: I-16 | Sem observação atual; a da r1 (REJECTED) fica preservada na seção 8 | UNVERIFIED |
+
+### 9. Fechamento
+
+- Documentação: nenhuma; a tabela de estado da spec conserva as decisões datadas de 2026-11-29
+- `sdd/project.md`: sem mudança nesta revisão
+- Inputs da seção 8 alterados no fechamento: nenhum nesta revisão
+- Checks de governança: `validate.py --root . --task MIGRACAO-AUDITOR-20260822` exit 0
+- Pendências: as da r1, mais nova observação de AC-02 e AC-03 ou decisão do mantenedor de que os critérios foram substituídos
 - Estado final: bloqueada

@@ -26,7 +26,7 @@ acompanham; o comportamento da IA, os gates e a auditoria são os mesmos.
 | Entrada | estrutura de `AGENTS.md`: encaminha às autoridades do SDD | nome e destinos aplicáveis |
 | Constituição | cadeia de autoridade, regras `GOV-02` a `GOV-10`, `POL-05`, `POL-06`, `POL-10`, cinco estados de aceite | princípios do produto (`POL-*` restantes), requisitos inegociáveis (`RQ-*`) |
 | Estado | formato de `sdd/project.md` | identidade, fase, escopo autorizado, stack, comandos |
-| Workflow | `sdd/workflow.md` inteiro: rotas, 10 etapas e gates, evidência, retomada, auditoria, papéis, triagem, delegação | nome do projeto, referência de design dos termos proibidos, tabela de skills |
+| Workflow | `sdd/workflow.md` inteiro: rotas, cinco fases e gates, evidência, retomada, auditoria, papéis, triagem, delegação | nome do projeto, referência de design dos termos proibidos, tabela de skills |
 | Registro | `sdd/templates/`, `sdd/tools/sddtask.py`, `sdd/tools/validate.py` e testes | nada |
 | Checks | `tools/governance/scripts/` e `test_check_ox.py` | `run-tests.py` só procura `scripts/tests` se existir |
 | Agentes | `.codex/config.toml` e os 6 perfis `ec_*.toml` | modelo e esforço, se quiser outros |
@@ -37,7 +37,7 @@ acompanham; o comportamento da IA, os gates e a auditoria são os mesmos.
 
 A ordem de autoridade está na [constituição](../../sdd/constitution.md#governança-do-processo).
 O [núcleo comum do workflow](../../sdd/workflow.md#entrada-e-leitura-comum) leva à triagem;
-os [gates](../../sdd/workflow.md#etapas) e o [template](../../sdd/templates/task.md)
+os [gates](../../sdd/workflow.md#fases) e o [template](../../sdd/templates/task.md)
 definem o registro a adaptar. Consulte essas fontes na versão que será replicada.
 
 ```text
@@ -90,13 +90,14 @@ for f in AGENTS.md sdd .codex/config.toml .codex/skills tools/governance; do
   [[ ! -e "$f" ]] || { echo "já existe: $f (integre à mão, não sobrescreva)" >&2; exit 2; }
 done
 
-mkdir -p sdd/tasks sdd/specs sdd/templates sdd/tools/tests \
+mkdir -p sdd/tasks sdd/specs sdd/templates sdd/tools/tests/fixtures \
   tools/governance/scripts tools/governance/config tools/governance/tests \
   .codex/agents .codex/skills
 cp "$OX/sdd/workflow.md" sdd/
-cp "$OX"/sdd/templates/{task,spec}.md sdd/templates/
+cp "$OX"/sdd/templates/{task,task-local,spec}.md sdd/templates/
 cp "$OX"/sdd/tools/{sddtask,validate}.py sdd/tools/
-cp "$OX"/sdd/tools/tests/test_{sddtask,validate}.py sdd/tools/tests/
+cp "$OX"/sdd/tools/tests/test_{sddtask,validate,format2}.py sdd/tools/tests/
+cp "$OX/sdd/tools/tests/fixtures/task-format1.md" sdd/tools/tests/fixtures/
 cp "$OX"/tools/governance/scripts/{check-ox,governance_support,run-tests,check-new-skills,skill-quick-validate}.py \
   tools/governance/scripts/
 cp "$OX/tools/governance/config/external-fingerprints.json" tools/governance/config/
@@ -187,7 +188,7 @@ Para criar uma skill de stack (por exemplo `python`, `typescript`, `react`, `pos
    formato das skills copiadas) e `references/` se precisar.
 2. Só método técnico, nunca política do projeto (GOV-04): permissões, gates e escopo continuam no
    SDD.
-3. Uma linha na tabela de skills do workflow com etapa e "Usar quando".
+3. Uma linha na tabela de skills do workflow com fase e "Usar quando".
 4. Fora da adoção inicial, adicionar ou remover skill exige ADR (GOV-04).
 5. Conferência opcional de formato: `python3 tools/governance/scripts/check-new-skills.py` (exige
    PyYAML).
@@ -247,13 +248,10 @@ arquivos[w] = "".join(saida).replace("superfície visual (RQ-01)", "superfície 
 
 # run-tests.py: scripts/tests é do Ox; só entra se existir.
 troca("tools/governance/scripts/run-tests.py",
-      '    discovered += list(\n'
-      '        flatten(unittest.TestLoader().discover(str(ROOT / "scripts/tests")))\n'
-      '    )\n',
-      '    if (ROOT / "scripts/tests").is_dir():\n'
-      '        discovered += list(\n'
-      '            flatten(unittest.TestLoader().discover(str(ROOT / "scripts/tests")))\n'
-      '        )\n')
+      '        directory, top_level = SUITES[name]\n',
+      '        directory, top_level = SUITES[name]\n'
+      '        if name == "scripts" and not (ROOT / directory).is_dir():\n'
+      '            continue\n')
 
 for caminho, texto in arquivos.items():
     Path(caminho).write_text(texto, encoding="utf-8")
@@ -262,9 +260,10 @@ PY
 ```
 
 O resto do workflow fica como está. Se o projeto tiver testes próprios de governança (como o
-`scripts/tests` do Ox), ponha-os em `scripts/tests/` e eles entram no `run-tests.py`. A etapa 9 do
-workflow define o gate de governança e seu caminho focado quando o alcance global puder
-violar uma vedação. Nunca execute uma varredura para descobrir seu alcance.
+`scripts/tests` do Ox), ponha-os em `scripts/tests/` e eles entram no `run-tests.py`. A
+seção [Verificação](../../sdd/workflow.md#verificação) do workflow define o gate de governança e
+seu caminho focado quando o alcance global puder violar uma vedação. Nunca execute uma varredura
+para descobrir seu alcance.
 
 ## Passo 7 — Perfis de agente
 
@@ -280,7 +279,7 @@ o [protocolo próprio](../../sdd/workflow.md#papel-revisor-visual).
 
 ## Passo 8 — Conferir a replicação
 
-Os contratos do [workflow](../../sdd/workflow.md#9-fechar) continuam sendo a referência dos gates.
+Os contratos do [workflow](../../sdd/workflow.md#fases) continuam sendo a referência dos gates.
 O teste de instruções em
 [test_instruction_routes.py](../../tools/governance/tests/test_instruction_routes.py)
 confere a navegação comum e detecta cópias extensas das autoridades relevantes neste guia;
@@ -290,7 +289,7 @@ Ao replicar os testes de instruções, adapte também os testes dos comandos pr�
 
 Somente no projeto novo cujo alcance inteiro seja permitido, os comandos abaixo são o
 roteiro global. Antes de executá-los, confira consumidores e destinos em material permitido.
-No Ox, use o [fechamento focado](../../sdd/workflow.md#9-fechar) quando houver risco de
+No Ox, use o [fechamento focado](../../sdd/workflow.md#verificação) quando houver risco de
 alcançar material vedado, com task nomeada, testes selecionados, cobertura e lacunas explícitas.
 Os comandos abaixo não foram executados nesta revisão.
 
@@ -307,7 +306,8 @@ python3 tools/governance/scripts/run-tests.py
   deste guia). Dois deles conferem o repositório real: todo registro em `sdd/tasks/` precisa
   passar no `validate.py`.
 - Por isso, logo depois de `sddtask.py new`, o `validate.py` e o `run-tests.py` saem com 1 até o
-  registro ser preenchido (no ensaio, um registro Completo novo deu 5 falhas das etapas 5 e 6).
+  registro ser preenchido (em 2026-12-16, um registro Completo novo deu 1 falha do plano: item sem
+  condição de pronto).
   É o gate funcionando, não defeito da replicação.
 
 ## Passo 9 — Auditoria independente: um kit por projeto
@@ -412,7 +412,7 @@ A adoção é ela mesma uma task do SDD, na rota Completa (muda gates, autoriza�
    o que fica fora do perfil. Cite-o na constituição.
 4. Specs vivas em `sdd/specs/` para as capacidades que já existem, com ACs `UNVERIFIED` até haver
    evidência.
-5. Fechamento normal (etapa 9). A auditoria independente dessa task só é possível depois de o kit
+5. Entrega normal (fase 5). A auditoria independente dessa task só é possível depois de o kit
    do projeto estar qualificado.
 
 ## Armadilhas conhecidas
@@ -458,6 +458,11 @@ Observadas no Ox até 2026-11-25:
 - **Testado** em 2026-11-25, num repositório Git vazio no scratchpad da sessão: blocos dos passos
   1 a 6 aplicados como estão, com `PROJETO=Ensaio`, e os comandos do passo 8 com exit 0. O
   roteiro do ensaio e o log ficam em `sdd/tasks/REPLICACAO-GOVERNANCA-20261125/`.
+- **Testado** em 2026-12-16, em repositório Git vazio e descartável: blocos dos passos 1 e 6 com
+  `PROJETO=Replica` e exit 0, `task-local.md` usado por `sddtask.py new --route Local` e os 125
+  testes de `sdd/tools/tests` com exit 0, depois de copiar do Ox `sdd/constitution.md` e
+  `sdd/project.md`, que os testes leem. Os passos 2 a 5 e os comandos do passo 8 não foram repetidos
+  por inteiro.
 - **Não executado:** a adaptação do kit a outra stack (passo 9.3), a qualificação de um kit
   adaptado, a adaptação de `commit-governance` e da `codex-task-audit`, o carregamento dos perfis
   por `codex --strict-config` num projeto novo e o `sandbox_mode` sugerido no passo 7.

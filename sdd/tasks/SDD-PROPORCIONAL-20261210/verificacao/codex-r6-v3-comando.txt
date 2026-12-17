@@ -1,0 +1,5 @@
+# Acionamento pelo mantenedor (não executado pelo executor). Mesmas opções da rodada 1; modelo e esforço do perfil ec_verificador.
+# 1. Conferir o pacote (sem saída e exit 0):
+cd /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r6-v3 && sha256sum --quiet -c /home/rodrigo/Projetos/ox/sdd/tasks/SDD-PROPORCIONAL-20261210/verificacao/pacote-r6-v3-manifesto.sha256
+# 2. Rodar a partir de uma cópia separada, com saída fora dela:
+RUN=$(mktemp -d) && cp -r /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r6-v3 "$RUN/pacote" && cd "$RUN/pacote" && printf 'Leia PEDIDO.md e cumpra o contrato do papel verificador descrito nele. Responda na saída padrão.\n' | timeout 3600 bun --bun ~/.bun/bin/codex -a never exec --strict-config --ephemeral --ignore-user-config --skip-git-repo-check --sandbox read-only --disable multi_agent --disable multi_agent_v2 --disable apps --disable plugins --disable hooks --disable memories --enable skip_host_skill_discovery -c project_doc_max_bytes=0 -c 'web_search="disabled"' -c agents.enabled=false -m gpt-6.1-sol -c model_reasoning_effort=high -C "$RUN/pacote" -o "$RUN/parecer.md" - ; echo "exit $?  parecer: $RUN/parecer.md"

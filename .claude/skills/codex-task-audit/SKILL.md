@@ -42,7 +42,7 @@ o artefato real.
 ### 1. Delimitar
 
 Use a skill `prompt` (`.codex/skills/prompt/SKILL.md`) para escrever o escopo com as cinco
-divisões do [workflow](../../../sdd/workflow.md#1-prompt). Identifique a task e a rodada do parecer.
+divisões do [workflow](../../../sdd/tasks/SDD-PROPORCIONAL-20261210/preimages/sdd__workflow.md#1-prompt). Identifique a task e a rodada do parecer.
 
 ### 2. Conferir o parecer congelado
 

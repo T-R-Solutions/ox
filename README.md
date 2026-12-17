@@ -133,7 +133,7 @@ detalham interação e limites. Os checks Python verificam a
 [governança](sdd/project.md#comandos), com escopo próprio.
 
 Cada tarefa termina com a revisão e atualização da documentação afetada, conforme
-[o workflow](sdd/workflow.md#9-fechar). Consulte
+[o workflow](sdd/workflow.md#estados-e-conclusão). Consulte
 [artefatos locais](docs/development/local-artifacts.md) para caminhos, retenção e
 limpeza com simulação. Logs operacionais conservam duas datas e removem a mais
 antiga antes de criar a terceira; isso não remove fontes nem alterações do checkout.

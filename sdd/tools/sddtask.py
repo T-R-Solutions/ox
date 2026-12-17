@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leitura do registro de task do SDD do Ox (formato de sdd/templates/task.md).
+"""Leitura do registro de task do SDD do Ox (sdd/templates/task.md e task-local.md).
 
 Módulo único de parsing, usado pelo validador (sdd/tools/validate.py) e por
 ferramentas de revisão. Python 3.11+ stdlib. Somente leitura, exceto `new`, que cria um
@@ -11,8 +11,15 @@ Uso, da raiz do Ox:
   python3 sdd/tools/sddtask.py evidence --task <ID>           # mostra o estado dos hashes
   python3 sdd/tools/sddtask.py evidence --task <ID> --write   # grava os hashes atuais
   python3 sdd/tools/sddtask.py evidence --task <ID> --check   # exit 1 se algum não estiver atual
+  python3 sdd/tools/sddtask.py inventory --tracked T --untracked U --modified M  # JSON de sdd/tasks
 
-Regras de leitura (sdd/workflow.md):
+Formatos (sdd/workflow.md, Identificação e revisões):
+- Formato 1 (histórico, nove etapas): seções `## 1.`…`## 9.`, lidas como estão.
+- Formato 2 (`- Formato: 2`): Completa com `## 1.`…`## 5.` e Local com `## 1.`…`## 3.`.
+  As seções físicas são mapeadas para as etapas lógicas do formato 1 (V2_STAGES), de modo
+  que validador e evidência usam uma só leitura; `Task.physical` guarda as seções reais.
+
+Regras de leitura:
 - Linhas dentro de blocos cercados (``` ou ~~~) e de comentários HTML iniciados no
   começo da linha (`<!-- … -->`) nunca são estrutura.
 - Seções `## 1.`…`## 9.`; revisões `## Revisão rN — data` acrescentadas ao final,
@@ -51,6 +58,19 @@ INPUT_ID_RE = re.compile(r"\bI-\d+\b")
 CRITERION_HEADERS = ("Critério (SHA-256)", "Critério (sha256 da linha)")
 
 DIVISIONS = {1: "Objetivos", 2: "Requisitos", 3: "Restrições", 4: "Critérios de Aceitação", 5: "Entrega"}
+FORMAT_KEY = "Formato"
+# Formato 2: seção física → etapas lógicas do formato 1 (1 critérios, 2 perguntas, 3 REQ,
+# 4 decisões, 5 itens, 6 matriz, 7 execução, 8 evidência, 9 entrega).
+V2_STAGES = {
+    "Completa": {1: (1, 2), 2: (3, 4, 5, 6), 3: (7,), 4: (8,), 5: (9,)},
+    "Local": {1: (2,), 2: (1, 2), 3: (8, 9)},
+}
+V2_SECTIONS = {
+    "Completa": {1: "Pedido, escopo e critérios", 2: "Especificação e plano", 3: "Implementação",
+                 4: "Verificação", 5: "Entrega"},
+    "Local": {1: "Pedido e escopo", 2: "Critérios", 3: "Verificação e entrega"},
+}
+EVIDENCE_DIR = (".local", "evidence")
 STATES = {"APPROVED", "REJECTED", "UNVERIFIED", "INCONCLUSIVE", "NOT APPLICABLE"}
 DECIDED = {"APPROVED", "REJECTED"}
 
@@ -130,10 +150,18 @@ class Task:
     sections: dict[int, Lines]
     revisions: list[Revision]
     divisions: dict[int, Lines]
+    format: int = 1
+    route: str = ""
+    physical: dict[int, Lines] = field(default_factory=dict)
     criteria: list[Criterion] = field(default_factory=list)
     reqs: dict[str, str] = field(default_factory=dict)
     ac_req: dict[str, list[str]] = field(default_factory=dict)
     issues: list[dict[str, str]] = field(default_factory=list)
+
+    @property
+    def hashed(self) -> bool:
+        """Evidência com hash por critério: formato 1 e Completa do formato 2."""
+        return self.format == 1 or self.route == "Completa"
 
     def section_text(self, num: int) -> str:
         parts = [line for _, line in self.sections.get(num, [])]
@@ -301,19 +329,29 @@ def parse(path: Path) -> Task:
             continue
         sections[current].append((n, line))
 
+    fmt = 2 if meta.get(FORMAT_KEY, "").strip() == "2" else 1
+    route = next((r for r in ("Completa", "Local") if meta.get("Rota", "").startswith(r)), "")
+    physical = sections
+    if fmt == 2:
+        stages = V2_STAGES.get(route, V2_STAGES["Completa"])
+        sections = remap(physical, stages)
+        for r in revisions:
+            r.stages = remap(r.stages, stages)
+
     divisions: dict[int, Lines] = {}
     cur_div: int | None = None
-    for n, line in sections.get(1, []):
+    for n, line in (sections.get(1, []) if fmt == 1 else []):
         if m := DIVISION_RE.match(line):
             cur_div = int(m.group("num"))
             divisions.setdefault(cur_div, [])
         elif cur_div is not None:
             divisions[cur_div].append((n, line))
 
-    task = Task(path, tid, title, meta, sections, revisions, divisions)
+    task = Task(path, tid, title, meta, sections, revisions, divisions, fmt, route, physical)
     # Camadas: o texto original e, em ordem, o `### 1.`/`### 3.` de cada revisão.
     # Por ID vale a camada mais recente; ID repetido na mesma camada é problema.
-    crit_layers = [divisions.get(4, [])] + [r.stages.get(1, []) for r in revisions]
+    first = divisions.get(4, []) if fmt == 1 else sections.get(1, [])
+    crit_layers = [first] + [r.stages.get(1, []) for r in revisions]
     by_id: dict[str, Criterion] = {}
     for layer in crit_layers:
         seen: set[str] = set()
@@ -334,6 +372,15 @@ def parse(path: Path) -> Task:
                 layer_map.setdefault(m.group("ac"), []).append(m.group("req"))
         task.ac_req |= layer_map
     return task
+
+
+def remap(physical: dict[int, Lines], stages: dict[int, tuple[int, ...]]) -> dict[int, Lines]:
+    """Seções físicas do formato 2 como etapas lógicas; seção fora do mapa é descartada."""
+    out: dict[int, Lines] = {}
+    for num, lines in sorted(physical.items()):
+        for stage in stages.get(num, ()):
+            out.setdefault(stage, []).extend(lines)
+    return out
 
 
 def recorded_inputs(task: Task) -> tuple[dict[str, dict[str, str]], list[dict[str, str]]]:
@@ -376,6 +423,37 @@ def effective_observations(task: Task) -> tuple[dict[str, dict[str, str]], list[
     return out, issues
 
 
+PROHIBITED_ROOT = ("tools", "auditor")  # POL-11: nunca enumerar, ler ou resolver
+
+
+def cited_relative(cell: str, task_dir: Path, root: Path) -> str | None:
+    """Caminho citado, normalizado só lexicamente (sem tocar o sistema de arquivos)."""
+    import posixpath
+    from urllib.parse import unquote
+    m = re.fullmatch(r"\s*`([^`\s]+)`\s*", cell)
+    if m:
+        raw = m.group(1)
+    else:
+        m = re.match(r"\s*\[[^\]]+\]\(([^)#\s]+)", cell)
+        if not m:
+            return None
+        try:
+            base = task_dir.relative_to(root).as_posix()
+        except ValueError:
+            base = ""
+        raw = posixpath.join(base, unquote(m.group(1)))
+    return posixpath.normpath(unquote(raw))
+
+
+def prohibited(cell: str, task_dir: Path, root: Path) -> bool:
+    """Input sob `tools/auditor` (inclusive por `..` ou escape %): vedado ao executor (POL-11)."""
+    rel = cited_relative(cell, task_dir, root)
+    if rel is None:
+        return False
+    parts = tuple(p.lower() for p in rel.split("/"))
+    return parts[:2] == PROHIBITED_ROOT
+
+
 def single_path(cell: str, task_dir: Path, root: Path) -> Path | None:
     """Arquivo citado pela célula: `caminho` (relativo à raiz) ou [texto](link)
     (relativo ao registro da task). Outras formas não são verificáveis por bytes."""
@@ -412,6 +490,12 @@ def freshness(task: Task, root: Path) -> list[dict[str, str]]:
     for ac, row in observations.items():
         state = row.get("Estado", "").split("(")[0].strip()
         rec = next((strip_code(row[h]) for h in CRITERION_HEADERS if h in row), "")
+        if not task.hashed:
+            # Local do formato 2: referência compacta, sem hash por critério (workflow, Evidência).
+            results.append({"kind": "criterion", "id": ac, "recorded": "", "current": "",
+                            "status": "recorded" if ac in by_id else "unknown-criterion",
+                            "state": state, "layer": row["_layer"]})
+            continue
         if ac not in by_id:
             results.append({"kind": "criterion", "id": ac, "recorded": rec, "current": "", "status": "unknown-criterion",
                             "state": state, "layer": row["_layer"]})
@@ -436,6 +520,11 @@ def freshness(task: Task, root: Path) -> list[dict[str, str]]:
             results.append({"kind": "input", "id": iid, "recorded": rec, "current": "", "status": "unreferenced",
                             "layer": inp["layer"]})
             continue
+        if prohibited(inp["source"], task.path.parent, root):
+            # POL-11: o executor nunca lê nem resolve o caminho; o bruto não é conferido.
+            results.append({"kind": "input", "id": iid, "recorded": rec, "current": "", "status": "prohibited",
+                            "layer": inp["layer"]})
+            continue
         target = single_path(inp["source"], task.path.parent, root)
         if target is None:
             # Formato de hash válido não prova que a saída foi recomposta ou observada.
@@ -448,8 +537,10 @@ def freshness(task: Task, root: Path) -> list[dict[str, str]]:
                             "layer": inp["layer"]})
             continue
         if not target.is_file() or target.is_symlink():
-            results.append({"kind": "input", "id": iid, "recorded": rec, "current": "", "status": "missing",
-                            "layer": inp["layer"]})
+            # Bruto retido em .local/evidence/ e podado pela retenção: indisponível, nunca aprovado.
+            gone = task.format == 2 and not target.is_symlink() and retained(target, root)
+            results.append({"kind": "input", "id": iid, "recorded": rec, "current": "",
+                            "status": "unavailable" if gone else "missing", "layer": inp["layer"]})
             continue
         cur = sha256_bytes(target.read_bytes())
         status = "malformed" if not SHA_RE.match(rec) else ("fresh" if rec == cur else "stale")
@@ -459,6 +550,42 @@ def freshness(task: Task, root: Path) -> list[dict[str, str]]:
         results.append({"kind": issue["kind"], "id": issue["id"], "recorded": "", "current": "",
                         "status": "duplicate", "layer": "", "line": issue["line"]})
     return results
+
+
+def retained(target: Path, root: Path) -> bool:
+    """Caminho dentro de `.local/evidence/` (retenção local, fora do Git)."""
+    try:
+        rel = target.resolve().relative_to(root.resolve())
+    except (OSError, RuntimeError, ValueError):
+        return False
+    return rel.parts[:2] == EVIDENCE_DIR
+
+
+SEAL_LABEL = "Evidência conferida no fechamento:"
+SEAL_RE = re.compile(r"^(?:- )?Evidência conferida no fechamento: `?([0-9a-f]{64})`?\s*$")
+
+
+def evidence_seal(task: Task) -> str:
+    """Selo do fechamento: sha256 das observações vigentes (AC, estado, hash do critério) e dos
+    hashes registrados dos inputs que elas citam. Muda se a evidência registrada mudar."""
+    import json
+    observations, _ = effective_observations(task)
+    inputs, _ = recorded_inputs(task)
+    referenced = sorted({ref for row in observations.values() for ref in INPUT_ID_RE.findall(row.get("Inputs", ""))})
+    payload = {
+        "observations": sorted([ac, row.get("Estado", "").split("(")[0].strip(),
+                                next((strip_code(row[h]) for h in CRITERION_HEADERS if h in row), "")]
+                               for ac, row in observations.items()),
+        "inputs": [[iid, inputs[iid]["sha256"] if iid in inputs else ""] for iid in referenced],
+    }
+    return sha256_bytes(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8"))
+
+
+def recorded_seal(task: Task) -> str | None:
+    """Último selo estrutural (fora de blocos cercados e comentários)."""
+    seals = [m.group(1) for _, line in unfenced(task.path.read_text(encoding="utf-8").splitlines())
+             if (m := SEAL_RE.match(line.strip()))]
+    return seals[-1] if seals else None
 
 
 PROBLEM_STATUSES = {"stale", "malformed", "missing", "unknown-criterion", "no-inputs", "duplicate", "escaping"}
@@ -532,7 +659,8 @@ def new_record(template: str, tid: str, route: str, title: str, opened: str) -> 
             elif key == "Rota":
                 reason = value.partition(" — ")[2] or "<motivo em uma linha>"
                 out[i] = f"- {key}: {route} — {reason}"
-    if route == "Local":
+    v2 = any(META_RE.match(line) and line.startswith(f"- {FORMAT_KEY}: 2") for line in out)
+    if route == "Local" and not v2:
         heads = [(i, int(m.group("num"))) for i, line in enumerate(out) if (m := SECTION_RE.match(line))]
         result = out[:heads[0][0]] if heads else out
         for k, (i, num) in enumerate(heads):
@@ -547,7 +675,7 @@ def new_record(template: str, tid: str, route: str, title: str, opened: str) -> 
     return "\n".join(out).rstrip("\n") + "\n"
 
 
-def create(root: Path, tid: str, route: str, title: str) -> int:
+def create(root: Path, tid: str, route: str, title: str, template_rel: str | None = None) -> int:
     """`new`: cria sdd/tasks/<ID>.md; nunca sobrescreve (POL-05). Exit 0 criado, 2 recusado."""
     m = ID_DATE_RE.search(tid)
     if not TASK_ID_RE.fullmatch(tid) or not m:
@@ -568,9 +696,21 @@ def create(root: Path, tid: str, route: str, title: str) -> int:
         print("sdd/tasks/ ausente, symlink ou fora da raiz", file=sys.stderr)
         return 2
     path = tasks / f"{tid}.md"
+    templates = root / "sdd" / "templates"
+    # Formato 2: template próprio da Local; sem ele, o template único com as dispensas antigas.
+    template = templates / ("task-local.md" if route == "Local" and (templates / "task-local.md").is_file()
+                            else "task.md")
+    if template_rel is not None:
+        # Template explícito (transição: formato anterior preservado em sdd/); nunca fora de sdd/.
+        candidate = root / template_rel
+        if (not template_rel.endswith(".md") or prohibited(f"`{template_rel}`", root, root)
+                or not contained(candidate, root) or candidate.is_symlink() or not candidate.is_file()
+                or not candidate.resolve().is_relative_to((root / "sdd").resolve())):
+            print(f"template inválido: {template_rel}", file=sys.stderr)
+            return 2
+        template = candidate
     try:
-        text = new_record((root / "sdd" / "templates" / "task.md").read_text(encoding="utf-8"),
-                          tid, route, title, opened)
+        text = new_record(template.read_text(encoding="utf-8"), tid, route, title, opened)
         data = text.encode("utf-8")  # antes de abrir: falha de codificação não deixa arquivo vazio
         with path.open("xb") as fh:
             fh.write(data)
@@ -624,7 +764,7 @@ def write_hashes(task: Task, root: Path) -> int:
             changed += _replace_cell(lines, int(row["_line"]), column, f"`{by_id[ac].sha256}`")
     referenced = {ref for row in observations.values() for ref in INPUT_ID_RE.findall(row.get("Inputs", ""))}
     for iid, inp in inputs.items():
-        if iid not in referenced or not inp["column"]:
+        if iid not in referenced or not inp["column"] or prohibited(inp["source"], task.path.parent, root):
             continue
         target = single_path(inp["source"], task.path.parent, root)
         if target is None or not contained(target, root) or not target.is_file() or target.is_symlink():
@@ -638,6 +778,162 @@ def write_hashes(task: Task, root: Path) -> int:
     return changed
 
 
+# --- Inventário de evidência (somente leitura; sdd/workflow.md, Evidência e retomada) ---
+
+TEXT_SUFFIXES = {".md", ".json", ".txt", ".log", ".py", ".sh", ".toml", ".csv", ".jsonl", ".yml", ".yaml", ".err"}
+SCRIPT_SUFFIXES = {".py", ".sh"}
+SCAN_LIMIT = 2 * 1024 * 1024  # textos maiores não são varridos em busca de referências
+LIVE_TEXTS = ("AGENTS.md", "DESIGN.md", "README.md")
+LIVE_DIRS = ("sdd", "docs")
+LINK_ORIGINS = "tools/governance/config/link-origins.json"
+TOKEN_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.\-/%]*")
+LINK_RE = re.compile(r"\]\(([^)\s#]+)")
+
+
+def listed_paths(path: Path) -> set[str]:
+    """Lista NUL de caminhos produzida pelo operador com pathspec positivo `sdd/tasks`.
+
+    O módulo não executa processos (somente leitura): o estado Git vem de
+    `git ls-files -z --cached -- sdd/tasks`, `git ls-files -z --others --exclude-standard
+    -- sdd/tasks` e `git diff -z --name-only HEAD -- sdd/tasks`. Entrada fora de `sdd/tasks/`
+    (inclusive por `..`) é recusada, para que a lista não amplie o alcance (POL-11).
+    """
+    import posixpath
+    out: set[str] = set()
+    for raw in path.read_bytes().split(b"\0"):
+        if not raw:
+            continue
+        name = raw.decode("utf-8", "surrogateescape")
+        norm = posixpath.normpath(name)
+        if norm != name or not norm.startswith("sdd/tasks/"):
+            raise ValueError(f"caminho fora de sdd/tasks na lista: {name!r}")
+        out.add(norm)
+    return out
+
+
+def task_of(rel: str) -> str:
+    parts = rel.split("/")
+    return parts[2].removesuffix(".md").removesuffix(".review") if len(parts) > 2 else ""
+
+
+def references(text: str, base: Path, root: Path, scope: set[str], task_dir: Path | None) -> set[str]:
+    """Caminhos do escopo citados no texto: links, caminhos relativos à raiz, ao arquivo ou à task.
+
+    Resolução só lexical: nenhum token é resolvido no sistema de arquivos, então citações a
+    caminhos vedados (POL-11) nunca são tocadas; o escopo já exclui symlinks.
+    `base` e `task_dir` são construídos sob `root`; fora dela, `relative_to` levanta
+    ValueError e o inventário falha em vez de omitir as citações relativas a essa base.
+    """
+    import posixpath
+    found: set[str] = set()
+    tokens = set(LINK_RE.findall(text)) | set(TOKEN_RE.findall(text))
+    prefixes = [""]
+    for b in [base] + ([task_dir] if task_dir else []):
+        prefixes.append(b.relative_to(root).as_posix())
+    for token in tokens:
+        token = token.rstrip(".,;:")
+        for prefix in prefixes:
+            rel = posixpath.normpath(posixpath.join(prefix, token)) if not token.startswith("/") else \
+                posixpath.normpath(token[len(root.as_posix()) + 1:]) if token.startswith(root.as_posix() + "/") else ""
+            if rel in scope:
+                found.add(rel)
+    return found
+
+
+def recorded_input_paths(task_path: Path, root: Path) -> set[str]:
+    """Todo caminho de tabela `Input` do registro, inclusive camadas obsoletas."""
+    out: set[str] = set()
+    lines = unfenced(task_path.read_text(encoding="utf-8").splitlines())
+    for t in parse_tables(lines):
+        if not t.header or t.header[0] != "Input":
+            continue
+        for row in t.rows:
+            if prohibited(row.get("Caminho ou saída", ""), task_path.parent, root):
+                continue
+            target = single_path(row.get("Caminho ou saída", ""), task_path.parent, root)
+            if target is not None and contained(target, root):
+                out.add(target.resolve().relative_to(root.resolve()).as_posix())
+    return out
+
+
+def inventory(root: Path, audited: set[str], tracked: set[str], untracked: set[str], modified: set[str],
+              only: str | None = None) -> dict:
+    """Classifica cada arquivo de sdd/tasks: mantido (com motivos) ou candidato à retirada.
+
+    Mantido: registro ou parecer; input de qualquer tabela; citado por texto vivo, por
+    `link-origins.json` ou, transitivamente, por texto mantido; script; alterado ou não
+    rastreado (bytes fora do histórico); task sem auditoria confirmada. Candidato só é
+    arquivo limpo versus HEAD, recuperável por `git show HEAD:<caminho>`.
+    """
+    scope = {p for p in tracked | untracked if (root / p).is_file() and not (root / p).is_symlink()}
+    reasons: dict[str, set[str]] = {p: set() for p in scope}
+    records = {p for p in scope if p.count("/") == 2 and p.endswith(".md")}
+    for p in records:
+        reasons[p].add("registro")
+        for ref in recorded_input_paths(root / p, root) & scope:
+            reasons[ref].add("input")
+    origins_path = root / LINK_ORIGINS
+    if origins_path.is_file():
+        import json
+        for key, entry in json.loads(origins_path.read_text(encoding="utf-8")).items():
+            for ref in [key, *(item.get("destination", "").split("#")[0] for item in entry.get("links", [])
+                               if isinstance(item, dict))]:
+                if ref in scope:
+                    reasons[ref].add("link-origins")
+    live = [root / name for name in LIVE_TEXTS if (root / name).is_file()]
+    for d in LIVE_DIRS:
+        live += [q for q in (root / d).rglob("*.md")
+                 if q.is_file() and not q.is_symlink() and not q.relative_to(root).as_posix().startswith("sdd/tasks/")]
+    for q in live:
+        for ref in references(q.read_text(encoding="utf-8", errors="replace"), q.parent, root, scope, None):
+            reasons[ref].add("citado-vivo")
+    for p in scope:
+        suffix = Path(p).suffix.lower()
+        if suffix in SCRIPT_SUFFIXES:
+            reasons[p].add("script")
+        if p in modified:
+            reasons[p].add("alterado")
+        if p in untracked:
+            reasons[p].add("nao-rastreado")
+        tid = task_of(p)
+        if tid and tid not in audited and not (root / "sdd" / "tasks" / f"{tid}.review.md").is_file():
+            reasons[p].add("auditoria-nao-confirmada")
+    # Fecho transitivo: texto mantido cita outros arquivos do escopo.
+    queue = [p for p in scope if reasons[p] - {"auditoria-nao-confirmada"}]
+    scanned: set[str] = set()
+    while queue:
+        p = queue.pop()
+        if p in scanned:
+            continue
+        scanned.add(p)
+        path = root / p
+        if path.suffix.lower() not in TEXT_SUFFIXES or path.stat().st_size > SCAN_LIMIT:
+            continue
+        tid = task_of(p)
+        task_dir = root / "sdd" / "tasks" / tid if tid else None
+        for ref in references(path.read_text(encoding="utf-8", errors="replace"), path.parent, root, scope, task_dir):
+            if ref != p and "citado" not in reasons[ref]:
+                reasons[ref].add("citado")
+                queue.append(ref)
+    files, totals = [], {}
+    for p in sorted(scope):
+        tid = task_of(p)
+        if only and tid != only:
+            continue
+        size = (root / p).stat().st_size
+        kept = bool(reasons[p])
+        files.append({"path": p, "bytes": size, "sha256": sha256_bytes((root / p).read_bytes()),
+                      "task": tid, "git": "untracked" if p in untracked else ("modified" if p in modified else "clean"),
+                      "kept": kept, "reasons": sorted(reasons[p])})
+        t = totals.setdefault(tid or "(raiz)", {"files": 0, "bytes": 0, "kept_bytes": 0, "candidate_bytes": 0,
+                                                "candidate_files": 0})
+        t["files"] += 1
+        t["bytes"] += size
+        t["kept_bytes" if kept else "candidate_bytes"] += size
+        t["candidate_files"] += 0 if kept else 1
+    return {"scope": "sdd/tasks", "audited_confirmed": sorted(audited), "totals": totals, "files": files}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -646,18 +942,42 @@ def main(argv: list[str] | None = None) -> int:
     nw.add_argument("--task", required=True, help="ID da task")
     nw.add_argument("--route", required=True, choices=("Local", "Completa"))
     nw.add_argument("--title", required=True, help="título curto, uma linha")
+    nw.add_argument("--template", help="template explícito dentro de sdd/ (transição de formato)")
     ev = sub.add_parser("evidence", help="estado e gravação dos hashes da seção 8")
     ev.add_argument("--root", default=".", type=Path)
     ev.add_argument("--task", required=True, help="ID da task")
     mode = ev.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="preenche os hashes ainda ausentes")
     mode.add_argument("--check", action="store_true", help="mostra só problemas; exit 1 se houver")
+    mode.add_argument("--close", action="store_true",
+                      help="fechamento: confere tudo como --check --require-all e, sem problema, grava o selo")
     ev.add_argument("--require-all", action="store_true",
                     help="exige observação vigente com critério atual para cada AC da seção 1")
+    inv = sub.add_parser("inventory", help="JSON: bytes, sha256 e motivos de retenção em sdd/tasks")
+    inv.add_argument("--root", default=".", type=Path)
+    inv.add_argument("--task", help="limita a saída a uma task")
+    inv.add_argument("--audited", action="append", default=[],
+                     help="ID cuja auditoria o mantenedor confirmou resolvida (repetível)")
+    for name in ("tracked", "untracked", "modified"):
+        inv.add_argument(f"--{name}", required=True, type=Path,
+                         help=f"lista NUL de arquivos {name} sob sdd/tasks (ver listed_paths)")
     args = ap.parse_args(argv)
     root = args.root.resolve()
     if args.command == "new":
-        return create(root, args.task, args.route, args.title)
+        return create(root, args.task, args.route, args.title, args.template)
+    if args.command == "inventory":
+        import json
+        bad = [t for t in [args.task or "", *args.audited] if t and not TASK_ID_RE.fullmatch(t)]
+        if bad:
+            print(f"ID de task inválido: {bad[0]}", file=sys.stderr)
+            return 2
+        try:
+            lists = [listed_paths(getattr(args, n)) for n in ("tracked", "untracked", "modified")]
+            print(json.dumps(inventory(root, set(args.audited), *lists, only=args.task), ensure_ascii=False, indent=1))
+        except (OSError, UnicodeDecodeError, ValueError) as exc:
+            print(f"erro: {exc}", file=sys.stderr)
+            return 2
+        return 0
     if not TASK_ID_RE.fullmatch(args.task):
         print(f"ID de task inválido: {args.task}", file=sys.stderr)
         return 2
@@ -675,12 +995,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"erro de leitura: {exc}", file=sys.stderr)
         return 2
     problems = [r for r in rows if r["status"] in PROBLEM_STATUSES]
+    # Bruto podado não sustenta observação de task aberta nem o fechamento; depois do selo de
+    # um fechamento válido, a poda de bruto descartável é retomada declarada.
+    if args.close or not task.meta.get("Estado", "").startswith("concluída"):
+        problems += [r for r in rows if r["status"] in ("unavailable", "prohibited") and
+                     (args.close or r["status"] == "unavailable")]
+    if args.close:
+        args.require_all = args.check = True
     if args.require_all:
-        fresh = {r["id"] for r in rows if r["kind"] == "criterion" and r["status"] == "fresh"}
+        observed = {"fresh"} if task.hashed else {"recorded"}
+        fresh = {r["id"] for r in rows if r["kind"] == "criterion" and r["status"] in observed
+                 and r.get("state") in STATES}
         problems += [{"kind": "criterion", "id": c.id, "recorded": "", "current": c.sha256, "status": "unobserved"}
                      for c in task.criteria if c.id not in fresh]
     # --check não esconde uma saída não recomposta atrás de "0 problemas".
-    visible = [r for r in rows if r["status"] in PROBLEM_STATUSES | {"unverifiable"}] if args.check else rows
+    visible = [r for r in rows if r["status"] in PROBLEM_STATUSES | {"unverifiable", "unavailable", "prohibited"}] \
+        if args.check else rows
     if args.require_all and args.check:
         visible += [r for r in problems if r["status"] == "unobserved"]
     for r in visible:
@@ -688,7 +1018,25 @@ def main(argv: list[str] | None = None) -> int:
               f"atual={r['current'][:12] or '—'}")
         if r["status"] == "unverifiable":
             print("  limite: saída derivada não recomposta; registrar observação independente e seus limites.")
+        elif r["status"] == "prohibited":
+            print("  limite: input sob tools/auditor não é lido pelo executor (POL-11); sem conferência de bytes.")
+        elif r["status"] == "unavailable":
+            print("  limite: bruto retido em .local/evidence/ não está mais disponível; declarar, nunca aprovar com ele.")
     print(f"próximo input livre: {free}")
+    if args.close and not problems:
+        seal = evidence_seal(task)
+        text = path.read_text(encoding="utf-8")
+        lines = text.splitlines(keepends=True)
+        idx = [i for i, line in enumerate(lines) if SEAL_RE.match(line.strip())]
+        new = f"- {SEAL_LABEL} `{seal}`\n"
+        if idx:
+            lines[idx[-1]] = new
+        else:
+            lines.append(("" if text.endswith("\n") else "\n") + "\n" + new)
+        path.write_text("".join(lines), encoding="utf-8")
+        print(f"selo de fechamento gravado: {seal[:12]}")
+    elif args.close:
+        print("fechamento recusado: evidência ausente, alterada, inválida ou indisponível; selo não gravado.")
     print(f"{len(problems)} problema(s) em {len(rows)} verificação(ões).")
     print("Escopo: hashes de bytes; não recompõe saídas derivadas nem renova observações ou estados de aceite.")
     return 1 if problems else 0

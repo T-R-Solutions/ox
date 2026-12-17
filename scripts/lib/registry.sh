@@ -3,6 +3,8 @@
 # shellcheck disable=SC2034 # Catalog properties are consumed by entries.
 # Data ownership lives in config/automation.json; argv adapters remain explicit.
 AUTOMATION_JSON=''
+# Profile-selected governance suites (run-tests.py --only); empty means every suite.
+[[ -v GOVERNANCE_SUITES ]] || GOVERNANCE_SUITES=()
 catalog_load() {
     [[ -z ${AUTOMATION_JSON:-} ]] || return 0
     local file=${SCRIPTS_DIR}/config/automation.json
@@ -47,7 +49,29 @@ catalog_load() {
       (.environment.defaults|type=="object" and all(to_entries[];
           (.key|IN("LANG","LC_ALL","NO_COLOR","PYTHONDONTWRITEBYTECODE","RUSTUP_AUTO_INSTALL","CARGO_NET_OFFLINE","TOOLBOX_SELINUX_LABEL")) and
           (.value|type=="string" and (contains("\u0000")|not)))) and
-      (.discovery.toolbox|type=="array" and all(.[];type=="string" and (explode|all(.[];.>=32))))
+      (.discovery.toolbox|type=="array" and all(.[];type=="string" and (explode|all(.[];.>=32)))) and
+      # Profiles are optional for reduced fixture catalogs; when present they are strict.
+      ($s.profiles==null or ($s.profiles|type=="object" and (keys==["complete","quick","standard"]) and
+       all($s.profiles[]; (.surfaces=="changed" or .surfaces=="all") and
+           (.add_surfaces|type=="array" and all(.[];. as $n|$s.surfaces|has($n))) and
+           (.exclude_executors|type=="array" and all(.[];.=="native" or .=="toolbox")) and
+           (.exclude|type=="object" and all(to_entries[]; (.key|type=="string" and length>0) and
+               (.value|type=="string" and length>0))) and
+           (.governance_tests|type=="array" and all(.[];.=="governance" or .=="sdd" or .=="scripts")) and
+           (.python_checks==null or (.python_checks|type=="array" and
+               all(.[]; . as $n|[$s.surfaces[][]]|index($n)!=null))) and
+           (.compact|type=="boolean")))) and
+      # Python paths are watched with positive pathspecs: never tools/ itself or the auditor kit.
+      ($s.python_paths==null or ($s.python_paths|type=="array" and
+       all(.[]; type=="string" and length>0 and (startswith("/")|not) and .!="tools" and
+           (split("/")|all(.[];.!="" and .!="." and .!="..")) and (startswith("tools/auditor")|not)))) and
+      ($s.surface_paths==null or ($s.surface_paths|type=="object" and
+       all(keys[]; . as $k|$s.surfaces|has($k)) and
+       all(.[][]; type=="string" and length>0 and (startswith("/")|not) and
+           (split("/")|all(.[];.!="" and .!="." and .!="..")) and (startswith("tools/auditor")|not)))) and
+      ($s.reuse_max_age_hours==null or ($s.reuse_max_age_hours|type=="number" and floor==. and .>0)) and
+      ($s.unmapped_surfaces==null or ($s.unmapped_surfaces|type=="array" and length>0 and
+       all(.[];. as $n|$s.surfaces|has($n))))
     ' <<<"${AUTOMATION_JSON}" >/dev/null || die 'Invalid selection/environment catalog'
     # Validate paths and source/review selectors before they reach find or files.
     jq -e '
@@ -121,7 +145,10 @@ check_command() {
     case ${name} in
         sdd-structure) CMD=(python3 sdd/tools/validate.py --root . --structure-only);;
         ox) CMD=(python3 tools/governance/scripts/check-ox.py);;
-        governance-tests) CMD=(python3 tools/governance/scripts/run-tests.py --group "${GROUP:-fast}");;
+        governance-tests)
+            CMD=(python3 tools/governance/scripts/run-tests.py --group "${GROUP:-fast}")
+            local suite
+            for suite in "${GOVERNANCE_SUITES[@]}"; do CMD+=(--only "${suite}"); done;;
         scripts-syntax) CMD=(bash "${SCRIPTS_DIR}/check.sh");;
         scripts-tests) CMD=(python3 -m unittest discover -s scripts/tests -v);;
         rust-fmt) CMD=("${CARGO:-cargo}" fmt --all -- --check); CWD=${ROOT}/application;;

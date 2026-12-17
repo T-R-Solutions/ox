@@ -58,3 +58,29 @@ retain_logs() (
     rm -rf -- "${run}" || return 2
     printf 'Logs: %s/%s\n' "${base}" "${day}"
 )
+# Task evidence under <root>/.local/evidence/<ID>/ (sdd/workflow.md#evidência-e-retomada):
+# a directory whose newest file is older than the retention is removed, unless it holds
+# a `.pin` (pending audit or dependent resumption). Dry run unless apply=true.
+retain_evidence() (
+    set -Eeuo pipefail
+    local root=$1 apply=${2:-false} days=${3:-30} base path name recent
+    [[ ${days} =~ ^[1-9][0-9]*$ ]] || return 2
+    base=${root}/.local/evidence
+    [[ ! -L ${root}/.local && ! -L ${base} ]] || return 2
+    [[ -d ${base} ]] || return 0
+    shopt -s nullglob dotglob
+    for path in "${base}"/*; do
+        name=${path##*/}
+        [[ -d ${path} && ! -L ${path} && ${name} =~ ^[A-Z0-9]+(-[A-Z0-9]+)*-[0-9]{8}(-[0-9]+)?$ ]] || return 2
+        if [[ -e ${path}/.pin ]]; then
+            printf 'Pinned evidence kept: %s\n' "${path}"
+            continue
+        fi
+        # An incomplete search is not evidence of expiry: keep the directory and fail.
+        recent=$(find "${path}" -type f -newermt "-${days} days" -print -quit) || return 2
+        [[ -z ${recent} ]] || continue
+        printf 'Removing expired evidence: %s (apply=%s)\n' "${path}" "${apply}"
+        if [[ ${apply} == true ]]; then rm -rf -- "${path}" || return 2; fi
+    done
+)
+

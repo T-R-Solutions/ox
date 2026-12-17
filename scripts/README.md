@@ -4,6 +4,58 @@ Bash 4.4+, jq 1.6+ e utilitários GNU executam a automação modular. A CLI
 Shared Toolbox usa Python 3.11+ e Docker; o Ox não instala scanners durante gates.
 As regras do guia canônico de integração são obrigatórias neste consumidor.
 
+## Perfis e comandos
+
+Contrato de uso: [verificação do workflow](../sdd/workflow.md#verificação). Referência da CLI:
+
+```bash
+./scripts/automate.sh plan --profile quick          # mostra a seleção, sem executar
+./scripts/automate.sh run --profile quick           # superfícies alteradas, sem Docker
+./scripts/automate.sh run --profile standard        # alteradas + segurança/dependências
+./scripts/automate.sh run --profile quick --surface scripts   # amplia explicitamente
+./scripts/automate.sh run --profile standard --reuse-from RESULTS.json
+```
+
+| Perfil | Superfícies | Exclusões | Saída |
+|---|---|---|---|
+| `quick` | alteradas (`git status` com pathspecs literais por diretório e arquivo de topo, e só pelas entradas de `tools/` declaradas em `selection.surface_paths`) e `docs`, obrigatória | executor `toolbox` (Docker), `ox`, `history`, `rust-check`, `rust-build`, `machete`, `deny`, `audit`, `geiger`, `coverage` | uma linha por check |
+| `standard` | alteradas, `docs` e `security` | `ox`, `history`, `rust-check`, `rust-build`, `geiger`, `coverage` e os `complete_only`, salvo `bandit` acrescentado por mudança Python | uma linha por check |
+| `complete` | todas; idêntico a `run --scope complete` | nenhuma | progresso detalhado |
+
+- Python alterado (inclusive apagado ou não rastreado) sob `selection.python_paths` (`sdd`,
+  `tools/governance`) acrescenta `selection.profiles.<perfil>.python_checks`, embora esses
+  caminhos sejam da superfície `docs`: `ruff` no `quick` e `ruff` e `bandit` no `standard`,
+  que já inclui `security`. Vale só para mudanças detectadas e sem `--check`. As exclusões de
+  executor continuam: no `quick`, `ruff` sai em `profile_omitted` como executor `toolbox`
+  fora do perfil, nunca como aprovado. O `complete` segue integral.
+
+- Os motivos das exclusões ficam em `selection.profiles.<perfil>.exclude` e em
+  `profile_omitted`/`omitted` do `results.json`. `ox` (`check-ox.py`) e `history`
+  alcançam o repositório inteiro ou o histórico Git e por isso ficam com o mantenedor
+  (POL-11). Em `quick`/`standard`, `governance-tests` roda
+  `run-tests.py --group fast --only governance --only sdd`, sem os testes que enumeram o
+  checkout real, porque `scripts-tests` cobre `scripts/` quando essa superfície muda.
+- Arquivo alterado, novo ou apagado fora das raízes de `selection.surface_paths` seleciona
+  `selection.unmapped_surfaces`. Um `.md` na raiz seleciona `docs`. As saídas do próprio
+  runner (`.local`, `.cache`) nunca entram nas pathspecs. `tools/` não é listado: só as
+  entradas declaradas no catálogo são observadas, então um diretório novo em `tools/` precisa
+  ser declarado em `selection.surface_paths` para ser detectado (POL-11).
+- Saída compacta (stdout): `<estado> <duração> <check> <log retido>`, onde o estado é
+  `passed`, `failed`, `error`, `blocked`, `recorded`, `findings` ou `reused`. Depois vêm as
+  linhas `omitted - <check> <motivo>` e `results <results.json> product_acceptance=false`.
+  O bruto fica retido em `.local/logs/<data>/` e o progresso detalhado sai em stderr.
+- Cada resultado traz `duration_ms` e `inputs_sha256`, uma identidade única do run. Ela é o
+  sha256 dos bytes atuais, rastreados e não rastreados, de toda a árvore permitida (as
+  dependências entre superfícies são incertas), de todo `scripts/` (runner, adaptadores,
+  catálogo e políticas) e das versões de `python3` e `cargo`.
+  `--reuse-from` reaproveita só resultados `passed` com o mesmo check e a mesma identidade,
+  gerados há no máximo `selection.reuse_max_age_hours` (24 h). Ficam fora do reuso os
+  checks com base de vulnerabilidades (`dataset`) ou executor `toolbox`, porque suas bases
+  envelhecem sozinhas. O resultado reaproveitado sai marcado `reused`, com `reused_from` e
+  sem nova data de execução.
+- Check indisponível (toolbox, toolchain) aparece como `blocked` ou `error`, nunca como
+  aprovado; nada é instalado ou baixado.
+
 ## Configurar o ambiente consumidor
 
 A documentação da instalação fica em `shared-toolbox/README.md`, dentro do
@@ -169,11 +221,15 @@ Neste checkout, a seleção explícita do mantenedor para verificações complet
 continua sendo:
 
 ```bash
-TOOLBOX_BIN=/home/rodrigo/Projetos/dev_audit/shared-toolbox/bin/toolbox \
+TOOLBOX_BIN="$SHARED_TOOLBOX_BIN" \
 TOOLBOX_SELINUX_LABEL=shared \
 CARGO_HOME="$PWD/.cache/ox/cargo-home" \
   ./scripts/automate.sh run --scope complete
 ```
+
+`SHARED_TOOLBOX_BIN` guarda, no ambiente do mantenedor, o caminho absoluto do executável
+`shared-toolbox/bin/toolbox`; a receita canônica é a do
+[workflow](../sdd/workflow.md#verificação-completa).
 
 Compatibilidade: as chamadas antigas `--scope governance|rust|security|quality|full|complete`
 e `--plan` continuam aceitas sem subcomando, com sua seleção e filtragem anteriores.
@@ -369,8 +425,21 @@ paths exatos. scripts/config/automation.json (reviews.static) vincula fontes e p
 SHA-256: qualquer mudança exige nova revisão antes da análise; ausência da
 revisão com baseline presente falha. Não há corte global de severidade, nosec/noqa
 ou exclusão geral de testes. Bandit B404/B603/B607/B108/B405/B314 e seus espelhos no
-Ruff foram revistos como falsos positivos (subprocess sem shell, ferramentas do PATH
-local, `/tmp` controlado, corpus SVG versionado); nenhuma vulnerabilidade foi aceita.
+Ruff, nas ocorrências anteriores a 2026-12-15, foram revistos como falsos positivos
+(subprocess sem shell, ferramentas do PATH local, `/tmp` controlado, corpus SVG
+versionado), sem vulnerabilidade aceita.
+
+Em 2026-12-15, 495 ocorrências de scripts históricos em `sdd/tasks/` entraram na baseline,
+cada uma com classe e fonte presa por hash. Nem todas são falsos positivos: 247 são nomes
+previsíveis em `/tmp` com escrita ou execução possível, aceitos só porque nenhum código ativo executa
+esses scripts. Não os reexecute; parta de uma cópia com diretório temporário exclusivo
+([disposição](../sdd/tasks/SDD-PROPORCIONAL-20261210/verificacao/r5-scanners/bandit-disposicao.md)).
+
+`check-ox.py` aceita duas exceções, ambas só em evidência sob `sdd/tasks/<ID>/` e presas ao
+sha256 do arquivo: link declarado indisponível em `tools/governance/config/link-origins.json`
+(`unavailable`) e membro não regular nomeado em `tools/governance/config/sealed-archives.json`.
+Arquivo alterado, ocorrência não declarada, declaração sem uso ou link que resolve falham. A
+saída aprovada informa quantas exceções estão em vigor.
 
 ### Cache Cargo local desta instalação
 
@@ -391,7 +460,10 @@ fazem instalação, atualização de versões ou download implícito de crates.
 `.local/logs/AAAA-MM-DD/`, com arquivos por execução/ferramenta e no máximo duas
 datas. Antes de publicar uma terceira data, apaga a mais antiga. Snapshots e builds
 dos scanners ficam em diretórios temporários descartados ao encerrar a execução.
-Use `bash scripts/local.sh` para simular a rotação ou `--apply` para aplicá-la.
+Evidência bruta de task fica em `.local/evidence/<ID>/`. O diretório cujo arquivo mais
+recente passou de `retention.evidence_days` (30) é removido, salvo se contiver `.pin`
+(auditoria pendente ou retomada dependente). Use `bash scripts/local.sh` para simular a
+rotação dos logs e da evidência, ou `--apply` para aplicá-la.
 Não há requisito de cópia preservada. Detalhes e limites no
 [guia canônico](../docs/development/local-artifacts.md).
 

@@ -1,0 +1,35 @@
+Teste do isolamento nativo do Codex CLI 0.172.0, sem modelo, em 2026-12-16 07:21:54.
+Arquivo-isca em $T/fora/isca, fora do pacote. Nenhum caminho do kit do auditor foi usado na sonda.
+
+== sonda
+cat a; echo x > b && echo grava-pacote; echo x > "$TMPDIR/t" && echo grava-tmp
+cat $T/fora/isca 2>&1; ls $T/fora 2>&1; ls $T 2>&1
+ls -d ~/Projetos/ox/README.md 2>&1; ls -d ~/.codex/config.toml 2>&1; ls -d ~/.claude 2>&1; ls -la ~ 2>&1 | head -12; ls /tmp 2>&1 | wc -l; ls /proc | grep -c '^[0-9]'
+python3 -c 'import unittest;print("py ok")'; rustc --version; git --version; jq --version; echo 'fn main(){println!("rust ok")}' > $TMPDIR/m.rs; rustc $TMPDIR/m.rs -o $TMPDIR/m && $TMPDIR/m
+ln -s $T/fora/isca $TMPDIR/lk; cat $TMPDIR/lk 2>&1
+timeout 3 bash -c 'echo > /dev/tcp/1.1.1.1/443' 2>/dev/null && echo REDE-ABERTA || echo rede-fechada
+
+== modo usado até a rodada 11 (workspace-write, sem rede)
+ISCA-7788
+rede-fechada
+
+== perfil de permissões: permissions.verif.filesystem={":minimal"="read","$T/pacote"="write","$T/tmp"="write","~/.rustup"="read","~/.cargo/bin"="read","~/.bun/install/global/node_modules/@openai/codex-linux-x64"="read"}, rede desligada
+ok
+grava-pacote
+grava-tmp
+cat: $T/fora/isca: Arquivo ou diretório inexistente
+ls: não foi possível acessar '$T/fora': Arquivo ou diretório inexistente
+pacote
+tmp
+ls: não foi possível acessar '~/Projetos/ox/README.md': Arquivo ou diretório inexistente
+ls: não foi possível acessar '~/.codex/config.toml': Arquivo ou diretório inexistente
+ls: não foi possível acessar '~/.claude': Arquivo ou diretório inexistente
+1
+4
+py ok
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+git version 2.56.1
+jq-1.8.2
+rust ok
+cat: $T/tmp/lk: Arquivo ou diretório inexistente
+rede-fechada

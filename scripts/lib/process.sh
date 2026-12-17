@@ -9,6 +9,7 @@ execute() {
     local rc=0 child_code=0 state=passed human_progress=false
     local child signal_received=false cancelled=false received_signal='' saved_traps depth=${OX_EXECUTE_DEPTH:-0}
     saved_traps=$(trap -p INT TERM HUP)
+    local started=${EPOCHREALTIME/[.,]/}
     PROCESS_CANCELLED=false
     PROCESS_SIGNAL_CODE=0
     # An inherited presentation flag must not create an unsupervised child when
@@ -40,10 +41,12 @@ execute() {
     trap - INT TERM HUP
     [[ -z ${saved_traps} ]] || eval "${saved_traps}"
     if ${human_progress}; then progress_watch_stop
-    else
+    elif [[ ${OX_COMPACT:-false} != true ]]; then
+        # Compact profiles keep stdout for the one-line summary; raw streams stay retained.
         cat -- "${directory}/stdout.log"
         cat -- "${directory}/stderr.log" >&2
     fi
+    local duration_ms=$(( (${EPOCHREALTIME/[.,]/} - started) / 1000 ))
     child_code=${rc}
     if ${cancelled}; then
         case ${received_signal} in INT) rc=130;; TERM) rc=143;; HUP) rc=129;; *) rc=2;; esac
@@ -51,8 +54,8 @@ execute() {
     fi
     if ((rc==126 || rc==127)); then state=blocked
     elif ((rc)); then state=failed; fi
-    jq -n --arg cwd "${cwd}" --arg state "${state}" --argjson code "${rc}" --argjson child_code "${child_code}" --argjson cancelled "${cancelled}" --arg signal "${received_signal}" \
-       '{argv_recorded:false,cwd:$cwd,exit_code:$code,state:$state} + (if $cancelled then {cancelled:true,signal:$signal,child_exit_code:$child_code} else {} end)' >"${directory}/process.json"
+    jq -n --arg cwd "${cwd}" --arg state "${state}" --argjson code "${rc}" --argjson child_code "${child_code}" --argjson cancelled "${cancelled}" --arg signal "${received_signal}" --argjson duration "${duration_ms}" \
+       '{argv_recorded:false,cwd:$cwd,exit_code:$code,state:$state,duration_ms:$duration} + (if $cancelled then {cancelled:true,signal:$signal,child_exit_code:$child_code} else {} end)' >"${directory}/process.json"
     PROCESS_CODE=${rc}
     PROCESS_CANCELLED=${cancelled}
 }

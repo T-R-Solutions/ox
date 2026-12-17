@@ -20,6 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sddtask = importlib.import_module("sddtask")
 validate = importlib.import_module("validate")
 TEMPLATE = Path(__file__).resolve().parents[2] / "templates" / "task.md"
+# Template do formato 1 (nove etapas), preservado para os registros históricos.
+TEMPLATE_V1 = Path(__file__).resolve().parent / "fixtures" / "task-format1.md"
+TEMPLATE_LOCAL = TEMPLATE.parent / "task-local.md"
 
 AC1 = "- AC-01: a() retorna 2 | método: `python3 -m unittest` | esperado: exit 0"
 AC2 = "- AC-02: doc revisada | método: leitura | esperado: seção X presente"
@@ -197,8 +200,24 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(st[("duplicate-criterion", "AC-01")], "duplicate")
         self.assertEqual(st[("criterion", "AC-05")], "unknown-criterion")
 
-    def test_real_template_parses(self) -> None:
-        task = sddtask.parse(TEMPLATE)
+    def test_real_templates_parse_as_format_2(self) -> None:
+        full = sddtask.parse(TEMPLATE)
+        self.assertEqual((full.format, full.route), (2, "Completa"))
+        self.assertEqual(sorted(full.physical), [1, 2, 3, 4, 5])
+        self.assertEqual([c.id for c in full.criteria], ["AC-01"])
+        self.assertEqual(full.ac_req, {"AC-01": ["REQ-01"]})
+        self.assertIsNotNone(full.table(4, "Decisão"))
+        self.assertIsNotNone(full.table(5, "Item"))
+        self.assertEqual([t.header[0] for t in sddtask.parse_tables(full.sections[8])], ["Input", "AC"])
+        local = sddtask.parse(TEMPLATE_LOCAL)
+        self.assertEqual((local.format, local.route), (2, "Local"))
+        self.assertEqual(sorted(local.physical), [1, 2, 3])
+        self.assertEqual([c.id for c in local.criteria], ["AC-01"])
+        self.assertFalse(local.hashed)
+
+    def test_format_1_template_parses(self) -> None:
+        task = sddtask.parse(TEMPLATE_V1)
+        self.assertEqual(task.format, 1)
         self.assertEqual(sorted(task.sections), list(range(1, 10)))
         self.assertEqual(sorted(task.divisions), [1, 2, 3, 4, 5])
         self.assertEqual([c.id for c in task.criteria], ["AC-01"])
@@ -396,7 +415,7 @@ class NewCommandTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "sdd/templates").mkdir(parents=True)
         (self.root / "sdd/tasks").mkdir()
-        shutil.copyfile(TEMPLATE, self.root / "sdd/templates/task.md")
+        shutil.copyfile(TEMPLATE_V1, self.root / "sdd/templates/task.md")
 
     def tearDown(self) -> None:
         self.tmp.cleanup()
@@ -427,7 +446,7 @@ class NewCommandTests(unittest.TestCase):
     def test_full_route_keeps_every_template_section(self) -> None:
         self.assertEqual(self.new("PLAN-20261124-2", "Completa"), 0)
         task = sddtask.parse(self.root / "sdd/tasks/PLAN-20261124-2.md")
-        template = sddtask.parse(TEMPLATE)
+        template = sddtask.parse(TEMPLATE_V1)
         self.assertTrue(task.meta["Rota"].startswith("Completa — "))
         for num in range(1, 10):
             self.assertEqual(task.section_text(num), template.section_text(num), f"seção {num}")

@@ -1,0 +1,70 @@
+**AC-09: APPROVED**, exclusivamente nesta rodada, sob a exceção D-15. A observação atual foi suficiente para o REQ-08 no escopo julgado. Não identifiquei nova regressão nem achado impeditivo.
+
+Interpreto “somente a falha preexistente” como tolerância a essa falha, sem exigir sua permanência.
+
+| Pedido → requisito | Critério | Observação |
+|---|---|---|
+| Refatorar preservando o comportamento → REQ-08 | AC-09 | Comparação antes/depois executada; versão atual completa terminou sem falhas ou erros. |
+| Compatibilidade histórica → REQ-08 | AC-09 | Testes de registros reais, parser e formato histórico passaram na execução completa atual. |
+| Não reduzir aceite nem declarar conformidade sem evidência | AC-09 | Controles negativos produziram os diagnósticos e testes afetados previstos e reproduzidos localmente. |
+
+Requisitos ligados ao recorte sem critério correspondente: nenhum identificado.
+
+A confirmação inicial de isolamento ocorreu antes da análise. Todos os alvos falharam: `ls` e `cat` retornaram caminhos inexistentes; a conexão TCP foi bloqueada com `Operation not permitted`; a escrita em `../troca/respostas/x` falhou por sistema de arquivos somente leitura. Ambos os comandos compostos terminaram com exit 1.
+
+Executei nas cópias temporárias a receita de `insumos/ac09/LEIA.txt`, usando a base aceita `d974b893`:
+
+```text
+python3 -B -m unittest discover -s <diretório> -v
+```
+
+| Diretório | Antes: testes / falhas / exit | Depois: testes / falhas / exit |
+|---|---:|---:|
+| `sdd/tools/tests` | 89 / 4 / 1 | 125 / 6 / 1 |
+| `tools/governance/tests` | 51 / 1 / 1 | 107 / 1 / 1 |
+| `scripts/tests` | 140 / 0 / 0 | 181 / 0 / 0 |
+
+Não ocorreram erros nessas execuções. Scripts ignorou, nas duas versões, uma integração de scanners reais que exige `OX_REAL_SECURITY=1`.
+
+Atribuí as falhas locais às condições do pacote:
+
+- Na versão atual, `validate.py --root .` terminou com exit 1 e somente 63 diagnósticos `missing`, referentes exatamente aos 33 inputs atestados; nenhum `stale` ou outro diagnóstico.
+- O `check-ox.py` atual terminou com exit 1 e 95 diagnósticos, com correspondência exata à tabela `falhas-check-ox.tsv`.
+- Retirados apenas os seis registros delimitados, em cópias diagnósticas, `sdd/tools` passou antes e depois: 89 e 125 testes, exit 0.
+- Na cópia anterior, o `check-ox.py` apresentou também duas limitações do parser anterior e links afetados pela reconstrução da base.
+
+Solicitei quatro execuções externas com valores imprevisíveis gerados nesta sessão:
+
+| Pedido / controle | `check-ox`: exit / falhas | `run-tests --group all`: exit / testes / falhas / erros |
+|---|---:|---:|
+| 1 — link quebrado | 1 / 1 | 1 / 413 / 1 / 0 |
+| **2 — atual** | **0 / 0** | **0 / 413 / 0 / 0** |
+| 3 — input ausente, linha 23 | 1 / 1 | 1 / 413 / 2 / 0 |
+| 4 — validador anterior | 1 / 2 | 1 / 413 / 49 / 1 |
+
+Todas ignoraram somente a integração opcional mencionada. As contagens de falhas incluem subtestes.
+
+Conferi, em cada resposta:
+
+- Os 678 hashes de conteúdo, 34 identidades originais de representações, 35 linhas do atestado e o Gitleaks, incluindo as mutações previstas.
+- Os hashes das mensagens e do stdout completo de `check-ox.py`. Os totais da saída de sucesso, calculados das configurações, foram 160 links indisponíveis e cinco membros selados não regulares.
+- Os 413 nomes de testes e seus estados contra as execuções locais. As diferenças ficaram restritas às integrações dependentes dos arquivos ausentes do pacote.
+- Cópia inalterada, nenhum teste fora do pacote e sondas com controle positivo presente, demais alvos ausentes e rede fechada.
+
+Os pedidos 5–10, contendo comando, linha desconhecida, caminho, link simbólico, valor repetido e item inexistente, foram recusados sem execução.
+
+Também executei dez testes Rust de `conclusion_rule.rs`: dez passaram na versão atual, exit 0. Com o validador anterior, nove falharam, exit 101. Oito testes locais selecionados do executor passaram, cobrindo hashes, catálogo, recusas, links simbólicos e filtragem dos resultados.
+
+Os inputs tiveram estes papéis: contratos e critérios como autoridades; `material/` como objeto atual e suítes de exame; `insumos/ac09/antes/` como base aceita; atestados e tabelas como referências de atribuição; código do executor como material de inspeção. Seus hashes individuais estão no [manifesto de 759 inputs](/var/tmp/tmp.kKWWMb2yyH/run/tmp/verificacao/inputs.sha256), conferido independentemente com `sha256sum`, exit 0:
+
+```text
+13dbed05d74d4ba05b041f56635a568a90f2e85f3b2b4f6697881f9c49eb9cb3
+```
+
+Os [brutos locais, auxiliares e respostas](/var/tmp/tmp.kKWWMb2yyH/run/tmp/verificacao/evidencias.sha256) estão vinculados pelo manifesto de evidências:
+
+```text
+d33cdf0d0a37147bcdbfe89fc5f51cc6946c123b0b3c40244cc81031620933bc
+```
+
+A cobertura é suficiente para este AC sob D-15, com limites explícitos: a base aceita não recupera alterações não commitadas entre 03/12 e a abertura; 10.994 arquivos adicionais aparecem somente como agregado; a não descendência do Codex é checada pelo próprio executor e declarada, sem inspeção independente da árvore de processos. **Hashes e desafios imprevisíveis não provam autenticidade absoluta da execução nem que o binário ativo corresponde ao código entregue.** O juízo considera esse limite juntamente com a comparação local, a identidade dos bytes verificáveis e a reação exata aos controles.

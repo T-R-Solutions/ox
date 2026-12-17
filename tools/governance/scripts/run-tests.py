@@ -11,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[3]
 # Explicit classification: unknown/new tests are fast unless decorated or their class
 # is integration. Default/discovery always executes every test regardless of grouping.
 INTEGRATION = frozenset()  # nenhum teste atual copia o checkout inteiro
+# Suites in discovery order: directory and explicit top-level directory (None: default).
+SUITES = {
+    "governance": ("tools/governance/tests", None),
+    "sdd": ("sdd/tools/tests", "sdd/tools/tests"),
+    "scripts": ("scripts/tests", None),
+}
 
 
 def flatten(suite):
@@ -35,7 +41,12 @@ def main():
         "--group", choices=("fast", "integration", "all"), default="all"
     )
     parser.add_argument("--timings", type=Path)
+    parser.add_argument(
+        "--only", action="append", choices=tuple(SUITES), default=[],
+        help="discover only these suites (repeatable); default: every suite",
+    )
     args = parser.parse_args()
+    suites = [name for name in SUITES if not args.only or name in args.only]
     timings = []
 
     class TimedResult(unittest.TextTestResult):
@@ -53,17 +64,11 @@ def main():
             )
             super().stopTest(test)
 
-    discovered = list(
-        flatten(
-            unittest.defaultTestLoader.discover(str(ROOT / "tools/governance/tests"))
-        )
-    )
-    discovered += list(
-        flatten(unittest.TestLoader().discover(str(ROOT / "sdd/tools/tests"), top_level_dir=str(ROOT / "sdd/tools/tests")))
-    )
-    discovered += list(
-        flatten(unittest.TestLoader().discover(str(ROOT / "scripts/tests")))
-    )
+    discovered = []
+    for name in suites:
+        directory, top_level = SUITES[name]
+        discovered += list(flatten(unittest.TestLoader().discover(
+            str(ROOT / directory), top_level_dir=str(ROOT / top_level) if top_level else None)))
     selected = [t for t in discovered if args.group == "all" or group(t) == args.group]
     result = unittest.TextTestRunner(verbosity=2, resultclass=TimedResult).run(
         unittest.TestSuite(selected)

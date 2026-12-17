@@ -639,6 +639,36 @@ class ValidatorTests(unittest.TestCase):
         self.assertTrue(any("REQ-02: REQ inexistente" in e for e in errs), errs)
         self.assertTrue(any("AC-02 (linha" in e for e in errs), errs)
 
+    def test_spec_criterion_may_list_requirements_and_every_one_is_checked(self) -> None:
+        spec = self.root / "sdd/specs/cap.md"
+        head = "# Spec — cap\n\n- REQ-01: a\n- REQ-02: b\n\n"
+        spec.write_text(head + "- AC-01 → REQ-01, REQ-02: x | método: y | esperado: z\n- AC-01…AC-02 (task): texto\n")
+        self.assertEqual(V.spec_errors(spec), [])
+        spec.write_text(head + "- AC-01 → REQ-01, REQ-02, REQ-09: x\n")
+        errs = V.spec_errors(spec)
+        self.assertTrue(any("REQ-09: REQ inexistente" in e for e in errs), errs)
+        self.assertTrue(any("AC-01 (linha" in e for e in errs), errs)
+
+    def test_repeated_spec_criterion_fails(self) -> None:
+        spec = self.root / "sdd/specs/cap.md"
+        line = "- AC-01 → REQ-01: x | método: y | esperado: z\n"
+        spec.write_text("# Spec — cap\n\n- REQ-01: a\n\n" + line + line)
+        self.assertEqual(V.spec_errors(spec), ["AC-01 (linha 6) repetido"])
+
+    def test_unrecognized_spec_criterion_fails_instead_of_being_skipped(self) -> None:
+        spec = self.root / "sdd/specs/cap.md"
+        tail = "x | método: y | esperado: z\n"
+        for line in ("- AC-02 → REQ-01 e REQ-02: ", "- AC-02 → REQ-01,REQ-02: ", "- AC-02 -> REQ-01: ", "- AC-02: ",
+                     "* AC-02 → REQ-01: ", "  - AC-02 → REQ-01: ", "- AC-02 → REQ-01 ", "- **AC-02** → REQ-01: ",
+                     "- `AC-02` → REQ-01: ", "1. AC-02 → REQ-01: ", "- [ ] AC-02 → REQ-01: ", "AC-02 → REQ-01: ",
+                     "- AC-02…AC-03 → REQ-01: ", "- (AC-02) → REQ-01: ", "- [AC-02](#x) → REQ-01: ",
+                     "- ac-02 → REQ-01: ", "- AC-02…AC-03: "):
+            with self.subTest(line=line):
+                spec.write_text("# Spec — cap\n\n- REQ-01: a\n\n- AC-01 → REQ-01: " + tail + line + tail)
+                errs = V.spec_errors(spec)
+                self.assertEqual(len(errs), 1, errs)
+                self.assertIn("linha 6: AC em formato não reconhecido", errs[0])
+
 
 if __name__ == "__main__":
     unittest.main()

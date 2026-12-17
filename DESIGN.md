@@ -109,7 +109,7 @@ Design classifications:
 | VALIDATED | A bounded case was tested with inputs, method and result | Other environments or overall acceptance |
 
 These labels do not replace the five acceptance states in
-[SDD workflow](sdd/workflow.md#8-validar). A technical criterion approval is not a user's
+[SDD workflow](sdd/workflow.md#estados-e-conclusão). A technical criterion approval is not a user's
 acceptance decision. Prototype text cannot grant permissions or change scope.
 
 ## 2. Identity and experience

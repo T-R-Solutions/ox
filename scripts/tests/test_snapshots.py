@@ -5,7 +5,6 @@ import json
 import os
 import shutil
 import stat
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -63,8 +62,8 @@ def fixture(check="check"):
 def shell(root, code, *args, extra_env=None):
     environment = S.environment(PYTHONDONTWRITEBYTECODE="1")
     environment.update(extra_env or {})
-    return subprocess.run(["/bin/bash", "-c", code, "_", str(root), *map(str, args)],
-                          env=environment, capture_output=True, timeout=30, check=False)
+    return S.run(["/bin/bash", "-c", code, "_", str(root), *map(str, args)],
+                 env=environment, capture_output=True, timeout=30, check=False)
 
 
 PRELUDE = '''source "$1/scripts/lib/common.sh"

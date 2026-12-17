@@ -1,0 +1,20 @@
+Pacote: /home/rodrigo/Projetos/ox-pacotes/SDD-PROPORCIONAL-20261210-r12
+Formato: ox-verifier-package/2, rodada 12, só AC-09, 760 arquivos
+digest_pacote: 642b8a255677136dca0550d48454f6f552d737e3c6347c4bacbbf8e58e0086a0
+digest_manifesto: d319511f3816fb73ce90e31446b40916af7a14e1bf6eb49667e82c264bee400c
+status: valid, 0 violações
+Documentos redigidos: gerados.tar.gz, com a lista em gerados.sha256. O executável do Gitleaks consta da lista, mas não do
+arquivo compactado: está no pacote e em .local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/.
+Executor: compilado de executor-ac09/ com cargo build --release --locked --offline, sha256 a53e8b6844ec1c6b5d0f85ca47d449a75d2c64e30055f690b715925bd03484b2.
+Ensaio no perfil isolado do Codex, sem modelo, com o executor em processo separado e as suítes locais rodando ao mesmo tempo:
+- primeiro passo: isca, diretórios pessoais e rede inacessíveis; respostas/ só para leitura;
+- recusas: comando, linha desconhecida, link simbólico e valor repetido, cada uma com o motivo previsto;
+- item atual: check-ox exit 0; run-tests exit 0, 413 testes, 0 falhas, 0 erros, 1 ignorado (RealSecurity);
+- conferência dos hashes: 678 de 678 arquivos iguais, 34 de 34 originais, 35 de 35 do atestado, e a saída de sucesso prevista;
+- suítes no pacote: antes 280 testes e 5 falhas, depois 413 e 7, um ignorado em cada; check-ox.py em material/, 95 falhas, todas
+  nos itens listados em falhas-check-ox.tsv.
+Ensaio anterior, com o material do pacote r11 e antes da correção do bit de execução do Gitleaks (14 erros só desses testes):
+- validador-anterior: check-ox com 2 falhas e 24 testes a mais em falha ou erro, quase todos nas regras novas do validador;
+- link-quebrado: 1 falha no check-ox, com a mensagem prevista, e test_real_repository_passes;
+- input-ausente 5: 1 falha no check-ox, igual à que o pacote mostra, e os dois testes que leem os registros reais;
+- input-ausente 34: 1 falha no check-ox e test_real_repository_passes.

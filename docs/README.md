@@ -36,7 +36,7 @@ flowchart TD
 | A ordem entre produção e verificação | [Sequência de execução](architecture/application.md#sequência-de-uma-tentativa) |
 | Os estados do supervisor | [Máquina de estados](architecture/contracts.md#estados-do-supervisor) |
 | A negociação com um plugin | [Sequência do protocolo](architecture/contracts.md#sequência-do-protocolo) |
-| A mudança virando evidência | [Etapas do workflow](../sdd/workflow.md#etapas) |
+| A mudança virando evidência | [Fases do workflow](../sdd/workflow.md#fases) |
 | As fontes, licenças e reprodução | [Acervo visual](assets/README.md) |
 
 ## Entender a aplicação
@@ -100,14 +100,14 @@ explicação canônica quando o código mudar.
   simulação e rotação de no máximo duas datas, sem backup, lixeira ou recibo.
   Essa retenção operacional não substitui a evidência das tasks nem o histórico do Git.
 - [Decisão de manutenção](decisions/repository-maintenance.md).
-- [Fechamento documental por tarefa](../sdd/workflow.md#9-fechar).
+- [Fechamento documental por tarefa](../sdd/workflow.md#estados-e-conclusão).
 
 Visual contract: [DESIGN.md](../DESIGN.md); [surface map](design/surfaces.md); [decision](decisions/visual-workbench.md).
 
 Current visual integration: [source coverage](design/reference-coverage.md),
 [native components](design/components.md),
 [state and remaining work](../sdd/specs/visual-workbench.md).
-Task completion requires the [SDD documentation update rule](../sdd/workflow.md#9-fechar).
+Task completion requires the [SDD documentation update rule](../sdd/workflow.md#estados-e-conclusão).
 
 ## Proveniência
 

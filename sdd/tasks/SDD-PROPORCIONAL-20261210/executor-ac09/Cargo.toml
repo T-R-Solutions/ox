@@ -1,0 +1,22 @@
+[package]
+name = "ox-executor-ac09"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-only"
+publish = false
+description = "Executor temporário do AC-09 de SDD-PROPORCIONAL-20261210 (decisão D-15, só na rodada 12)"
+readme = "README.md"
+
+[[bin]]
+name = "executor-ac09"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+debug = 0
+
+# Pacote isolado: não pertence ao workspace do produto em application/.
+[workspace]
