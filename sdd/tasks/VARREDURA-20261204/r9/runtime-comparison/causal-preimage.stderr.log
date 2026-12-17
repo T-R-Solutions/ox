@@ -1,0 +1,25 @@
+test_diff_contains_runtime_after_cfg_and_keeps_original_labels (__main__.ComparisonTests.test_diff_contains_runtime_after_cfg_and_keeps_original_labels) ... FAIL
+test_appended_runtime_after_test_suffix_is_rejected (__main__.MainComparisonTests.test_appended_runtime_after_test_suffix_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_diff_contains_runtime_after_cfg_and_keeps_original_labels (__main__.ComparisonTests.test_diff_contains_runtime_after_cfg_and_keeps_original_labels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r9/runtime-comparison/test_comparison.py", line 139, in test_diff_contains_runtime_after_cfg_and_keeps_original_labels
+    self.assertIn("--- 0.14.0/compositor.rs\n", observed)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--- 0.14.0/compositor.rs\n' not found in ''
+
+======================================================================
+FAIL: test_appended_runtime_after_test_suffix_is_rejected (__main__.MainComparisonTests.test_appended_runtime_after_test_suffix_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r9/runtime-comparison/test_comparison.py", line 251, in test_appended_runtime_after_test_suffix_is_rejected
+    with self.assertRaises(AssertionError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.013s
+
+FAILED (failures=2)

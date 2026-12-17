@@ -1,0 +1,81 @@
+$ python3 sdd/tasks/REDESIGN-CANVAS-20261212/verificacao/restricoes.py
+PASS base/base-working-tree.tar.gz confere com SHA256SUMS
+PASS base/diff-head.patch confere com SHA256SUMS
+PASS base/git-status.txt confere com SHA256SUMS
+PASS base/head.txt confere com SHA256SUMS
+PASS 989 arquivos diferem da base em caminhos autorizados; 5787 arquivos preexistentes fora do escopo (editados ou não versionados) intocados desde a base
+PASS 7 remoções em relação à base/HEAD, todas autorizadas ou preexistentes: application/crates/ox-ui/src/desktop/glyphs.rs, application/crates/ox-ui/src/desktop/panes.rs, application/vendor/iced_tiny_skia-0.14.0/Cargo.lock, application/vendor/tiny-skia-0.11.4/.github/workflows/main.yml, application/vendor/tiny-skia-0.11.4/Cargo.lock, sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-resume.py, sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-final-build.py
+PASS autoteste do classificador de preservação (23 casos)
+PASS edições preexistentes no escopo (19 arquivos): 165 trechos mantidos, 18 preservados com acréscimos, 40 reescritos pela task, 3 revertidos ao HEAD, 15 revertidos em parte; reversões exatamente as autorizadas pelo usuário (Restrições do contrato)
+INFO reversão autorizada application/crates/ox-ui/src/desktop.rs:19: declaração `mod glyphs;` removida com o arquivo
+INFO reversão autorizada application/crates/ox-ui/src/desktop/glyphs.rs:1: glifos próprios substituídos pela arte do canvas (canvas_icons.rs)
+INFO reversão autorizada application/crates/ox-ui/src/desktop/panes.rs:1: blocos de painel substituídos por desktop/kit.rs
+INFO reversão parcial autorizada application/crates/ox-app/tests/desktop.rs:1444: passo de teclado do teste nativo antigo
+INFO reversão parcial autorizada application/crates/ox-app/tests/desktop.rs:804: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1017: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1020: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1033: ordem de foco antiga do inspetor de S01
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1099: hint dos controles de entrada antigos
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1119: argumentos do hint dos controles de entrada antigos
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1379: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1729: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:175: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1880: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:1959: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:2047: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:2121: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:2280: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:23: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:2348: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:2539: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:2543: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:3073: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:31: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:3143: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:518: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:577: faixa de ids PIN_BASE da lista antiga de recentes
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:751: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:842: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:964: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:979: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop.rs:988: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/charts.rs:1: stacked_bar e auxiliares do gráfico antigo
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:15: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:322: fechamento de estilo antigo do chrome
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:375: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:408: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:434: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:46: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:475: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:48: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:481: cor esmaecida antiga dos menus
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:495: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:5: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:509: comentário da sombra do painel antigo
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:514: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:52: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/chrome.rs:525: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/plugins.rs:1: cabeçalho antigo de Plugins
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/project_facts.rs:1: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/settings.rs:1: Page::description e rodapé antigos de Configurações
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/start.rs:1: PIN_BASE, glifos e aviso de redefinição antigos de S01
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/views.rs:1: trecho alterado pela task (exceção da rodada 14)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/views.rs:1211: argumentos do trilho antigo
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/views.rs:403: action_tile antigo
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/views.rs:443: estilo panes::shaped antigo
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/views.rs:527: cabeçalho da Central reescrito (exceção da rodada 13)
+INFO reversão parcial autorizada application/crates/ox-ui/src/desktop/views.rs:991: trecho alterado pela task (exceção da rodada 14)
+INFO trechos preexistentes reescritos pela task: application/crates/ox-app/tests/desktop.rs:804, application/crates/ox-ui/src/desktop.rs:23, application/crates/ox-ui/src/desktop.rs:31, application/crates/ox-ui/src/desktop.rs:175, application/crates/ox-ui/src/desktop.rs:518, application/crates/ox-ui/src/desktop.rs:751, application/crates/ox-ui/src/desktop.rs:842, application/crates/ox-ui/src/desktop.rs:964, application/crates/ox-ui/src/desktop.rs:979, application/crates/ox-ui/src/desktop.rs:988, application/crates/ox-ui/src/desktop.rs:1017, application/crates/ox-ui/src/desktop.rs:1020, application/crates/ox-ui/src/desktop.rs:1379, application/crates/ox-ui/src/desktop.rs:1729, application/crates/ox-ui/src/desktop.rs:1880, application/crates/ox-ui/src/desktop.rs:1959, application/crates/ox-ui/src/desktop.rs:2047, application/crates/ox-ui/src/desktop.rs:2121, application/crates/ox-ui/src/desktop.rs:2280, application/crates/ox-ui/src/desktop.rs:2348, application/crates/ox-ui/src/desktop.rs:2539, application/crates/ox-ui/src/desktop.rs:2543, application/crates/ox-ui/src/desktop.rs:3073, application/crates/ox-ui/src/desktop.rs:3143, application/crates/ox-ui/src/desktop/chrome.rs:5, application/crates/ox-ui/src/desktop/chrome.rs:15, application/crates/ox-ui/src/desktop/chrome.rs:46, application/crates/ox-ui/src/desktop/chrome.rs:48, application/crates/ox-ui/src/desktop/chrome.rs:322, application/crates/ox-ui/src/desktop/chrome.rs:375, application/crates/ox-ui/src/desktop/chrome.rs:408, application/crates/ox-ui/src/desktop/chrome.rs:434, application/crates/ox-ui/src/desktop/chrome.rs:475, application/crates/ox-ui/src/desktop/chrome.rs:481, application/crates/ox-ui/src/desktop/chrome.rs:495, application/crates/ox-ui/src/desktop/chrome.rs:514, application/crates/ox-ui/src/desktop/chrome.rs:525, application/crates/ox-ui/src/desktop/project_facts.rs:1, application/crates/ox-ui/src/desktop/views.rs:1, application/crates/ox-ui/src/desktop/views.rs:991
+PASS ox-ui/Cargo.toml idêntico à base (conteúdo)
+PASS application/Cargo.toml sem modificação desde a base
+PASS application/Cargo.lock sem modificação desde a base
+PASS HEAD igual ao da base (sem commit): d974b8930d78aa0d086645273f01ab332686f86f
+PASS índice vazio (sem stage)
+PASS nenhuma atualização de ref remota após a base (sem push/fetch)
+PASS 2 execuções do automate após a base, nenhuma do perfil full
+PASS sdd/specs/ide-shell.md contém REQ-13, REQ-16, AC-28
+PASS docs/design/surfaces.md contém Canvas v3 fidelity — 2026-12-12
+PASS DESIGN.md contém Canvas v3 fidelity successor — 2026-12-12
+PASS sdd/project.md contém REDESIGN-CANVAS-20261212
+exit=0
+exit=0

@@ -1,0 +1,41 @@
+{
+  "scope": [
+    "application/Cargo.toml",
+    "application/rust-toolchain.toml",
+    "application/crates",
+    "the two exact fork locks/notices",
+    "the named approved tiny-skia archive member",
+    "nominal HEAD:<exact lock path> objects only"
+  ],
+  "consumer_observation": "workspace excludes both library packages and uses them as patched path dependencies; no standalone lock or manifest-path consumer was found in the named application source paths",
+  "removed": [
+    {
+      "path": "application/vendor/iced_tiny_skia-0.14.0/Cargo.lock",
+      "bytes": 45627,
+      "sha256": "7a704444ec46f25945b7b5e1d66598c7b4b0d71edecb72cf0f2c775956b125a9",
+      "retained_git_blob": "e2557db7a87312dd5e55b3beeb38b5ff10fdc9c7",
+      "retention_method": "exact hash-object equals nominal HEAD:path object; no history enumeration or blob content retrieval",
+      "stale_packages": [
+        "bytes1.11.0",
+        "png0.17.16",
+        "miniz_oxide0.8.9"
+      ]
+    },
+    {
+      "path": "application/vendor/tiny-skia-0.11.4/Cargo.lock",
+      "bytes": 3647,
+      "sha256": "7087cb1d4ecea1280e1d8d074c305ea2f7262e2e6b8070d4522f824b108d5f35",
+      "retained_git_blob": "52045d921e350214617156af19c4e502f7678ada",
+      "retained_upstream_archive_sha256": "83d13394d44dae3207b52a326c0c85a8bf87f1541f23b0d143811088497b09ab",
+      "retained_archive_member": "tiny-skia-0.11.4/Cargo.lock",
+      "retention_method": "exact byte comparison against named upstream archive member, plus equal nominal Git blob",
+      "stale_packages": [
+        "png0.17.10",
+        "miniz_oxide0.7.1"
+      ]
+    }
+  ],
+  "application_root_lock_sha256": "64977ca2abcc18087303a582e8b5d035e08d86398e865484313ea4ea393c71d9",
+  "retention": "no replacement .lock copy was added to the scanned checkout; upstream archive or immutable nominal Git blob preserves the original bytes",
+  "runtime_effect": "none; metadata and package graphs use application/Cargo.lock"
+}

@@ -1,0 +1,47 @@
+**Aceite técnico integral não concedido.** Há achados atuais nos locks vendorizados, gates sem execução por bloqueio do Docker e lacunas de cobertura histórica. O código 2 da varredura original não pode ser considerado resolvido.
+
+A observação permaneceu somente leitura/offline, sem Git, aquisições, publicação ou execução global. Nenhuma aprovação histórica foi renovada.
+
+| Pedido → critério | Observado versus esperado | Estado | Material, método e cobertura | Condição de retomada |
+|---|---|---|---|---|
+| Corrigir links e interpretar registros fechados → **AC-01** | Os 14 documentos selecionados passaram. As quatro fixtures detectaram snapshot alterado, destino ausente, metadado inválido e symlink. Onze casos próprios confirmaram que deriva posterior continua `stale`/`missing`; registros reabertos rejeitam evidência desatualizada. | **APPROVED** | Checker atual, mapa de origens, projeções de destinos e fixtures; execução exclusiva de `link_errors(selected_documents)`. Parser, `freshness` e validador exercitados com registros sintéticos em memória. Comandos finais: **exit 0**. Aprovação limitada ao corpus autorizado. | Mudança dos materiais vinculados exige nova observação. |
+| Sanear dependências e preservar funcionalidades → **AC-02** | Deny e Audit do lock principal passaram. Entretanto, Audit dos dois locks vendorizados retornou **exit 1**, com achados abaixo. Esses locks estão ausentes da projeção usada por OSV/Trivy/Grype. Clippy não foi executado; os três scanners foram bloqueados. | **REJECTED** | Metadata inspecionada, **não recomposta**; os 338 manifests conferem em nome/versão e o conjunto de pacotes coincide com o lock principal. Runners: 19 F0, três PNG e um texto SVG passaram. Não houve recompilação. | Evidência atual deve resolver o tratamento dos locks preservados, demonstrar o alcance dos scanners e cobrir Clippy estrito. |
+| Validar entradas de Ruff, Bandit e RustSec → **AC-03** | Os 25 bindings estáticos conferem; as 23 fontes têm sintaxe válida. Audit principal passou com a política existente. Ruff e Bandit não chegaram a analisar as três fontes modificadas. | **INCONCLUSIVE** | Policies, baseline Bandit com 97 registros, bindings e recibo RustSec. Recibo com data-base 04/12 e validade até 09/12/2026. Audit: **exit 0**; Ruff/Bandit: **exit 1**, acesso ao Docker negado. Integridade não comprova revisão ou execução. | Saídas nativas atuais de Ruff/Bandit e comprovação da revisão aplicável às entradas. |
+| Remediar Gitleaks, history, Opengrep e malware conforme a causa → **AC-04** | As 195 exceções conferem com as linhas projetadas e valores recompostos das oito fontes. Foram rejeitados 585 mutantes de caminho, digest e chave. Transcrições permanecem `.py.txt`; não foram executadas. Consumidores externos ao pacote e history global permanecem sem observação. | **INCONCLUSIVE** | Projeção de 90 arquivos, configuração Gitleaks com `AND`, regra específica, caminho e linha; fontes e regras Opengrep/YARA. Oráculo estático: **exit 0**. Cinco controles nativos: **exit 1**, Docker negado. | Observação nativa dos controles e cobertura autorizada de history, consumidores e distribuição. |
+| Rastrear ocorrência original, correção/pendência e estado das 14 fases → **AC-05** | As 14 fases estão mapeadas abaixo. O pacote não contém recortes suficientes das ocorrências originais para estabelecer todas as correspondências. Não há prova de conclusão da varredura integral. | **UNVERIFIED** | Insumos permitidos e observações próprias desta rodada. Os 307 materiais e 101 bindings dos runners continuaram íntegros na conferência final. Isso não comprova preservação de conteúdo histórico omitido do pacote. | Recortes autorizados das ocorrências originais e evidência atual por fase, incluindo dependências do mantenedor. |
+
+Os achados atuais de dependências pertencem aos locks preservados:
+
+| Entrada | Resultado atual de Audit |
+|---|---|
+| [Lock de iced_tiny_skia](/tmp/ox-acceptance-r2-qna6cr_a/material/application/vendor/iced_tiny_skia-0.14.0/Cargo.lock) | **Exit 1**. `bytes 1.11.0`: RUSTSEC-2026-0007; `quick-xml 0.37.5`: RUSTSEC-2026-0194 e RUSTSEC-2026-0195. Avisos: `rustybuzz 0.20.1` — RUSTSEC-2026-0206; `memmap2 0.9.9` — RUSTSEC-2026-0186; `rustix 1.1.2` — RUSTSEC-2026-0486. |
+| [Lock de tiny-skia](/tmp/ox-acceptance-r2-qna6cr_a/material/application/vendor/tiny-skia-0.11.4/Cargo.lock) | **Exit 1**. Sem vulnerabilidades listadas; aviso de manutenção de `adler 1.0.2`, RUSTSEC-2025-0056. |
+
+O grafo principal contém `harfrust 0.3.2`, `png 0.18.1`, `resvg/usvg 0.45.1` e `tiny-skia/path 0.11.4`, sem rustybuzz. Os achados dos locks auxiliares **não demonstram uso dessas versões pelo produto**. Sua ausência no `lock-scan` limita a conclusão dos scanners sobre todo o material atual.
+
+Para os comandos abaixo, **N(fase)** identifica exatamente `argv`, `cwd` e `env` da entrada correspondente em `native-commands.json`; **C(caso)** identifica `argv_stdout` em `controls/manifest.json`.
+
+| Fase → AC | Observação atual | Comando e exit efetivos | Estado da fase |
+|---|---|---|---|
+| ox → 01, 05 | Sem execução global; links selecionados e retomada exercitados separadamente. | Oráculos próprios via `python3 -B -`: **0**. Gate ox não executado. | **UNVERIFIED** |
+| governance-tests → 01, 05 | Cobertura focada; suite integral não executada. | `link_errors` e 11 casos em memória: **0**. | **INCONCLUSIVE** |
+| rust-clippy → 02 | Compilação exige target gravável; não houve método readonly aplicável. | Não executado; sem exit. | **UNVERIFIED** |
+| deny → 02 | Licenças, bans e sources sem erros ou warnings na metadata fornecida. | **N(deny): 0**. | **APPROVED**, nesse alcance |
+| ruff → 03 | Sem análise nativa das três fontes. | **N(ruff): 1**, Docker negado. | **UNVERIFIED** |
+| bandit → 03 | Sem análise nativa das três fontes. | **N(bandit): 1**, Docker negado. | **UNVERIFIED** |
+| audit → 02, 03 | Lock principal: zero vulnerabilidades e warnings sob a política existente. | **N(audit): 0**. Sondagens dos dois locks auxiliares: **1** cada. | **APPROVED** para a entrada principal |
+| gitleaks → 04 | Predicados das 195 exceções conferidos; detecção nativa não observada. | Oráculo estático: **0**; **C(changed-digest/path/key/new-credential): 1** cada. | **INCONCLUSIVE** |
+| history → 04, 05 | História real/global fora da autorização. | Não executado; sem exit. | **UNVERIFIED** |
+| opengrep → 04 | Regras preservadas; transcrições inspecionadas como dados. Sem prova de ausência de consumidores externos. | **C(fresh-active-exec): 1**, Docker negado. | **INCONCLUSIVE** |
+| osv → 02 | Scanner não iniciou; projeção contém o lock principal conferido. | **N(osv-scanner): 1**, Docker negado. | **UNVERIFIED** |
+| trivy → 02 | Scanner não iniciou; locks vendorizados ausentes da projeção. | **N(trivy): 1**, Docker negado. | **UNVERIFIED** |
+| grype → 02 | Scanner não iniciou; locks vendorizados ausentes da projeção. | **N(grype): 1**, Docker negado. | **UNVERIFIED** |
+| malware → 04 | CI upstream ausente do manifesto atual; história da remoção e distribuição completa não observadas. Seis casos sintéticos conferiram o predicado download/execução. | Aproximação Python: **0**; scanner malware nativo não executado. | **UNVERIFIED** |
+
+Os três runners foram executados com os `argv/env` de `runner-inputs.json`, todos com **exit 0**: **19 F0**, **3 PNG** e **1 shaping**, este exercitando oito combinações de texto, kerning e small caps. Os dois testes que escrevem RGBA ficaram excluídos. O teste de shaping confirma geração de contornos, mas não estabelece equivalência tipográfica completa nem efeitos exatos de kerning/small caps.
+
+Há uma lacuna de critério explícito para **RQ-01**, preservação visual/renderer/layout. Os casos F0 oferecem cobertura parcial; não houve comparação visual completa, GUI ou scanout/native. **RQ-03** recebeu cobertura parcial pelos manifests, código e runners de PNG/SVG; a aceitação funcional integral continua separada.
+
+Os oráculos derivados precisaram de ajustes locais em memória: houve exits **1** por tratamento de ausência projetada, formato da tabela sintética e rebasing de chave. As versões finais retornaram **0**. Uma busca por nome de fonte inexistente retornou **2** e foi substituída pelo caminho listado no manifesto. Esses erros de sondagem não foram classificados como defeitos do produto.
+
+Nenhum AC foi marcado `NOT APPLICABLE`. As pendências observadas e a cobertura ausente impedem declarar atendimento integral.

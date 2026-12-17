@@ -1,0 +1,127 @@
+{
+  "cases": [
+    {
+      "label": "offscreen",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl/renderer-integral-readonly",
+        "--exact",
+        "f0_offscreen::f0_offscreen_equivalence",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "variable": "OX_F0_OFFSCREEN_REFERENCE",
+      "reference": "reference/offscreen",
+      "exit": 0,
+      "expected_exit": 0,
+      "matches": 20
+    },
+    {
+      "label": "svg",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl/renderer-integral-readonly",
+        "--exact",
+        "vector::f0_svg::f0_svg_embedded_branding_integral_rgba",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "variable": "OX_F0_SVG_CONTROL",
+      "reference": "reference/svg",
+      "exit": 0,
+      "expected_exit": 0,
+      "matches": 24
+    },
+    {
+      "label": "offscreen-missing",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl/renderer-integral-readonly",
+        "--exact",
+        "f0_offscreen::f0_offscreen_equivalence",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "variable": "OX_F0_OFFSCREEN_REFERENCE",
+      "reference": "negative/missing",
+      "exit": 101,
+      "expected_exit": 101,
+      "matches": 0
+    },
+    {
+      "label": "offscreen-truncated",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl/renderer-integral-readonly",
+        "--exact",
+        "f0_offscreen::f0_offscreen_equivalence",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "variable": "OX_F0_OFFSCREEN_REFERENCE",
+      "reference": "negative/truncated",
+      "exit": 101,
+      "expected_exit": 101,
+      "matches": 0
+    },
+    {
+      "label": "offscreen-altered",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl/renderer-integral-readonly",
+        "--exact",
+        "f0_offscreen::f0_offscreen_equivalence",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "variable": "OX_F0_OFFSCREEN_REFERENCE",
+      "reference": "negative/altered-offscreen",
+      "exit": 101,
+      "expected_exit": 101,
+      "matches": 0
+    },
+    {
+      "label": "svg-missing",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl/renderer-integral-readonly",
+        "--exact",
+        "vector::f0_svg::f0_svg_embedded_branding_integral_rgba",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "variable": "OX_F0_SVG_CONTROL",
+      "reference": "negative/missing",
+      "exit": 101,
+      "expected_exit": 101,
+      "matches": 0
+    },
+    {
+      "label": "svg-altered-buffer",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl/renderer-integral-readonly",
+        "--exact",
+        "vector::f0_svg::f0_svg_embedded_branding_integral_rgba",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "variable": "OX_F0_SVG_CONTROL",
+      "reference": "negative/altered-svg-rgba",
+      "exit": 101,
+      "expected_exit": 101,
+      "matches": 0
+    },
+    {
+      "label": "svg-altered-meta",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl/renderer-integral-readonly",
+        "--exact",
+        "vector::f0_svg::f0_svg_embedded_branding_integral_rgba",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "variable": "OX_F0_SVG_CONTROL",
+      "reference": "negative/altered-svg-meta",
+      "exit": 101,
+      "expected_exit": 101,
+      "matches": 1
+    }
+  ],
+  "input_count": 52,
+  "changed_inputs": [],
+  "cwd_outputs": 0
+}

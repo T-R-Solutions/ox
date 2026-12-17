@@ -1,0 +1,60 @@
+**Parecer: REJECTED — a entrega não reúne condições de aceite integral.** Há não conformidade atual no recibo RustSec e lacunas de observação nos demais critérios.
+
+A classificação inicial permanece válida: somente instruções genéricas, metadados e pacote autorizado. Nenhum arquivo do pacote foi alterado.
+
+### Matriz pedido → critério → observação
+
+| Pedido / critério | Estado | Método e inputs, com seus papéis | Observado × esperado | Limites e retomada |
+|---|---|---|---|---|
+| Links de documentação, proveniência histórica e retomada — **AC-01**; cobre parte de `ox` e `governance-tests` | **INCONCLUSIVE** | Diff e AST dos arquivos atuais contra `before/` como bases; workflow como oráculo normativo; ferramentas SDD como consumidores; testes existentes examinados criticamente; fixtures próprias em memória. | Os casos próprios confirmaram base lexical da origem, fragmento do próprio snapshot, rejeição de destino inválido, detecção de snapshot alterado e preservação dos hashes registrados. A retomada tolerou alteração/remoção de input em registro fechado, mantendo rejeição para hashes malformados, referências desconhecidas e critérios alterados. Esperado: comportamento confirmado também sobre os registros e links reais. | Os testes em filesystem foram impedidos pelo ambiente. Não foram fornecidos o manifesto real de origens, o corpus histórico completo nem os registros reais a reobservar. Retomar com esses inputs recortados e temporário gravável. |
+| Dependências e gates `rust-clippy`, `deny`, `trivy`, `grype`, `osv` — **AC-02** | **INCONCLUSIVE** | Inspeção e parsing de Cargo.toml/lock como material; políticas Clippy/Deny como configuração e oráculo estático. | O lockfile contém 345 pacotes e duplicidades sem exceção correspondente: por exemplo, `kurbo`, `miniz_oxide` e `png` na lista Clippy; `hashbrown`, `kurbo`, `miniz_oxide`, `objc2-quartz-core` e `png` nos skips Deny. Isso exige verificar o grafo efetivo. Esperado: gates estritos com exit 0 e resolução dos achados identificados. | Faltam os 16 manifests dos membros e os quatro manifests dos patches locais. Não foi possível determinar ativação por features/targets nem examinar as fontes efetivamente analisadas pelos scanners. Gates nativos: **UNVERIFIED**. |
+| Entradas de `ruff`, `bandit` e `audit`/RustSec — **AC-03** | **REJECTED** | Comparação dos bindings anteriores com bases exatas; revisão dos diffs; parsing das políticas; recibo atual como material, confrontado com 04/12/2026. | **Achado confirmado:** o recibo RustSec venceu em **29/11/2026**, cinco dias antes da referência. Portanto, não atende à exigência de entrada atual. As bases dos dois testes correspondem aos pins anteriores; as fontes atuais exigem novo binding. Ruff e baseline Bandit preservam os pins fornecidos. | Os pins anteriores não demonstram qual binding está efetivamente vigente. Os adaptadores de validação e o corpus completo de fontes não foram fornecidos. Retomar com base RustSec válida, recibo verificável e observação dos gates aplicáveis. |
+| Remediação de `gitleaks`, `history`, `opengrep`, `malware` — **AC-04** | **UNVERIFIED** | Inspeção documental do README e notice de tiny-skia; nenhuma execução histórica ou scan. | Os dois links de benchmark agora apontam para uma revisão upstream fixa. O notice documenta a alteração de empacotamento e a retirada do workflow upstream. Esperado: demonstrar correção das ocorrências confirmadas, preservando detecção, retenção e proveniência. | A documentação declara a mudança, mas não comprova a preservação dos bytes originais ou a resolução dos achados. Faltam relatórios recortados, ocorrências, regras e material comparável. Retomar com evidência sanitizada suficiente, sem acesso ao histórico real. |
+
+Nenhum AC recebeu **APPROVED** integral ou **NOT APPLICABLE**: todos pertencem ao escopo solicitado.
+
+### Revisão estática por arquivo e decisão sobre repin
+
+| Arquivo | Revisão e riscos observados | Decisão |
+|---|---|---|
+| [check-ox.py](/tmp/ox-check-review-8whxqx5k/tools/governance/scripts/check-ox.py) | Acrescenta manifesto de origens, vínculo aos bytes do snapshot, normalização lexical e rejeição de caminhos proibidos e symlinks. Imports comuns novos: `hashlib` e `PurePosixPath`. Não altera chamadas de importação dinâmica nem acrescenta subprocessos ou marcadores de supressão. O manifesto passa a ser entrada decisiva; sua proveniência real permanece sem observação. | **Adequado para pin inicial no âmbito estático examinado.** Não há pin anterior fornecido para autenticar sua base. Isso não representa aceite funcional. |
+| [test_check_ox.py](/tmp/ox-check-review-8whxqx5k/tools/governance/tests/test_check_ox.py) | Base corresponde exatamente ao pin anterior. Acrescenta casos positivos e negativos para origem, integridade, seleção, caminhos e symlinks. Adiciona `unittest.mock`; subprocessos e imports dinâmicos existentes permanecem iguais por AST. Não acrescenta supressões. As fixtures de caminhos proibidos foram tratadas como fictícias. | **Fonte atual adequada para repin pela revisão estática.** Os testes em filesystem continuam pendentes por impedimento ambiental. |
+| [test_instruction_routes.py](/tmp/ox-check-review-8whxqx5k/tools/governance/tests/test_instruction_routes.py) | Base corresponde exatamente ao pin anterior. Acrescenta detector de dois padrões específicos de autovalidação e casos com falhas controladas em memória. Não altera imports, subprocessos, imports dinâmicos ou supressões. O detector reconhece os padrões examinados; não prova toda a governança. | **Fonte atual adequada para repin pela revisão estática.** A suíte completa não foi executada, conforme a delimitação do pacote. |
+
+Não identifiquei novas invocações de shell ou execução dinâmica nos diffs. As decisões acima autorizam somente a conclusão técnica sobre a adequação estática das fontes; **nenhum binding foi modificado**.
+
+Os consumidores `validate.py`, `governance_support.py` e `test_validate.py` também correspondem aos respectivos pins fornecidos.
+
+### Comandos, exits e cobertura efetiva
+
+Os comandos foram executados a partir do diretório autorizado.
+
+| Comando / seleção efetivamente executada | Exit | Resultado |
+|---|---:|---|
+| `diff -u before/<arquivo> <arquivo>` para os três arquivos revisados | 1 | Diferenças encontradas; esse exit é o comportamento normal de `diff`. |
+| `python3 -B -m unittest -v tools.governance.tests.test_check_ox.LinkTests tools.governance.tests.test_check_ox.LinkOriginTests` | 1 | 15 erros na preparação: `TemporaryDirectory` indisponível. Nenhum comportamento funcional exercitado. |
+| `python3 -B -m unittest -v` com seis métodos focados de `ValidatorTests`¹ | 1 | Seis erros pelo mesmo impedimento de temporário. |
+| `python3 -B -m unittest -v` com sete métodos focados de `EvidenceCommandTests`² | 1 | Sete erros pelo mesmo impedimento. |
+| `python3 -B -`, harness próprio `IndependentMemoryTests` por stdin | 0 na rodada corrigida | Sete testes passaram. A primeira rodada teve exit 1 por montagem incorreta da fixture, corrigida somente em memória. |
+| `python3 -B -`, harness próprio `ClosureMemoryTests` por stdin | 0 | Seis testes passaram, cobrindo retomada e rejeições pertinentes. |
+| `python3 -B -`, inspeções de bindings, AST, compilação em memória, JSON/TOML, grafo estático, recibo e documentação | 0 | Parsing válido; diferenças, vínculos e vencimento descritos acima. |
+
+¹ Métodos: `test_concluded_task_tolerates_input_drift_after_closure_only`, `test_concluded_task_still_rejects_inputs_never_hashed`, `test_rejects_stale_input_and_truncated_criterion`, `test_latest_revision_closure_decides_final_state`, `test_rejects_concluded_task_with_open_criterion`, `test_existing_evidence_hash_is_not_renewed_after_new_skill_changes`.
+
+² Métodos: `test_write_never_renews_a_stale_observation`, `test_obsolete_observations_are_not_rewritten`, `test_write_keeps_any_recorded_hash_form`, `test_well_formed_derived_hash_does_not_claim_recomposition`, `test_file_hash_confirms_bytes_without_refreshing_derivation_or_observation`, `test_missing_referenced_input_stays_a_problem`, `test_require_all_needs_a_fresh_row_per_criterion`.
+
+**Cobertura dinâmica obtida: 13 testes próprios em memória passaram.** Eles usam filesystem simulado e não comprovam o funcionamento dos adaptadores reais. Os harnesses foram enviados por stdin, sem retenção como arquivos.
+
+Ruff/Bandit não foram localizados; as ferramentas Rust localizadas estavam fora do conjunto permitido de executáveis e não foram utilizadas. Nenhum check nativo recebeu exit 0 observado. A CLI `check-ox`, `RealRepositoryTests`, verificações completas, Git, rede, apps e agentes não foram executados.
+
+### Requisitos sem critério explícito suficiente
+
+| Parte do pedido original | Cobertura omitida ou insuficiente nos ACs | Observação / condição de retomada |
+|---|---|---|
+| Corrigir as causas confirmadas do relatório retido mais recente, com reprodução por fase | Os ACs agrupam ferramentas, mas não exigem correspondência verificável entre cada ocorrência original, sua causa, correção e reprodução. | **UNVERIFIED**. Fornecer recorte sanitizado das ocorrências e fontes pertinentes. |
+| Preservar POL-11, controles, exceções vigentes, alterações preexistentes e aprovações históricas com seus inputs | AC-01 cobre parte da integridade; não explicita a verificação de todas essas preservações. | **UNVERIFIED** além dos pins e fixtures examinados. Faltam recortes das autoridades e comparações autorizadas. |
+| Respeitar permissões e reservar a verificação completa ao mantenedor | Não há AC próprio para essa restrição. | Limites respeitados nesta observação; a conformidade da execução anterior permanece **UNVERIFIED**. |
+| Entregar correções, testes e registro por fase, com seção 9 preenchida | Não há AC que verifique diretamente todos os entregáveis e o fechamento. | **UNVERIFIED**. O registro real de fechamento não foi fornecido e não foi buscado. |
+| Identificar pendências externas em todas as fases | AC-02 e AC-04 cobrem partes desse requisito. | Falta demonstrar a classificação de pendências para as 14 fases solicitadas. |
+
+Essas omissões também impedem o aceite. A retomada requer pacote recortado com os inputs faltantes, recibo RustSec válido e ambiente que permita os testes temporários autorizados; a verificação completa continua reservada ao mantenedor.

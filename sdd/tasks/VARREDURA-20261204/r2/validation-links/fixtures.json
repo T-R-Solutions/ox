@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "kind": "inert_fixture_definitions",
+  "fixtures": [
+    {
+      "root": "fixtures/changed-snapshot",
+      "selected_documents": [
+        "snapshots/input.md"
+      ],
+      "case": "changed-snapshot",
+      "files": [
+        {
+          "path": "docs/original.md",
+          "kind": "utf8_data",
+          "content": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/target.md",
+          "kind": "utf8_data",
+          "content": "# Target\n",
+          "sha256": "a400399bd5f0dd9da434e5d4be7d428d79c3c46c634503bcfa3f114931bb6cb5"
+        },
+        {
+          "path": "sdd/tools/sddtask.py",
+          "kind": "canonical_source",
+          "source": "sdd/tools/sddtask.py",
+          "sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565"
+        },
+        {
+          "path": "snapshots/input.md",
+          "kind": "utf8_data",
+          "content": "# Snapshot\n[link](target.md#target)\nChanged bytes.\n",
+          "sha256": "2f466de12b6ecb0d7272d384ebfe5ac68acf44eea65cbe62bb1c63265d66b68b"
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "kind": "utf8_data",
+          "content": "{\n  \"snapshots/input.md\": {\n    \"origin\": \"docs/original.md\",\n    \"sha256\": \"3726dbdd5750d827536866b0c5711e48227eb32c48de104e86a859d0c155e329\"\n  }\n}\n",
+          "sha256": "f01260849e32569aa577be8f6dce06440c08db501604145fcb43d4152b6e6655"
+        }
+      ]
+    },
+    {
+      "root": "fixtures/missing-destination",
+      "selected_documents": [
+        "snapshots/input.md"
+      ],
+      "case": "missing-destination",
+      "files": [
+        {
+          "path": "docs/original.md",
+          "kind": "utf8_data",
+          "content": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "sdd/tools/sddtask.py",
+          "kind": "canonical_source",
+          "source": "sdd/tools/sddtask.py",
+          "sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565"
+        },
+        {
+          "path": "snapshots/input.md",
+          "kind": "utf8_data",
+          "content": "# Snapshot\n[link](target.md#target)\n",
+          "sha256": "3726dbdd5750d827536866b0c5711e48227eb32c48de104e86a859d0c155e329"
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "kind": "utf8_data",
+          "content": "{\n  \"snapshots/input.md\": {\n    \"origin\": \"docs/original.md\",\n    \"sha256\": \"3726dbdd5750d827536866b0c5711e48227eb32c48de104e86a859d0c155e329\"\n  }\n}\n",
+          "sha256": "f01260849e32569aa577be8f6dce06440c08db501604145fcb43d4152b6e6655"
+        }
+      ]
+    },
+    {
+      "root": "fixtures/invalid-metadata",
+      "selected_documents": [
+        "snapshots/input.md"
+      ],
+      "case": "invalid-metadata",
+      "files": [
+        {
+          "path": "docs/original.md",
+          "kind": "utf8_data",
+          "content": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/target.md",
+          "kind": "utf8_data",
+          "content": "# Target\n",
+          "sha256": "a400399bd5f0dd9da434e5d4be7d428d79c3c46c634503bcfa3f114931bb6cb5"
+        },
+        {
+          "path": "sdd/tools/sddtask.py",
+          "kind": "canonical_source",
+          "source": "sdd/tools/sddtask.py",
+          "sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565"
+        },
+        {
+          "path": "snapshots/input.md",
+          "kind": "utf8_data",
+          "content": "# Snapshot\n[link](target.md#target)\n",
+          "sha256": "3726dbdd5750d827536866b0c5711e48227eb32c48de104e86a859d0c155e329"
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "kind": "utf8_data",
+          "content": "{\n  \"snapshots/input.md\": {\n    \"origin\": \"docs/original.md\",\n    \"sha256\": \"3726dbdd5750d827536866b0c5711e48227eb32c48de104e86a859d0c155e329\",\n    \"extra\": \"invalid schema field\"\n  }\n}\n",
+          "sha256": "243cedda7d09cc3882c11fdaf7681ddd7e092100ca8966e81c62a812dbed13b0"
+        }
+      ]
+    },
+    {
+      "root": "fixtures/internal-symlink",
+      "selected_documents": [
+        "snapshots/input.md"
+      ],
+      "case": "internal-symlink",
+      "files": [
+        {
+          "path": "docs/original.md",
+          "kind": "utf8_data",
+          "content": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/target.md",
+          "kind": "utf8_data",
+          "content": "# Target\n",
+          "sha256": "a400399bd5f0dd9da434e5d4be7d428d79c3c46c634503bcfa3f114931bb6cb5"
+        },
+        {
+          "path": "sdd/tools/sddtask.py",
+          "kind": "canonical_source",
+          "source": "sdd/tools/sddtask.py",
+          "sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565"
+        },
+        {
+          "path": "snapshots/input.md",
+          "kind": "symlink",
+          "target": "../docs/target.md"
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "kind": "utf8_data",
+          "content": "{\n  \"snapshots/input.md\": {\n    \"origin\": \"docs/original.md\",\n    \"sha256\": \"a400399bd5f0dd9da434e5d4be7d428d79c3c46c634503bcfa3f114931bb6cb5\"\n  }\n}\n",
+          "sha256": "35a349d0db99fec525df3de605e3e8047ed3b5d17486c2d0abd68fcc98c7d753"
+        }
+      ]
+    }
+  ],
+  "method": "UTF-8 data and relative controlled symlink definitions. The only code dependency is the exact canonical sdd/tools/sddtask.py hash, referenced rather than duplicated. Materialize outside the scanned checkout."
+}

@@ -1,0 +1,255 @@
+{
+  "recorded_at": "2026-12-04T15:57:02-03:00",
+  "reported_by_user": 1175,
+  "count_reconciled": false,
+  "prior_retained_run": {
+    "id": "ox-run-1hbtW7xo",
+    "path": ".local/logs/2026-12-03/ox-run-1hbtW7xo--results.json.log",
+    "finding_counts_from_aggregate_fields": {
+      "deny": 2,
+      "gitleaks": 195,
+      "history": 195,
+      "opengrep": 2,
+      "osv": 1,
+      "trivy": 1,
+      "grype": 1,
+      "malware": 1
+    },
+    "sum_across_detectors": 398
+  },
+  "working_run": {
+    "id": "ox-run-WUmzx48z",
+    "summary_path": "/tmp/ox-run-WUmzx48z/results.rows.json",
+    "phases_finished_at_observation": [
+      {
+        "check": "sdd-structure",
+        "state": "passed",
+        "exit_code": 0
+      },
+      {
+        "check": "ox",
+        "state": "failed",
+        "exit_code": 1,
+        "stale_gate_diagnostics": 38
+      },
+      {
+        "check": "governance-tests",
+        "state": "failed",
+        "exit_code": 1,
+        "failed_cases": 4
+      },
+      {
+        "check": "scripts-syntax",
+        "state": "passed",
+        "exit_code": 0
+      },
+      {
+        "check": "shellcheck",
+        "state": "passed",
+        "exit_code": 0,
+        "tool_exit_code": 0
+      },
+      {
+        "check": "ruff",
+        "state": "findings",
+        "exit_code": 1,
+        "tool_exit_code": 1,
+        "finding_count": 1481,
+        "reason": ""
+      },
+      {
+        "check": "scripts-tests",
+        "state": "passed",
+        "exit_code": 0
+      },
+      {
+        "check": "rust-fmt",
+        "state": "passed",
+        "exit_code": 0
+      },
+      {
+        "check": "rust-check",
+        "state": "passed",
+        "exit_code": 0
+      },
+      {
+        "check": "rust-build",
+        "state": "passed",
+        "exit_code": 0
+      },
+      {
+        "check": "rust-test",
+        "state": "passed",
+        "exit_code": 0
+      },
+      {
+        "check": "rust-clippy",
+        "state": "passed",
+        "exit_code": 0
+      },
+      {
+        "check": "machete",
+        "state": "error",
+        "exit_code": 2,
+        "tool_exit_code": 0,
+        "finding_count": 0,
+        "reason": "Input/snapshot changed during check",
+        "input_count": 5255,
+        "application_input_count": 414
+      },
+      {
+        "check": "deny",
+        "state": "passed",
+        "exit_code": 0,
+        "tool_exit_code": 0,
+        "finding_count": 0,
+        "reason": ""
+      },
+      {
+        "check": "audit",
+        "state": "passed",
+        "exit_code": 0,
+        "tool_exit_code": 0,
+        "finding_count": 0,
+        "reason": ""
+      },
+      {
+        "check": "geiger",
+        "state": "error",
+        "exit_code": 2,
+        "tool_exit_code": 0,
+        "finding_count": 0,
+        "reason": "Input/snapshot changed during check",
+        "member_states": {
+          "recorded": 16
+        },
+        "input_count": 5255,
+        "application_input_count": 414
+      },
+      {
+        "check": "coverage",
+        "state": "recorded",
+        "exit_code": 0,
+        "tool_exit_code": 0,
+        "finding_count": null,
+        "reason": "",
+        "input_count": 415,
+        "application_input_count": 414
+      }
+    ],
+    "phases_without_row_at_observation": [
+      "gitleaks",
+      "history",
+      "opengrep",
+      "osv",
+      "trivy",
+      "grype",
+      "bandit",
+      "sbom",
+      "malware"
+    ],
+    "note": "Execução iniciada antes das edições e ainda em andamento na coleta. As fases leram versões distintas de arquivos. Estados do produto e aprovação independente não decorrem do exit."
+  },
+  "focused": {
+    "machete": {
+      "receipt": "/tmp/ox-focused-machete-saNZKgCG/machete/assessment.json",
+      "check": "machete",
+      "state": "passed",
+      "exit_code": 0,
+      "tool_exit_code": 0,
+      "finding_count": 0,
+      "reason": "",
+      "application_input_count": 414,
+      "tool_configuration_inputs": [
+        "scripts/config/automation.json"
+      ]
+    },
+    "audit": {
+      "receipt": "/tmp/ox-focused-dependency-audit-1cZvh4UZ/audit/assessment.json",
+      "check": "audit",
+      "state": "passed",
+      "exit_code": 0,
+      "tool_exit_code": 0,
+      "finding_count": 0,
+      "reason": ""
+    },
+    "deny": {
+      "receipt": "/tmp/ox-focused-dependency-deny-CXcOwMGX/deny/assessment.json",
+      "check": "deny",
+      "state": "passed",
+      "exit_code": 0,
+      "tool_exit_code": 0,
+      "finding_count": 0,
+      "reason": ""
+    },
+    "osv": {
+      "receipt": "/tmp/ox-focused-app-scanners-ts3vsm4y/osv.json",
+      "exit_code": 0,
+      "finding_count": 0,
+      "scope": "Cargo.lock da aplicação e base local vigente"
+    },
+    "trivy": {
+      "receipt": "/tmp/ox-focused-app-scanners-ts3vsm4y/trivy.json",
+      "exit_code": 0,
+      "finding_count": 0,
+      "scope": "Vulnerabilidades em 414 arquivos da aplicação, incluindo vendor"
+    },
+    "grype": {
+      "receipt": "/tmp/ox-focused-app-scanners-ts3vsm4y/grype.json",
+      "exit_code": 0,
+      "finding_count": 0,
+      "scope": "414 arquivos da aplicação, incluindo vendor"
+    },
+    "opengrep_active": {
+      "receipt": "/tmp/ox-focused-active-security-bwrcw7c8/opengrep-plan.json",
+      "exit_code": 0,
+      "finding_count": 0,
+      "errors": 0,
+      "scanned_files": 108,
+      "method": "Plano público Opengrep reproduzido com a única projeção do caminho /project."
+    },
+    "opengrep_replays": {
+      "receipt": "/tmp/ox-focused-replay-secrets-eg_xs0yd/opengrep-plan.json",
+      "exit_code": 0,
+      "finding_count": 0,
+      "errors": 0,
+      "scanned_files": 187,
+      "method": "Plano público Opengrep reproduzido com a única projeção do caminho /project."
+    },
+    "opengrep_exclusion_fixture": {
+      "receipt": "/tmp/ox-focused-opengrep-anchor-8ypxvesh/opengrep-plan.json",
+      "exit_code": 1,
+      "finding_count": 2,
+      "errors": 0,
+      "scanned_files": 2,
+      "method": "Plano público Opengrep reproduzido com a única projeção do caminho /project.",
+      "expected_matches": [
+        "application/vendorized/probe.rs",
+        "scripts/vendor/probe.rs"
+      ]
+    },
+    "gitleaks_replays": {
+      "receipt": "/tmp/ox-focused-replay-secrets-eg_xs0yd/report.json",
+      "exit_code": 0,
+      "finding_count": 0,
+      "scope": "366 fontes Python e transcrições originais dos três lotes na coleta"
+    },
+    "gitleaks_active": {
+      "receipt": "/tmp/ox-focused-active-security-bwrcw7c8/gitleaks.json",
+      "exit_code": 0,
+      "finding_count": 0,
+      "scope": "Cópia focal da aplicação com vendor e fontes de scripts, sdd/tools e tools/governance"
+    },
+    "yara_active": {
+      "receipt": "/tmp/ox-focused-active-security-bwrcw7c8/yara.json",
+      "exit_code": 0,
+      "finding_count": 0,
+      "scope": "Cópia focal da aplicação com vendor e fontes de scripts, sdd/tools e tools/governance"
+    }
+  },
+  "limits": [
+    "Os recibos nominais em /tmp identificam observações de execução. Este registro não conserva conteúdo de Git nem diagnósticos brutos do check history.",
+    "Os recortes de fontes reproduzem partes dos gates com executáveis instalados. A catalogação completa, as políticas de transporte e a validação independente requerem observação própria.",
+    "A variante atual de cobertura confirmou 415 inputs, incluindo configuração. Geiger original usou o escopo anterior e falhou no controle de integridade; a execução nativa após o ajuste permanece pendente."
+  ]
+}

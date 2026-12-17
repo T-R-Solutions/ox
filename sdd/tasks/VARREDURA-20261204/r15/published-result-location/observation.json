@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "observed_on": "2026-12-06",
+  "method": "Dois localizadores nominais publicados. Componentes de diretório abertos com O_DIRECTORY e O_NOFOLLOW e tipo verificado com stat dir_fd e follow_symlinks=False. A contagem foi derivada do recibo preservado r3 após conferir o SHA.",
+  "root_tool_chunks": {
+    "published_metadata": "221d1b",
+    "retained_receipt_summary": "fc5b5d"
+  },
+  "publication": [
+    {
+      "locator": ".local/logs/2026-12-03/ox-run-1hbtW7xo--results.json.log",
+      "type_observed": "absent",
+      "documentary_source": "r2/validation/round3/original-diagnostics.json"
+    },
+    {
+      "locator": ".local/logs/2026-12-04/ox-run-WUmzx48z--results.json.log",
+      "type_observed": "regular_file",
+      "documentary_source": "r3/retained-run.json"
+    }
+  ],
+  "retained_receipt": {
+    "path": "sdd/tasks/VARREDURA-20261204/r3/retained-run.json",
+    "length_bytes": 4341,
+    "sha256": "16822958397dc8ab02944ef17f6858a7d55c6916a3f1d0229bca201364b11c90",
+    "run_id": "ox-run-WUmzx48z",
+    "checks": 26,
+    "aggregate_exit": 2,
+    "state_counts": {
+      "passed": 11,
+      "failed": 2,
+      "findings": 1,
+      "error": 11,
+      "recorded": 1
+    },
+    "checks_reporting_input_or_snapshot_drift": 10
+  },
+  "assembly_qualification": [
+    {
+      "exit": 1,
+      "reason": "A primeira asserção previa separador inicial no localizador relativo."
+    },
+    {
+      "exit": 0,
+      "method": "Igualdade exata com o localizador relativo documentado e releitura do JSON gerado."
+    }
+  ],
+  "observation_limits": "O recibo confirma a execução histórica e o código agregado. A presença do caminho confirma o tipo do arquivo observado. A verificação da entrega atual depende de publicação vinculada a inputs estáveis. Os brutos dos dois caminhos permaneceram fechados."
+}

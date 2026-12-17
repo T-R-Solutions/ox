@@ -1,0 +1,367 @@
+test_candidate_has_only_the_name_guard_and_exact_preimage (__main__.CaptureNamesTests.test_candidate_has_only_the_name_guard_and_exact_preimage) ... ok
+test_existing_outputs_remain_intact_before_any_child (__main__.CaptureNamesTests.test_existing_outputs_remain_intact_before_any_child) ... ok
+test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) ... 
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='..') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='../outside') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='/synthetic-absolute') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a/b') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a\\b') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a b') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a\tb') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a\nb') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='UPPER') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a_b') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a.b') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=None) ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=1) ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=b'bytes') ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=PosixPath('name')) ... FAIL
+  test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=[]) ... FAIL
+test_original_creates_three_outputs_outside_here_only_in_owned_temp (__main__.CaptureNamesTests.test_original_creates_three_outputs_outside_here_only_in_owned_temp) ... ok
+test_valid_names_preserve_argv_cwd_env_bytes_receipt_printing_and_return (__main__.CaptureNamesTests.test_valid_names_preserve_argv_cwd_env_bytes_receipt_printing_and_return) ... ok
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='..')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='../outside')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='/synthetic-absolute')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a/b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a\\b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a\tb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a\nb')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='UPPER')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a_b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name='a.b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=b'bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=PosixPath('name'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+======================================================================
+FAIL: test_invalid_names_are_refused_before_output_consultation_or_child (__main__.CaptureNamesTests.test_invalid_names_are_refused_before_output_consultation_or_child) (name=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py", line 83, in test_invalid_names_are_refused_before_output_consultation_or_child
+    namespace["capture"](name, ["synthetic-command"])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py", line 20, in capture
+    if not stat.S_ISDIR(directory.lstat().st_mode):
+                        ~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: unexpected output ancestor lookup
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.023s
+
+FAILED (failures=17)

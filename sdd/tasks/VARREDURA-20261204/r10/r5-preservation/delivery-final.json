@@ -1,0 +1,110 @@
+{
+  "inputs": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+      "sha256": "63f279373cda1afb97cf017d289e6956d41ee074ad1fd038c66565eb3378661e"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+      "sha256": "09178df26bf2191146a33223277470eff6da0107f445a6203723786e6c3b9487"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+      "sha256": "4356026c194d4e167e9fb173d2080174155e060ac335797d41aec6a52ec44c79"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+      "sha256": "24e6b62dc57ed1bba562d4c8180efe7e516201a9e204b246a98a997ae0914559"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/method.py",
+      "sha256": "1e438307871281bedfd328ead0272783f21785c7c3d0040bb592bae5950e555d"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+      "sha256": "4f9f49868c7530031c9c2bcf9feb4927d8c57d716b7132854ee1cc35d02d7125"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py",
+      "sha256": "f06142601a0cba626190f3f882d4fb7d74cd5c20f8cf11982f1002e5078cac27"
+    }
+  ],
+  "readonly": {
+    "root": "/tmp/readonly-preservation-40b8rjzi",
+    "manifest": "manifest.json",
+    "sha256": "eb425bff33b24059ff6ac3451310fa880a1bf9ca1ec48eaffc5ef3032916fdfd",
+    "qualification": [
+      "readonly-qualification-v2.json",
+      "readonly-qualification-final.json"
+    ]
+  },
+  "execution": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py"
+      ],
+      "exit": 0,
+      "stdout": "restored-tests.stdout",
+      "stderr": "restored-tests.stderr"
+    },
+    {
+      "command": [
+        ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "scripts/config/native/ruff/ruff.toml",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/method.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py"
+      ],
+      "exit": 0,
+      "stdout": "restored-ruff.stdout",
+      "stderr": "restored-ruff.stderr"
+    }
+  ],
+  "unchanged_scanner_execution": "final-execution-v2.json",
+  "tests": {
+    "current": 276,
+    "current_failures": 0,
+    "preimage": 276,
+    "preimage_failures": 224,
+    "preimage_stream": "preimage.stderr"
+  },
+  "scanners": {
+    "ruff_exit": 0,
+    "opengrep_exit": 0,
+    "opengrep_findings": 0,
+    "opengrep_errors": 0,
+    "bandit_exit": 1,
+    "bandit_findings": 19,
+    "bandit_errors": 0,
+    "original_bandit_findings": 16,
+    "new_contextual_findings": [
+      "test_preservation.py import subprocess B404",
+      "test_preservation.py TemporaryDirectory(dir=/tmp) B108",
+      "prepare_readonly.py mkdtemp(dir=/tmp) B108"
+    ],
+    "baseline_modified": false
+  },
+  "attempts": [
+    "Initial sandbox failure before Python: synthetic /tmp/.git mount quota, no Git content read; escalated retry succeeded; subsequent commands used default sandbox.",
+    "Initial tool output exceeded context; retained execution tests-attempt2 passed.",
+    "Readonly projections initially lacked initialized globals; two preserved drafts failed Ruff. Inert scaffolding initializers fixed Ruff, keeping all operational functions unchanged.",
+    "First Bandit invocation targeted a library directory and failed before scanner; actual Python module invocation retained separately.",
+    "TemporaryDirectory/mkdtemp dir omission attempt retained; restored exact original bytes per controller request; restored tests and Ruff passed.",
+    "A delivery guard used the previous readonly root manifest hash in error and stopped before writing receipt; actual final hash matches readonly-qualification-final.json. Corrected without changing package."
+  ],
+  "limits": [
+    "Private AST-selected helpers only; no historical startup/main, real Cargo, clone/location manifest or product execution.",
+    "Readonly model covers in-memory creation/descriptors, not native filesystem permissions, durability or arbitrary same-uid mutation.",
+    "Own empty/partial reservations may remain on later failure; no rollback or atomic multi-file transaction.",
+    "Raw Bandit findings remain unfiltered; no acceptance assigned."
+  ],
+  "large_streams_over_1MiB": []
+}

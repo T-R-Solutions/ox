@@ -459,6 +459,9 @@ progress_end() {
         cancelled) label=CANCELADA; summary='interrupção observada; execução parcial';;
         *) label=FALHA; summary='falha de execução ou relatório inválido';;
     esac
+    if [[ ${PROGRESS_ID} == governance-tests && ${state} == failed ]]; then
+        summary='falha de execução dos testes de governança'
+    fi
     if [[ -n ${governance_projection} && ${state} != cancelled && ${state} != blocked ]]; then
         summary='checker Ox terminou com falha; consulte os diagnósticos e limites'
     fi

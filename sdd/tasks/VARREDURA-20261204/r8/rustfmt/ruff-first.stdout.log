@@ -1,0 +1,20 @@
+sdd/tasks/VARREDURA-20261204/r8/rustfmt/test_rustfmt.py:387:61: B023 Function definition does not bind loop variable `old_imports`
+    |
+385 |                 class Normalize(ast.NodeTransformer):
+386 |                     def visit_Import(self, node):
+387 |                         return node if ast.unparse(node) in old_imports else None
+    |                                                             ^^^^^^^^^^^ B023
+388 |
+389 |                     def visit_Assign(self, node):
+    |
+
+sdd/tasks/VARREDURA-20261204/r8/rustfmt/test_rustfmt.py:406:42: B023 Function definition does not bind loop variable `old_method`
+    |
+404 | …         node.value = "rustfmt"
+405 | …     elif isinstance(node.value, str) and node.value.startswith(("Reconstruct initial C", "Recomputed native diffs")):
+406 | …         node.value = old_method
+    |                        ^^^^^^^^^^ B023
+407 | …     return node
+    |
+
+Found 2 errors.

@@ -96,9 +96,10 @@ finish() {
 trap 'finish' EXIT
 fail_check() { REASON_CODE=$1; shift; REASON=$*; exit 1; }
 # Remove inherited scanner controls which could suppress results or enable updates.
+local -a environment_fields=()
 # shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.
-capture_lines stream_fields compgen -e || exit 2
-for key in "${stream_fields[@]}"; do
+capture_lines environment_fields compgen -e || exit 2
+for key in "${environment_fields[@]}"; do
     case ${key} in GITLEAKS_*|SEMGREP_*|OPENGREP_*|GRYPE_*|SYFT_*|TRIVY_*|OSV_SCANNER_*|OSV_SCALIBR_*|RUFF_*|BANDIT_*) unset "${key}";; *) :;; esac
 done
 # shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.
@@ -159,12 +160,12 @@ if [[ -n ${CONFIG} ]]; then
     policy=$(contained "${CONFIG}") && [[ -f ${policy} ]] || fail_check POLICY_INVALID "Missing required scanner configuration: ${CONFIG}"
 fi
 printf '{}\n' >"${output}/inputs.json"
-input_add "${output}" scripts/config/automation.json
 if [[ ${SNAPSHOT} != none ]]; then
     # shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.
     source_snapshot "${output}" "${SNAPSHOT}" || fail_check INPUT_INVALID 'Cannot create complete source snapshot'
     source=${output}/source
 fi
+input_add "${output}" scripts/config/automation.json
 for rel in application/Cargo.toml application/Cargo.lock application/rust-toolchain.toml; do
     [[ ! -e ${ROOT}/${rel} ]] || input_add "${output}" "${rel}"
 done
@@ -184,6 +185,14 @@ fi
 check_command "${name}" "${output}" "${source}" "${db}"
 CMD[0]=${tool}
 jq -n --arg cwd "${CWD}" '{cwd:$cwd,argv_recorded:false}' >"${output}/command.json"
+# Verify the selected universe independently of inputs.json additions (policy,
+# dataset and configuration hashes remain covered by verify_inputs).
+if [[ ${SNAPSHOT} == application ]]; then
+    # shellcheck disable=SC2310 # Explicit failure propagation from inventory helpers.
+    verify_source_inventory "${output}" application || fail_check INPUT_INVALID 'Source inventory changed before scanner'
+fi
+# shellcheck disable=SC2310 # Explicit failure propagation from input verification.
+verify_inputs "${output}" || fail_check INPUT_INVALID 'Input/snapshot changed before scanner'
 if [[ ${name} == geiger ]]; then
     mkdir -- "${output}/tool"
     geiger_stack=$(jq -er '.runtime.geiger_stack_bytes' <<<"${AUTOMATION_JSON}") || fail_check POLICY_INVALID 'Invalid Geiger stack configuration'
@@ -201,6 +210,11 @@ if [[ ${name} == geiger ]]; then
         # shellcheck disable=SC2310 # The callee returns an explicit status; this branch propagates failure.
         validate_member_manifest "${manifest}" || fail_check REPORT_INVALID 'Workspace member escaped root'
         manifest=${source}/application/${manifest#"${ROOT}/application/"}
+        # Metadata and earlier members may have changed either input tree.
+        # shellcheck disable=SC2310 # Explicit failure propagation from inventory helpers.
+        verify_source_inventory "${output}" application || fail_check INPUT_INVALID 'Source inventory changed before member'
+        # shellcheck disable=SC2310 # Explicit failure propagation from input verification.
+        verify_inputs "${output}" || fail_check INPUT_INVALID 'Input/snapshot changed before member'
         execute "${output}/tool/${i}" "${CWD}" env "RUST_MIN_STACK=${geiger_stack}" "${CMD[@]}" --manifest-path "${manifest}"
         RAW=${PROCESS_CODE}
         member_reason=''
@@ -249,6 +263,10 @@ else
         [[ ${STATE} != error ]] || REASON='cargo-deny emitted internal diagnostics; inspect diagnostics.json and raw stderr'
     fi
 
+fi
+if [[ ${SNAPSHOT} == application ]]; then
+    # shellcheck disable=SC2310 # Explicit failure propagation from inventory helpers.
+    verify_source_inventory "${output}" application || fail_check INPUT_INVALID 'Source inventory changed during check'
 fi
 # shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.
 verify_inputs "${output}" || fail_check INPUT_INVALID 'Input/snapshot changed during check'

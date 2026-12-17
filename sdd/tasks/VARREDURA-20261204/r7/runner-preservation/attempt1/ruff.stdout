@@ -1,0 +1,57 @@
+sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py:169:38: UP034 [*] Avoid extraneous parentheses
+    |
+167 |                     state.call(target)
+168 |                 self.assertEqual(state.calls, [])
+169 |                 self.assertFalse(any((path.exists() for path in state.paths)))
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP034
+170 |
+171 |     def test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target(self):
+    |
+    = help: Remove extraneous parentheses
+
+sdd/tasks/VARREDURA-20261204/r7/toolchain-commands/test_toolchain.py:38:47: UP034 [*] Avoid extraneous parentheses
+   |
+36 | …
+37 | ….read_bytes())):
+38 | … any((isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute) and (call.func.attr == 'run') and call.args and isinstance(call.args[0], ast.List) and (len(call.args[0].elts) > 1) and isinstance(call.args[0].elts[1], ast.Constant) and (call.args[0].elts[1].value == 'metadata') for call in ast.walk(node))):
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP034
+39 | …
+40 | …: node.lineno)
+   |
+   = help: Remove extraneous parentheses
+
+sdd/tasks/VARREDURA-20261204/r7/toolchain-commands/test_toolchain.py:44:84: UP034 [*] Avoid extraneous parentheses
+   |
+42 | …
+43 | …
+44 | …pare) and any((isinstance(value, ast.Constant) and value.value == 'coverage' for value in node.test.comparators)):
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP034
+45 | …
+46 | …
+   |
+   = help: Remove extraneous parentheses
+
+sdd/tasks/VARREDURA-20261204/r7/toolchain-commands/test_toolchain.py:47:62: UP034 [*] Avoid extraneous parentheses
+   |
+45 | …
+46 | …
+47 | …st.Assign) and any((isinstance(target, ast.Name) and target.id == 'command' for target in statement.targets)):
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP034
+48 | …
+49 | …
+   |
+   = help: Remove extraneous parentheses
+
+sdd/tasks/VARREDURA-20261204/r7/toolchain-commands/test_toolchain.py:182:41: UP034 [*] Avoid extraneous parentheses
+    |
+180 |                     self.assertFalse(kwargs['check'])
+181 |                     self.assertEqual((state.root / 'metadata.json').read_bytes(), b'metadata raw\x00\xff\n')
+182 |                     self.assertTrue(any((p.read_bytes() == b'metadata errors\x00\xfe\n' for p in state.out.iterdir())))
+    |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP034
+183 |
+184 |     def test_all_entry_metadata_boundaries_reject_before_child_and_hash_read(self):
+    |
+    = help: Remove extraneous parentheses
+
+Found 5 errors.
+[*] 5 fixable with the `--fix` option.

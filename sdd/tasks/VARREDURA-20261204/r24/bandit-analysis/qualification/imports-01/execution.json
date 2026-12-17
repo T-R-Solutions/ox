@@ -1,0 +1,100 @@
+{
+  "changes": [
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/analyze.py",
+      "before": "d0862b0404caa15655a0c9766f130941dfdd670a769d1d7b672ce48b4adfffbc",
+      "after": "bf3952b4737c364ad97d0a2577108464009e0f26bf3d96cd8314b2e6d932ea4d",
+      "preimage": "sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/analyze.imports.original.py.txt"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.py",
+      "before": "1dadda59703c346674ac4014a802d70e2fa9688607740f364e82d405fcf2e8b7",
+      "after": "5092b9a05a735d734960230dcd706cb4581bfc2575bb9b95f163e9720429ecab",
+      "preimage": "sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.imports.original.py.txt"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/test_scope.py",
+      "before": "f96d7c5664f51cb46e5ac70cc691438e96fe5f6ec06e1b7f65079f9d7a726319",
+      "after": "3054829e575b05955c10bd80d08b346dd0faf8668dfa528fcba64b9a87b186c9",
+      "preimage": "sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/test_scope.imports.original.py.txt"
+    }
+  ],
+  "observations": [
+    {
+      "label": "fix-copy",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--select",
+        "I001,F401",
+        "--fix",
+        "/tmp/ox-r24-bandit-imports-zc1vns89/analyze.py",
+        "/tmp/ox-r24-bandit-imports-zc1vns89/qualification/qualify.py",
+        "/tmp/ox-r24-bandit-imports-zc1vns89/qualification/test_scope.py"
+      ],
+      "cwd": "/tmp/ox-r24-bandit-imports-zc1vns89",
+      "exit": 0,
+      "stdout_sha256": "dfb07b12748aa872177e357c267d123773c61020a9a3de883985df0de5913666",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "ruff-current",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--no-fix",
+        "--output-format",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/analyze.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/test_scope.py"
+      ],
+      "cwd": "/tmp/ox-r24-bandit-imports-zc1vns89",
+      "exit": 0,
+      "stdout_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "scope-normal",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/test_scope.py"
+      ],
+      "cwd": "/tmp/ox-r24-bandit-imports-zc1vns89",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1e924240eecc653d65d74aa428468a425c958d932a72de35b097295c325b0ed4"
+    },
+    {
+      "label": "scope-optimized",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-O",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/test_scope.py"
+      ],
+      "cwd": "/tmp/ox-r24-bandit-imports-zc1vns89",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1e924240eecc653d65d74aa428468a425c958d932a72de35b097295c325b0ed4"
+    }
+  ],
+  "ruff_sha256": "934898b2a680435c864137ae7b6e6b32a055b69f2bc92440c417c60786a1e883",
+  "config_sha256": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb",
+  "nonimport_ast_equal": true,
+  "limits": [
+    "Three nominal Python files only. Only import ordering and removal of unused os/shutil.",
+    "Scope tests read only nominal candidate fixture and use I/O sentinels. No historical sources or native thirteen-candidate scanner controls repeated."
+  ]
+}

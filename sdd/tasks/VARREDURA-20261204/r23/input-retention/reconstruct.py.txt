@@ -1,0 +1,101 @@
+"""Reconstruct inventory bytes against caller-supplied, independent reference pins.
+
+The origin is compared as text only. No payload path is ever opened. Callers must
+obtain expected_origin, expected_bytes and expected_sha256 independently of the
+untrusted document. This module performs no I/O and does not use assertions.
+"""
+import hashlib
+import json
+import re
+from pathlib import PurePosixPath
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(value):
+    return type(value) is str and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def relative_path(value):
+    if type(value) is not str or not value or "\x00" in value:
+        return False
+    path = PurePosixPath(value)
+    return not path.is_absolute() and ".." not in path.parts and str(path) == value and value != "."
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, "Duplicate JSON member")
+        result[key] = value
+    return result
+
+
+def invalid_constant(_value):
+    raise ValueError("Non-finite JSON number")
+
+
+def reconstruct(data, *, expected_origin, expected_bytes, expected_sha256):
+    """Return the exact pinned raw inventory, or raise ValueError on invalid data."""
+    require(type(data) is bytes, "Input must be JSON bytes")
+    require(relative_path(expected_origin), "Invalid external origin pin")
+    require(type(expected_bytes) is int and expected_bytes >= 0, "Invalid external size pin")
+    require(digest(expected_sha256), "Invalid external digest pin")
+    try:
+        document = json.loads(data.decode("utf-8"), object_pairs_hook=unique_object,
+                              parse_constant=invalid_constant)
+    except (UnicodeError, ValueError, RecursionError) as error:
+        raise ValueError("Invalid or duplicate JSON input") from error
+    require(type(document) is dict and set(document) == {
+        "schema", "origin", "serialization", "baseline_projection_sha256",
+        "files", "method", "policies",
+    }, "Invalid inventory schema")
+    require(type(document["schema"]) is str and
+            document["schema"] == "ox-focused-inputs-path-digest-rows-v1", "Unknown schema")
+    origin = document["origin"]
+    require(type(origin) is dict and set(origin) == {"path", "bytes", "sha256"},
+            "Invalid origin schema")
+    require(type(origin["path"]) is str and origin["path"] == expected_origin,
+            "Origin differs from external pin")
+    require(type(origin["bytes"]) is int and origin["bytes"] == expected_bytes,
+            "Size differs from external pin")
+    require(digest(origin["sha256"]) and origin["sha256"] == expected_sha256,
+            "Digest differs from external pin")
+    serialization = document["serialization"]
+    expected_serialization = {
+        "encoding": "utf-8", "indent": 2, "sort_keys": True,
+        "ensure_ascii": True, "trailing_newline": True,
+    }
+    require(type(serialization) is dict and set(serialization) == set(expected_serialization),
+            "Invalid serialization schema")
+    for key, value in expected_serialization.items():
+        require(type(serialization[key]) is type(value) and serialization[key] == value,
+                "Invalid serialization type or value")
+    require(digest(document["baseline_projection_sha256"]), "Invalid baseline digest")
+    require(type(document["method"]) is str, "Method must be text")
+    policies = document["policies"]
+    require(type(policies) is dict, "Policies must be an object")
+    for path, value in policies.items():
+        require(relative_path(path) and digest(value), "Invalid policy pair")
+    require(type(document["files"]) is list, "Files must be rows")
+    pairs = {}
+    for row in document["files"]:
+        require(type(row) is dict and set(row) == {"path", "sha256"}, "Invalid row schema")
+        path = row["path"]
+        require(relative_path(path) and path not in pairs, "Invalid or duplicate row path")
+        require(digest(row["sha256"]), "Invalid row digest")
+        pairs[path] = row["sha256"]
+    original = {
+        "baseline_projection_sha256": document["baseline_projection_sha256"],
+        "files": pairs,
+        "method": document["method"],
+        "policies": policies,
+    }
+    raw = (json.dumps(original, indent=2, sort_keys=True, ensure_ascii=True) + "\n").encode("utf-8")
+    require(len(raw) == expected_bytes, "Reconstruction size differs from external pin")
+    require(hashlib.sha256(raw).hexdigest() == expected_sha256,
+            "Reconstruction digest differs from external pin")
+    return raw

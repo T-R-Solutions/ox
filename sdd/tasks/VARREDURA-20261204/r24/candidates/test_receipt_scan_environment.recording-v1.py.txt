@@ -1,0 +1,330 @@
+"""Receipt scan subprocess contract; no occurrence corpus or scanner is consumed."""
+
+import hashlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import nullcontext
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "scripts/tests"))
+from support import environment
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[5]
+
+CANONICAL = ROOT / "sdd/tasks/VARREDURA-20261204/r6/gitleaks/test_receipt_exceptions.py"
+CANDIDATE = HERE / "test_receipt_exceptions.py"
+ORIGINAL_MODE = "--original" in sys.argv
+RECORD_TESTS = "--record" in sys.argv
+sys.argv = [arg for arg in sys.argv if arg not in {"--original", "--record"}]
+SUBJECT = CANONICAL if ORIGINAL_MODE else CANDIDATE
+
+
+class ReceiptScanEnvironmentTests(unittest.TestCase):
+    def load_subject(self, record=None, original_policy=False, subject=None):
+        raw = (SUBJECT if subject is None else subject).read_bytes()
+        namespace = {"__file__": str(CANONICAL), "__name__": "receipt_scan_subject"}
+        settings = {}
+        if record is not None:
+            settings["OX_RECEIPT_SCAN_RECORD"] = record
+        if original_policy:
+            settings["OX_RECEIPT_POLICY_ORIGINAL"] = "1"
+
+        def only_occurrences(path):
+            self.assertEqual(path, CANONICAL.parent / "occurrences.json")
+            return b"[]"
+
+        with mock.patch.dict(os.environ, settings, clear=True), mock.patch.object(
+                Path, "read_bytes", autospec=True, side_effect=only_occurrences) as read:
+            with mock.patch.object(sys, "path", list(sys.path)):
+                exec(compile(raw, str(CANONICAL), "exec"), namespace)
+            read.assert_called_once_with(CANONICAL.parent / "occurrences.json")
+        self.assertEqual(namespace["ROOT"], ROOT)
+        self.assertEqual(namespace["HERE"], CANONICAL.parent)
+        self.assertEqual(namespace["ORIGINAL"], CANONICAL.parent / "originals/gitleaks.toml.txt")
+        self.assertEqual(namespace["POLICY"], namespace["ORIGINAL"] if original_policy else
+                         ROOT / "scripts/config/native/gitleaks/gitleaks.toml")
+        self.assertEqual(namespace["SCANNER"], ROOT / ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks")
+        self.assertEqual(namespace["SCAN_NUMBER"], 0)
+        self.assertEqual(namespace["scan"].__defaults__, (namespace["POLICY"],))
+        return namespace
+
+    def invoke(self, namespace, code=0, stdout="[]", stderr="", error=None, settings=None):
+        selected = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
+                    "PYTHONDONTWRITEBYTECODE": "1", "GIT_CONFIG_NOSYSTEM": "1",
+                    "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_SYSTEM": "/dev/null",
+                    "GIT_CONFIG_COUNT": "0", "GIT_TERMINAL_PROMPT": "0"}
+        if settings is None:
+            settings = {"HOME": "/tmp/synthetic-receipt-home", "TMPDIR": "/tmp",
+                        "GITLEAKS_CONFIG": "/synthetic/untrusted.toml", "GITLEAKS_ENABLE_RULE_ID": "fake",
+                        "GIT_DIR": "/synthetic/git", "GIT_CONFIG_COUNT": "8",
+                        "PYTHONPATH": "/synthetic/python", "OX_UNDECLARED": "fake",
+                        "OX_RECEIPT_POLICY_ORIGINAL": "1", "OX_RECEIPT_SCAN_RECORD": "fake"}
+        selected.update({key: settings[key] for key in ("HOME", "TMPDIR") if key in settings})
+        result = subprocess.CompletedProcess([], code, stdout, stderr)
+        before = namespace["SCAN_NUMBER"]
+        files = {"fixture/synthetic.txt": ["first", "second"]}
+        policy_bytes = b"synthetic policy bytes\n"
+        scanner_bytes = b"synthetic scanner bytes\n"
+        read_paths = []
+
+        def only_recording_inputs(path):
+            read_paths.append(path)
+            if path == namespace["POLICY"]:
+                return policy_bytes
+            if path == namespace["SCANNER"]:
+                return scanner_bytes
+            raise AssertionError("unexpected recording read")
+
+        def synthetic_child(*args, **kwargs):
+            with (kwargs["cwd"] / "fixture/synthetic.txt").open("rb") as projected:
+                self.assertEqual(projected.read(), b"first\nsecond\n")
+            if error is not None:
+                raise error
+            return result
+
+        observed, raised = None, None
+        with mock.patch.dict(os.environ, settings, clear=True), mock.patch.object(
+                Path, "read_bytes", autospec=True, side_effect=only_recording_inputs):
+            self.assertEqual(environment(), selected)
+            with mock.patch.object(subprocess, "run", side_effect=synthetic_child) as run:
+                try:
+                    observed = namespace["scan"](files)
+                except (AssertionError, json.JSONDecodeError, subprocess.TimeoutExpired, OSError) as failure:
+                    raised = failure
+                run.assert_called_once()
+                argv = run.call_args.args
+                options = run.call_args.kwargs
+                directory = options["cwd"]
+                self.assertEqual(argv, ([str(namespace["SCANNER"]), "dir", "--config", str(namespace["POLICY"]),
+                                         "--no-banner", "--no-color", "--redact", "--ignore-gitleaks-allow",
+                                         "--gitleaks-ignore-path", str(directory / "no-ignore-file"),
+                                         "--report-format", "json", "--report-path", "-", "."],))
+                self.assertEqual({key: value for key, value in options.items() if key != "env"},
+                                 dict(cwd=directory, text=True, capture_output=True, timeout=30, check=False))
+        self.assertEqual(namespace["SCAN_NUMBER"], before + 1)
+        self.assertFalse(directory.exists(), "scan temporary must be cleaned even on error")
+        if namespace["RECORD"] is None or error is not None:
+            self.assertEqual(read_paths, [])
+        else:
+            self.assertEqual(read_paths, [namespace["POLICY"], namespace["SCANNER"]])
+        self.assertIn("env", options, "scanner environment must be explicitly selected")
+        self.assertEqual(options["env"], selected)
+        if raised is not None:
+            raise raised
+        return observed
+
+    def test_preimages_and_environment_change_are_exact(self):
+        original = CANONICAL.read_bytes()
+        self.assertEqual(hashlib.sha256(original).hexdigest(), "e18e8a2616f33ce0e9a007cbe5914f0b85414975c5f854c5a048be63bf7681fa")
+        self.assertEqual((HERE / "test_receipt_exceptions.original.py.txt").read_bytes(), original)
+        expected = original.replace(b"import subprocess\n", b"import subprocess\nimport sys\n", 1)
+        expected = expected.replace(b'ROOT = Path(__file__).resolve().parents[5]\n',
+                                    b'ROOT = Path(__file__).resolve().parents[5]\nsys.path.insert(0, str(ROOT / "scripts/tests"))\nfrom support import environment\n', 1)
+        expected = expected.replace(b"timeout=30, check=False)", b"timeout=30, check=False, env=environment())", 1)
+        self.assertEqual((HERE / "test_receipt_exceptions.env-only.py.txt").read_bytes(), expected)
+
+    def test_original_projection_paths_can_truncate_only_our_synthetic_sentinel(self):
+        for escaping in ("relative", "absolute"):
+            with self.subTest(escaping=escaping), tempfile.TemporaryDirectory(
+                    prefix="ox-receipt-original-write-") as temporary:
+                base = Path(temporary)
+                fixture = base / "fixture"
+                fixture.mkdir()
+                outside = base / "outside.txt"
+                outside.write_bytes(b"synthetic prior observation\n")
+                namespace = self.load_subject(subject=CANONICAL)
+                key = "../outside.txt" if escaping == "relative" else str(outside)
+                with mock.patch.object(tempfile, "TemporaryDirectory", return_value=nullcontext(str(fixture))):
+                    with mock.patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "[]", "")):
+                        self.assertEqual(namespace["scan"]({key: ["synthetic replacement"]}), (0, []))
+                self.assertEqual(outside.read_bytes(), b"synthetic replacement\n")
+
+    def test_all_projection_paths_are_validated_before_allocation_or_child(self):
+        invalid = ("", ".", "..", "/synthetic-absolute.txt", "../outside.txt", "a/../../outside.txt",
+                   "a/./b.txt", "a//b.txt", "a/", "a\\b.txt", "a\x00b.txt", 1, None, Path("a.txt"))
+        cases = [{"first/valid.txt": ["first"], path: ["second"]} for path in invalid]
+        cases.extend((None, [], [("a.txt", ["first"])]))
+        for files in cases:
+            with self.subTest(files=files):
+                namespace = self.load_subject(subject=CANDIDATE)
+                with mock.patch.object(tempfile, "TemporaryDirectory") as allocate:
+                    with mock.patch.object(subprocess, "run") as run:
+                        with self.assertRaises(ValueError):
+                            namespace["scan"](files)
+                        allocate.assert_not_called()
+                        run.assert_not_called()
+                self.assertEqual(namespace["SCAN_NUMBER"], 0)
+
+    def test_candidate_escape_rejection_preserves_sentinel_outside_subfixture(self):
+        for escaping in ("relative", "absolute"):
+            with self.subTest(escaping=escaping), tempfile.TemporaryDirectory(
+                    prefix="ox-receipt-denied-write-") as temporary:
+                base = Path(temporary)
+                fixture = base / "fixture"
+                fixture.mkdir()
+                outside = base / "outside.txt"
+                outside.write_bytes(b"synthetic prior observation\n")
+                namespace = self.load_subject(subject=CANDIDATE)
+                key = "../outside.txt" if escaping == "relative" else str(outside)
+                with mock.patch.object(tempfile, "TemporaryDirectory", return_value=nullcontext(str(fixture))) as allocate:
+                    with mock.patch.object(subprocess, "run") as run:
+                        with self.assertRaises(ValueError):
+                            namespace["scan"]({"valid.txt": ["first"], key: ["replacement"]})
+                        allocate.assert_not_called()
+                        run.assert_not_called()
+                self.assertEqual(outside.read_bytes(), b"synthetic prior observation\n")
+                self.assertEqual(list(fixture.iterdir()), [])
+
+    def test_existing_projection_destinations_are_not_overwritten(self):
+        for kind in ("file", "directory", "symlink"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory(
+                    prefix="ox-receipt-exclusive-write-") as temporary:
+                base = Path(temporary)
+                fixture = base / "fixture"
+                fixture.mkdir()
+                target = fixture / "existing.txt"
+                outside = base / "outside.txt"
+                outside.write_bytes(b"synthetic prior observation\n")
+                if kind == "file":
+                    target.write_bytes(b"synthetic projected sentinel\n")
+                elif kind == "directory":
+                    target.mkdir()
+                else:
+                    target.symlink_to(outside)
+                namespace = self.load_subject(subject=CANDIDATE)
+                with mock.patch.object(tempfile, "TemporaryDirectory", return_value=nullcontext(str(fixture))):
+                    with mock.patch.object(subprocess, "run") as run:
+                        with self.assertRaises(FileExistsError):
+                            namespace["scan"]({"existing.txt": ["replacement"]})
+                        run.assert_not_called()
+                self.assertEqual(outside.read_bytes(), b"synthetic prior observation\n")
+                if kind == "file":
+                    self.assertEqual(target.read_bytes(), b"synthetic projected sentinel\n")
+                elif kind == "directory":
+                    self.assertEqual(list(target.iterdir()), [])
+                else:
+                    self.assertTrue(target.is_symlink())
+
+    def test_written_paths_are_the_same_snapshot_that_was_validated(self):
+        with tempfile.TemporaryDirectory(prefix="ox-receipt-path-snapshot-") as temporary:
+            base = Path(temporary)
+            fixture = base / "fixture"
+            fixture.mkdir()
+            outside = base / "outside.txt"
+            outside.write_bytes(b"synthetic prior observation\n")
+            files = {"valid.txt": ["valid"]}
+            namespace = self.load_subject(subject=CANDIDATE)
+
+            def mutate_after_validation(**kwargs):
+                files.clear()
+                files["../outside.txt"] = ["replacement"]
+                return nullcontext(str(fixture))
+
+            with mock.patch.object(tempfile, "TemporaryDirectory", side_effect=mutate_after_validation):
+                with mock.patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "[]", "")):
+                    self.assertEqual(namespace["scan"](files), (0, []))
+            self.assertEqual(outside.read_bytes(), b"synthetic prior observation\n")
+            self.assertEqual((fixture / "valid.txt").read_bytes(), b"valid\n")
+
+    def test_contaminated_environment_is_selected_with_success(self):
+        self.assertEqual(self.invoke(self.load_subject()), (0, []))
+
+    def test_defaults_without_home_or_tmpdir_and_explicit_empty_values(self):
+        for settings in ({"GITLEAKS_CONFIG": "fake"}, {"HOME": "", "TMPDIR": "", "GIT_DIR": "fake"}):
+            with self.subTest(settings=settings):
+                self.assertEqual(self.invoke(self.load_subject(), settings=settings), (0, []))
+
+    def test_finding_exit_and_json_are_preserved(self):
+        findings = [{"RuleID": "synthetic-rule", "File": "fixture/synthetic.txt", "StartLine": 1}]
+        self.assertEqual(self.invoke(self.load_subject(), 1, json.dumps(findings)), (1, findings))
+
+    def test_exit_two_and_invalid_json_propagate(self):
+        with self.assertRaisesRegex(AssertionError, r"Scanner failed \(2\): synthetic stderr"):
+            self.invoke(self.load_subject(), 2, "[]", "synthetic stderr")
+        with self.assertRaises(json.JSONDecodeError):
+            self.invoke(self.load_subject(), stdout="synthetic invalid json")
+
+    def test_timeout_and_spawn_exception_propagate_and_cleanup(self):
+        for error in (subprocess.TimeoutExpired(["synthetic"], 30), OSError("synthetic spawn error")):
+            with self.subTest(error=type(error).__name__), self.assertRaises(type(error)):
+                self.invoke(self.load_subject(), error=error)
+
+    def test_recording_disabled_current_and_original_are_fixture_only(self):
+        for recording in (None, "current", "original"):
+            with self.subTest(recording=recording), tempfile.TemporaryDirectory(
+                    prefix="ox-receipt-recording-contract-") as temporary:
+                namespace = self.load_subject(record=recording, original_policy=recording == "original")
+                namespace["HERE"] = Path(temporary)  # Only the disposable observation destination.
+                for index in (1, 2):
+                    self.assertEqual(self.invoke(namespace), (0, []))
+                    self.assertEqual(namespace["SCAN_NUMBER"], index)
+                if recording is None:
+                    self.assertEqual(list(Path(temporary).iterdir()), [])
+                    continue
+                destination = Path(temporary) / ("scans-" + recording)
+                self.assertEqual(sorted(path.name for path in destination.iterdir()), sorted(
+                    f"scan-{index:02d}.{suffix}" for index in (1, 2)
+                    for suffix in ("stdout.log", "stderr.log", "receipt.json")))
+                for index in (1, 2):
+                    stem = destination / f"scan-{index:02d}"
+                    receipt = json.loads(stem.with_suffix(".receipt.json").read_bytes())
+                    self.assertEqual(receipt["exit"], 0)
+                    self.assertEqual(receipt["inputs"], [
+                        {"path": str(namespace["POLICY"]), "sha256": hashlib.sha256(b"synthetic policy bytes\n").hexdigest()},
+                        {"path": str(namespace["SCANNER"]), "sha256": hashlib.sha256(b"synthetic scanner bytes\n").hexdigest()},
+                        {"path": "fixture/synthetic.txt", "sha256": hashlib.sha256(b"first\nsecond\n").hexdigest()},
+                    ])
+                    self.assertEqual(stem.with_suffix(".stdout.log").read_text(), "[]")
+                    self.assertEqual(stem.with_suffix(".stderr.log").read_text(), "")
+                    self.assertEqual(receipt["stdout_sha256"], hashlib.sha256(b"[]").hexdigest())
+                    self.assertEqual(receipt["stderr_sha256"], hashlib.sha256(b"").hexdigest())
+                    self.assertFalse(Path(receipt["cwd"]).exists())
+
+    def test_invalid_recording_setting_is_rejected_without_reading_corpus(self):
+        with self.assertRaisesRegex(ValueError, "Only the fixed current/original"):
+            self.load_subject(record="synthetic-invalid")
+
+
+def main():
+    inputs = (CANONICAL, CANDIDATE, HERE / "test_receipt_exceptions.original.py.txt",
+              HERE / "test_receipt_exceptions.env-only.py.txt",
+              Path(__file__), ROOT / "scripts/tests/support.py",
+              CANONICAL.with_name("prepare_readonly_corpus.py"))
+    before = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
+    stream = io.StringIO()
+    result = unittest.TextTestRunner(verbosity=2, stream=stream).run(
+        unittest.TestLoader().loadTestsFromTestCase(ReceiptScanEnvironmentTests))
+    after = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
+    if RECORD_TESTS:
+        destination = HERE / ("receipt-environment-original-r2" if ORIGINAL_MODE else "receipt-environment-candidate-r2")
+        destination.mkdir()
+        data = stream.getvalue().encode()
+        with (destination / "stderr.log").open("xb") as output:
+            output.write(data)
+        with (destination / "execution.json").open("x") as output:
+            json.dump({"inputs_before": before, "inputs_after": after, "inputs_unchanged": before == after,
+                       "tests": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
+                       "success": result.wasSuccessful(), "stderr_sha256": hashlib.sha256(data).hexdigest(),
+                       "subject": str(SUBJECT), "limits": ["Synthetic occurrences at module load; real corpus never read.",
+                           "subprocess.run and recording policy/scanner reads mocked; recording destination only fixture.",
+                           "Only synthetic paths and sentinels under a task-owned temporary base were used.",
+                           "Write confinement/exclusivity does not qualify historical observed_lines/projection reads.",
+                           "No native scanner execution, promotion or renewal of historical observations."]}, output, indent=2)
+            output.write("\n")
+    else:
+        sys.stderr.write(stream.getvalue())
+    print(json.dumps({"tests": result.testsRun, "failures": len(result.failures), "errors": len(result.errors),
+                      "success": result.wasSuccessful(), "inputs_unchanged": before == after}))
+    return int(not result.wasSuccessful() or before != after)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

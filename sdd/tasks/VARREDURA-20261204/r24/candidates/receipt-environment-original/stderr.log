@@ -1,0 +1,141 @@
+test_candidate_changes_only_environment_selection_and_preimage_is_exact (__main__.ReceiptScanEnvironmentTests.test_candidate_changes_only_environment_selection_and_preimage_is_exact) ... ok
+test_contaminated_environment_is_selected_with_success (__main__.ReceiptScanEnvironmentTests.test_contaminated_environment_is_selected_with_success) ... FAIL
+test_defaults_without_home_or_tmpdir_and_explicit_empty_values (__main__.ReceiptScanEnvironmentTests.test_defaults_without_home_or_tmpdir_and_explicit_empty_values) ... 
+  test_defaults_without_home_or_tmpdir_and_explicit_empty_values (__main__.ReceiptScanEnvironmentTests.test_defaults_without_home_or_tmpdir_and_explicit_empty_values) (settings={'GITLEAKS_CONFIG': 'fake'}) ... FAIL
+  test_defaults_without_home_or_tmpdir_and_explicit_empty_values (__main__.ReceiptScanEnvironmentTests.test_defaults_without_home_or_tmpdir_and_explicit_empty_values) (settings={'HOME': '', 'TMPDIR': '', 'GIT_DIR': 'fake'}) ... FAIL
+test_exit_two_and_invalid_json_propagate (__main__.ReceiptScanEnvironmentTests.test_exit_two_and_invalid_json_propagate) ... FAIL
+test_finding_exit_and_json_are_preserved (__main__.ReceiptScanEnvironmentTests.test_finding_exit_and_json_are_preserved) ... FAIL
+test_invalid_recording_setting_is_rejected_without_reading_corpus (__main__.ReceiptScanEnvironmentTests.test_invalid_recording_setting_is_rejected_without_reading_corpus) ... ok
+test_recording_disabled_current_and_original_are_fixture_only (__main__.ReceiptScanEnvironmentTests.test_recording_disabled_current_and_original_are_fixture_only) ... 
+  test_recording_disabled_current_and_original_are_fixture_only (__main__.ReceiptScanEnvironmentTests.test_recording_disabled_current_and_original_are_fixture_only) (recording=None) ... FAIL
+  test_recording_disabled_current_and_original_are_fixture_only (__main__.ReceiptScanEnvironmentTests.test_recording_disabled_current_and_original_are_fixture_only) (recording='current') ... FAIL
+  test_recording_disabled_current_and_original_are_fixture_only (__main__.ReceiptScanEnvironmentTests.test_recording_disabled_current_and_original_are_fixture_only) (recording='original') ... FAIL
+test_timeout_and_spawn_exception_propagate_and_cleanup (__main__.ReceiptScanEnvironmentTests.test_timeout_and_spawn_exception_propagate_and_cleanup) ... 
+  test_timeout_and_spawn_exception_propagate_and_cleanup (__main__.ReceiptScanEnvironmentTests.test_timeout_and_spawn_exception_propagate_and_cleanup) (error='TimeoutExpired') ... FAIL
+  test_timeout_and_spawn_exception_propagate_and_cleanup (__main__.ReceiptScanEnvironmentTests.test_timeout_and_spawn_exception_propagate_and_cleanup) (error='OSError') ... FAIL
+
+======================================================================
+FAIL: test_contaminated_environment_is_selected_with_success (__main__.ReceiptScanEnvironmentTests.test_contaminated_environment_is_selected_with_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 126, in test_contaminated_environment_is_selected_with_success
+    self.assertEqual(self.invoke(self.load_subject()), (0, []))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-9lbqwv70'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+======================================================================
+FAIL: test_defaults_without_home_or_tmpdir_and_explicit_empty_values (__main__.ReceiptScanEnvironmentTests.test_defaults_without_home_or_tmpdir_and_explicit_empty_values) (settings={'GITLEAKS_CONFIG': 'fake'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 131, in test_defaults_without_home_or_tmpdir_and_explicit_empty_values
+    self.assertEqual(self.invoke(self.load_subject(), settings=settings), (0, []))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-6xucr585'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+======================================================================
+FAIL: test_defaults_without_home_or_tmpdir_and_explicit_empty_values (__main__.ReceiptScanEnvironmentTests.test_defaults_without_home_or_tmpdir_and_explicit_empty_values) (settings={'HOME': '', 'TMPDIR': '', 'GIT_DIR': 'fake'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 131, in test_defaults_without_home_or_tmpdir_and_explicit_empty_values
+    self.assertEqual(self.invoke(self.load_subject(), settings=settings), (0, []))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-kun5pupe'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+======================================================================
+FAIL: test_exit_two_and_invalid_json_propagate (__main__.ReceiptScanEnvironmentTests.test_exit_two_and_invalid_json_propagate)
+----------------------------------------------------------------------
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-q1h1g7n1'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 138, in test_exit_two_and_invalid_json_propagate
+    with self.assertRaisesRegex(AssertionError, r"Scanner failed \(2\): synthetic stderr"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Scanner failed \(2\): synthetic stderr" does not match "'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-q1h1g7n1'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected"
+
+======================================================================
+FAIL: test_finding_exit_and_json_are_preserved (__main__.ReceiptScanEnvironmentTests.test_finding_exit_and_json_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 135, in test_finding_exit_and_json_are_preserved
+    self.assertEqual(self.invoke(self.load_subject(), 1, json.dumps(findings)), (1, findings))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-cgdl9azx'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+======================================================================
+FAIL: test_recording_disabled_current_and_original_are_fixture_only (__main__.ReceiptScanEnvironmentTests.test_recording_disabled_current_and_original_are_fixture_only) (recording=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 155, in test_recording_disabled_current_and_original_are_fixture_only
+    self.assertEqual(self.invoke(namespace), (0, []))
+                     ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-b6mtz_sm'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+======================================================================
+FAIL: test_recording_disabled_current_and_original_are_fixture_only (__main__.ReceiptScanEnvironmentTests.test_recording_disabled_current_and_original_are_fixture_only) (recording='current')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 155, in test_recording_disabled_current_and_original_are_fixture_only
+    self.assertEqual(self.invoke(namespace), (0, []))
+                     ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-c2i2pefy'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+======================================================================
+FAIL: test_recording_disabled_current_and_original_are_fixture_only (__main__.ReceiptScanEnvironmentTests.test_recording_disabled_current_and_original_are_fixture_only) (recording='original')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 155, in test_recording_disabled_current_and_original_are_fixture_only
+    self.assertEqual(self.invoke(namespace), (0, []))
+                     ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-p4avmvsw'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+======================================================================
+FAIL: test_timeout_and_spawn_exception_propagate_and_cleanup (__main__.ReceiptScanEnvironmentTests.test_timeout_and_spawn_exception_propagate_and_cleanup) (error='TimeoutExpired')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 146, in test_timeout_and_spawn_exception_propagate_and_cleanup
+    self.invoke(self.load_subject(), error=error)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-xul5nyxb'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+======================================================================
+FAIL: test_timeout_and_spawn_exception_propagate_and_cleanup (__main__.ReceiptScanEnvironmentTests.test_timeout_and_spawn_exception_propagate_and_cleanup) (error='OSError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 146, in test_timeout_and_spawn_exception_propagate_and_cleanup
+    self.invoke(self.load_subject(), error=error)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py", line 109, in invoke
+    self.assertIn("env", options, "scanner environment must be explicitly selected")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-receipt-exceptions-oxywow1l'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be explicitly selected
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.038s
+
+FAILED (failures=10)

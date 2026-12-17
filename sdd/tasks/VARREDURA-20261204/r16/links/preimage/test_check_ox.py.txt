@@ -1,0 +1,315 @@
+"""Contratos do check-ox.py: mapa de skills do workflow, links locais e inspeção de conteúdo
+externo (GOV-01). Raízes temporárias; stdlib."""
+
+import hashlib
+import importlib.util
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest import mock
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[3]
+SCRIPT = ROOT / "tools/governance/scripts/check-ox.py"
+SPEC = importlib.util.spec_from_file_location("check_ox_subject", SCRIPT)
+OX = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(OX)
+
+
+def sha(data):
+    return hashlib.sha256(data if isinstance(data, bytes) else data.encode()).hexdigest()
+
+
+class TempRoot(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, rel, data):
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if isinstance(data, bytes):
+            path.write_bytes(data)
+        else:
+            path.write_text(data)
+        return path
+
+
+class SkillMapTests(TempRoot):
+    WORKFLOW = ("# W\n\n## Skills\n\nRegras.\n\n| Skill | Etapa | Usar quando |\n|---|---|---|\n"
+                "| `alpha` | 1 | x |\n| `beta` | 4 | y |\n\nFora do perfil: `gamma` não é instalada.\n\n"
+                "## Agentes\n\n| Skill | x |\n|---|---|\n| `fora-da-secao` | z |\n")
+
+    def setUp(self):
+        super().setUp()
+        self.write("sdd/tools/sddtask.py", (ROOT / "sdd/tools/sddtask.py").read_bytes())
+        self.write("sdd/workflow.md", self.WORKFLOW)
+        self.write(".codex/skills/alpha/SKILL.md", "x")
+        self.write(".codex/skills/beta/SKILL.md", "x")
+
+    def test_inventory_equal_to_workflow_table_passes(self):
+        self.assertEqual(OX.skill_errors(self.root), [])
+
+    def test_legacy_tree_is_not_an_inventory_fallback(self):
+        legacy = self.root / ".agents/skills/alpha/SKILL.md"
+        self.write(legacy.relative_to(self.root), "x")
+        (self.root / ".codex/skills/alpha/SKILL.md").unlink()
+        self.assertIn("Mapped skill not installed: alpha", OX.skill_errors(self.root))
+
+    def test_unmapped_missing_and_excluded_skills_fail(self):
+        self.write(".codex/skills/delta/SKILL.md", "x")
+        self.write(".codex/skills/gamma/SKILL.md", "x")
+        (self.root / ".codex/skills/beta/SKILL.md").unlink()
+        errors = OX.skill_errors(self.root)
+        self.assertIn("Skill not mapped in sdd/workflow.md#skills: delta", errors)
+        self.assertIn("Mapped skill not installed: beta", errors)
+        self.assertIn("Excluded skill installed: gamma", errors)
+        self.assertNotIn("Mapped skill not installed: fora-da-secao", errors, "só a seção Skills conta")
+
+    def test_missing_or_duplicate_table_fails(self):
+        self.write("sdd/workflow.md", "# W\n\n## Skills\n\nsem tabela\n")
+        self.assertEqual(OX.skill_errors(self.root), ["Skill table missing in sdd/workflow.md#skills"])
+        self.write("sdd/workflow.md", self.WORKFLOW.replace("| `beta` | 4 | y |", "| `beta` | 4 | y |\n| `alpha` | 5 | z |"))
+        self.assertIn("Duplicate skill in sdd/workflow.md#skills", OX.skill_errors(self.root))
+
+
+class NormativeIdTests(TempRoot):
+    def test_unique_ids_pass_and_duplicates_fail(self):
+        self.write("sdd/constitution.md", "# C\n\n- POL-01: a.\n- GOV-01: b\n  continua.\n- RQ-01: c.\n")
+        self.assertEqual(OX.normative_errors(self.root), [])
+        self.write("sdd/constitution.md", "# C\n\n- POL-01: a.\n- POL-01: de novo.\n- GOV-02: x.\n")
+        self.assertEqual(OX.normative_errors(self.root), ["Duplicate local normative ID: POL-01"])
+
+
+def seed_link_root(case):
+    case.write("sdd/tools/sddtask.py", (ROOT / "sdd/tools/sddtask.py").read_bytes())
+    case.write("sdd/workflow.md", "# W\n\n### 9. Fechar\n\n### 3. Especificar (o quê e por quê)\n\n## Dup\n\n## Dup\n")
+
+
+class LinkTests(TempRoot):
+    def setUp(self):
+        super().setUp()
+        seed_link_root(self)
+
+    def errors(self, text, rel="docs/a.md"):
+        self.write(rel, text)
+        return OX.link_errors(self.root, OX.governance_files(self.root))
+
+    def test_valid_links_and_unicode_anchors(self):
+        text = ("[w](../sdd/workflow.md#9-fechar) [e](../sdd/workflow.md#3-especificar-o-quê-e-por-quê) "
+                "[d](../sdd/workflow.md#dup-1) [web](https://example.com/x) [dir](../sdd/)\n")
+        self.assertEqual(self.errors(text), [])
+
+    def test_broken_escaping_and_bad_anchor(self):
+        text = "[a](missing.md) [b](../../outside.md) [c](../sdd/workflow.md#nao-existe)\n"
+        errors = self.errors(text)
+        self.assertEqual(errors, ["Broken/escaping link: docs/a.md: missing.md",
+                                  "Broken/escaping link: docs/a.md: ../../outside.md",
+                                  "Broken/escaping link: docs/a.md: ../sdd/workflow.md#nao-existe"])
+
+    def test_code_is_ignored_and_every_markdown_is_checked(self):
+        text = "```\n[x](missing.md)\n```\n`[y](missing.md)`\n"
+        self.assertEqual(self.errors(text), [])
+        self.assertEqual(self.errors("[z](gone.md)\n", rel="docs/antigo/old.md"),
+                         ["Broken/escaping link: docs/antigo/old.md: gone.md"], "não há mais pasta isenta")
+
+
+    def test_unregistered_source_symlinks_are_skipped_without_following(self):
+        self.write("docs/target.md", "[invalid](gone.md)\n")
+        (self.root / "docs/alias.md").symlink_to(self.root / "docs/target.md")
+        (self.root / "alias").symlink_to(self.root / "docs", target_is_directory=True)
+        self.assertEqual(OX.link_errors(self.root, ["docs/alias.md", "alias/target.md"]), [])
+
+    def test_regular_destination_passes_and_symlink_destination_is_rejected(self):
+        self.write("docs/target.md", "# Target\n")
+        (self.root / "docs/alias.md").symlink_to(self.root / "docs/target.md")
+        self.assertEqual(self.errors("[valid](target.md#target) [alias](alias.md#target)\n"), [
+            "Broken/escaping link: docs/a.md: alias.md#target",
+        ])
+
+
+class LinkOriginTests(TempRoot):
+    def setUp(self):
+        super().setUp()
+        seed_link_root(self)
+
+    SNAPSHOT = "sdd/tasks/EXEMPLO-20261204/original.md"
+    ORIGINAL = "docs/original.md"
+
+    def bind(self, text, origin=ORIGINAL):
+        self.write(self.SNAPSHOT, text)
+        self.write(OX.LINK_ORIGINS, json.dumps({
+            self.SNAPSHOT: {"origin": origin, "sha256": sha(text)},
+        }))
+
+    def check_snapshot(self):
+        return OX.link_errors(self.root, [self.SNAPSHOT])
+
+    def test_relocated_snapshot_uses_bound_origin_and_local_fragment(self):
+        text = "# Snapshot heading\n[relative](../sdd/workflow.md#9-fechar) [self](#snapshot-heading)\n"
+        self.bind(text)
+        # A current origin has different bytes; it cannot supply the local anchors.
+        self.write(self.ORIGINAL, "# Current heading\n")
+        self.assertEqual(self.check_snapshot(), [])
+        self.assertEqual((self.root / self.SNAPSHOT).read_text(), text)
+        self.assertEqual(OX.link_errors(self.root, [self.ORIGINAL]), [])
+
+    def test_missing_origin_retains_base_but_missing_target_fails(self):
+        self.bind("[valid](../sdd/workflow.md) [broken](gone.md)\n")
+        self.assertFalse((self.root / self.ORIGINAL).exists())
+        self.assertEqual(self.check_snapshot(), [
+            f"Broken/escaping link: {self.SNAPSHOT}: gone.md",
+        ])
+
+    def test_unregistered_snapshot_has_no_origin_inference(self):
+        self.write(self.SNAPSHOT, "[relative](../sdd/workflow.md)\n")
+        self.assertEqual(self.check_snapshot(), [
+            f"Broken/escaping link: {self.SNAPSHOT}: ../sdd/workflow.md",
+        ])
+
+    def test_changed_snapshot_fails_before_resolving_links(self):
+        self.bind("[valid](../sdd/workflow.md)\n")
+        self.write(self.SNAPSHOT, "changed\n")
+        with self.assertRaisesRegex(ValueError, "snapshot changed"):
+            self.check_snapshot()
+
+    def test_invalid_metadata_duplicate_keys_and_prohibited_paths_fail(self):
+        entry = {"origin": self.ORIGINAL, "sha256": "0" * 64}
+        cases = [[], {self.SNAPSHOT: {}}, {self.SNAPSHOT: entry | {"extra": True}},
+                 {self.SNAPSHOT: entry | {"sha256": "malformed"}},
+                 {self.SNAPSHOT: entry | {"origin": "../outside.md"}},
+                 {self.SNAPSHOT: entry | {"origin": "/outside.md"}},
+                 {self.SNAPSHOT: entry | {"origin": "docs//original.md"}},
+                 {self.SNAPSHOT: entry | {"origin": "tools/auditor/original.md"}},
+                 {self.SNAPSHOT: entry | {"origin": ".git/original.md"}},
+                 {"tools/auditor/snapshot.md": entry}]
+        for data in cases:
+            with self.subTest(data=data):
+                self.write(OX.LINK_ORIGINS, json.dumps(data))
+                with self.assertRaises(ValueError):
+                    self.check_snapshot()
+        self.write(OX.LINK_ORIGINS, '{"same": {}, "same": {}}')
+        with self.assertRaisesRegex(ValueError, "duplicada"):
+            self.check_snapshot()
+
+    def test_snapshot_origin_and_manifest_symlinks_fail(self):
+        self.bind("# Snapshot\n")
+        snapshot = self.root / self.SNAPSHOT
+        snapshot.unlink()
+        snapshot.symlink_to(self.root / "sdd/workflow.md")
+        with self.assertRaisesRegex(ValueError, "Symbolic link"):
+            self.check_snapshot()
+        snapshot.unlink()
+        self.bind("# Snapshot\n")
+        (self.root / "docs").symlink_to(self.root / "sdd", target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "Symbolic link"):
+            self.check_snapshot()
+        (self.root / "docs").unlink()
+        manifest = self.root / OX.LINK_ORIGINS
+        manifest.unlink()
+        manifest.symlink_to(self.root / "sdd/workflow.md")
+        with self.assertRaisesRegex(ValueError, "Symbolic link"):
+            self.check_snapshot()
+
+    def test_manifest_must_be_a_regular_file(self):
+        (self.root / OX.LINK_ORIGINS).mkdir(parents=True)
+        with self.assertRaisesRegex(ValueError, "manifest file"):
+            self.check_snapshot()
+
+    def test_only_selected_snapshot_bytes_are_read(self):
+        # An entry outside the supplied scope does not expand the read scope.
+        self.write(OX.LINK_ORIGINS, json.dumps({
+            self.SNAPSHOT: {"origin": self.ORIGINAL, "sha256": "0" * 64},
+        }))
+        self.assertEqual(OX.link_errors(self.root, ["sdd/workflow.md"]), [])
+        with self.assertRaisesRegex(ValueError, "Invalid link origin file"):
+            self.check_snapshot()
+
+    def test_prohibited_destination_is_rejected_before_filesystem_access(self):
+        for target in ("../tools/auditor/x.md", "../.git/x.md", "../../outside.md"):
+            with self.subTest(target=target), mock.patch.object(
+                    Path, "is_symlink", side_effect=AssertionError("unexpected filesystem access")):
+                with self.assertRaises(ValueError):
+                    OX.local_link_destination(self.root, self.root / self.ORIGINAL, target)
+
+    def test_destination_traversal_symlink_and_prohibited_paths_fail(self):
+        self.bind("[escape](../../outside.md) [prohibited](../tools/auditor/x.md) "
+                  "[encoded](../tools/%61uditor/x.md) [git](../.git/x.md) "
+                  "[symlink](alias/workflow.md)\n")
+        self.write(self.ORIGINAL, "# Origin\n")
+        (self.root / "docs/alias").symlink_to(self.root / "sdd", target_is_directory=True)
+        self.assertEqual(len(self.check_snapshot()), 5)
+
+
+class ExternalContentTests(TempRoot):
+    STUDY = "linha um do estudo\nlinha dois\nlinha tres\nlinha quatro\nlinha cinco\nlinha seis\n"
+
+    def setUp(self):
+        super().setUp()
+        hashes = [sha(line.strip()) for line in self.STUDY.encode().splitlines() if line.strip()]
+        self.write(OX.FINGERPRINTS, json.dumps({"estudo.md": {"sha256": sha(self.STUDY), "line_hashes": hashes}}))
+
+    def errors(self):
+        return OX.external_errors(self.root, OX.governance_files(self.root))
+
+    def test_clean_tree_passes(self):
+        self.write("docs/ok.md", "nada\n")
+        self.assertEqual(self.errors(), [])
+
+    def test_embedded_study_and_name_are_rejected(self):
+        self.write("docs/copia.md", "prefixo\n" + self.STUDY + "sufixo\n")
+        self.write("docs/Ox_Roadmap_Arquitetura_v0.2.md", "x")
+        errors = self.errors()
+        self.assertIn("External document content: docs/copia.md: estudo.md", errors)
+        self.assertIn("External document name: docs/Ox_Roadmap_Arquitetura_v0.2.md", errors)
+
+    def test_new_skill_source_and_codex_configuration_remain_inspected(self):
+        self.write(".codex/skills/alpha/references/copied.md", self.STUDY)
+        self.write(".codex/config.toml", self.STUDY)
+        self.write(".agents/config-alheia.txt", self.STUDY)
+        errors = self.errors()
+        for path in (".codex/skills/alpha/references/copied.md", ".codex/config.toml"):
+            self.assertIn(f"External document content: {path}: estudo.md", errors)
+        self.assertNotIn("External document content: .agents/config-alheia.txt: estudo.md", errors)
+
+    def test_archive_content_and_unsafe_member(self):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("dentro/estudo.txt", self.STUDY)
+            z.writestr("../fora.txt", "x")
+        self.write("docs/pacote.zip", buf.getvalue())
+        errors = self.errors()
+        self.assertIn("External document content: docs/pacote.zip::dentro/estudo.txt: estudo.md", errors)
+        self.assertIn("Unsafe archive path: docs/pacote.zip::../fora.txt", errors)
+
+
+class CliTests(TempRoot):
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, "-B", str(SCRIPT), *args], capture_output=True, text=True, check=False)
+
+    def test_configuration_error_exits_2(self):
+        res = self.run_cli("--root", str(self.root))
+        self.assertEqual(res.returncode, 2)
+        self.assertTrue(res.stdout.startswith("FAIL:"))
+
+
+
+class RealRepositoryTests(unittest.TestCase):
+    integration = True
+
+    def test_real_repository_passes(self):
+        res = subprocess.run([sys.executable, "-B", str(SCRIPT)], capture_output=True, text=True, check=False)
+        self.assertEqual(res.returncode, 0, res.stdout[-4000:] + res.stderr[-2000:])
+        self.assertTrue(res.stdout.startswith("PASS:"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,7 @@
+Comandos (binário de $CARGO_TARGET_DIR/debug, cwd tools/agent-telemetry):
+agent-telemetry summarize --format codex-exec --input tests/fixtures/codex-exec.jsonl --task TELEMETRIA-AGENTES-20261214 --role exemplo --round 1 > exemplos/codex-exec.json  # exit 0
+agent-telemetry summarize --format codex-exec --input tests/fixtures/codex-exec-cumulativo.jsonl --task TELEMETRIA-AGENTES-20261214 --role exemplo --round 2 > exemplos/codex-exec-cumulativo.json  # exit 0
+agent-telemetry summarize --format codex-rollout --input tests/fixtures/codex-rollout.jsonl --task TELEMETRIA-AGENTES-20261214 --role exemplo --round 3 > exemplos/codex-rollout.json  # exit 0
+agent-telemetry summarize --format claude-stream --input tests/fixtures/claude-stream.jsonl --task TELEMETRIA-AGENTES-20261214 --role exemplo --round 4 > exemplos/claude-stream.json  # exit 0
+agent-telemetry summarize --format claude-transcript --input tests/fixtures/claude-transcript.jsonl --task TELEMETRIA-AGENTES-20261214 --role exemplo --round 5 > exemplos/claude-transcript.json  # exit 0
+agent-telemetry aggregate exemplos/*.json > exemplos/agregado.json  # exit 0

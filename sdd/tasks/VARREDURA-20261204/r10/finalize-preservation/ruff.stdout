@@ -1,0 +1,28 @@
+sdd/tasks/VARREDURA-20261204/r10/finalize-preservation/test_finalize.py:161:48: B023 Function definition does not bind loop variable `outputs`
+    |
+160 |                 def losing_open(path, mode="r", *args, **kwargs):
+161 |                     if mode == "x" and path == outputs[name]:
+    |                                                ^^^^^^^ B023
+162 |                         with open_file(path, "xb") as rival:
+163 |                             rival.write(SENTINEL)
+    |
+
+sdd/tasks/VARREDURA-20261204/r10/finalize-preservation/test_finalize.py:161:56: B023 Function definition does not bind loop variable `name`
+    |
+160 |                 def losing_open(path, mode="r", *args, **kwargs):
+161 |                     if mode == "x" and path == outputs[name]:
+    |                                                        ^^^^ B023
+162 |                         with open_file(path, "xb") as rival:
+163 |                             rival.write(SENTINEL)
+    |
+
+sdd/tasks/VARREDURA-20261204/r10/finalize-preservation/test_finalize.py:166:25: B023 Function definition does not bind loop variable `handles`
+    |
+164 |                     handle = open_file(path, mode, *args, **kwargs)
+165 |                     if mode == "x":
+166 |                         handles.append(handle)
+    |                         ^^^^^^^ B023
+167 |                     return handle
+    |
+
+Found 3 errors.

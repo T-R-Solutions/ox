@@ -1,0 +1,382 @@
+{
+  "status": "candidate for independent contextual review",
+  "results": [
+    {
+      "code": "",
+      "col_offset": 72,
+      "end_col_offset": 78,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 236,
+      "line_range": [
+        236
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 82,
+      "end_col_offset": 88,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 39,
+      "line_range": [
+        39
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 72,
+      "end_col_offset": 78,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r6/gitleaks/prepare_readonly_corpus.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 21,
+      "line_range": [
+        21
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 71,
+      "end_col_offset": 77,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r6/test-loader/check_loader_scanners.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 43,
+      "line_range": [
+        43
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 70,
+      "end_col_offset": 76,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r6/wayland-helpers/prepare_readonly_helpers.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 21,
+      "line_range": [
+        21
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 71,
+      "end_col_offset": 77,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r7/desktop-commands/prepare_readonly_oracle.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 122,
+      "line_range": [
+        122
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "123     def setUpClass(cls):\n124         cls.temporary = tempfile.TemporaryDirectory(prefix=\"ox-desktop-commands-\", dir=\"/tmp\")\n125         cls.addClassCleanup(cls.temporary.cleanup)\n",
+          "col_offset": 87,
+          "end_col_offset": 93,
+          "filename": "/project/sdd/tasks/VARREDURA-20261204/r7/desktop-commands/test_desktop_commands.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 124,
+          "line_range": [
+            124
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "167     def setUp(self):\n168         temporary = tempfile.TemporaryDirectory(prefix=\"ox-desktop-case-\", dir=\"/tmp\")\n169         self.addCleanup(temporary.cleanup)\n",
+          "col_offset": 79,
+          "end_col_offset": 85,
+          "filename": "/project/sdd/tasks/VARREDURA-20261204/r7/desktop-commands/test_desktop_commands.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 168,
+          "line_range": [
+            168
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "",
+      "col_offset": 87,
+      "end_col_offset": 93,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r7/desktop-commands/test_desktop_commands.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 124,
+      "line_range": [
+        124
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "123     def setUpClass(cls):\n124         cls.temporary = tempfile.TemporaryDirectory(prefix=\"ox-desktop-commands-\", dir=\"/tmp\")\n125         cls.addClassCleanup(cls.temporary.cleanup)\n",
+          "col_offset": 87,
+          "end_col_offset": 93,
+          "filename": "/project/sdd/tasks/VARREDURA-20261204/r7/desktop-commands/test_desktop_commands.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 124,
+          "line_range": [
+            124
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "167     def setUp(self):\n168         temporary = tempfile.TemporaryDirectory(prefix=\"ox-desktop-case-\", dir=\"/tmp\")\n169         self.addCleanup(temporary.cleanup)\n",
+          "col_offset": 79,
+          "end_col_offset": 85,
+          "filename": "/project/sdd/tasks/VARREDURA-20261204/r7/desktop-commands/test_desktop_commands.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 168,
+          "line_range": [
+            168
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "",
+      "col_offset": 79,
+      "end_col_offset": 85,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r7/desktop-commands/test_desktop_commands.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 168,
+      "line_range": [
+        168
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 83,
+      "end_col_offset": 89,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r8/run-preservation/test_runs.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 26,
+      "line_range": [
+        26
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 68,
+      "end_col_offset": 74,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r8/rustfmt/prepare_readonly.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 248,
+      "line_range": [
+        248
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 82,
+      "end_col_offset": 88,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r8/rustfmt/test_rustfmt.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 35,
+      "line_range": [
+        35
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 76,
+      "end_col_offset": 82,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r9/runtime-comparison/prepare_readonly.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 123,
+      "line_range": [
+        123
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "",
+      "col_offset": 82,
+      "end_col_offset": 88,
+      "filename": "/project/sdd/tasks/VARREDURA-20261204/r9/runtime-comparison/test_comparison.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 35,
+      "line_range": [
+        35
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    }
+  ],
+  "source_pins_to_add": [
+    [
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py",
+      "f06142601a0cba626190f3f882d4fb7d74cd5c20f8cf11982f1002e5078cac27"
+    ],
+    [
+      "sdd/tasks/VARREDURA-20261204/r6/gitleaks/prepare_readonly_corpus.py",
+      "9ba425b7b740273361cc68cd0b79bf4794e8c7117f56780f32ae6ba2074cf483"
+    ],
+    [
+      "sdd/tasks/VARREDURA-20261204/r6/wayland-helpers/prepare_readonly_helpers.py",
+      "23fc62241f0230a75f468e60a6f43c7d4f8e2c31d1e7b72cd1d5498b1fc7c00e"
+    ],
+    [
+      "sdd/tasks/VARREDURA-20261204/r7/desktop-commands/prepare_readonly_oracle.py",
+      "cb5553af2b8ea2263a4484db5ac4f3832506d6d9871cb7ed6290866aaea17d9f"
+    ],
+    [
+      "sdd/tasks/VARREDURA-20261204/r8/rustfmt/prepare_readonly.py",
+      "143585485f47cc89e9e5884c6a852732404459744c7eea2da46205900697cba5"
+    ],
+    [
+      "sdd/tasks/VARREDURA-20261204/r9/runtime-comparison/prepare_readonly.py",
+      "e3cb182239fc3a94be5d2b442248f0ad2afc0bc7a953d65fb7ef5ce1552ebd74"
+    ],
+    [
+      "sdd/tasks/VARREDURA-20261204/r9/runtime-comparison/test_comparison.py",
+      "c139d4308d8b65530a9565f3b08519de50daec47b9371559f72479de6f343359"
+    ]
+  ],
+  "mixed_classes_excluded": [
+    [
+      "sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/test_metadata_preservation.py",
+      4,
+      1
+    ]
+  ]
+}

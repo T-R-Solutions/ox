@@ -1,0 +1,114 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-04T23:59:16Z",
+  "metrics": {
+    "/tmp/ox-r6-loader-scans-kgk54ink/original/test_artifact_boundary.py": {
+      "CONFIDENCE.HIGH": 1,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 4,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 160,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 1,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 4,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 160,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "25         module.__file__ = str(SOURCE)\n26         exec(compile(SOURCE.read_bytes(), str(SOURCE), \"exec\"), module.__dict__)\n27         self.module = module\n",
+      "col_offset": 8,
+      "end_col_offset": 80,
+      "filename": "/tmp/ox-r6-loader-scans-kgk54ink/original/test_artifact_boundary.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Use of exec detected.",
+      "line_number": 26,
+      "line_range": [
+        26
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b102_exec_used.html",
+      "test_id": "B102",
+      "test_name": "exec_used"
+    },
+    {
+      "code": "102         elif mutation == \"sticky-mapped-tmp\":\n103             override = (Path(\"/tmp\"), stat.ST_UID, 65534)\n104         elif mutation == \"unsafe-tmp\":\n",
+      "col_offset": 29,
+      "end_col_offset": 35,
+      "filename": "/tmp/ox-r6-loader-scans-kgk54ink/original/test_artifact_boundary.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 103,
+      "line_range": [
+        103
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "104         elif mutation == \"unsafe-tmp\":\n105             override = (Path(\"/tmp\"), stat.ST_MODE, stat.S_IFDIR | 0o777)\n106         elif mutation == \"non-directory-ancestor\":\n",
+      "col_offset": 29,
+      "end_col_offset": 35,
+      "filename": "/tmp/ox-r6-loader-scans-kgk54ink/original/test_artifact_boundary.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 105,
+      "line_range": [
+        105
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "146         elif mutation == \"relative\":\n147             self.artifact[key] = str(binary.relative_to(\"/tmp\"))\n148         elif mutation == \"outside\":\n",
+      "col_offset": 56,
+      "end_col_offset": 62,
+      "filename": "/tmp/ox-r6-loader-scans-kgk54ink/original/test_artifact_boundary.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 147,
+      "line_range": [
+        147
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-07T15:44:58Z",
+  "metrics": {
+    "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/run_checks_r10.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 59,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 204,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_exceptions.py": {
+      "CONFIDENCE.HIGH": 3,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 3,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 204,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 521,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 9,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 7,
+      "SEVERITY.MEDIUM": 4,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 988,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "7 import stat\n8 import subprocess\n9 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/run_checks_r10.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 8,
+      "line_range": [
+        8
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "29         stdout, stderr, receipt = [stack.enter_context(path.open('xb')) for path in paths]\n30         result = subprocess.run(command, cwd=ROOT, env=env, stdout=stdout, stderr=stderr, check=False)\n31         receipt.write((json.dumps({'argv': command, 'exit': result.returncode}, indent=2) + '\\n').encode())\n",
+      "col_offset": 17,
+      "end_col_offset": 102,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/run_checks_r10.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 30,
+      "line_range": [
+        30
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "7 import os\n8 import subprocess\n9 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 8,
+      "line_range": [
+        8
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "32         namespace = {\"__file__\": str(CANONICAL), \"__name__\": \"synthetic_capture_subject\"}\n33         exec(compile(path.read_bytes(), str(CANONICAL), \"exec\"), namespace)\n34         namespace.update(HERE=base / \"observations\", ROOT=base / \"root\", RUNTIME=base / \"runtime\")\n",
+      "col_offset": 8,
+      "end_col_offset": 75,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Use of exec detected.",
+      "line_number": 33,
+      "line_range": [
+        33
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b102_exec_used.html",
+      "test_id": "B102",
+      "test_name": "exec_used"
+    },
+    {
+      "code": "7 import stat\n8 import subprocess\n9 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_exceptions.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 8,
+      "line_range": [
+        8
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "106             path.lstat()\n107         except FileNotFoundError:\n108             continue\n109         raise FileExistsError(path)\n",
+      "col_offset": 8,
+      "end_col_offset": 20,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_exceptions.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 703,
+        "link": "https://cwe.mitre.org/data/definitions/703.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Try, Except, Continue detected.",
+      "line_number": 107,
+      "line_range": [
+        107,
+        108
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html",
+      "test_id": "B112",
+      "test_name": "try_except_continue"
+    },
+    {
+      "code": "145                    \"-\", \".\"]\n146         result = subprocess.run(command, cwd=directory, text=True, capture_output=True,\n147                                 timeout=30, check=False, env=environment())\n148         if recording is not None:\n",
+      "col_offset": 17,
+      "end_col_offset": 75,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_exceptions.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 146,
+      "line_range": [
+        146,
+        147
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "6 import os\n7 import subprocess\n8 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 7,
+      "line_range": [
+        7
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "50             with mock.patch.object(sys, \"path\", list(sys.path)):\n51                 exec(compile(raw, str(CANONICAL), \"exec\"), namespace)\n52             read.assert_called_once_with(CANONICAL.parent / \"occurrences.json\")\n",
+      "col_offset": 16,
+      "end_col_offset": 69,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Use of exec detected.",
+      "line_number": 51,
+      "line_range": [
+        51
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b102_exec_used.html",
+      "test_id": "B102",
+      "test_name": "exec_used"
+    },
+    {
+      "candidates": [
+        {
+          "code": "69         if settings is None:\n70             settings = {\"HOME\": \"/tmp/synthetic-receipt-home\", \"TMPDIR\": \"/tmp\",\n71                         \"GITLEAKS_CONFIG\": \"/synthetic/untrusted.toml\", \"GITLEAKS_ENABLE_RULE_ID\": \"fake\",\n72                         \"GIT_DIR\": \"/synthetic/git\", \"GIT_CONFIG_COUNT\": \"8\",\n73                         \"PYTHONPATH\": \"/synthetic/python\", \"OX_UNDECLARED\": \"fake\",\n74                         \"OX_RECEIPT_POLICY_ORIGINAL\": \"1\", \"OX_RECEIPT_SCAN_RECORD\": \"fake\"}\n75         selected.update({key: settings[key] for key in (\"HOME\", \"TMPDIR\") if key in settings})\n",
+          "col_offset": 32,
+          "end_col_offset": 61,
+          "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 70,
+          "line_range": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "69         if settings is None:\n70             settings = {\"HOME\": \"/tmp/synthetic-receipt-home\", \"TMPDIR\": \"/tmp\",\n71                         \"GITLEAKS_CONFIG\": \"/synthetic/untrusted.toml\", \"GITLEAKS_ENABLE_RULE_ID\": \"fake\",\n72                         \"GIT_DIR\": \"/synthetic/git\", \"GIT_CONFIG_COUNT\": \"8\",\n73                         \"PYTHONPATH\": \"/synthetic/python\", \"OX_UNDECLARED\": \"fake\",\n74                         \"OX_RECEIPT_POLICY_ORIGINAL\": \"1\", \"OX_RECEIPT_SCAN_RECORD\": \"fake\"}\n75         selected.update({key: settings[key] for key in (\"HOME\", \"TMPDIR\") if key in settings})\n",
+          "col_offset": 73,
+          "end_col_offset": 79,
+          "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 70,
+          "line_range": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "69         if settings is None:\n70             settings = {\"HOME\": \"/tmp/synthetic-receipt-home\", \"TMPDIR\": \"/tmp\",\n71                         \"GITLEAKS_CONFIG\": \"/synthetic/untrusted.toml\", \"GITLEAKS_ENABLE_RULE_ID\": \"fake\",\n72                         \"GIT_DIR\": \"/synthetic/git\", \"GIT_CONFIG_COUNT\": \"8\",\n73                         \"PYTHONPATH\": \"/synthetic/python\", \"OX_UNDECLARED\": \"fake\",\n74                         \"OX_RECEIPT_POLICY_ORIGINAL\": \"1\", \"OX_RECEIPT_SCAN_RECORD\": \"fake\"}\n75         selected.update({key: settings[key] for key in (\"HOME\", \"TMPDIR\") if key in settings})\n",
+      "col_offset": 32,
+      "end_col_offset": 61,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 70,
+      "line_range": [
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "69         if settings is None:\n70             settings = {\"HOME\": \"/tmp/synthetic-receipt-home\", \"TMPDIR\": \"/tmp\",\n71                         \"GITLEAKS_CONFIG\": \"/synthetic/untrusted.toml\", \"GITLEAKS_ENABLE_RULE_ID\": \"fake\",\n72                         \"GIT_DIR\": \"/synthetic/git\", \"GIT_CONFIG_COUNT\": \"8\",\n73                         \"PYTHONPATH\": \"/synthetic/python\", \"OX_UNDECLARED\": \"fake\",\n74                         \"OX_RECEIPT_POLICY_ORIGINAL\": \"1\", \"OX_RECEIPT_SCAN_RECORD\": \"fake\"}\n75         selected.update({key: settings[key] for key in (\"HOME\", \"TMPDIR\") if key in settings})\n",
+          "col_offset": 32,
+          "end_col_offset": 61,
+          "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 70,
+          "line_range": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "69         if settings is None:\n70             settings = {\"HOME\": \"/tmp/synthetic-receipt-home\", \"TMPDIR\": \"/tmp\",\n71                         \"GITLEAKS_CONFIG\": \"/synthetic/untrusted.toml\", \"GITLEAKS_ENABLE_RULE_ID\": \"fake\",\n72                         \"GIT_DIR\": \"/synthetic/git\", \"GIT_CONFIG_COUNT\": \"8\",\n73                         \"PYTHONPATH\": \"/synthetic/python\", \"OX_UNDECLARED\": \"fake\",\n74                         \"OX_RECEIPT_POLICY_ORIGINAL\": \"1\", \"OX_RECEIPT_SCAN_RECORD\": \"fake\"}\n75         selected.update({key: settings[key] for key in (\"HOME\", \"TMPDIR\") if key in settings})\n",
+          "col_offset": 73,
+          "end_col_offset": 79,
+          "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 70,
+          "line_range": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "69         if settings is None:\n70             settings = {\"HOME\": \"/tmp/synthetic-receipt-home\", \"TMPDIR\": \"/tmp\",\n71                         \"GITLEAKS_CONFIG\": \"/synthetic/untrusted.toml\", \"GITLEAKS_ENABLE_RULE_ID\": \"fake\",\n72                         \"GIT_DIR\": \"/synthetic/git\", \"GIT_CONFIG_COUNT\": \"8\",\n73                         \"PYTHONPATH\": \"/synthetic/python\", \"OX_UNDECLARED\": \"fake\",\n74                         \"OX_RECEIPT_POLICY_ORIGINAL\": \"1\", \"OX_RECEIPT_SCAN_RECORD\": \"fake\"}\n75         selected.update({key: settings[key] for key in (\"HOME\", \"TMPDIR\") if key in settings})\n",
+      "col_offset": 73,
+      "end_col_offset": 79,
+      "filename": "/tmp/ox-r24-bandit-new-_tq50uaa/source/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_scan_environment.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 70,
+      "line_range": [
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    }
+  ]
+}

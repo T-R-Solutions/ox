@@ -1,0 +1,103 @@
+{
+  "status": "CURRENT_BACKEND_HISTORY_REPLAYED",
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/proc/self/fd/4",
+        "/tmp/ox-backend-preserve-1ni3jh1g/frozen/debug/examples/f0_measure",
+        "/tmp/ox-backend-preserve-1ni3jh1g/frozen/debug",
+        "/tmp/ox-backend-preserve-1ni3jh1g/out/backend"
+      ],
+      "cwd": "/tmp/ox-backend-preserve-1ni3jh1g/out",
+      "exit": 0,
+      "elapsed_seconds": 0.00031534100025965017,
+      "log": "task/verification/backend-current.log",
+      "time_log": "task/verification/backend-current-time.log"
+    },
+    {
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/proc/self/fd/7",
+        "/tmp/ox-backend-preserve-1ni3jh1g/frozen/debug/examples/history_measure",
+        "/tmp/ox-backend-preserve-1ni3jh1g/out/history-0",
+        "/tmp/ox-backend-preserve-1ni3jh1g/frozen/debug/local-oracle"
+      ],
+      "cwd": "/tmp/ox-backend-preserve-1ni3jh1g/out",
+      "exit": 0,
+      "elapsed_seconds": 0.00010999999994965037,
+      "log": "task/verification/history-current-0.log",
+      "time_log": "task/verification/history-current-0-time.log"
+    },
+    {
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/proc/self/fd/10",
+        "/tmp/ox-backend-preserve-1ni3jh1g/frozen/debug/examples/history_measure",
+        "/tmp/ox-backend-preserve-1ni3jh1g/out/history-1",
+        "/tmp/ox-backend-preserve-1ni3jh1g/frozen/debug/local-oracle"
+      ],
+      "cwd": "/tmp/ox-backend-preserve-1ni3jh1g/out",
+      "exit": 0,
+      "elapsed_seconds": 9.141999998973915e-05,
+      "log": "task/verification/history-current-1.log",
+      "time_log": "task/verification/history-current-1-time.log"
+    },
+    {
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/proc/self/fd/13",
+        "/tmp/ox-backend-preserve-1ni3jh1g/frozen/debug/examples/history_measure",
+        "/tmp/ox-backend-preserve-1ni3jh1g/out/history-2",
+        "/tmp/ox-backend-preserve-1ni3jh1g/frozen/debug/local-oracle"
+      ],
+      "cwd": "/tmp/ox-backend-preserve-1ni3jh1g/out",
+      "exit": 0,
+      "elapsed_seconds": 8.292099983009393e-05,
+      "log": "task/verification/history-current-2.log",
+      "time_log": "task/verification/history-current-2-time.log"
+    }
+  ],
+  "warmups": 3,
+  "measured_samples": 20,
+  "maxima_ms": {
+    "execute_ms": 50.0,
+    "verify_ms": 50.0,
+    "runtime_cancel_exit_ms": 100.0,
+    "verify_cancel_exit_ms": 100.0
+  },
+  "backend_peak_rss_kib": 32768,
+  "history_runs": [
+    {
+      "run": 0,
+      "peak_rss_kib": 262144,
+      "observations": 2,
+      "before_payload_bytes": 63869984
+    },
+    {
+      "run": 1,
+      "peak_rss_kib": 262144,
+      "observations": 2,
+      "before_payload_bytes": 63869984
+    },
+    {
+      "run": 2,
+      "peak_rss_kib": 262144,
+      "observations": 2,
+      "before_payload_bytes": 63869984
+    }
+  ],
+  "binaries_pre_post_equal": true,
+  "exclusive_window": "Orchestrator reserved window after Cargo/coverage and all functional replays stopped; root matrix held until completion. Implementer confirmed no concurrent tests/builds.",
+  "method": "Execute current frozen f0_measure with real helper binaries and a new corpus; parse all20 measured rows after3 internal warmups and GNU time RSS; execute history_measure3 times on new two15MiB sparse-zero input corpora and verify admission/preservation assertions and process high-water RSS.",
+  "limits": "Controlled host/corpus, no cache drop, arbitrary content or filesystem guarantee. High-water is process/wait RSS, not simultaneous process-tree RSS. Internal identity/effect/reap assertions remain in retained harness source. This does not substitute GUI12-cell budgets."
+}

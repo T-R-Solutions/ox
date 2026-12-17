@@ -1,0 +1,65 @@
+{
+  "python_inputs": 227,
+  "secret_scan_inputs": 501,
+  "changed_inputs_during_scan": [],
+  "results": [
+    {
+      "phase": "ruff",
+      "exit_code": 0,
+      "report_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "findings": 0,
+      "by_rule": {}
+    },
+    {
+      "phase": "bandit",
+      "exit_code": 1,
+      "report_sha256": "8d7066f975b2de8b55c86d82369b79472a59d5fef966f7d66acaac80f482c9ba",
+      "findings": 490,
+      "errors": 0,
+      "by_rule": {
+        "B404": 66,
+        "B607": 38,
+        "B603": 107,
+        "B108": 279
+      },
+      "by_severity": {
+        "LOW": 211,
+        "MEDIUM": 279
+      },
+      "scanned_python_files": 227
+    },
+    {
+      "phase": "opengrep",
+      "exit_code": 0,
+      "report_sha256": "c9867d6458be22cbbc3e055463450aaf4d7f7e7db9724911468d48cb5a2dc9ba",
+      "findings": 0,
+      "errors": 0,
+      "scanned_python_files": 227
+    },
+    {
+      "phase": "gitleaks",
+      "exit_code": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "findings": 0,
+      "by_rule": {}
+    }
+  ],
+  "run_directory": "/tmp/ox-r3-final-focused-3e3xnkp0",
+  "input_manifest_sha256": "05347b0fff64a312af544647577aa5fb9791829b7fa4e5817ebea1cd3c717a5d",
+  "scan_commands": {
+    "ruff": "/tmp/ox-r3-final-focused-3e3xnkp0/ruff.command.json",
+    "bandit": "/tmp/ox-r3-final-focused-3e3xnkp0/bandit.command.json",
+    "opengrep": "/tmp/ox-r3-final-focused-3e3xnkp0/opengrep.command.json",
+    "gitleaks": "/tmp/ox-r3-final-focused-3e3xnkp0/gitleaks.command.json"
+  },
+  "scope": [
+    "Python sob application/tools, docs/assets, scripts/tests, sdd/tools e tools/governance.",
+    "Python registrado em FECHAMENTO-F0-20261201, INTEGRACAO-D14-20261202, PREFLIGHT-PERSISTENCIA-20261201 e nos recibos r3 da tarefa de varredura.",
+    "Gitleaks incluiu as versões originais em .py.txt, fontes atuais, recibos r3 e registros/documentos de governança selecionados."
+  ],
+  "limits": [
+    "Execução local sobre uma cópia vinculada por SHA-256 aos arquivos do recorte. As políticas do Ruff, Bandit, Opengrep e Gitleaks foram mantidas.",
+    "A baseline Bandit foi projetada só no prefixo dos caminhos de arquivo. Os 490 achados ainda exigem análise ou correção, conforme o contexto de cada ocorrência.",
+    "Recorte de execução, sem parecer independente, verificação completa, histórico bruto ou aceitação funcional."
+  ]
+}

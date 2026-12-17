@@ -1,17 +1,62 @@
+import hashlib
+import json
 from pathlib import Path
-import json,hashlib
-OUT=Path(__file__).resolve().parent;BASE=Path('/tmp/ox-f0-r4-candidate-D2');ROOT=Path('/tmp/ox-f0-r4-candidate-D10')
+
+OUT = Path(__file__).resolve().parent
+BASE = Path("/tmp/ox-f0-r4-candidate-D2")
+ROOT = Path("/tmp/ox-f0-r4-candidate-D10")
 ROOT.mkdir(exist_ok=False)
-(OUT/'D10-location.json').write_text(json.dumps({'root':str(ROOT),'base':str(BASE),'scope':'T24 prune only whole quad fills entirely overwritten by later original Source clears; no region/order/mask/API changes'},indent=2)+'\n')
-d=json.loads((OUT.parent/'candidate/D2-source-inputs.json').read_text())['inputs'];copied={}
-for p,h in d.items():
- src=Path(p);b=src.read_bytes();assert hashlib.sha256(b).hexdigest()==h
- dst=ROOT/src.relative_to(BASE);dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(b);assert hashlib.sha256(src.read_bytes()).hexdigest()==h;copied[str(dst)]=h
-(OUT/'D10-source-copy.json').write_text(json.dumps(copied,indent=2)+'\n')
-p=ROOT/'iced_tiny_skia-0.14.0/src/engine.rs';base=p.read_text();s=base.replace('    clip_state: ClipState,','    clip_state: ClipState,\n    future_clears: Vec<Rectangle>,\n    #[cfg(test)]\n    pub(crate) fills_skipped: usize,').replace('            clip_state: ClipState::default(),','            clip_state: ClipState::default(),\n            future_clears: Vec::new(),\n            #[cfg(test)]\n            fills_skipped: 0,')
-start=s.index('        pixels.fill_path(\n            &path,');end=s.index('        if border_width > 0.0 {',start);block=s[start:end];a=block.index('            &tiny_skia::Paint {');b=block.index('            tiny_skia::FillRule::EvenOdd,')
-paint=block[a:b].replace('            &tiny_skia::Paint {','        let paint = tiny_skia::Paint {',1).rstrip();assert paint.endswith('},');paint=paint[:-1]+';\n'
-s=s[:start]+paint+'''        // Preserve path/paint validation and the original mask pipeline. Only
+(OUT / "D10-location.json").write_text(
+    json.dumps(
+        {
+            "root": str(ROOT),
+            "base": str(BASE),
+            "scope": "T24 prune only whole quad fills entirely overwritten by later original Source clears; no region/order/mask/API changes",
+        },
+        indent=2,
+    )
+    + "\n"
+)
+d = json.loads((OUT.parent / "candidate/D2-source-inputs.json").read_text())["inputs"]
+copied = {}
+for p, h in d.items():
+    src = Path(p)
+    b = src.read_bytes()
+    if not (hashlib.sha256(b).hexdigest() == h):
+        raise AssertionError
+    dst = ROOT / src.relative_to(BASE)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(b)
+    if not (hashlib.sha256(src.read_bytes()).hexdigest() == h):
+        raise AssertionError
+    copied[str(dst)] = h
+(OUT / "D10-source-copy.json").write_text(json.dumps(copied, indent=2) + "\n")
+p = ROOT / "iced_tiny_skia-0.14.0/src/engine.rs"
+base = p.read_text()
+s = base.replace(
+    "    clip_state: ClipState,",
+    "    clip_state: ClipState,\n    future_clears: Vec<Rectangle>,\n    #[cfg(test)]\n    pub(crate) fills_skipped: usize,",
+).replace(
+    "            clip_state: ClipState::default(),",
+    "            clip_state: ClipState::default(),\n            future_clears: Vec::new(),\n            #[cfg(test)]\n            fills_skipped: 0,",
+)
+start = s.index("        pixels.fill_path(\n            &path,")
+end = s.index("        if border_width > 0.0 {", start)
+block = s[start:end]
+a = block.index("            &tiny_skia::Paint {")
+b = block.index("            tiny_skia::FillRule::EvenOdd,")
+paint = (
+    block[a:b]
+    .replace("            &tiny_skia::Paint {", "        let paint = tiny_skia::Paint {", 1)
+    .rstrip()
+)
+if not (paint.endswith("},")):
+    raise AssertionError
+paint = paint[:-1] + ";\n"
+s = (
+    s[:start]
+    + paint
+    + """        // Preserve path/paint validation and the original mask pipeline. Only
         // omit a whole fill whose every possible output pixel will be replaced
         // by an original later Source clear. Border and shadow stay unchanged.
         let discarded = self.fill_is_discarded(&path, transform, clip_mask, clip_bounds, pixels.width(), pixels.height());
@@ -21,9 +66,11 @@ s=s[:start]+paint+'''        // Preserve path/paint validation and the original 
             pixels.fill_path(&path,&paint,tiny_skia::FillRule::EvenOdd,transform,clip_mask);
         }
 
-'''+s[end:]
-needle='    pub fn draw_quad('
-helper='''    pub fn set_future_clears(&mut self, clears: Vec<Rectangle>) { self.future_clears = clears; }
+"""
+    + s[end:]
+)
+needle = "    pub fn draw_quad("
+helper = """    pub fn set_future_clears(&mut self, clears: Vec<Rectangle>) { self.future_clears = clears; }
 
     fn fill_is_discarded(&self, path: &tiny_skia::Path, transform: tiny_skia::Transform, mask: Option<&tiny_skia::Mask>, clip: Rectangle, width:u32,height:u32) -> bool {
         if self.future_clears.is_empty() { return false; }
@@ -46,8 +93,9 @@ helper='''    pub fn set_future_clears(&mut self, clears: Vec<Rectangle>) { self
         covered_by(&[footprint],&self.future_clears)
     }
 
-''';s=s.replace(needle,helper+needle,1)
-s+='''
+"""
+s = s.replace(needle, helper + needle, 1)
+s += """
 // A non-AA axis-aligned rectangle has a rectangular 0/255 support. Probe its
 // rasterized edge neighborhoods rather than reimplement fixed-point rounding.
 // Small/empty/clipped slivers fall back. The byte oracle checks the whole mask.
@@ -86,13 +134,22 @@ fn covered_by(footprints:&[Rectangle],clears:&[Rectangle])->bool {
     }
     false
 }
-''';p.write_text(s)
-p=ROOT/'iced_tiny_skia-0.14.0/src/lib.rs';base=p.read_text();start=base.index('    pub fn draw(');end=base.index('\n}\n\nimpl core::Renderer',start);reference=base[start:end].replace('    pub fn draw(', '    fn draw_grouped(',1)
-s=base
-needle='''        self.engine.begin_clip_frame(clip_mask);
+"""
+p.write_text(s)
+p = ROOT / "iced_tiny_skia-0.14.0/src/lib.rs"
+base = p.read_text()
+start = base.index("    pub fn draw(")
+end = base.index("\n}\n\nimpl core::Renderer", start)
+reference = base[start:end].replace("    pub fn draw(", "    fn draw_grouped(", 1)
+s = base
+needle = """        self.engine.begin_clip_frame(clip_mask);
 
-        for &damage_bounds in damage {'''
-assert needle in s;s=s.replace(needle,'''        self.engine.begin_clip_frame(clip_mask);
+        for &damage_bounds in damage {"""
+if needle not in s:
+    raise AssertionError
+s = s.replace(
+    needle,
+    """        self.engine.begin_clip_frame(clip_mask);
         let mut clear_supports=Vec::new();
         if damage.len()>1 {
             for region in damage {
@@ -103,19 +160,41 @@ assert needle in s;s=s.replace(needle,'''        self.engine.begin_clip_frame(cl
             self.engine.begin_clip_frame(clip_mask);
         }
         for (index,&damage_bounds) in damage.iter().enumerate() {
-            self.engine.set_future_clears(if clear_supports.is_empty(){Vec::new()}else{clear_supports[index+1..].iter().copied().flatten().collect()});''',1)
-s=s.replace('''        self.engine.trim();
+            self.engine.set_future_clears(if clear_supports.is_empty(){Vec::new()}else{clear_supports[index+1..].iter().copied().flatten().collect()});""",
+    1,
+)
+s = s.replace(
+    """        self.engine.trim();
     }
-}''','''        self.engine.set_future_clears(Vec::new());
+}""",
+    """        self.engine.set_future_clears(Vec::new());
         self.engine.trim();
     }
 
     #[cfg(test)]
-'''+reference+'''
-}''',1)
-s+='\n#[cfg(test)]\nmod f0_repaint;\n';p.write_text(s)
+"""
+    + reference
+    + """
+}""",
+    1,
+)
+s += "\n#[cfg(test)]\nmod f0_repaint;\n"
+p.write_text(s)
 # Reuse the exact AA-edge negative that rejected snapshot D7.
-(ROOT/'iced_tiny_skia-0.14.0/src/f0_repaint.rs').write_bytes(Path('/tmp/ox-f0-r4-candidate-D7/iced_tiny_skia-0.14.0/src/f0_repaint.rs').read_bytes())
-s=(OUT/'run_d8.py').read_text().replace("candidate-D8'","candidate-D10'").replace("label='D8-'","label='D10-'").replace('D8-native-compile','D10-native-compile').replace('D8-renderer-compile','D10-renderer-compile').replace("variant='D8'","variant='D10'").replace('D8-artifact.json','D10-artifact.json').replace("OUT/'D8-offscreen'","OUT/'D10-offscreen'").replace("OUT/'D8-independent-output'","OUT/'D10-independent-output'")
-(OUT/'run_d10.py').write_text(s)
-print('D10whole-fill last-clear pruning prepared')
+(ROOT / "iced_tiny_skia-0.14.0/src/f0_repaint.rs").write_bytes(
+    Path("/tmp/ox-f0-r4-candidate-D7/iced_tiny_skia-0.14.0/src/f0_repaint.rs").read_bytes()
+)
+s = (
+    (OUT / "run_d8.py")
+    .read_text()
+    .replace("candidate-D8'", "candidate-D10'")
+    .replace("label='D8-'", "label='D10-'")
+    .replace("D8-native-compile", "D10-native-compile")
+    .replace("D8-renderer-compile", "D10-renderer-compile")
+    .replace("variant='D8'", "variant='D10'")
+    .replace("D8-artifact.json", "D10-artifact.json")
+    .replace("OUT/'D8-offscreen'", "OUT/'D10-offscreen'")
+    .replace("OUT/'D8-independent-output'", "OUT/'D10-independent-output'")
+)
+(OUT / "run_d10.py").write_text(s)
+print("D10whole-fill last-clear pruning prepared")

@@ -1,0 +1,293 @@
+{
+  "method": "Read-only AST/source inspection of explicitly named Python sources. No historical script, filesystem target of the literals, Git/history material or manifest payload was executed or read.",
+  "records": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+      "sha256": "ce87f9e32436a03642dd83916b3d505fcda564c81457663b4360259d4b2e7db7",
+      "root_bindings": [
+        {
+          "line": 8,
+          "expression": "ROOT = Path('/tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 18,
+          "expression": "p.write_text(after)"
+        },
+        {
+          "line": 19,
+          "expression": "(OUT / (name.replace('/', '_') + '.diff')).write_text(''.join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), fromfile='pristine-0.14.0/' + name, tofile='r4/' + name)))"
+        }
+      ],
+      "path_guard_sites": [],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+      "sha256": "b262a6d131ce15733b607997f81dec749ced642f8649992b8f7aa047481f20a1",
+      "root_bindings": [
+        {
+          "line": 6,
+          "expression": "P = Path('/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0/src/layer.rs')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 44,
+          "expression": "P.write_text(after)"
+        },
+        {
+          "line": 45,
+          "expression": "(OUT / 'D2-text-damage.diff').write_text(''.join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), fromfile='D/layer.rs', tofile='D2/layer.rs')))"
+        }
+      ],
+      "path_guard_sites": [],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+      "sha256": "8a873a1b3fcdd400d3371ebd19193fd4383fe2ed28d8d4d3b7a05f690750e0c7",
+      "root_bindings": [
+        {
+          "line": 4,
+          "expression": "ROOT = Path('/tmp/ox-f0-r4-candidate-D4')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 68,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 118,
+          "expression": "(ROOT / 'iced_tiny_skia-0.14.0/src/engine.rs').write_text(s)"
+        }
+      ],
+      "path_guard_sites": [],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+      "sha256": "aa6d11039283fbf8027916379c8086656e4840f3525f3326943013f02db5c42e",
+      "root_bindings": [
+        {
+          "line": 4,
+          "expression": "ROOT = Path('/tmp/ox-f0-r4-candidate-D5')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 28,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 99,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 111,
+          "expression": "(OUT / 'run_d5.py').write_text(s)"
+        }
+      ],
+      "path_guard_sites": [],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+      "sha256": "a05c256be8b757f4c764f3a299b81e23c76eb8b86242f8ea2b8630d4ffcf3157",
+      "root_bindings": [
+        {
+          "line": 4,
+          "expression": "ROOT = Path('/tmp/ox-f0-r4-candidate-D6')"
+        },
+        {
+          "line": 5,
+          "expression": "BASE = Path('/tmp/ox-f0-r4-candidate-D2')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 43,
+          "expression": "(ROOT / 'iced_tiny_skia-0.14.0/src/engine.rs').write_text(s)"
+        },
+        {
+          "line": 60,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 8,
+          "expression": "(ROOT / 'application' / rel).write_bytes((BASE / 'application' / rel).read_bytes())"
+        }
+      ],
+      "path_guard_sites": [],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+      "sha256": "545a5264a03c797be627722986a94c0d7165660db57d880e6f429cd757e7438e",
+      "root_bindings": [
+        {
+          "line": 3,
+          "expression": "ROOT = Path('/tmp/ox-f0-r4-candidate-D11')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 43,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 135,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 175,
+          "expression": "p.write_text(s)"
+        }
+      ],
+      "path_guard_sites": [],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+      "sha256": "1b2631c1c50548312e08be409c0a2181ebb0a4cf48cb9495176c4ce1fbbc083b",
+      "root_bindings": [
+        {
+          "line": 3,
+          "expression": "ROOT = Path('/tmp/ox-f0-r4-candidate-D12')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 53,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 117,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 155,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 180,
+          "expression": "p.write_text(s)"
+        }
+      ],
+      "path_guard_sites": [],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+      "sha256": "e9b64bfe6baeb0ef50414d30509bdfa3701aa75e6c193e13cdf5bd96c38ab300",
+      "root_bindings": [
+        {
+          "line": 4,
+          "expression": "ROOT = Path('/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 69,
+          "expression": "(ROOT / 'src/engine.rs').write_text(s)"
+        },
+        {
+          "line": 73,
+          "expression": "lib.write_text(s)"
+        }
+      ],
+      "path_guard_sites": [],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+      "sha256": "9bc624fd302cc4b9696b124e578e1017d693e520a6a989a53a5f5da75e57aeec",
+      "root_bindings": [
+        {
+          "line": 8,
+          "expression": "ROOT = Path('/tmp/ox-f0-r4-candidate-D4')"
+        },
+        {
+          "line": 9,
+          "expression": "BASE = Path('/tmp/ox-f0-r4-candidate-D3')"
+        }
+      ],
+      "write_sites": [
+        {
+          "line": 20,
+          "expression": "(OUT / 'D4-location.json').write_text(json.dumps({'root': str(ROOT), 'base': str(BASE), 'extra_source': str(SKIA), 'scope': 'T24 opt-in scanner clip; exact manifests; original D3 retained'}, indent=2) + '\\n')"
+        },
+        {
+          "line": 67,
+          "expression": "(OUT / 'D4-source-copy.json').write_text(json.dumps({'base_inputs': len(d), 'tiny_skia_package_checksum': expected, 'extra_archive': str(archive), 'inputs': record}, indent=2) + '\\n')"
+        },
+        {
+          "line": 82,
+          "expression": "p.write_text(s)"
+        },
+        {
+          "line": 41,
+          "expression": "dest.write_bytes(b)"
+        },
+        {
+          "line": 65,
+          "expression": "dest.write_bytes(b)"
+        }
+      ],
+      "path_guard_sites": [
+        {
+          "line": 19,
+          "expression": "ROOT.mkdir(exist_ok=True)"
+        },
+        {
+          "line": 40,
+          "expression": "dest.parent.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "line": 64,
+          "expression": "dest.parent.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "finding": "Predictable existing candidate paths reach read/write operations without validating symlinks through the root/ancestors/leaf. prepare_d4 permits root reuse via exist_ok=True.",
+      "state": "SOURCE_FINDING_PENDING_CORRECTION",
+      "proposed_oracle": "Private fixture entry-point tests for root/ancestor/leaf symlinks, external bytes unchanged, unsafe ownership/mode and legitimate patch application. Validate the complete destination set before the first source write."
+    }
+  ],
+  "related_case": {
+    "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/build.py",
+    "premise": "ROOT is read from location.json written by prepare.py after mkdtemp creates an owned private root. Reopening that root for patch_union/instrument_native does not repeat root/ancestor identity checks. Distinguish preservation of a qualified private root from a fresh unchecked predictable root.",
+    "state": "REQUIRES_CONTEXTUAL_ROOT_QUALIFICATION"
+  },
+  "local_patterns": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/prepare.py",
+      "function": "raw",
+      "behavior": "Rejects symlinks at the file and every ancestor before reading a regular file."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+      "function": "checked_binary",
+      "behavior": "Uses lstat to check owned directories/files and group/other write permissions from the allowed root."
+    }
+  ],
+  "consumer_limit": "A Python-only textual search found no direct references naming these eight patch scripts. This does not establish absence of external launchers, recorded commands or frozen-package consumers. A new sibling helper would require explicit packaging/binding in those contexts.",
+  "threat_model": "An owned candidate directory without group/other write prevents changes by other uid values under that root. Symlink rejection still prevents accidental writes through an alias created by the owner, and rejects a substituted root when reopening a predictable name. These source checks alone do not lock out arbitrary concurrent writers with the same uid."
+}

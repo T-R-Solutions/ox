@@ -1,0 +1,13 @@
+sdd/tasks/VARREDURA-20261204/r13/bootstrap-sources/prepare.py:148:20: UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+    |
+146 |     for name,(title,parts,origins) in record.items():
+147 |         content = "\n\n".join(parts)
+148 |         document = (f"# {title}\n\n{content}\n").encode("utf-8")
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ UP012
+149 |         files[name] = document
+150 |         sources = []
+    |
+    = help: Remove unnecessary `encoding` argument
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

@@ -1,0 +1,127 @@
+**REJECTED para promoção integral da baseline proposta.** AR-01 e AR-02 passam nos subgates focais. AR-04 passa para a projeção sem gravação, mas apresenta uma falha no destino dos registros. O lote não demonstra resolução integral das 14 fases.
+
+Não recebi histórico, identidades operacionais, atribuições ou instruções da equipe desta execução fora do pacote.
+
+Abri `material-manifest.json` primeiro. Os **760 arquivos, 10.727.199 bytes**, conferiram em tamanho e SHA-256, sem duplicações. A revalidação posterior confirmou os mesmos bytes. SHA-256 do manifesto: `bd7ffd67bbb36c3042c26a5b820f3b7404df27d343f27e89bb1e7e105903c3a4`.
+
+Apliquei as skills `software-testing` e `application-security` fornecidas no pacote. Nenhuma implementação, baseline ou entrada de gate foi editada.
+
+**Resultado dos objetos submetidos**
+
+| Objeto | Estado | Observado, esperado e condição de retomada |
+|---|---|---|
+| AR-01 — preservação de `run_checks.py` | **APPROVED** no contrato focal | Recusa os nove destinos preexistentes antes dos subprocessos; criação exclusiva preserva arquivos diante das corridas testadas. Mantém argv, ambiente, streams, hashes e recibo. Controles próprios confirmaram retorno de falha diante de input alterado e exit inesperado. |
+| AR-02 — fechamento nominal/hash | **APPROVED** no contrato focal | Hash fixo do candidato, 12 fontes e 13 coordenadas; rejeição antecipada de caminhos, classificações, cardinalidade e bytes divergentes. Os testes passam também com `-O`. Isso não concede aceite aos alocadores históricos. |
+| AR-03 — baseline proposta | **REJECTED** como conjunto a promover | As 29 ocorrências correspondem a 25 classes nativas. Há 21 ocorrências contextualmente adequadas, uma rejeitada e sete inconclusivas, discriminadas abaixo. |
+| AR-04 — candidato de recibos | **APPROVED** para ambiente/projeção; **REJECTED** para a exigência ampla sobre todos os destinos | Ambiente explícito, validação antecipada dos caminhos projetados, snapshot do mapa e criação exclusiva passaram. O modo de gravação valida seus destinos depois do subprocesso e aceita link de diretório preexistente. |
+
+A falha reparável está em [test_receipt_exceptions.py:109](/tmp/ox-r24-artifacts-final-woxzfq5j/sdd/tasks/VARREDURA-20261204/r24/candidates/test_receipt_exceptions.py:109). Com `RECORD=current`, `destination.mkdir(exist_ok=True)` aceita `scans-current` como link para outro diretório. No controle próprio com filesystem em memória, os três novos registros foram gravados no destino desse link, fora de `HERE`.
+
+Outro controle manteve um `scan-01.stderr.log` anterior intacto, mas constatou que o scanner mockado já havia sido chamado e um novo stdout havia sido criado antes da recusa. Portanto, criação exclusiva preserva os bytes existentes, porém não satisfaz a validação de **todos** os destinos antes de alocar/escrever/executar.
+
+A retomada exige validar o diretório de gravação, seus ancestrais e os três destinos nominais antecipadamente; preservar a exclusividade; e acrescentar contraprovas para colisões e links. Essa conclusão é sobre o contrato de gravação, sem atribuir causa às falhas da execução original.
+
+**Testes e comandos efetivos**
+
+As fixtures que precisam escrever usaram armazenamento em memória e os mocks examinados. Não executei scanners Gitleaks, corpus externo, classes `RealRepositoryTests`, métodos nativos `ManifestExceptionTests`, Toolbox ou runner global.
+
+| Comando/método | Resultado efetivo |
+|---|---|
+| `/usr/bin/python3 -B -S -` — verificação completa do manifesto | Processo exit **0**; 760 arquivos íntegros. |
+| `/usr/bin/python3 -B -S …/qualification/test_scope.py` | Exit **0**; 8 testes passaram. |
+| `/usr/bin/python3 -B -S -O …/qualification/test_scope.py` | Exit **0**; 8 testes passaram. |
+| `/usr/bin/python3 -B -S -` — harness em memória, `ObservationPreservationTests` | Processo exit **0**; 5 testes passaram. |
+| Mesmo harness, `ScanEnvironmentTests`, candidato | 6 testes passaram. |
+| Mesmo harness, `ScanEnvironmentTests`, `--original` | 6 testes, 3 falhas por ausência de `env`; contraprova detectou o defeito. |
+| Mesmo harness, `ReceiptScanEnvironmentTests`, candidato, sem `--record` | 13 testes passaram. |
+| Mesmo harness, `ReceiptScanEnvironmentTests`, `--original` | 13 testes, 10 falhas registradas, incluindo subcasos; ausência de `env` detectada. |
+| Harness próprio de preservação e caminhos | Exit **0**; alteração de input, exit inesperado e cinco caminhos defeituosos confrontados entre original e candidato. |
+| Harness próprio de colisão/link dos registros | Exit **0**; reproduziu os dois comportamentos descritos acima, com scanner e leituras de política mockados. |
+| Teste nominal da alteração exata de `progress.candidate.sh` | 1 teste passou. |
+| `/bin/bash --noprofile --norc -c …` — trecho real de seleção do resumo | 12 casos passaram: dois checks × seis estados; somente `governance-tests/failed` recebeu o resumo específico. |
+| Trecho real do preflight, com produtores de registry/hash mockados | Fonte/política divergente retornaram **1 / INPUT_INVALID** antes da continuação; caso estável atingiu a sentinela **73**. |
+
+A contraprova nominal de recibos tem uma limitação: vários testes de caminhos selecionam explicitamente o candidato mesmo com `--original`. Por isso acrescentei o confronto próprio na mesma fronteira; o original alcança a alocação, enquanto o candidato rejeita os cinco caminhos antes dela.
+
+A suíte completa de progresso, incluindo os dez casos de streams, **não foi executada**. Observei a alteração exata e a matriz do trecho Bash, sem fabricar resultados dos subprocessos dessa suíte.
+
+Houve falhas na instrumentação inicial: duas tentativas de captura do Bandit terminaram com exit 1; um controle Bash terminou com exit 1 por escape incorreto; outro precisou ser colocado dentro de função para preservar `local`. Corrigi somente os harnesses em memória; as execuções finais pertinentes terminaram com exit 0.
+
+Dois controles de ausência do preflight consultaram `-f` sobre nomes sintéticos não listados no manifesto. Não leram conteúdo nem retornaram material externo, mas excederam o limite nominal de caminhos. **Descarto esses dois controles para aceite.**
+
+**Observação do Bandit e julgamento por classe**
+
+Por causa do acesso somente leitura, usei `/usr/bin/python3 -B -S -` com `runpy.run_module("bandit", run_name="__main__")`, filesystem em memória e seleção explícita dos entry points fornecidos. Não executei o subprocesso literal `python3 -B -S -m bandit`; a integração desse comando com temporários físicos permanece **UNVERIFIED**.
+
+O motor fornecido recebeu os 14 alvos explícitos, config/INI preservados, `--ignore-nosec`, todas as regras e `PYTHONPATH` selecionado somente para `runtime`. Projetei apenas os campos `filename` de `/project` para a raiz da fixture, incluindo os campos aninhados existentes.
+
+| Observação do CLI interno | Exit interno | Findings | Erros |
+|---|---:|---:|---:|
+| Baseline vigente | 1 | 29: B404=11, B603=8, B102=3, B108=7 | 0 |
+| Baseline proposta | 0 | 0 | 0 |
+| Fonte alterada antes do scanner, baseline vigente | 1 | 5 | 0 |
+| Mesma alteração, baseline proposta | 1 | 2: B605/B607 | 0 |
+| Chamada B603 em outro caminho | 1 | 2: B404/B603 | 0 |
+
+O controle acrescentou uma chamada B603 nova ao mesmo arquivo: a baseline proposta também a suprimiu. A classe nativa ignora coordenadas e preserva a identidade do caminho. Consequentemente, os hashes e a cobertura das dependências são necessários para limitar o aceite aos bytes examinados.
+
+A proposta preserva as **187 entradas anteriores** e acrescenta **29**, totalizando 216. Preservação dessas entradas não renova seu aceite.
+
+Na tabela seguinte, os caminhos são relativos a `sdd/tasks/VARREDURA-20261204/r24/`. Cada regra indicada foi julgada separadamente.
+
+| Fonte | Ocorrências propostas | Julgamento por classe |
+|---|---|---|
+| `bandit-analysis/qualification/qualify.py` | B404×1; B603×1 | B404 **APPROVED**. B603 **INCONCLUSIVE**: runtime histórico e arquivos externos consumidos pelo main não estão qualificados por este pacote. |
+| `candidates/test_gitleaks_manifest_exceptions.py` | B404×1; B603×1 | B404 **APPROVED**. B603 **INCONCLUSIVE**: ambiente passou; procedência do executável, política e inputs reais permanece ausente. |
+| `candidates/test_gitleaks_scan_environment.py` | B404×1; B102×1; B108×2 | Todas **APPROVED** para os bytes examinados: subject nominal inspecionado, subprocesso mockado, strings sintéticas de ambiente. |
+| `candidates/test_receipt_exceptions.py` | B404×1; B603×1 | B404 **APPROVED**. B603 **REJECTED** para promoção irrestrita: falha de destino no modo de gravação; procedência externa também pendente. |
+| `candidates/test_receipt_scan_environment.py` | B404×1; B102×1; B108×2 | Todas **APPROVED** no envelope sintético examinado. Subjects nominais e leitura simulada de ocorrências foram conferidos. |
+| `governance-diagnostic/probe_governance_reports.py` | B404×1; B603×1 | B404 **APPROVED**. B603 **INCONCLUSIVE**: scripts shell nominados foram examinados, mas o fechamento efetivo dos bindings transitivos não está demonstrado. |
+| `governance-diagnostic/qualify.py` | B404×1; B603×1 | B404 **APPROVED**. B603 **INCONCLUSIVE**: depende dos comandos filhos e de recibo histórico indisponível. |
+| `governance-diagnostic/run_checks.py` | B404×1; B603×1 | B404 **APPROVED**. Preservação focal aprovada; B603 **INCONCLUSIVE** para promoção abrangente, pela cadeia transitiva dos quatro comandos. |
+| `governance-diagnostic/test_governance_progress_candidate.py` | B404×1; B603×1 | B404 **APPROVED**. B603 **INCONCLUSIVE**: alteração textual/matriz focal observadas; integração completa e bindings transitivos pendentes. |
+| `governance-diagnostic/test_progress_synthetic.py` | B404×1; B603×1 | B404 **APPROVED**. B603 **INCONCLUSIVE**: integração dos streams não executada e fechamento transitivo insuficiente. |
+| `governance-diagnostic/test_public_governance.py` | B108×3 | **APPROVED** para essa classe: configurações explícitas de fixture/limite Git, sem alocação insegura demonstrada nos literais. O programa não foi executado. |
+| `governance-diagnostic/test_run_checks_preservation.py` | B404×1; B102×1 | Ambas **APPROVED**: preimagem/current subject examinados e execução confinada às fixtures com filhos mockados. |
+
+`bandit-analysis/analyze.py` e `qualification/test_scope.py` completam os 14 alvos e não acrescentaram findings nessa análise.
+
+**Inputs e vínculos**
+
+| Material | Papel e observação |
+|---|---|
+| Manifesto e bytes listados | Envelope e identidade local; 760 correspondências verificadas. |
+| Fontes r24 | Subjects atuais de inspeção e análise estática. |
+| `.original.py.txt`, `.env-only.py.txt` e fonte r6 | Preimagens/expectativas examinadas; nenhuma tomada como parecer. Execução somente nas fixtures autorizadas. |
+| `allocator-candidate.json` | Input nominal sujeito ao hash fixo `0fb02c37373d1c1362ca9f4bbbe2bb5355860572324044042f0181f3b07059b4`; não é autorização para ampliar fontes. |
+| `artifact-bindings.json` | Os 32 pins de fontes conferem com o manifesto. O pin da baseline vigente e o da proposta conferem. O arquivo Ruff nomeado não está disponível no pacote. |
+| `proposed-artifact-baseline.json` | Proposta julgada, SHA-256 `c02debf0e504e9b414b2c84c9189eed236c3407338ae891fc2b24321d34fd724`; promoção integral rejeitada. |
+| `runtime/` | 699 arquivos verificados pelo manifesto; fornecem o motor utilizado. Isso não vincula automaticamente o runtime histórico externo. |
+| Bash/Python locais | Ferramentas padrão autorizadas; subprocessos Gitleaks permaneceram mockados. |
+
+Os subjects de `exec`, imports nominais e programas/argumentos/ambientes dos subprocessos foram examinados. Contudo, os pins selecionados não demonstram o registry efetivo completo: por exemplo, `common.sh`, `backends.sh` e `registry.sh` têm identidade no manifesto, mas não aparecem entre os pins selecionados de fontes. Isso impede concluir, com este recorte, que toda alteração transitiva invalidaria o gate.
+
+`observed_lines` continua recebendo caminhos do corpus externo. Não li esse corpus e não concluo confinamento ou procedência dessas leituras. Registrar o hash do Gitleaks depois da execução também não demonstra previamente a identidade do executável usado.
+
+**Matriz pedido → critério → observação**
+
+| Parte do pedido | AC | Estado | Observado versus esperado; lacuna e retomada |
+|---|---|---|---|
+| Corrigir ox e governance-tests | AC-01 | **INCONCLUSIVE** | Projeção de diagnóstico examinada parcialmente. Interpretação integral de links históricos e evidência alterada requer as fontes e os testes focais correspondentes. |
+| Corrigir rust-clippy, deny, trivy, grype e osv | AC-02 | **UNVERIFIED** | Grafo efetivo e checks estritos não observados. Retomar com grafo/fontes e resultados atuais qualificados. |
+| Corrigir ruff, bandit e audit/RustSec | AC-03 | **REJECTED** no componente proposto | Bandit observado no envelope descrito; promoção integral contém a falha reparável de gravação e classes inconclusivas. Ruff/RustSec permanecem sem observação suficiente. |
+| Corrigir gitleaks, history, opengrep e malware | AC-04 | **INCONCLUSIVE** | Ambiente e projeção sintética de Gitleaks testados. Política, executável, corpus e demais remediações reais precisam de qualificação/observação própria. |
+| Rastrear as 14 fases e preservar evidências | AC-05 | **INCONCLUSIVE** | Preservação de `run_checks` aprovada; falta correspondência completa ocorrência → correção/pendência → observação por fase. |
+| Preservar SVG, renderer e comportamento nativo | AC-06 | **UNVERIFIED** | Sem comparação de buffers, grafo ou jornadas X11/Wayland atuais. Retomar com esses inputs e resultados. |
+| Vincular checks Cargo aos inputs consumidos | AC-07 | **UNVERIFIED** | Sem seleção vendor/outputs, mutações e Machete focal atuais. |
+| Preservar exclusão Opengrep ancorada | AC-08 | **UNVERIFIED** | Fixture nativa e argv desse scanner não foram observados. |
+| Executar `run --scope complete` com inputs estáveis | AC-09 | **UNVERIFIED** | Recibo completo pós-correções indisponível; runner global não executado. |
+| Repetir fluxo SDD até nova validação | AC-10 | **UNVERIFIED** | Sem eventos factuais suficientes para julgar o ciclo completo de coordenação. As pendências deste parecer permanecem abertas. |
+| Explicar documentalmente a cadeia Ox/Toolbox | AC-11 | **UNVERIFIED** | Código recortado não substitui os contratos documentais positivamente qualificados exigidos. |
+| Revalidar 12 blobs, auxiliares e árvores | AC-12 | **UNVERIFIED** | Os 12 alvos do candidato de alocadores não são os 12 blobs deste AC. Oráculos nominais de blobs/auxiliares/211 árvores ausentes. |
+| Localizar insumos documentais e recibos | AC-13 | **UNVERIFIED** | Não acessei projetos externos. Faltam os trechos, metadados e receita qualificados exigidos. |
+| Preservar contrato do helper shell de snapshots | AC-14 | **INCONCLUSIVE** | `support.environment` foi exercitado nas fronteiras examinadas. Fonte anterior/atual e chamadores do helper de snapshots não estão suficientemente presentes para esse aceite. |
+
+Não identifiquei requisito do pedido transcrito sem correspondência na matriz. As restrições de acesso, preservação e independência são obrigações transversais; a exceção de escopo nos dois controles de ausência foi explicitada e descartada.
+
+A retomada concreta é corrigir os destinos de gravação, reapresentar os bytes e pins resultantes, fechar os vínculos transitivos e a procedência dos executáveis pertinentes, e fornecer a observação faltante dos ACs. **Não há cobertura integral nem aceite das 14 fases neste lote.**

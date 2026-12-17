@@ -1,0 +1,52 @@
+{
+  "candidate_sha256": "2964f7a59474c84468b55f7dd76c5d67e8be37c1beeb3e7ba5565499eed43768",
+  "canonical_snapshot_sha256": "90a6af49c91bb460ef89c2980c310ca5eb219bfe2474288fd0743d8433e7b942",
+  "canonical_support_sha256": "4da516cedc3c116eb84b18eb18ff84804e9b1b2d06523892074c7b86f96c114b",
+  "canonical_modified": false,
+  "source_delta": "import support as S and reuse S.environment with explicit bytecode default; extra_env update and direct subprocess.run retained",
+  "caller_inventory": {
+    "modules": 28,
+    "internal_shell_calls": 7,
+    "scope": "scripts/tests immediate Python modules and four nominal governance/validator/runner paths",
+    "external_references_observed": 0
+  },
+  "safe_mock_regressions": {
+    "candidate_exit": 0,
+    "methods": 4,
+    "before_exit": 1,
+    "before_failures": 4,
+    "before_errors": 1,
+    "before_missing_default": "LANG",
+    "startup_payload_executed": false
+  },
+  "private_snapshot_suite": {
+    "exit_code": 0,
+    "methods": 10,
+    "source_root": "/tmp/ox-r19-env-candidate-q9uob72p/candidate",
+    "scope": "existing snapshot fixtures with controlled executables; no global suite or native scanner acceptance"
+  },
+  "ruff": {
+    "exit_code": 0,
+    "findings": 0,
+    "files": 4
+  },
+  "bandit": {
+    "before_exit": 1,
+    "candidate_exit": 1,
+    "before_findings": 2,
+    "candidate_findings": 2,
+    "rules": {
+      "B404": 1,
+      "B603": 1
+    },
+    "errors": 0,
+    "baseline_used": false,
+    "delta": "same rule/severity/confidence/column multiset with two added import-separator lines before shell; B603 remains visible"
+  },
+  "integrity": {
+    "canonical_sources_unchanged": true,
+    "private_bound_files": 22,
+    "caller_input_hashes_current": true
+  },
+  "limits": "Independent judgment and promotion are pending. Mock assertions inspect child environment without executing startup values. Physical tests establish this qualified private fixture behavior; they do not certify external native scanners or all historical environments."
+}

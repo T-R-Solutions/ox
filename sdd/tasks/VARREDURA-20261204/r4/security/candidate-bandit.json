@@ -1,0 +1,1569 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-04T20:50:10Z",
+  "metrics": {
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 207,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 112,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 235,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 243,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 176,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 167,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 123,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 133,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 136,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 21,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 21,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 1532,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "candidates": [
+        {
+          "code": "9 \n10 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0\")\n11 OUT = Path(__file__).resolve().parent\n",
+          "col_offset": 12,
+          "end_col_offset": 61,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 10,
+          "line_range": [
+            10
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "182         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n183         system_tmp = current == Path(\"/tmp\")\n184         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 183,
+          "line_range": [
+            183
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "9 \n10 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0\")\n11 OUT = Path(__file__).resolve().parent\n",
+      "col_offset": 12,
+      "end_col_offset": 61,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 10,
+      "line_range": [
+        10
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "9 \n10 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D/iced_tiny_skia-0.14.0\")\n11 OUT = Path(__file__).resolve().parent\n",
+          "col_offset": 12,
+          "end_col_offset": 61,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 10,
+          "line_range": [
+            10
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "182         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n183         system_tmp = current == Path(\"/tmp\")\n184         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 183,
+          "line_range": [
+            183
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "182         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n183         system_tmp = current == Path(\"/tmp\")\n184         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 183,
+      "line_range": [
+        183
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "7 OUT = Path(__file__).resolve().parent\n8 P = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0/src/layer.rs\")\n9 \n",
+          "col_offset": 9,
+          "end_col_offset": 72,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 8,
+          "line_range": [
+            8
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "27         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n28         system_tmp = current == Path(\"/tmp\")\n29         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 28,
+          "line_range": [
+            28
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "7 OUT = Path(__file__).resolve().parent\n8 P = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0/src/layer.rs\")\n9 \n",
+      "col_offset": 9,
+      "end_col_offset": 72,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 8,
+      "line_range": [
+        8
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "7 OUT = Path(__file__).resolve().parent\n8 P = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0/src/layer.rs\")\n9 \n",
+          "col_offset": 9,
+          "end_col_offset": 72,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 8,
+          "line_range": [
+            8
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "27         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n28         system_tmp = current == Path(\"/tmp\")\n29         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 28,
+          "line_range": [
+            28
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "27         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n28         system_tmp = current == Path(\"/tmp\")\n29         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 28,
+      "line_range": [
+        28
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "4 \n5 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D11\")\n6 \n",
+          "col_offset": 12,
+          "end_col_offset": 41,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 5,
+          "line_range": [
+            5
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "24         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n25         system_tmp = current == Path(\"/tmp\")\n26         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 25,
+          "line_range": [
+            25
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "4 \n5 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D11\")\n6 \n",
+      "col_offset": 12,
+      "end_col_offset": 41,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "4 \n5 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D11\")\n6 \n",
+          "col_offset": 12,
+          "end_col_offset": 41,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 5,
+          "line_range": [
+            5
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "24         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n25         system_tmp = current == Path(\"/tmp\")\n26         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 25,
+          "line_range": [
+            25
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "24         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n25         system_tmp = current == Path(\"/tmp\")\n26         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 25,
+      "line_range": [
+        25
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "4 \n5 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D12\")\n6 OUT = Path(__file__).resolve().parent\n",
+          "col_offset": 12,
+          "end_col_offset": 41,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 5,
+          "line_range": [
+            5
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 26,
+          "line_range": [
+            26
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "4 \n5 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D12\")\n6 OUT = Path(__file__).resolve().parent\n",
+      "col_offset": 12,
+      "end_col_offset": 41,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "4 \n5 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D12\")\n6 OUT = Path(__file__).resolve().parent\n",
+          "col_offset": 12,
+          "end_col_offset": 41,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 5,
+          "line_range": [
+            5
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 26,
+          "line_range": [
+            26
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 26,
+      "line_range": [
+        26
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n7 \n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 26,
+          "line_range": [
+            26
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n7 \n",
+      "col_offset": 12,
+      "end_col_offset": 40,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 6,
+      "line_range": [
+        6
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n7 \n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 26,
+          "line_range": [
+            26
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 26,
+      "line_range": [
+        26
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D5\")\n7 \n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 26,
+          "line_range": [
+            26
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D5\")\n7 \n",
+      "col_offset": 12,
+      "end_col_offset": 40,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 6,
+      "line_range": [
+        6
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D5\")\n7 \n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 26,
+          "line_range": [
+            26
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "25         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n26         system_tmp = current == Path(\"/tmp\")\n27         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 26,
+      "line_range": [
+        26
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D6\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2\")\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D6\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2\")\n8 \n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 7,
+          "line_range": [
+            7
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "26         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n27         system_tmp = current == Path(\"/tmp\")\n28         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 27,
+          "line_range": [
+            27
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D6\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2\")\n",
+      "col_offset": 12,
+      "end_col_offset": 40,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 6,
+      "line_range": [
+        6
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D6\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2\")\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D6\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2\")\n8 \n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 7,
+          "line_range": [
+            7
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "26         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n27         system_tmp = current == Path(\"/tmp\")\n28         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 27,
+          "line_range": [
+            27
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D6\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2\")\n8 \n",
+      "col_offset": 12,
+      "end_col_offset": 40,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 7,
+      "line_range": [
+        7
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D6\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2\")\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D6\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2\")\n8 \n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 7,
+          "line_range": [
+            7
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "26         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n27         system_tmp = current == Path(\"/tmp\")\n28         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 27,
+          "line_range": [
+            27
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "26         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n27         system_tmp = current == Path(\"/tmp\")\n28         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 27,
+      "line_range": [
+        27
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0\")\n",
+          "col_offset": 12,
+          "end_col_offset": 62,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0\")\n8 \n",
+          "col_offset": 12,
+          "end_col_offset": 62,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 7,
+          "line_range": [
+            7
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "26         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n27         system_tmp = current == Path(\"/tmp\")\n28         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 27,
+          "line_range": [
+            27
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0\")\n",
+      "col_offset": 12,
+      "end_col_offset": 62,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 6,
+      "line_range": [
+        6
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0\")\n",
+          "col_offset": 12,
+          "end_col_offset": 62,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0\")\n8 \n",
+          "col_offset": 12,
+          "end_col_offset": 62,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 7,
+          "line_range": [
+            7
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "26         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n27         system_tmp = current == Path(\"/tmp\")\n28         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 27,
+          "line_range": [
+            27
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0\")\n8 \n",
+      "col_offset": 12,
+      "end_col_offset": 62,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 7,
+      "line_range": [
+        7
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "5 OUT = Path(__file__).resolve().parent\n6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0\")\n",
+          "col_offset": 12,
+          "end_col_offset": 62,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 6,
+          "line_range": [
+            6
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "6 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D3/iced_tiny_skia-0.14.0\")\n7 BASE = Path(\"/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0\")\n8 \n",
+          "col_offset": 12,
+          "end_col_offset": 62,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 7,
+          "line_range": [
+            7
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "26         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n27         system_tmp = current == Path(\"/tmp\")\n28         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 27,
+          "line_range": [
+            27
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "26         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n27         system_tmp = current == Path(\"/tmp\")\n28         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 27,
+      "line_range": [
+        27
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "10 OUT = Path(__file__).resolve().parent\n11 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n12 BASE = Path(\"/tmp/ox-f0-r4-candidate-D3\")\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 11,
+          "line_range": [
+            11
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "11 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n12 BASE = Path(\"/tmp/ox-f0-r4-candidate-D3\")\n13 SKIA = Path(\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 12,
+          "line_range": [
+            12
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "38         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n39         system_tmp = current == Path(\"/tmp\")\n40         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 39,
+          "line_range": [
+            39
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "10 OUT = Path(__file__).resolve().parent\n11 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n12 BASE = Path(\"/tmp/ox-f0-r4-candidate-D3\")\n",
+      "col_offset": 12,
+      "end_col_offset": 40,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 11,
+      "line_range": [
+        11
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "10 OUT = Path(__file__).resolve().parent\n11 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n12 BASE = Path(\"/tmp/ox-f0-r4-candidate-D3\")\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 11,
+          "line_range": [
+            11
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "11 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n12 BASE = Path(\"/tmp/ox-f0-r4-candidate-D3\")\n13 SKIA = Path(\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 12,
+          "line_range": [
+            12
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "38         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n39         system_tmp = current == Path(\"/tmp\")\n40         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 39,
+          "line_range": [
+            39
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "11 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n12 BASE = Path(\"/tmp/ox-f0-r4-candidate-D3\")\n13 SKIA = Path(\n",
+      "col_offset": 12,
+      "end_col_offset": 40,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 12,
+      "line_range": [
+        12
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "candidates": [
+        {
+          "code": "10 OUT = Path(__file__).resolve().parent\n11 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n12 BASE = Path(\"/tmp/ox-f0-r4-candidate-D3\")\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 11,
+          "line_range": [
+            11
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "11 ROOT = Path(\"/tmp/ox-f0-r4-candidate-D4\")\n12 BASE = Path(\"/tmp/ox-f0-r4-candidate-D3\")\n13 SKIA = Path(\n",
+          "col_offset": 12,
+          "end_col_offset": 40,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 12,
+          "line_range": [
+            12
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        },
+        {
+          "code": "38         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n39         system_tmp = current == Path(\"/tmp\")\n40         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+          "col_offset": 37,
+          "end_col_offset": 43,
+          "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+          "issue_confidence": "MEDIUM",
+          "issue_cwe": {
+            "id": 377,
+            "link": "https://cwe.mitre.org/data/definitions/377.html"
+          },
+          "issue_severity": "MEDIUM",
+          "issue_text": "Probable insecure usage of temp file/directory.",
+          "line_number": 39,
+          "line_range": [
+            39
+          ],
+          "test_id": "B108",
+          "test_name": "hardcoded_tmp_directory"
+        }
+      ],
+      "code": "38         valid_type = stat.S_ISDIR(info.st_mode) if is_directory else stat.S_ISREG(info.st_mode)\n39         system_tmp = current == Path(\"/tmp\")\n40         trusted_tmp = system_tmp and info.st_mode & stat.S_ISVTX\n",
+      "col_offset": 37,
+      "end_col_offset": 43,
+      "filename": "./sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 39,
+      "line_range": [
+        39
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    }
+  ]
+}

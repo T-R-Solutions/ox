@@ -1,0 +1,642 @@
+--- tools/governance/scripts/check-ox.py (before)
++++ tools/governance/scripts/check-ox.py
+@@ -161,28 +161,59 @@
+     return path
+ 
+ 
+-def link_origins(root: Path, files: list[str]) -> dict[str, Path]:
++def link_reference(root: Path, entry: dict) -> tuple[Path, str]:
++    """Resolve one reviewed occurrence to a content-bound repository counterpart."""
++    if (not isinstance(entry, dict) or
++            set(entry) != {"line", "target", "destination", "sha256"} or
++            type(entry["line"]) is not int or entry["line"] < 1 or
++            not isinstance(entry["target"], str) or not entry["target"] or
++            not isinstance(entry["destination"], str) or
++            not isinstance(entry["sha256"], str) or
++            not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])):
++        raise ValueError("Invalid link reference binding")
++    parsed = urlsplit(entry["destination"])
++    if parsed.scheme or parsed.netloc or parsed.query or not parsed.path:
++        raise ValueError("Invalid link reference destination")
++    destination = no_link_symlinks(root, link_path(unquote(parsed.path)))
++    if not destination.is_file():
++        raise ValueError("Missing link reference counterpart")
++    data = destination.read_bytes()
++    if hashlib.sha256(data).hexdigest() != entry["sha256"]:
++        raise ValueError("Link reference counterpart changed")
++    numbered = re.search(r":([0-9]+)$", entry["target"])
++    if numbered and not 1 <= int(numbered.group(1)) <= len(data.splitlines()):
++        raise ValueError("Invalid link reference line locator")
++    if parsed.fragment and destination.suffix != ".md":
++        raise ValueError("Link reference fragments require Markdown")
++    return destination, unquote(parsed.fragment).lower()
++
++
++def link_origins(root: Path, files: list[str]) -> tuple[dict, dict]:
+     """Only explicitly selected snapshots are read; origins supply a lexical base.
+ 
+     Origin documents may have evolved or disappeared. Their contents are never
+-    substituted for the bound snapshot, and fragment-only links use that snapshot.
++    substituted for the bound snapshot. Fragment-only links use that snapshot
++    unless a particular occurrence has a content-bound reference of its own.
+     """
+     manifest = no_link_symlinks(root, link_path(LINK_ORIGINS))
+     if not manifest.exists():
+-        return {}
++        return {}, {}
+     if not manifest.is_file():
+         raise ValueError("Invalid link origins manifest file")
+     data = read_json(manifest)
+     if not isinstance(data, dict):
+         raise ValueError("Invalid link origins map")
+     selected = set(files)
+-    origins = {}
++    origins, references = {}, {}
+     for snapshot, entry in data.items():
+         snapshot_rel = link_path(snapshot)
+-        if (not isinstance(entry, dict) or set(entry) != {"origin", "sha256"} or
++        if (not isinstance(entry, dict) or
++                set(entry) not in ({"origin", "sha256"}, {"origin", "sha256", "links"}) or
+                 not isinstance(entry["sha256"], str) or
+                 not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])):
+             raise ValueError("Invalid link origin binding")
++        if "links" in entry and not isinstance(entry["links"], list):
++            raise ValueError("Invalid link references list")
+         origin_rel = link_path(entry["origin"])
+         if snapshot_rel.suffix != ".md" or origin_rel.suffix != ".md":
+             raise ValueError("Link origins require Markdown paths")
+@@ -195,7 +226,13 @@
+         if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+             raise ValueError(f"Link origin snapshot changed: {snapshot}")
+         origins[snapshot] = origin
+-    return origins
++        for reference in entry.get("links", []):
++            destination = link_reference(root, reference)
++            key = (snapshot, reference["line"], reference["target"])
++            if key in references:
++                raise ValueError("Duplicate link reference occurrence")
++            references[key] = destination
++    return origins, references
+ 
+ 
+ def local_link_destination(root: Path, source: Path, target: str) -> Path:
+@@ -221,7 +258,8 @@
+     sys.path.insert(0, str(root / "sdd/tools"))
+     import sddtask
+     errors, cache = [], {}
+-    origins = link_origins(root, files)
++    origins, references = link_origins(root, files)
++    used_references = set()
+     for rel in files:
+         if not rel.endswith(".md") or rel.startswith(KIT_AUDITOR):
+             continue
+@@ -235,22 +273,32 @@
+                 raise
+             continue
+         source = origins.get(rel, path)
+-        for _, line in sddtask.unfenced(path.read_text(encoding="utf-8").splitlines()):
++        for number, line in sddtask.unfenced(path.read_text(encoding="utf-8").splitlines()):
+             for target in LINK_RE.findall(re.sub(r"`[^`]*`", "", line)):
+                 parsed = urlsplit(target.strip("<>"))
+                 if parsed.scheme or parsed.netloc:
+                     continue
+                 try:
+-                    dest = (local_link_destination(root, source, unquote(parsed.path))
+-                            if parsed.path else path)
++                    key = (rel, number, target)
++                    if key in references:
++                        if key in used_references:
++                            raise ValueError("Repeated link reference occurrence")
++                        used_references.add(key)
++                        dest, fragment = references[key]
++                    else:
++                        dest = (local_link_destination(root, source, unquote(parsed.path))
++                                if parsed.path else path)
++                        fragment = unquote(parsed.fragment).lower()
+                     if not dest.exists():
+                         raise ValueError("Missing local link target")
+                 except ValueError:
+                     errors.append(f"Broken/escaping link: {rel}: {target}")
+                     continue
+-                if parsed.fragment and dest.is_file() and dest.suffix == ".md":
+-                    if unquote(parsed.fragment).lower() not in anchors(dest, cache):
++                if fragment and dest.is_file() and dest.suffix == ".md":
++                    if fragment not in anchors(dest, cache):
+                         errors.append(f"Broken/escaping link: {rel}: {target}")
++    if used_references != references.keys():
++        raise ValueError("Missing link reference occurrence")
+     return errors
+ 
+ 
+--- tools/governance/tests/test_check_ox.py (before)
++++ tools/governance/tests/test_check_ox.py
+@@ -249,6 +249,129 @@
+         self.assertEqual(len(self.check_snapshot()), 5)
+ 
+ 
++class LinkReferenceTests(LinkOriginTests):
++    def reference(self, text, target, counterpart, data, *, fragment="", line=1):
++        self.bind(text)
++        self.write(counterpart, data)
++        manifest = json.loads((self.root / OX.LINK_ORIGINS).read_text())
++        record = {
++            "line": line, "target": target, "destination": counterpart + fragment,
++            "sha256": sha(data),
++        }
++        manifest[self.SNAPSHOT]["links"] = [record]
++        self.write(OX.LINK_ORIGINS, json.dumps(manifest))
++        return manifest, record
++
++    def save(self, manifest):
++        self.write(OX.LINK_ORIGINS, json.dumps(manifest))
++
++    def test_excerpt_fragment_uses_pinned_canonical_section_and_preserves_local_anchor(self):
++        self.reference("# Local\n[section](#external) [local](#local)\n", "#external",
++                       "sdd/canonical.md", "# Canonical\n\n## External\n", fragment="#external", line=2)
++        self.assertEqual(self.check_snapshot(), [])
++
++    def test_absolute_historical_line_locator_uses_exact_counterpart(self):
++        target = "/historical/session/source.py:2"
++        self.reference(f"[source]({target})\n", target, "sdd/old-source.py.txt", "first\nsecond\n")
++        self.assertEqual(self.check_snapshot(), [])
++
++    def test_unregistered_absolute_locator_remains_rejected(self):
++        self.bind("[source](/tmp/arbitrary/source.py:2)\n")
++        self.assertEqual(self.check_snapshot(), [
++            f"Broken/escaping link: {self.SNAPSHOT}: /tmp/arbitrary/source.py:2",
++        ])
++
++    def test_counterpart_body_change_before_anchor_rejects_binding(self):
++        self.reference("[section](#external)\n", "#external", "sdd/canonical.md",
++                       "introduction\n\n## External\n", fragment="#external")
++        self.write("sdd/canonical.md", "changed\n\n## External\n")
++        with self.assertRaisesRegex(ValueError, "counterpart changed"):
++            self.check_snapshot()
++
++    def test_missing_fragment_and_out_of_range_line_locator_fail(self):
++        self.reference("[section](#absent)\n", "#absent", "sdd/canonical.md", "# Canonical\n",
++                       fragment="#absent")
++        self.assertEqual(self.check_snapshot(), [f"Broken/escaping link: {self.SNAPSHOT}: #absent"])
++        self.reference("[source](/historical/session/source.py:3)\n", "/historical/session/source.py:3",
++                       "sdd/source.py.txt", "first\nsecond\n")
++        with self.assertRaisesRegex(ValueError, "line locator"):
++            self.check_snapshot()
++
++    def test_duplicate_missing_and_fenced_occurrences_fail(self):
++        manifest, record = self.reference("[section](#external)\n", "#external",
++                                          "sdd/canonical.md", "## External\n", fragment="#external")
++        manifest[self.SNAPSHOT]["links"].append(dict(record))
++        self.save(manifest)
++        with self.assertRaisesRegex(ValueError, "Duplicate link reference"):
++            self.check_snapshot()
++        manifest[self.SNAPSHOT]["links"] = [record | {"line": 2}]
++        self.save(manifest)
++        with self.assertRaisesRegex(ValueError, "Missing link reference occurrence"):
++            self.check_snapshot()
++        self.reference("```\n[section](#external)\n```\n", "#external", "sdd/canonical.md",
++                       "## External\n", fragment="#external", line=2)
++        with self.assertRaisesRegex(ValueError, "Missing link reference occurrence"):
++            self.check_snapshot()
++        self.reference("[a](#external) [b](#external)\n", "#external", "sdd/canonical.md",
++                       "## External\n", fragment="#external")
++        self.assertEqual(self.check_snapshot(), [f"Broken/escaping link: {self.SNAPSHOT}: #external"])
++
++    def test_invalid_reference_schema_and_coordinates_fail(self):
++        changes = [{"extra": True}, {"line": True}, {"line": 0}, {"line": "1"},
++                   {"target": ""}, {"sha256": "not-a-digest"}]
++        for change in changes:
++            with self.subTest(change=change):
++                manifest, record = self.reference("[section](#external)\n", "#external",
++                                                  "sdd/canonical.md", "## External\n", fragment="#external")
++                record.update(change)
++                self.save(manifest)
++                with self.assertRaisesRegex(ValueError, "Invalid link reference"):
++                    self.check_snapshot()
++
++    def test_missing_counterpart_and_digest_mismatch_fail(self):
++        manifest, record = self.reference("[section](#external)\n", "#external", "sdd/canonical.md",
++                                          "## External\n", fragment="#external")
++        (self.root / "sdd/canonical.md").unlink()
++        with self.assertRaisesRegex(ValueError, "Missing link reference counterpart"):
++            self.check_snapshot()
++        self.write("sdd/canonical.md", "## External\n")
++        record["sha256"] = "0" * 64
++        self.save(manifest)
++        with self.assertRaisesRegex(ValueError, "counterpart changed"):
++            self.check_snapshot()
++
++    def test_reference_symlink_at_leaf_and_parent_is_rejected(self):
++        self.reference("[section](#external)\n", "#external", "docs/canonical.md",
++                       "## External\n", fragment="#external")
++        target = self.root / "docs/canonical.md"
++        target.unlink()
++        target.symlink_to(self.root / "sdd/workflow.md")
++        with self.assertRaisesRegex(ValueError, "Symbolic link"):
++            self.check_snapshot()
++        target.unlink()
++        target.parent.rmdir()
++        target.parent.symlink_to(self.root / "sdd", target_is_directory=True)
++        with self.assertRaisesRegex(ValueError, "Symbolic link"):
++            self.check_snapshot()
++
++    def test_prohibited_reference_path_is_rejected_before_filesystem_access(self):
++        for destination in ("tools/auditor/source.md", ".git/source.md", "../outside.md", "/outside/source.md",
++                            "tools/%61uditor/source.md", "tools%2Fauditor/source.md", "%2e%2e/outside.md",
++                            "sdd/%2Foutside.md"):
++            with self.subTest(destination=destination), mock.patch.object(
++                    Path, "is_symlink", side_effect=AssertionError("unexpected filesystem access")):
++                with self.assertRaises(ValueError):
++                    OX.link_reference(self.root, {
++                        "line": 1, "target": "#section", "destination": destination, "sha256": "0" * 64,
++                    })
++
++    def test_unselected_reference_does_not_expand_read_scope(self):
++        self.reference("[section](#external)\n", "#external", "sdd/canonical.md", "## External\n",
++                       fragment="#external")
++        (self.root / "sdd/canonical.md").unlink()
++        self.assertEqual(OX.link_errors(self.root, ["sdd/workflow.md"]), [])
++
++
+ class ExternalContentTests(TempRoot):
+     STUDY = "linha um do estudo\nlinha dois\nlinha tres\nlinha quatro\nlinha cinco\nlinha seis\n"
+ 
+--- tools/governance/config/link-origins.json (before)
++++ tools/governance/config/link-origins.json
+@@ -46,5 +46,377 @@
+   "sdd/tasks/FECHAMENTO-F0-20261201/contract-quality-proposal.md": {
+     "origin": "docs/validation/f0-reconciliation-20261101/quality-proposal.md",
+     "sha256": "37109bc2aa9c935eac7df2b3e1b1e94e3f6a2eeb77a72f3393850123849cc39b"
++  },
++  "sdd/tasks/VARREDURA-20261204/r10/validation/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "b00242df2462eedc3fabf707c27e5554bb43575ee86078a878e0f7c15347d7f9",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r10/validation/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "df6d2c95efcd93b7106e558303816cb2efe9a850dfac7c7f0a3207936d5f82cb"
++  },
++  "sdd/tasks/VARREDURA-20261204/r11/validation/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "b00242df2462eedc3fabf707c27e5554bb43575ee86078a878e0f7c15347d7f9",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r11/validation/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "df6d2c95efcd93b7106e558303816cb2efe9a850dfac7c7f0a3207936d5f82cb"
++  },
++  "sdd/tasks/VARREDURA-20261204/r12/validation/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "b00242df2462eedc3fabf707c27e5554bb43575ee86078a878e0f7c15347d7f9",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r12/validation/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "df6d2c95efcd93b7106e558303816cb2efe9a850dfac7c7f0a3207936d5f82cb"
++  },
++  "sdd/tasks/VARREDURA-20261204/r13/bootstrap-material/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "01828ae377f42eb4e0ed2c7c2e60376fd95fc578cc540057c90cc6a92f270757",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r13/bootstrap-material/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "daa3c3e152a500a232fedb631b7333d06526ce8ac750c7192a4a36eefbcc87c2"
++  },
++  "sdd/tasks/VARREDURA-20261204/r13/validation/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "01828ae377f42eb4e0ed2c7c2e60376fd95fc578cc540057c90cc6a92f270757",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r13/validation/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "daa3c3e152a500a232fedb631b7333d06526ce8ac750c7192a4a36eefbcc87c2"
++  },
++  "sdd/tasks/VARREDURA-20261204/r14/bootstrap-material/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "01828ae377f42eb4e0ed2c7c2e60376fd95fc578cc540057c90cc6a92f270757",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r14/bootstrap-material/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "daa3c3e152a500a232fedb631b7333d06526ce8ac750c7192a4a36eefbcc87c2"
++  },
++  "sdd/tasks/VARREDURA-20261204/r14/validation/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "01828ae377f42eb4e0ed2c7c2e60376fd95fc578cc540057c90cc6a92f270757",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r14/validation/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "daa3c3e152a500a232fedb631b7333d06526ce8ac750c7192a4a36eefbcc87c2"
++  },
++  "sdd/tasks/VARREDURA-20261204/r4/validation-recovery/independent-verdict.md": {
++    "origin": "sdd/tasks/VARREDURA-20261204/r4/validation-recovery/independent-verdict.md",
++    "sha256": "8f1ee4738f91f6301e10bd59add37bba422fc501876db403d23a90804ecdb072",
++    "links": [
++      {
++        "line": 7,
++        "target": "/tmp/material-uifp_0vi/sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py:153",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/d047dd1f4ee3979d3a2b97a57a93d4fcae07120036ef5469ef2387fecf578820.txt",
++        "sha256": "d047dd1f4ee3979d3a2b97a57a93d4fcae07120036ef5469ef2387fecf578820"
++      },
++      {
++        "line": 8,
++        "target": "/tmp/material-uifp_0vi/sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py:51",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/65c7d72e2c71180cf08d572a0e7ac02cafc54e0e39a316b3e717bfde2fd36d60.txt",
++        "sha256": "65c7d72e2c71180cf08d572a0e7ac02cafc54e0e39a316b3e717bfde2fd36d60"
++      },
++      {
++        "line": 8,
++        "target": "/tmp/material-uifp_0vi/sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py:97",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/65c7d72e2c71180cf08d572a0e7ac02cafc54e0e39a316b3e717bfde2fd36d60.txt",
++        "sha256": "65c7d72e2c71180cf08d572a0e7ac02cafc54e0e39a316b3e717bfde2fd36d60"
++      },
++      {
++        "line": 32,
++        "target": "/tmp/material-uifp_0vi/tools.json",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/522bfef90a38bfda8ee533cdf8bbae428dc1ddb804ebcc52244d56c920e59bf3.txt",
++        "sha256": "522bfef90a38bfda8ee533cdf8bbae428dc1ddb804ebcc52244d56c920e59bf3"
++      },
++      {
++        "line": 52,
++        "target": "/tmp/material-uifp_0vi/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py:39",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/986b78384903e2dfa5c422bfbf9a7d7c7f287e754d7516625e296a987d0f7899.txt",
++        "sha256": "986b78384903e2dfa5c422bfbf9a7d7c7f287e754d7516625e296a987d0f7899"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r5/validation-package/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "df6d2c95efcd93b7106e558303816cb2efe9a850dfac7c7f0a3207936d5f82cb"
++  },
++  "sdd/tasks/VARREDURA-20261204/r5/validation/independent-verdict.md": {
++    "origin": "sdd/tasks/VARREDURA-20261204/r5/validation/independent-verdict.md",
++    "sha256": "70135312429a40e07bc7e8169654e36b29f816e0b15880adf8a021f32d027c43",
++    "links": [
++      {
++        "line": 23,
++        "target": "/tmp/material-r5-ocaczwqy/sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py:99",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/05402324129680741be69101fb12409e1488cec5c52573e9d99adf8a0131d3b9.txt",
++        "sha256": "05402324129680741be69101fb12409e1488cec5c52573e9d99adf8a0131d3b9"
++      },
++      {
++        "line": 26,
++        "target": "/tmp/material-r5-ocaczwqy/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py:234",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/aeb9c2d63a090ce659e6e6ce1bf414dbf5457565b46a2260918f10af95dda7b9.txt",
++        "sha256": "aeb9c2d63a090ce659e6e6ce1bf414dbf5457565b46a2260918f10af95dda7b9"
++      },
++      {
++        "line": 34,
++        "target": "/tmp/material-r5-ocaczwqy/sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/test_artifact_boundary.py:26",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/bf6ca8d960688cd3047346bb2ecafc1fddce1cce4bafa5686835b09ae5278481.txt",
++        "sha256": "bf6ca8d960688cd3047346bb2ecafc1fddce1cce4bafa5686835b09ae5278481"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r6/validation-package/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "b00242df2462eedc3fabf707c27e5554bb43575ee86078a878e0f7c15347d7f9",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r6/validation-package/package-AGENTS.md": {
++    "origin": "AGENTS.md",
++    "sha256": "246c0f4a76e742d19eb49efaa75add4264edff3b94eec12d6cdafd450851ba98"
++  },
++  "sdd/tasks/VARREDURA-20261204/r6/validation-package/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "df6d2c95efcd93b7106e558303816cb2efe9a850dfac7c7f0a3207936d5f82cb"
++  },
++  "sdd/tasks/VARREDURA-20261204/r6/validation/independent-verdict.md": {
++    "origin": "sdd/tasks/VARREDURA-20261204/r6/validation/independent-verdict.md",
++    "sha256": "7a3c4156baa32b20826725a76770b93abc2a80dae79af459f0c70dd11cd5db48",
++    "links": [
++      {
++        "line": 18,
++        "target": "/tmp/material-r6-i4zpd3o3/scripts/checks/run.sh:254",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/312155770b1872dde155ee0df401713f250adb3777148e5d71d17a8529317f70.txt",
++        "sha256": "312155770b1872dde155ee0df401713f250adb3777148e5d71d17a8529317f70"
++      },
++      {
++        "line": 18,
++        "target": "/tmp/material-r6-i4zpd3o3/scripts/lib/files.sh:119",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/139d8470a0754d3b117a220223ad81b42a9213afeafb44b747b42a71f94d3dcd.txt",
++        "sha256": "139d8470a0754d3b117a220223ad81b42a9213afeafb44b747b42a71f94d3dcd"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r7/validation/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "b00242df2462eedc3fabf707c27e5554bb43575ee86078a878e0f7c15347d7f9",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r7/validation/independent-verdict.md": {
++    "origin": "sdd/tasks/VARREDURA-20261204/r7/validation/independent-verdict.md",
++    "sha256": "8d730653fc06064ffab0d67988464657e5f7966f83e49b05a39635d895096a1a",
++    "links": [
++      {
++        "line": 31,
++        "target": "/tmp/material-r7-tbngkubx/sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py:101",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/dc60646113629db2e12c8b0aebd8536b7650210d4d7f6e65a1384f55276bec26.txt",
++        "sha256": "dc60646113629db2e12c8b0aebd8536b7650210d4d7f6e65a1384f55276bec26"
++      },
++      {
++        "line": 39,
++        "target": "/tmp/material-r7-tbngkubx/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py:150",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/d492aea6aabe662d056e390d3b3a9af0026643414c7c14d5caa12c8068eff774.txt",
++        "sha256": "d492aea6aabe662d056e390d3b3a9af0026643414c7c14d5caa12c8068eff774"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r7/validation/package-AGENTS.md": {
++    "origin": "AGENTS.md",
++    "sha256": "246c0f4a76e742d19eb49efaa75add4264edff3b94eec12d6cdafd450851ba98"
++  },
++  "sdd/tasks/VARREDURA-20261204/r7/validation/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "df6d2c95efcd93b7106e558303816cb2efe9a850dfac7c7f0a3207936d5f82cb"
++  },
++  "sdd/tasks/VARREDURA-20261204/r8/validation/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "b00242df2462eedc3fabf707c27e5554bb43575ee86078a878e0f7c15347d7f9",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r8/validation/package-AGENTS.md": {
++    "origin": "AGENTS.md",
++    "sha256": "246c0f4a76e742d19eb49efaa75add4264edff3b94eec12d6cdafd450851ba98"
++  },
++  "sdd/tasks/VARREDURA-20261204/r8/validation/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "df6d2c95efcd93b7106e558303816cb2efe9a850dfac7c7f0a3207936d5f82cb"
++  },
++  "sdd/tasks/VARREDURA-20261204/r9/validation/coordination-contract.md": {
++    "origin": "sdd/workflow.md",
++    "sha256": "b00242df2462eedc3fabf707c27e5554bb43575ee86078a878e0f7c15347d7f9",
++    "links": [
++      {
++        "line": 4,
++        "target": "#papel-verificador",
++        "destination": "sdd/workflow.md#papel-verificador",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      },
++      {
++        "line": 35,
++        "target": "#evidência-e-retomada",
++        "destination": "sdd/workflow.md#evidência-e-retomada",
++        "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r9/validation/independent-verdict.md": {
++    "origin": "sdd/tasks/VARREDURA-20261204/r9/validation/independent-verdict.md",
++    "sha256": "2c53694798f213390761ff0e8d2ad1c691429c81f6a6c62e059b230f565fa8af",
++    "links": [
++      {
++        "line": 20,
++        "target": "/tmp/material-r9-7ok8y672/scripts/config/native/cargo-deny/deny.toml",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/3b397f5f93a510e2bfc8414beff0eff9c636274e6df8ca9559aad67535cc3298.txt",
++        "sha256": "3b397f5f93a510e2bfc8414beff0eff9c636274e6df8ca9559aad67535cc3298"
++      },
++      {
++        "line": 29,
++        "target": "/tmp/material-r9-7ok8y672/sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py:224",
++        "destination": "sdd/tasks/VARREDURA-20261204/r16/links/targets/0902521c58245bf43696a7eabf866328c138c6a2c8505880d7ba5a93d2b51d9b.txt",
++        "sha256": "0902521c58245bf43696a7eabf866328c138c6a2c8505880d7ba5a93d2b51d9b"
++      }
++    ]
++  },
++  "sdd/tasks/VARREDURA-20261204/r9/validation/rules.md": {
++    "origin": "sdd/constitution.md",
++    "sha256": "df6d2c95efcd93b7106e558303816cb2efe9a850dfac7c7f0a3207936d5f82cb"
+   }
+ }

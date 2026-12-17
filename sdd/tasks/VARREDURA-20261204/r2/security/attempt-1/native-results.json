@@ -1,0 +1,826 @@
+[
+  {
+    "name": "gitleaks",
+    "case": "gitleaks-before",
+    "image": "sha256:45aeb5e533bff96ba43d08f615ba90ca3cf5f430afdb9fc883bf1e9fc5583f80",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges:true",
+      "--user",
+      "1000:1000",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,mode=1777",
+      "--volume",
+      "/tmp/ox-r2-security-7cvxg8a7/gitleaks-before:/project:ro,z",
+      "--volume",
+      "/tmp/ox-r2-security-7cvxg8a7/gitleaks-before-out:/out:rw,z",
+      "--workdir",
+      "/project",
+      "sha256:45aeb5e533bff96ba43d08f615ba90ca3cf5f430afdb9fc883bf1e9fc5583f80",
+      "dir",
+      "--config",
+      "/project/scripts/config/native/gitleaks/gitleaks.toml",
+      "--redact=100",
+      "--ignore-gitleaks-allow",
+      "--exit-code",
+      "10",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/out/report.json",
+      "/project"
+    ],
+    "native_exit": 10,
+    "report_digest": "56aa8a3aec6b4c8377768db0b9e0c5d4263c58a783c512e8f4579944bfb5ec34",
+    "scope": [
+      {
+        "path": "scripts/config/native/gitleaks/gitleaks.toml",
+        "digest": "e06be24706b2f3ef7940b82986754198d35afb5aeb31480d702346231b767777"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/candidate-clone.json",
+        "digest": "40fb09486c35f996fafc77fb48a03e4e23a5076d40b10beeda298fd6ee2160ee"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/clone-sources-current.json",
+        "digest": "1fe2ee80c6e9733c260e1f0d39fb69599aacc7015c59caf9cadd3db0784e38c1"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/draw-clone.json",
+        "digest": "4dbe59ebfbd475bd82eb0024e59895158c29767207e7d0709008170175236427"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/segments-clone.json",
+        "digest": "998fdffd481052acfb1f31200e63455da2ab2859e20c4f1e1b6d28cb0d6ce8d9"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/segments-source-inputs.json",
+        "digest": "76c17fac7dd7036ce2ebf208e76377bc729062e5687236a5d091b3a887d98a76"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/small-roi-clone.json",
+        "digest": "74f682eb60173a05a03595e4800c5115467ff4a3da4e323127de733bababfa13"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/source-inputs.json",
+        "digest": "ce71f71616af2a76756caf71f0b5b19d5529093aad647fd1bb06faa2d90ff154"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-bridge-current.json",
+        "digest": "fd970dc592b29c576708f209b3c04de2fb4cf0cb28c9f1aafaf31c5d92e2e393"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-current.json",
+        "digest": "ce71f71616af2a76756caf71f0b5b19d5529093aad647fd1bb06faa2d90ff154"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-modifier-current.json",
+        "digest": "2db53d02cd30efab1d257d878739022d3d2c0cf5ddcc795de15df02eef2583e1"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/union-clone.json",
+        "digest": "1a404196b2fb07bf0d383e80f30b6bd9cd0974fb3d0c3d0a584e7d1c2bf70a21"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/visual-clone.json",
+        "digest": "5ebc7319fa23a624eaf4624527cdccd6b176b3f63cbec39bdd7f704d91ec3bc4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-after-checks.json",
+        "digest": "1223cc591275960b4bc074515fa0524fa02391419360018c0e076017830bb274"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-before.json",
+        "digest": "41812fab7f9523778a92ccb0ec617643c6a6ac47b931ca2e3af727823623fc1c"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-coverage.json",
+        "digest": "1223cc591275960b4bc074515fa0524fa02391419360018c0e076017830bb274"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-final.json",
+        "digest": "1223cc591275960b4bc074515fa0524fa02391419360018c0e076017830bb274"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-summary.json",
+        "digest": "1223cc591275960b4bc074515fa0524fa02391419360018c0e076017830bb274"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/A-initial.json",
+        "digest": "b7f185fc40a65e21b5885c0f8933c1539af5d9728c4224c8f95a9300df6160bd"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/B-initial.json",
+        "digest": "240c86d1bf75851c5c6e1f3ba48da64a90fac519639c56e7d6f3513b68777e7e"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/C-initial.json",
+        "digest": "7839f4649ad87f49d5bcfa99e84246045af787028a95f907df8933f63483d3cb"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/source-copy.json",
+        "digest": "2adec3a4912045d4511f718a8262031b2a1ec76d79e711f78c3699264923e2ea"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-source-inputs.json",
+        "digest": "5659bf10c8d125592312a0ba155079e11c1f8cfd4c158b1769561416d58a7f57"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/post-build-bindings.json",
+        "digest": "dc05a01e846ca8d211aa9da9debaf49b261d6ca317bc53a50037fcad6f900c90"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/pre-build-inputs.json",
+        "digest": "1aca07a9805dac4159f0a52d0c869314b7e291a493c73a3dab87349c5db9949a"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-pre-build-inputs.json",
+        "digest": "0701f298811e1301580f972370a130569e83c806addf88617eccb80c34438ca2"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-source-copy.json",
+        "digest": "dc7ca16066195ac6cf60d8e646b933d3501b0be3284a1ee199713c01f69e9e49"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-post-build-bindings.json",
+        "digest": "8b2f16b103b7fac1bf9da52149b93af3d3870b6e9eeb52d42f5194e31e7d176c"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-pre-build-inputs.json",
+        "digest": "3fa2b008b16aef684e180106b48ae96a09783eac056f08d5431ecbd80ddda1f3"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-source-copy.json",
+        "digest": "0c6865cb3ac721db2fddd36d01522a31075ac8ab85954435c75d757fee22cae9"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-post-build-bindings.json",
+        "digest": "33538ffc886ceb39571895a5771a2fe889659d15ead3c2d94302d9323f9c3569"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-pre-build-inputs.json",
+        "digest": "da81a6282f840775fa42d8a6d03b98bfc0a35973ac3fb6173f9cfde1c38b9689"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-source-copy.json",
+        "digest": "f8bcff0c8ef242f9cdb7367aeb50bd14531dba01d5ae1babaf4b1fbd78ed1925"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-negative-source-inputs.json",
+        "digest": "0a7e94de51761bfbdef2a65ede411f8442a3386842e8f0abe9c263a1970115b7"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-source-copy.json",
+        "digest": "36b96ae879a44a325217f3abee24a823a5aa60d4c2f690d4acc7e5b3c25fb727"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-post-build-bindings.json",
+        "digest": "c7240f113ba72a158a609ddc34d10e7b2bac5dd9961ee6224de5ff854ad8e7de"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-pre-build-inputs.json",
+        "digest": "f4ad77dfc722e7f8ba7cf3d5b6fe2495f3a11e4eb9dc8d9d3a4b297f6ad6020c"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-source-copy.json",
+        "digest": "2940724ad3a6bd39e623cf12da4b4cd936211d88f5f2ec1ef896965ec0fd31a4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-post-build-bindings.json",
+        "digest": "f809fb7bc864168a9b7a4eeffed32a13866b455bcc960ece07d3cd2e29825132"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-pre-build-inputs.json",
+        "digest": "925c0400dc2f984aa4158d82a50e247dcfb4c746334d462e56ebaef07623e679"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-source-copy.json",
+        "digest": "3c5c93b39db111f59ac4ce28b1a24a11190fbb784d647b1cacba795b81e67d83"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-negative-inputs.json",
+        "digest": "4b2135bc4e5f7686c1d25405388e7fe8409aa1766722b50f784cc46aec2c0157"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-source-copy.json",
+        "digest": "e0d60988a9b2759599d55316681fb45340ace2850dab5f54437b713fb34c6263"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-post-build-bindings.json",
+        "digest": "27bf127751bbef1281357c7e0ec34c72a38951dcaa6e2b351244091e746f80d8"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-pre-build-inputs.json",
+        "digest": "392cbc21034e88da9a3e6692febd878220e0fc765362778135089d4522d2f268"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-source-copy.json",
+        "digest": "8bf7cbd6c8f25b2c3e79c5f3482b3f08710d08e1092e88262cde8b5d7f686d4e"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D9-source-copy.json",
+        "digest": "bb800594c04567df2d9d5d486452468a210fbbb8e7e1bcabfe92d7390c2caaf3"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/copied-inputs.json",
+        "digest": "3137c9e22e06b5fb0a65660aa26abaa1013fac7324f4bc4fa5b4835d91184069"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/post-build-bindings.json",
+        "digest": "4c41acb871ebbbbfff9c84974bbf97ccb906ada298abaa113f3df0c54de858b4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/pre-build-inputs.json",
+        "digest": "f2422b096c74091a152bb730b82b24cae717f4c97ed04b4d5f959d4a20afc131"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-final-bindings.json",
+        "digest": "8f5a41d934e3390246b0954e033a17923ef9e6130c0adf4b18a9c48a727a92ce"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-initial-pre-build-inputs.json",
+        "digest": "ad6863e2dd4378b557ac5d603205028eb9325e5c183a852ed94bd082c254f241"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-post-build-bindings.json",
+        "digest": "6b4e62be9cc9176da71739315d7003d11882e6e64d668eefcbedafbdbec98dfa"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-pre-build-inputs.json",
+        "digest": "9ca95f7abe424e3de009048e9dbb2f192e9e8a196f834fd35aeef329c8d075e0"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-source-copy.json",
+        "digest": "894a6e7262db0a426327fa31a7ffe91096dc8ce213387bdf72e3d79e05614b37"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-final-bindings.json",
+        "digest": "69730d6d10601fc783680675a6086f77587e9efd8976fa5d36523021badef57a"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-first-test-inputs.json",
+        "digest": "2bd46d9b128c86ce3a3499120e5209f8b8fa0b6c99fde7f5d49ae9dc74aaebc1"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-inherited-proof-inputs.json",
+        "digest": "9e93a55d9064b7335c079a04d4544fd68cddf6ea23cc57fbc1bf16ad9c070de4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-post-build-bindings.json",
+        "digest": "fd2759bfe3162e984c468e134c82f32fb4e4ab488b540e050f85df02f9f34610"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-pre-build-inputs.json",
+        "digest": "4d49323d2e55b5de9f8abf22d9ca7f938ea5e6cdf6e6d9c4edcd11d9b562e353"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-preparation-inputs.json",
+        "digest": "e5672940edce019f3de3cd93ff2951ae8e3d0726db6d4f2a32f28561bdeaaf3d"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-raster-negative-inputs.json",
+        "digest": "d264f208d74571d433f25bea9586a8db635dd51c137be234ca94cb07c9d4f79c"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-source-copy.json",
+        "digest": "5aef7d26f21b7f4c6974a689bdec521f9242820283b0aee90240d061d68ba7fb"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-post-build-bindings.json",
+        "digest": "c1321156a0052f1926e6bae5d049206bd491bc2d36dcf3d656d71ecb622a560a"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-pre-build-inputs.json",
+        "digest": "0a28b83afe6d241637abde648e78f789ec6c459ad869d876801b709195555694"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-source-copy.json",
+        "digest": "e85dc7c7c0cc8932dcf72595cf828fcea7c9bed196498db43f67b7f7d24974f5"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/final-bindings.json",
+        "digest": "d7ec535f9a2fcfdf67938b74ad89b9b38752123dc72aa2587203c5c3009d3e93"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/post-build-bindings.json",
+        "digest": "b7c384889bbb471554081bc2855a8519cbb5b4f15b82da5afa92bf82211fb20d"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/pre-build-inputs.json",
+        "digest": "e5c55b7cc45a6d23d705ef4ff72e474203b0b52a15886a05249fbe81231f1037"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/source-copy.json",
+        "digest": "50c401e82043880f6476d70c9da413722c7438dd91d3d95616158b510ef44fd4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/current-source-bindings.json",
+        "digest": "b1baf8ea75e84f1ba6d18dc985381e80b70e3f1ad671b8b2a03726aa218c33e2"
+      },
+      {
+        "path": "sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2.json",
+        "digest": "d0c0790bab130f0131afe895358e427b968b37a040dfb8c6ac3bc9ffe4f3950f"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-post-inputs.json",
+        "digest": "4aa1a0cc12c9e109d44fb7249753f32eb105c213d00b1ad9ed28421ec93dc5c3"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-pre-inputs.json",
+        "digest": "6f35af35dec500dd573bf7ef9568b5ac38ab23017deee9ed01587bc9146ddc7d"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-post-inputs.json",
+        "digest": "17808bef40e6b68a54003dbc2134efb66684ea9b7ee9373079f375ba40aa0a50"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-pre-inputs.json",
+        "digest": "17808bef40e6b68a54003dbc2134efb66684ea9b7ee9373079f375ba40aa0a50"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-freeze.json",
+        "digest": "cdde668ee8300bf28818e940aa494da2d507063285445764b49ee0cb45a0ecc8"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-post-inputs.json",
+        "digest": "a33e2538618d69fe7f4bdd9644ddc586892b9db7b0373f19e21ee62f2cdddb2a"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-pre-inputs.json",
+        "digest": "a33e2538618d69fe7f4bdd9644ddc586892b9db7b0373f19e21ee62f2cdddb2a"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-frozen-tests-examples.json",
+        "digest": "3589417b8ec4efc6728dc986a13fa771e1b0f9d5eb7039f556047d23c02ac1bf"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-summary.json",
+        "digest": "2536562c2ed7583d8f93843e5370396d4bb61eb2e6ff04f9fe9ff049c9a39e9f"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-post-inputs.json",
+        "digest": "d9909363abeefe9d2f7cdbae95b05af18c76e5022856df99b788e0a229b8c0ba"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-pre-inputs.json",
+        "digest": "bb9519f6188c9473cdcf2a66897982403b50117798701170c5edefc3491a5e8e"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-freeze.json",
+        "digest": "e530a804dd0a2c5f39197be8e3717d8357047a39823f0267ebf3e92d16b65d35"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-post-inputs.json",
+        "digest": "e1ea2eedf2a23b233aeda44bbac0a87f6c891364df6c6e0015ccd815d366c4d6"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-pre-inputs.json",
+        "digest": "e1ea2eedf2a23b233aeda44bbac0a87f6c891364df6c6e0015ccd815d366c4d6"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-after-inputs.json",
+        "digest": "e1ea2eedf2a23b233aeda44bbac0a87f6c891364df6c6e0015ccd815d366c4d6"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-control-inputs.json",
+        "digest": "739b3b5b608e0b8c6981f0112e873a8a57aadc07163fbf031b9b0e69646fb1b3"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-final-bindings.json",
+        "digest": "cedd94c0637fd4e1a334ed2ddeb18b7c8851797548948c3554fb8f156446097e"
+      },
+      {
+        "path": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "digest": "725a1e9911b07e117ce0afb22846f979607f7f4c8036fe928f8de24518cd3f39"
+      },
+      {
+        "path": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "digest": "725a1e9911b07e117ce0afb22846f979607f7f4c8036fe928f8de24518cd3f39"
+      }
+    ],
+    "observed": {
+      "findings": 195,
+      "rules": [
+        "generic-api-key"
+      ]
+    }
+  },
+  {
+    "name": "gitleaks",
+    "case": "gitleaks-after",
+    "image": "sha256:45aeb5e533bff96ba43d08f615ba90ca3cf5f430afdb9fc883bf1e9fc5583f80",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges:true",
+      "--user",
+      "1000:1000",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,mode=1777",
+      "--volume",
+      "/tmp/ox-r2-security-7cvxg8a7/gitleaks-after:/project:ro,z",
+      "--volume",
+      "/tmp/ox-r2-security-7cvxg8a7/gitleaks-after-out:/out:rw,z",
+      "--workdir",
+      "/project",
+      "sha256:45aeb5e533bff96ba43d08f615ba90ca3cf5f430afdb9fc883bf1e9fc5583f80",
+      "dir",
+      "--config",
+      "/project/scripts/config/native/gitleaks/gitleaks.toml",
+      "--redact=100",
+      "--ignore-gitleaks-allow",
+      "--exit-code",
+      "10",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/out/report.json",
+      "/project"
+    ],
+    "native_exit": 10,
+    "report_digest": "bdb6ab7ccaf2e2e52ebfbea90d87c72d1d35f764c75c16a1013c3ae967359b22",
+    "scope": [
+      {
+        "path": "scripts/config/native/gitleaks/gitleaks.toml",
+        "digest": "1fb2d6acb3e0769498080da4160e150fc4a9c50c397dd8cfb944b753cd03aeda"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/candidate-clone.json",
+        "digest": "40fb09486c35f996fafc77fb48a03e4e23a5076d40b10beeda298fd6ee2160ee"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/clone-sources-current.json",
+        "digest": "1fe2ee80c6e9733c260e1f0d39fb69599aacc7015c59caf9cadd3db0784e38c1"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/draw-clone.json",
+        "digest": "4dbe59ebfbd475bd82eb0024e59895158c29767207e7d0709008170175236427"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/segments-clone.json",
+        "digest": "998fdffd481052acfb1f31200e63455da2ab2859e20c4f1e1b6d28cb0d6ce8d9"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/segments-source-inputs.json",
+        "digest": "76c17fac7dd7036ce2ebf208e76377bc729062e5687236a5d091b3a887d98a76"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/small-roi-clone.json",
+        "digest": "74f682eb60173a05a03595e4800c5115467ff4a3da4e323127de733bababfa13"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/source-inputs.json",
+        "digest": "ce71f71616af2a76756caf71f0b5b19d5529093aad647fd1bb06faa2d90ff154"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-bridge-current.json",
+        "digest": "fd970dc592b29c576708f209b3c04de2fb4cf0cb28c9f1aafaf31c5d92e2e393"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-current.json",
+        "digest": "ce71f71616af2a76756caf71f0b5b19d5529093aad647fd1bb06faa2d90ff154"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-modifier-current.json",
+        "digest": "2db53d02cd30efab1d257d878739022d3d2c0cf5ddcc795de15df02eef2583e1"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/union-clone.json",
+        "digest": "1a404196b2fb07bf0d383e80f30b6bd9cd0974fb3d0c3d0a584e7d1c2bf70a21"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/client/visual-clone.json",
+        "digest": "5ebc7319fa23a624eaf4624527cdccd6b176b3f63cbec39bdd7f704d91ec3bc4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-after-checks.json",
+        "digest": "1223cc591275960b4bc074515fa0524fa02391419360018c0e076017830bb274"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-before.json",
+        "digest": "41812fab7f9523778a92ccb0ec617643c6a6ac47b931ca2e3af727823623fc1c"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-coverage.json",
+        "digest": "1223cc591275960b4bc074515fa0524fa02391419360018c0e076017830bb274"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-final.json",
+        "digest": "1223cc591275960b4bc074515fa0524fa02391419360018c0e076017830bb274"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-summary.json",
+        "digest": "1223cc591275960b4bc074515fa0524fa02391419360018c0e076017830bb274"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/A-initial.json",
+        "digest": "b7f185fc40a65e21b5885c0f8933c1539af5d9728c4224c8f95a9300df6160bd"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/B-initial.json",
+        "digest": "240c86d1bf75851c5c6e1f3ba48da64a90fac519639c56e7d6f3513b68777e7e"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/C-initial.json",
+        "digest": "7839f4649ad87f49d5bcfa99e84246045af787028a95f907df8933f63483d3cb"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/source-copy.json",
+        "digest": "2adec3a4912045d4511f718a8262031b2a1ec76d79e711f78c3699264923e2ea"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-source-inputs.json",
+        "digest": "5659bf10c8d125592312a0ba155079e11c1f8cfd4c158b1769561416d58a7f57"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/post-build-bindings.json",
+        "digest": "dc05a01e846ca8d211aa9da9debaf49b261d6ca317bc53a50037fcad6f900c90"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/pre-build-inputs.json",
+        "digest": "1aca07a9805dac4159f0a52d0c869314b7e291a493c73a3dab87349c5db9949a"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-pre-build-inputs.json",
+        "digest": "0701f298811e1301580f972370a130569e83c806addf88617eccb80c34438ca2"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-source-copy.json",
+        "digest": "dc7ca16066195ac6cf60d8e646b933d3501b0be3284a1ee199713c01f69e9e49"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-post-build-bindings.json",
+        "digest": "8b2f16b103b7fac1bf9da52149b93af3d3870b6e9eeb52d42f5194e31e7d176c"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-pre-build-inputs.json",
+        "digest": "3fa2b008b16aef684e180106b48ae96a09783eac056f08d5431ecbd80ddda1f3"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-source-copy.json",
+        "digest": "0c6865cb3ac721db2fddd36d01522a31075ac8ab85954435c75d757fee22cae9"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-post-build-bindings.json",
+        "digest": "33538ffc886ceb39571895a5771a2fe889659d15ead3c2d94302d9323f9c3569"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-pre-build-inputs.json",
+        "digest": "da81a6282f840775fa42d8a6d03b98bfc0a35973ac3fb6173f9cfde1c38b9689"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-source-copy.json",
+        "digest": "f8bcff0c8ef242f9cdb7367aeb50bd14531dba01d5ae1babaf4b1fbd78ed1925"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-negative-source-inputs.json",
+        "digest": "0a7e94de51761bfbdef2a65ede411f8442a3386842e8f0abe9c263a1970115b7"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-source-copy.json",
+        "digest": "36b96ae879a44a325217f3abee24a823a5aa60d4c2f690d4acc7e5b3c25fb727"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-post-build-bindings.json",
+        "digest": "c7240f113ba72a158a609ddc34d10e7b2bac5dd9961ee6224de5ff854ad8e7de"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-pre-build-inputs.json",
+        "digest": "f4ad77dfc722e7f8ba7cf3d5b6fe2495f3a11e4eb9dc8d9d3a4b297f6ad6020c"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-source-copy.json",
+        "digest": "2940724ad3a6bd39e623cf12da4b4cd936211d88f5f2ec1ef896965ec0fd31a4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-post-build-bindings.json",
+        "digest": "f809fb7bc864168a9b7a4eeffed32a13866b455bcc960ece07d3cd2e29825132"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-pre-build-inputs.json",
+        "digest": "925c0400dc2f984aa4158d82a50e247dcfb4c746334d462e56ebaef07623e679"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-source-copy.json",
+        "digest": "3c5c93b39db111f59ac4ce28b1a24a11190fbb784d647b1cacba795b81e67d83"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-negative-inputs.json",
+        "digest": "4b2135bc4e5f7686c1d25405388e7fe8409aa1766722b50f784cc46aec2c0157"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-source-copy.json",
+        "digest": "e0d60988a9b2759599d55316681fb45340ace2850dab5f54437b713fb34c6263"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-post-build-bindings.json",
+        "digest": "27bf127751bbef1281357c7e0ec34c72a38951dcaa6e2b351244091e746f80d8"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-pre-build-inputs.json",
+        "digest": "392cbc21034e88da9a3e6692febd878220e0fc765362778135089d4522d2f268"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-source-copy.json",
+        "digest": "8bf7cbd6c8f25b2c3e79c5f3482b3f08710d08e1092e88262cde8b5d7f686d4e"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D9-source-copy.json",
+        "digest": "bb800594c04567df2d9d5d486452468a210fbbb8e7e1bcabfe92d7390c2caaf3"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/copied-inputs.json",
+        "digest": "3137c9e22e06b5fb0a65660aa26abaa1013fac7324f4bc4fa5b4835d91184069"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/post-build-bindings.json",
+        "digest": "4c41acb871ebbbbfff9c84974bbf97ccb906ada298abaa113f3df0c54de858b4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/pre-build-inputs.json",
+        "digest": "f2422b096c74091a152bb730b82b24cae717f4c97ed04b4d5f959d4a20afc131"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-final-bindings.json",
+        "digest": "8f5a41d934e3390246b0954e033a17923ef9e6130c0adf4b18a9c48a727a92ce"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-initial-pre-build-inputs.json",
+        "digest": "ad6863e2dd4378b557ac5d603205028eb9325e5c183a852ed94bd082c254f241"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-post-build-bindings.json",
+        "digest": "6b4e62be9cc9176da71739315d7003d11882e6e64d668eefcbedafbdbec98dfa"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-pre-build-inputs.json",
+        "digest": "9ca95f7abe424e3de009048e9dbb2f192e9e8a196f834fd35aeef329c8d075e0"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-source-copy.json",
+        "digest": "894a6e7262db0a426327fa31a7ffe91096dc8ce213387bdf72e3d79e05614b37"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-final-bindings.json",
+        "digest": "69730d6d10601fc783680675a6086f77587e9efd8976fa5d36523021badef57a"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-first-test-inputs.json",
+        "digest": "2bd46d9b128c86ce3a3499120e5209f8b8fa0b6c99fde7f5d49ae9dc74aaebc1"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-inherited-proof-inputs.json",
+        "digest": "9e93a55d9064b7335c079a04d4544fd68cddf6ea23cc57fbc1bf16ad9c070de4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-post-build-bindings.json",
+        "digest": "fd2759bfe3162e984c468e134c82f32fb4e4ab488b540e050f85df02f9f34610"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-pre-build-inputs.json",
+        "digest": "4d49323d2e55b5de9f8abf22d9ca7f938ea5e6cdf6e6d9c4edcd11d9b562e353"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-preparation-inputs.json",
+        "digest": "e5672940edce019f3de3cd93ff2951ae8e3d0726db6d4f2a32f28561bdeaaf3d"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-raster-negative-inputs.json",
+        "digest": "d264f208d74571d433f25bea9586a8db635dd51c137be234ca94cb07c9d4f79c"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-source-copy.json",
+        "digest": "5aef7d26f21b7f4c6974a689bdec521f9242820283b0aee90240d061d68ba7fb"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-post-build-bindings.json",
+        "digest": "c1321156a0052f1926e6bae5d049206bd491bc2d36dcf3d656d71ecb622a560a"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-pre-build-inputs.json",
+        "digest": "0a28b83afe6d241637abde648e78f789ec6c459ad869d876801b709195555694"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-source-copy.json",
+        "digest": "e85dc7c7c0cc8932dcf72595cf828fcea7c9bed196498db43f67b7f7d24974f5"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/final-bindings.json",
+        "digest": "d7ec535f9a2fcfdf67938b74ad89b9b38752123dc72aa2587203c5c3009d3e93"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/post-build-bindings.json",
+        "digest": "b7c384889bbb471554081bc2855a8519cbb5b4f15b82da5afa92bf82211fb20d"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/pre-build-inputs.json",
+        "digest": "e5c55b7cc45a6d23d705ef4ff72e474203b0b52a15886a05249fbe81231f1037"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/source-copy.json",
+        "digest": "50c401e82043880f6476d70c9da413722c7438dd91d3d95616158b510ef44fd4"
+      },
+      {
+        "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/current-source-bindings.json",
+        "digest": "b1baf8ea75e84f1ba6d18dc985381e80b70e3f1ad671b8b2a03726aa218c33e2"
+      },
+      {
+        "path": "sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2.json",
+        "digest": "d0c0790bab130f0131afe895358e427b968b37a040dfb8c6ac3bc9ffe4f3950f"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-post-inputs.json",
+        "digest": "4aa1a0cc12c9e109d44fb7249753f32eb105c213d00b1ad9ed28421ec93dc5c3"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-pre-inputs.json",
+        "digest": "6f35af35dec500dd573bf7ef9568b5ac38ab23017deee9ed01587bc9146ddc7d"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-post-inputs.json",
+        "digest": "17808bef40e6b68a54003dbc2134efb66684ea9b7ee9373079f375ba40aa0a50"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-pre-inputs.json",
+        "digest": "17808bef40e6b68a54003dbc2134efb66684ea9b7ee9373079f375ba40aa0a50"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-freeze.json",
+        "digest": "cdde668ee8300bf28818e940aa494da2d507063285445764b49ee0cb45a0ecc8"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-post-inputs.json",
+        "digest": "a33e2538618d69fe7f4bdd9644ddc586892b9db7b0373f19e21ee62f2cdddb2a"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-pre-inputs.json",
+        "digest": "a33e2538618d69fe7f4bdd9644ddc586892b9db7b0373f19e21ee62f2cdddb2a"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-frozen-tests-examples.json",
+        "digest": "3589417b8ec4efc6728dc986a13fa771e1b0f9d5eb7039f556047d23c02ac1bf"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-summary.json",
+        "digest": "2536562c2ed7583d8f93843e5370396d4bb61eb2e6ff04f9fe9ff049c9a39e9f"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-post-inputs.json",
+        "digest": "d9909363abeefe9d2f7cdbae95b05af18c76e5022856df99b788e0a229b8c0ba"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-pre-inputs.json",
+        "digest": "bb9519f6188c9473cdcf2a66897982403b50117798701170c5edefc3491a5e8e"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-freeze.json",
+        "digest": "e530a804dd0a2c5f39197be8e3717d8357047a39823f0267ebf3e92d16b65d35"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-post-inputs.json",
+        "digest": "e1ea2eedf2a23b233aeda44bbac0a87f6c891364df6c6e0015ccd815d366c4d6"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-pre-inputs.json",
+        "digest": "e1ea2eedf2a23b233aeda44bbac0a87f6c891364df6c6e0015ccd815d366c4d6"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-after-inputs.json",
+        "digest": "e1ea2eedf2a23b233aeda44bbac0a87f6c891364df6c6e0015ccd815d366c4d6"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-control-inputs.json",
+        "digest": "739b3b5b608e0b8c6981f0112e873a8a57aadc07163fbf031b9b0e69646fb1b3"
+      },
+      {
+        "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-final-bindings.json",
+        "digest": "cedd94c0637fd4e1a334ed2ddeb18b7c8851797548948c3554fb8f156446097e"
+      },
+      {
+        "path": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "digest": "725a1e9911b07e117ce0afb22846f979607f7f4c8036fe928f8de24518cd3f39"
+      },
+      {
+        "path": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "digest": "725a1e9911b07e117ce0afb22846f979607f7f4c8036fe928f8de24518cd3f39"
+      }
+    ],
+    "observed": {
+      "findings": 195,
+      "rules": [
+        "generic-api-key"
+      ]
+    }
+  }
+]

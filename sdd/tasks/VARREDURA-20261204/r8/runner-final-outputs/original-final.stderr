@@ -1,0 +1,108 @@
+======================================================================
+ERROR: test_init_existing_environment_all_kinds_blocks_snapshot_and_children (__main__.FinalOutputTests.test_init_existing_environment_all_kinds_blocks_snapshot_and_children) (kind='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 109, in test_init_existing_environment_all_kinds_blocks_snapshot_and_children
+    state.projection.init()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/ox-final-outputs-_zw32fmh/projection.py", line 4, in init
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-final-outputs-_zw32fmh/outputs/environment.json'
+
+======================================================================
+ERROR: test_report_every_destination_and_kind_blocks_child (__main__.FinalOutputTests.test_report_every_destination_and_kind_blocks_child) (name='coverage.json', kind='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 174, in test_report_every_destination_and_kind_blocks_child
+    state.projection.report()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/ox-final-outputs-qcorydy8/projection.py", line 9, in report
+  File "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/runner_backend.py.txt", line 164, in run
+    result = subprocess.run(
+        command, cwd=APP, env=ENV, stdout=output, stderr=subprocess.STDOUT, check=False
+    )
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 75, in child
+    Path(command[command.index('--output-path') + 1]).write_bytes(raw)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 641, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-final-outputs-qcorydy8/outputs/coverage.json'
+
+======================================================================
+FAIL: test_init_existing_environment_all_kinds_blocks_snapshot_and_children (__main__.FinalOutputTests.test_init_existing_environment_all_kinds_blocks_snapshot_and_children) (kind='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 108, in test_init_existing_environment_all_kinds_blocks_snapshot_and_children
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_init_existing_environment_all_kinds_blocks_snapshot_and_children (__main__.FinalOutputTests.test_init_existing_environment_all_kinds_blocks_snapshot_and_children) (kind='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 108, in test_init_existing_environment_all_kinds_blocks_snapshot_and_children
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_init_existing_environment_all_kinds_blocks_snapshot_and_children (__main__.FinalOutputTests.test_init_existing_environment_all_kinds_blocks_snapshot_and_children) (kind='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 108, in test_init_existing_environment_all_kinds_blocks_snapshot_and_children
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_report_every_destination_and_kind_blocks_child (__main__.FinalOutputTests.test_report_every_destination_and_kind_blocks_child) (name='coverage.json', kind='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 173, in test_report_every_destination_and_kind_blocks_child
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_report_every_destination_and_kind_blocks_child (__main__.FinalOutputTests.test_report_every_destination_and_kind_blocks_child) (name='coverage.json', kind='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 173, in test_report_every_destination_and_kind_blocks_child
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_report_every_destination_and_kind_blocks_child (__main__.FinalOutputTests.test_report_every_destination_and_kind_blocks_child) (name='coverage.json', kind='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py", line 173, in test_report_every_destination_and_kind_blocks_child
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.089s
+
+FAILED (failures=6, errors=2)

@@ -539,6 +539,42 @@ Voltar and Salvar remain outside scrolling content at bottom right. Theme/densit
 preview immediately; Save retains session values and returns, Back/Escape cancel.
 No preference persistence or plugin runtime integration is introduced.
 
+### Desktop composition successor — 2026-12-12
+
+[REDESIGN-DESKTOP-20261212](sdd/tasks/REDESIGN-DESKTOP-20261212.md) translates the
+maintainer-approved canvas v3 into S01, S12 and S13/S14; it supersedes the S01
+column and the Voltar/Salvar settings composition above. S01 Plugins moves from the
+bottom of the actions column to an icon in the context bar, beside Settings; the
+actions column is 380 units (320 below 1100) and also holds the selected-project
+inspector. Settings opens with focus on the open page's tree entry. Unavailable
+buttons drop their outline so they differ from enabled ones by shape as well as
+color; an absent integration uses a neutral chip, not amber. Components: docked panes
+with a 32-unit header, data grid (header, grouped rows, selected row with side
+marker), property grid, neutral status chip, segmented control (check mark plus
+selected fill), tabs with a solid active underline and empty state with a line
+glyph. Line glyphs and language marks are Ox's own line drawings embedded as SVG
+without text; each language has its own shape, tinted by an existing palette role,
+so no color outside the tokens is introduced (the canvas's brand-colored marks
+were adapted).
+Charts show only real proportions (stacked bar plus ring, top five plus "Outras")
+using existing palette roles, drawn statically without animation. Values the
+product does not have yet (plugins, Marketplace, providers, agents, applied
+permissions, resource use) appear as empty or unavailable states with a reason.
+
+### Canvas v3 fidelity successor — 2026-12-12
+
+[REDESIGN-CANVAS-20261212](sdd/tasks/REDESIGN-CANVAS-20261212.md) uses the canvas v3
+(version `1797076554-866b`) as the direct oracle for the workbench chrome, S01, S12 and
+S13/S14, superseding the 48-unit command bar, the labelled rail and the "own line
+drawings" adaptation above. Canvas colors enter as palette roles in
+`docs/design/tokens.json` (Light from the canvas, Dark and High Contrast derived), including
+`text_strong` for emphasized text on light surfaces, which follows the canvas navy in Light
+and the primary text in the other themes. Icons are generated from the canvas symbols by
+`application/tools/build_canvas_icons.py`: monochrome icons are tinted by a role;
+multicolor language, category and plugin marks are embedded artwork, like the signature.
+Real mode keeps the canvas structure with empty or unavailable states; the canvas data
+appears only in the labelled demonstration mode (RQ-02).
+
 ## Current implementation limits observed in the audit correction
 
 Focus and selection share a hue but use separate geometry: navigation selection

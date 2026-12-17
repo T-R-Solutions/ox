@@ -1,0 +1,75 @@
+{
+  "scope": "Named controlled fixtures only; no Cargo, GUI, network, Git, auditor or broad traversal.",
+  "method": "Complete D14 __main__ with four fixed root projections and controlled subprocess adapter; replay main with private fixture inputs and controlled subprocess adapter. Legacy D14 suites retain their actual isolated Python children.",
+  "inputs_sha256": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py": "daf6f0c4956bbf95b569483f2f304761cccb84cf47102cb9dd5949c81654846e",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py": "0e7dd005b6b09f06c9779bf430c2ce7e2b28fdd4f01a01bd79ef6120accf2a49",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/preimages/replay_renderer.py": "65c7d72e2c71180cf08d572a0e7ac02cafc54e0e39a316b3e717bfde2fd36d60",
+    "scripts/config/native/ruff/ruff.toml": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb",
+    ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff": "934898b2a680435c864137ae7b6e6b32a055b69f2bc92440c417c60786a1e883"
+  },
+  "checks": [
+    {
+      "name": "replay-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/replay-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/replay-current.stderr",
+      "stderr_sha256": "ef3b6e4a8ae29b2035f4b5425e6fd0c4e5b350c59b1aae5a844b1d3dae673183"
+    },
+    {
+      "name": "replay-original",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/preimages/replay_renderer.py",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/replay-original.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/replay-original.stderr",
+      "stderr_sha256": "a42268f1a5d89bbe06cc9470e19d160275471714456c8aee3481816e69a434d2"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--no-fix",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/ruff.stdout",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/ruff.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs_unchanged": true,
+  "limits": [
+    "Implementation tests are not independent acceptance.",
+    "No real Cargo invocation or renderer executable was run by the new fixtures.",
+    "Exclusive creation prevents collisions at reservation; partial own reservations can remain and are not a multi-file transaction.",
+    "No guarantee against arbitrary same-uid writers replacing paths or mutating open inodes."
+  ]
+}

@@ -1,0 +1,46 @@
+--- scripts/lib/files.sh before
++++ scripts/lib/files.sh current
+@@ -42,16 +42,27 @@
+ # trailing newline. Unlike operator configuration, source names may contain it.
+ source_input_path() {
+     local destination=$1 base=$2 relative=$3 part remaining=$3 current=$2
+-    [[ -n ${relative} && ${relative} != /* && -d ${base} && ! -L ${base} ]] || return 1
++    [[ -n ${relative} && ${relative} != /* ]] || return 1
++    if [[ -L ${base} ]]; then
++        printf 'Unscanned source symlink: %s\n' "${base}" >&2
++        return 1
++    fi
++    [[ -d ${base} ]] || { printf 'Invalid source root: %s\n' "${base}" >&2; return 1; }
+     while [[ ${remaining} == */* ]]; do
+         part=${remaining%%/*}; remaining=${remaining#*/}
+         [[ -n ${part} && ${part} != . && ${part} != .. ]] || return 1
+         current+=/${part}
+-        [[ ! -L ${current} ]] || return 1
++        if [[ -L ${current} ]]; then
++            printf 'Unscanned source symlink: %s\n' "${current}" >&2
++            return 1
++        fi
+     done
+     [[ -n ${remaining} && ${remaining} != . && ${remaining} != .. ]] || return 1
+     current+=/${remaining}
+-    [[ ! -L ${current} ]] || return 1
++    if [[ -L ${current} ]]; then
++        printf 'Unscanned source symlink: %s\n' "${current}" >&2
++        return 1
++    fi
+     printf -v "${destination}" '%s' "${current}"
+ }
+ # One selector for the initial copy and all subsequent inventories. A failed find
+@@ -59,7 +70,11 @@
+ source_selection() (
+     local base=$1 mode=$2 item rel name value matched start=. minimum_depth=1
+     local -a prune=() roots=() patterns=() selection_fields=() entries=()
+-    [[ -d ${base} && ! -L ${base} ]] || return 1
++    if [[ -L ${base} ]]; then
++        printf 'Unscanned source symlink: %s\n' "${base}" >&2
++        return 1
++    fi
++    [[ -d ${base} ]] || { printf 'Invalid source root: %s\n' "${base}" >&2; return 1; }
+     catalog_load || return 1
+     capture_lines selection_fields jq -r '.inputs.exclude_names[]' <<<"${AUTOMATION_JSON}" || return 1
+     for value in "${selection_fields[@]}"; do prune+=(-name "${value}" -o); done

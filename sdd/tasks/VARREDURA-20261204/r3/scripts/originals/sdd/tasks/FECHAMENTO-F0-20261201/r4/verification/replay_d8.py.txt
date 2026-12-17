@@ -1,0 +1,76 @@
+"""Run the exact frozen D8 renderer executable in the coordinated CPU window."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+HERE = Path(__file__).resolve().parent
+OPT = HERE.parent / "optimization"
+OUT = Path("/tmp/ox-f0-r4-verify-D8/rendered")
+
+
+def read(path):
+    assert all(not p.is_symlink() for p in [path, *path.parents])
+    return path.read_bytes()
+
+
+def main():
+    artifact = json.loads(read(OPT / "D8-artifact.json"))
+    assert artifact["variant"] == "D8"
+    binary = Path(artifact["renderer_test_binary"])
+    assert binary == Path("/tmp/ox-f0-r4-candidate-D8/frozen/renderer-test")
+    before = hashlib.sha256(read(binary)).hexdigest()
+    assert before == artifact["renderer_test_binary_sha256"]
+    env = dict(artifact["renderer_test_env"])
+    assert env["OX_F0_OFFSCREEN_STRATEGY"] == "grouped"
+    font = Path(env["OX_F0_OFFSCREEN_FONT"])
+    font_before = hashlib.sha256(read(font)).hexdigest()
+    env["OX_F0_OFFSCREEN_OUT"] = str(OUT)
+    OUT.mkdir(parents=True, exist_ok=False)
+    command = [str(binary), "f0_", "--nocapture", "--test-threads=1"]
+    started = time.monotonic()
+    with (HERE / "D8-renderer-replay.log").open("xb") as stream:
+        result = subprocess.run(command, cwd=OUT.parent, env={**os.environ, **env},
+                                stdout=stream, stderr=subprocess.STDOUT, timeout=150)
+    elapsed = time.monotonic() - started
+    after = hashlib.sha256(read(binary)).hexdigest()
+    assert before == after and font_before == hashlib.sha256(read(font)).hexdigest()
+    log = (HERE / "D8-renderer-replay.log").read_text()
+    exported = []
+    for scale in (1, 1.25, 1.5, 2):
+        buffers = {}
+        for kind in ("previous", "full", "grouped", "union", "flattened"):
+            name = f"{scale}-{kind}.rgba"
+            actual = read(OUT / name)
+            assert len(actual) == int(300 * scale) * int(200 * scale) * 4
+            prior = read(OPT / "D8-offscreen" / name)
+            assert actual == prior
+            exported.append(name)
+            buffers[kind] = actual
+        assert buffers["full"] == buffers["grouped"] == buffers["flattened"] == buffers["union"]
+    text_cases = re.findall(r"F0_TEXT_DAMAGE cached=(true|false) clip_only=(true|false) scale=([\d.]+) groups=(\d+) diff_pixels=(\d+)", log)
+    assert len(text_cases) == 16 and all(int(g) > 0 and int(p) == 0 for _, _, _, g, p in text_cases)
+    assert "F0_DAMAGE_BATCH cases=48 original_quad_calls=128 batched_quad_calls=64 rgba_equal=true" in log
+    assert "F0_REPAINT_AA_EDGE diff_pixels=0" in log
+    assert "F0_DAMAGE_UNION_MASK scales=4 sizes=2 transitions=8 full_bytes_equal=true" in log
+    assert "test result: ok. 10 passed; 0 failed; 0 ignored" in log
+    manifest = {"status": "D8_RENDERER_REPLAYED", "command": command, "cwd": str(OUT.parent),
+                "environment_overrides": env, "exit": result.returncode, "elapsed_seconds": elapsed,
+                "binary_input": {"path": str(binary), "bytes": binary.stat().st_size,
+                                 "pre_sha256": before, "post_sha256": after, "pre_post_equal": True},
+                "font_input": str(font), "exported_buffers": str(OUT), "exported_buffers_equal_archived": len(exported),
+                "tests_passed": 10, "metadata_text_cases_exact": 16,
+                "batch_cases_exact": 48, "aa_adversary_exact": True, "mask_full_bytes_exact": True,
+                "method": "Direct independent execution of frozen test binary, explicit font/strategy/output; whole exported RGBA compared with archive and internal repaint/oracle relationships.",
+                "retention": "Binary above 1 MiB remains at exact external path; twenty replay RGBA files retained externally, manifest/log stored in verification.",
+                "limits": "No independent rebuild and no GUI or performance-matrix claim. Metadata and batch/mask tests assert buffers internally rather than exporting every case."}
+    (HERE / "D8-renderer-replay.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in manifest.items() if k not in ("binary_input", "environment_overrides")}, indent=2))
+    assert result.returncode == 0
+
+
+if __name__ == "__main__":
+    main()

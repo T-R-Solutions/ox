@@ -1,0 +1,593 @@
+{
+  "status": "candidate material for individual contextual review; not a baseline or acceptance verdict",
+  "source_root": "/project",
+  "observed_native_rules_active": true,
+  "rows": [
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.py",
+      "rule": "B404",
+      "line": 12,
+      "column": 0,
+      "end_column": 17,
+      "source_sha256": "80e93935679869e4f15e2b27fbfde9abdb8888618c0348251796f79a01a57111",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Imports subprocess for the local scanner argv and Bash preflight controls; calls use the explicitly constructed environment, temporary cwd, captured streams and timeout=60.",
+      "finding": {
+        "col_offset": 0,
+        "end_col_offset": 17,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "Consider possible security implications associated with the subprocess module.",
+        "line_number": 12,
+        "line_range": [
+          12
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+        "test_id": "B404",
+        "test_name": "blacklist"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.py",
+      "rule": "B603",
+      "line": 132,
+      "column": 17,
+      "end_column": 56,
+      "source_sha256": "80e93935679869e4f15e2b27fbfde9abdb8888618c0348251796f79a01a57111",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "subprocess.run receives a command list assembled only by local scan/version/preflight callers; env=environment built from PATH/LANG/LC_ALL/PYTHONDONTWRITEBYTECODE/PYTHONPATH and exclusive HOME/TMPDIR/XDG_CACHE_HOME; cwd=work; timeout=60; check=False; returncode and both streams retained.",
+      "finding": {
+        "col_offset": 17,
+        "end_col_offset": 56,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "subprocess call - check for execution of untrusted input.",
+        "line_number": 132,
+        "line_range": [
+          132,
+          133
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+        "test_id": "B603",
+        "test_name": "subprocess_without_shell_equals_true"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_manifest_exceptions.py",
+      "rule": "B404",
+      "line": 11,
+      "column": 0,
+      "end_column": 17,
+      "source_sha256": "8fad8dee02980c4b6e807e8ca269dcf5cd75b265f619c1cc201086ed1348abd2",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Imports subprocess for the nominal Gitleaks argv; scan selects support.environment(), temporary cwd, captured text streams, timeout=30 and check=False.",
+      "finding": {
+        "col_offset": 0,
+        "end_col_offset": 17,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_manifest_exceptions.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "Consider possible security implications associated with the subprocess module.",
+        "line_number": 11,
+        "line_range": [
+          11
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+        "test_id": "B404",
+        "test_name": "blacklist"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_manifest_exceptions.py",
+      "rule": "B603",
+      "line": 47,
+      "column": 17,
+      "end_column": 75,
+      "source_sha256": "8fad8dee02980c4b6e807e8ca269dcf5cd75b265f619c1cc201086ed1348abd2",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "subprocess.run executes the nominal scanner path with dir/config/report arguments; fixture text input creates a temporary tree; env=environment(); cwd=directory; timeout=30; check=False; only returncodes 0/1 accepted and JSON parsing propagates errors.",
+      "finding": {
+        "col_offset": 17,
+        "end_col_offset": 75,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_manifest_exceptions.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "subprocess call - check for execution of untrusted input.",
+        "line_number": 47,
+        "line_range": [
+          47,
+          48
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+        "test_id": "B603",
+        "test_name": "subprocess_without_shell_equals_true"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py",
+      "rule": "B404",
+      "line": 6,
+      "column": 0,
+      "end_column": 17,
+      "source_sha256": "146fa0381e18f058836781bc8580430689c626253d58a1edb38d3f74788931a7",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Imports subprocess for CompletedProcess and subprocess exception classes used in mocks; the subject subprocess.run boundary is mocked during the contract cases.",
+      "finding": {
+        "col_offset": 0,
+        "end_col_offset": 17,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "Consider possible security implications associated with the subprocess module.",
+        "line_number": 6,
+        "line_range": [
+          6
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+        "test_id": "B404",
+        "test_name": "blacklist"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py",
+      "rule": "B102",
+      "line": 26,
+      "column": 4,
+      "end_column": 74,
+      "source_sha256": "146fa0381e18f058836781bc8580430689c626253d58a1edb38d3f74788931a7",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "exec evaluates compile(SUBJECT.read_bytes(), canonical filename, exec) in an explicit namespace. SUBJECT is one of two nominal local source files selected by --original. Test import evaluates module-level definitions with canonical __file__; scan calls are subsequently made under subprocess.run mocks. No digest precondition is enforced inside this loader.",
+      "finding": {
+        "col_offset": 4,
+        "end_col_offset": 74,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "MEDIUM",
+        "issue_text": "Use of exec detected.",
+        "line_number": 26,
+        "line_range": [
+          26
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b102_exec_used.html",
+        "test_id": "B102",
+        "test_name": "exec_used"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py",
+      "rule": "B108",
+      "line": 40,
+      "column": 33,
+      "end_column": 54,
+      "source_sha256": "146fa0381e18f058836781bc8580430689c626253d58a1edb38d3f74788931a7",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Literal '/tmp/synthetic-home' populates contamination HOME/TMPDIR entries used by mock.patch.dict(os.environ, clear=True); subprocess.run is mocked in the invoke method. The test compares selection behavior and cleanup of an independently allocated TemporaryDirectory.",
+      "finding": {
+        "col_offset": 33,
+        "end_col_offset": 54,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py",
+        "issue_confidence": "MEDIUM",
+        "issue_cwe": {
+          "id": 377,
+          "link": "https://cwe.mitre.org/data/definitions/377.html"
+        },
+        "issue_severity": "MEDIUM",
+        "issue_text": "Probable insecure usage of temp file/directory.",
+        "line_number": 40,
+        "line_range": [
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+        "test_id": "B108",
+        "test_name": "hardcoded_tmp_directory"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py",
+      "rule": "B108",
+      "line": 40,
+      "column": 66,
+      "end_column": 72,
+      "source_sha256": "146fa0381e18f058836781bc8580430689c626253d58a1edb38d3f74788931a7",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Literal '/tmp' populates contamination HOME/TMPDIR entries used by mock.patch.dict(os.environ, clear=True); subprocess.run is mocked in the invoke method. The test compares selection behavior and cleanup of an independently allocated TemporaryDirectory.",
+      "finding": {
+        "col_offset": 66,
+        "end_col_offset": 72,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py",
+        "issue_confidence": "MEDIUM",
+        "issue_cwe": {
+          "id": 377,
+          "link": "https://cwe.mitre.org/data/definitions/377.html"
+        },
+        "issue_severity": "MEDIUM",
+        "issue_text": "Probable insecure usage of temp file/directory.",
+        "line_number": 40,
+        "line_range": [
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+        "test_id": "B108",
+        "test_name": "hardcoded_tmp_directory"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/probe_governance_reports.py",
+      "rule": "B404",
+      "line": 9,
+      "column": 0,
+      "end_column": 17,
+      "source_sha256": "231cc6be17b7a2ba67a06b2146997851fdc10841b9d57501224be6b970ead3a5",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Imports subprocess for a fixed Bash synthetic consumer program, with temporary fixture arguments, support.environment overrides, captured streams and timeout=30.",
+      "finding": {
+        "col_offset": 0,
+        "end_col_offset": 17,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/probe_governance_reports.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "Consider possible security implications associated with the subprocess module.",
+        "line_number": 9,
+        "line_range": [
+          9
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+        "test_id": "B404",
+        "test_name": "blacklist"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/probe_governance_reports.py",
+      "rule": "B603",
+      "line": 122,
+      "column": 27,
+      "end_column": 87,
+      "source_sha256": "231cc6be17b7a2ba67a06b2146997851fdc10841b9d57501224be6b970ead3a5",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "subprocess.run executes /bin/bash -c with a fixed SHELL string and explicit fixture/exit-code arguments; env=environment(HOME=temporary,TMPDIR=temporary); captures streams; timeout=30; check=False; assertions inspect wrapper status and raw process outcome.",
+      "finding": {
+        "col_offset": 27,
+        "end_col_offset": 87,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/probe_governance_reports.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "subprocess call - check for execution of untrusted input.",
+        "line_number": 122,
+        "line_range": [
+          122,
+          123,
+          124
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+        "test_id": "B603",
+        "test_name": "subprocess_without_shell_equals_true"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/qualify.py",
+      "rule": "B404",
+      "line": 7,
+      "column": 0,
+      "end_column": 17,
+      "source_sha256": "9582753a24ea52d805bb70b1cfc8abe92bc6cc9a0d3c427c3f20b0ed62057598",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Imports subprocess for four explicitly selected Python fixture commands; sys.executable, -I/-B, cwd REPO, commands.environment(), captured streams, timeout=30.",
+      "finding": {
+        "col_offset": 0,
+        "end_col_offset": 17,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/qualify.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "Consider possible security implications associated with the subprocess module.",
+        "line_number": 7,
+        "line_range": [
+          7
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+        "test_id": "B404",
+        "test_name": "blacklist"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/qualify.py",
+      "rule": "B603",
+      "line": 49,
+      "column": 17,
+      "end_column": 77,
+      "source_sha256": "9582753a24ea52d805bb70b1cfc8abe92bc6cc9a0d3c427c3f20b0ed62057598",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "subprocess.run executes one of four named fixture scripts through sys.executable -I -B; env=commands.environment(); cwd=REPO; captures streams; timeout=30; check=False; expected status is compared after recording streams and receipt.",
+      "finding": {
+        "col_offset": 17,
+        "end_col_offset": 77,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/qualify.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "subprocess call - check for execution of untrusted input.",
+        "line_number": 49,
+        "line_range": [
+          49,
+          50
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+        "test_id": "B603",
+        "test_name": "subprocess_without_shell_equals_true"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/run_checks.py",
+      "rule": "B404",
+      "line": 6,
+      "column": 0,
+      "end_column": 17,
+      "source_sha256": "9fa2daf25cf5f56ef2a5f721aa27e4a2961de944a49969ad74497469c481c038",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Imports subprocess for four explicitly selected Python fixture commands; sys.executable, -I/-B, cwd REPO, support.environment(), captured streams, timeout=30.",
+      "finding": {
+        "col_offset": 0,
+        "end_col_offset": 17,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/run_checks.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "Consider possible security implications associated with the subprocess module.",
+        "line_number": 6,
+        "line_range": [
+          6
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+        "test_id": "B404",
+        "test_name": "blacklist"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/run_checks.py",
+      "rule": "B603",
+      "line": 51,
+      "column": 17,
+      "end_column": 56,
+      "source_sha256": "9fa2daf25cf5f56ef2a5f721aa27e4a2961de944a49969ad74497469c481c038",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "subprocess.run executes one of four named fixture scripts through sys.executable -I -B; env=environment(); cwd=REPO; captures streams; timeout=30; check=False; expected status is compared after recording streams and receipt.",
+      "finding": {
+        "col_offset": 17,
+        "end_col_offset": 56,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/run_checks.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "subprocess call - check for execution of untrusted input.",
+        "line_number": 51,
+        "line_range": [
+          51,
+          52
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+        "test_id": "B603",
+        "test_name": "subprocess_without_shell_equals_true"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_progress_synthetic.py",
+      "rule": "B404",
+      "line": 6,
+      "column": 0,
+      "end_column": 17,
+      "source_sha256": "d9809b6881e5a04c274cebeab9947000df47962b3c41005657353090d167ad6d",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Imports subprocess for a fixed Bash synthetic progress program, fixture root/phase arguments, support.environment overrides, captured streams and timeout=30.",
+      "finding": {
+        "col_offset": 0,
+        "end_col_offset": 17,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_progress_synthetic.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "Consider possible security implications associated with the subprocess module.",
+        "line_number": 6,
+        "line_range": [
+          6
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+        "test_id": "B404",
+        "test_name": "blacklist"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_progress_synthetic.py",
+      "rule": "B603",
+      "line": 44,
+      "column": 23,
+      "end_column": 83,
+      "source_sha256": "d9809b6881e5a04c274cebeab9947000df47962b3c41005657353090d167ad6d",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "subprocess.run executes /bin/bash -c with fixed SHELL and explicit fixture root/phase arguments; env=environment(HOME=temporary,TMPDIR=temporary); captures streams; timeout=30; check=False; asserts status, streams, projection and unchanged raw bytes.",
+      "finding": {
+        "col_offset": 23,
+        "end_col_offset": 83,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_progress_synthetic.py",
+        "issue_confidence": "HIGH",
+        "issue_cwe": {
+          "id": 78,
+          "link": "https://cwe.mitre.org/data/definitions/78.html"
+        },
+        "issue_severity": "LOW",
+        "issue_text": "subprocess call - check for execution of untrusted input.",
+        "line_number": 44,
+        "line_range": [
+          44,
+          45,
+          46
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+        "test_id": "B603",
+        "test_name": "subprocess_without_shell_equals_true"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_public_governance.py",
+      "rule": "B108",
+      "line": 18,
+      "column": 23,
+      "end_column": 29,
+      "source_sha256": "d3c18870ea23d46db0b4b056bf8a6960869b5318ce3f87886b8fc50c2875b344",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Literal '/tmp' is assigned in the fixed environment before importing governance fixture modules (HOME/TMPDIR/GIT_CEILING_DIRECTORIES). The module clears inherited variables, selects fixed PATH and Git configuration controls, restricts selected classes and guards governance_files to disposable roots. The literal itself is not a directory allocation call.",
+      "finding": {
+        "col_offset": 23,
+        "end_col_offset": 29,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_public_governance.py",
+        "issue_confidence": "MEDIUM",
+        "issue_cwe": {
+          "id": 377,
+          "link": "https://cwe.mitre.org/data/definitions/377.html"
+        },
+        "issue_severity": "MEDIUM",
+        "issue_text": "Probable insecure usage of temp file/directory.",
+        "line_number": 18,
+        "line_range": [
+          18
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+        "test_id": "B108",
+        "test_name": "hardcoded_tmp_directory"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_public_governance.py",
+      "rule": "B108",
+      "line": 18,
+      "column": 38,
+      "end_column": 44,
+      "source_sha256": "d3c18870ea23d46db0b4b056bf8a6960869b5318ce3f87886b8fc50c2875b344",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Literal '/tmp' is assigned in the fixed environment before importing governance fixture modules (HOME/TMPDIR/GIT_CEILING_DIRECTORIES). The module clears inherited variables, selects fixed PATH and Git configuration controls, restricts selected classes and guards governance_files to disposable roots. The literal itself is not a directory allocation call.",
+      "finding": {
+        "col_offset": 38,
+        "end_col_offset": 44,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_public_governance.py",
+        "issue_confidence": "MEDIUM",
+        "issue_cwe": {
+          "id": 377,
+          "link": "https://cwe.mitre.org/data/definitions/377.html"
+        },
+        "issue_severity": "MEDIUM",
+        "issue_text": "Probable insecure usage of temp file/directory.",
+        "line_number": 18,
+        "line_range": [
+          18
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+        "test_id": "B108",
+        "test_name": "hardcoded_tmp_directory"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_public_governance.py",
+      "rule": "B108",
+      "line": 21,
+      "column": 67,
+      "end_column": 73,
+      "source_sha256": "d3c18870ea23d46db0b4b056bf8a6960869b5318ce3f87886b8fc50c2875b344",
+      "current_source_matches_scanned": true,
+      "operation_input_guard_environment": "Literal '/tmp' is assigned in the fixed environment before importing governance fixture modules (HOME/TMPDIR/GIT_CEILING_DIRECTORIES). The module clears inherited variables, selects fixed PATH and Git configuration controls, restricts selected classes and guards governance_files to disposable roots. The literal itself is not a directory allocation call.",
+      "finding": {
+        "col_offset": 67,
+        "end_col_offset": 73,
+        "filename": "/project/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_public_governance.py",
+        "issue_confidence": "MEDIUM",
+        "issue_cwe": {
+          "id": 377,
+          "link": "https://cwe.mitre.org/data/definitions/377.html"
+        },
+        "issue_severity": "MEDIUM",
+        "issue_text": "Probable insecure usage of temp file/directory.",
+        "line_number": 21,
+        "line_range": [
+          21
+        ],
+        "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+        "test_id": "B108",
+        "test_name": "hardcoded_tmp_directory"
+      },
+      "disposition": "UNREVIEWED; no suppression or approval"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "defect": "Text-mode rebasing normalized CRLF in the OFL license inside two readonly scanner projections. Canonical license/source/font files unchanged. Original projections declared exact SHA and therefore mismatch; preserve that observation.",
+  "affected": [
+    {
+      "corpus": "before",
+      "path": "application/crates/ox-ui/assets/fonts/OFL.txt",
+      "canonical_sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "observed_package_sha256": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d",
+      "canonical_bytes": 4456,
+      "package_bytes": 4363,
+      "only_crlf_to_lf": true
+    },
+    {
+      "corpus": "after",
+      "path": "application/crates/ox-ui/assets/fonts/OFL.txt",
+      "canonical_sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "observed_package_sha256": "37784b44044a4ffd9256702b7c0982c37e5c8887ba90c6dca0479aea93dc898d",
+      "canonical_bytes": 4456,
+      "package_bytes": 4363,
+      "only_crlf_to_lf": true
+    }
+  ],
+  "execution_distinction": "Full application before/after execution receipts in r2/lock-scanners/application use byte-preserving copies with their own inputs.json; they are separate execution evidence, not independent acceptance.",
+  "resume": "For future package construction, rebase only designated configuration files with byte-preserving replacement. Copy source/fixture data byte-for-byte and verify all projected hashes before launch. No observed hash or running package was changed."
+}

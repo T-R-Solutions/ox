@@ -1,0 +1,188 @@
+{
+  "schema": 2,
+  "scope": "14 reported phases; execution receipts distinct from independent acceptance; current tree only unless stated",
+  "phases": [
+    {
+      "phase": "ox",
+      "original_issue": "94 broken link lines in original raw scoped log (92 snapshots,2 vendorREADME); stale closed-task inputs",
+      "current_correction": "12 exact hash-bound origins; removed target navigation bridge; vendorREADME pinned upstream; snapshot bytes preserved",
+      "execution_observation": "14selecteddocuments and15linktests passed in focused execution",
+      "evidence": "../phase-results.json; ../scanners/commands.json; validation-links/manifest.json",
+      "limit_or_resume": "No global scan; genuine stale still detected; prohibited task not inspected",
+      "independent_acceptance": {
+        "state": "INCONCLUSIVE",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "governance-tests",
+      "original_issue": "Same links plus stale observations exposed by broader governance invocation",
+      "current_correction": "Same checker and explicit fixtures; existing closed-task rule preserved",
+      "execution_observation": "Focusedlink/evidencecases only; fresh independent observation pending",
+      "evidence": "validation-links/manifest.json",
+      "limit_or_resume": "Global invocation excluded under POL-11; no historical acceptance renewed",
+      "independent_acceptance": {
+        "state": "INCONCLUSIVE",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "rust-clippy",
+      "original_issue": "kurbo0.10/0.11 and miniz0.8/0.9 duplicities",
+      "current_correction": "Real dependency/APIfixes plus f0_measure helper extraction without lint allowance",
+      "execution_observation": "Canonical strict all-targets/all-features0",
+      "evidence": "dependencies/canonical/clippy/result.json",
+      "limit_or_resume": "Independent readonly compile may be unavailable",
+      "independent_acceptance": {
+        "state": "UNVERIFIED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "deny",
+      "original_issue": "Two multiple-version bans",
+      "current_correction": "kurbo0.11.3/miniz0.9.1 single; keep png-format and active code",
+      "execution_observation": "Canonicalallfeatures/licenses/bans/sources0",
+      "evidence": "dependencies/canonical/deny/result.json",
+      "limit_or_resume": "No new exceptions; metadata-based independent scope stated separately",
+      "independent_acceptance": {
+        "state": "APPROVED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "ruff",
+      "original_issue": "Static source-review binding diverged for preexisting authorized instruction test",
+      "current_correction": "Exact reviewed pins, unchanged native policy/baseline",
+      "execution_observation": "39 current active Python files native exit0/zero findings;25existing static bindings match",
+      "evidence": "active-python/ruff.json; validation/round2/static-bindings.json",
+      "limit_or_resume": "One-off evidence generator archived as inert exact transcript, historical Bandit3findings retained; no new permanent entrypoint or exception",
+      "independent_acceptance": {
+        "state": "APPROVED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "bandit",
+      "original_issue": "Static source-review binding diverged for preexisting authorized instruction test",
+      "current_correction": "Exact reviewed pins, unchanged native policy/baseline",
+      "execution_observation": "39 current active Python files native exit0/zero findings;25existing static bindings match",
+      "evidence": "active-python/bandit.json; validation/round2/static-bindings.json",
+      "limit_or_resume": "One-off evidence generator archived as inert exact transcript, historical Bandit3findings retained; no new permanent entrypoint or exception",
+      "independent_acceptance": {
+        "state": "APPROVED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "audit",
+      "original_issue": "RustSec expired on2026-11-29; originalscan did not execute",
+      "current_correction": "Official8dd68b7c17215d78c6e099d5b13e1443128276df until2026-12-09; realusvgshape replacement",
+      "execution_observation": "Nativeadapterpassed aggregate/tool0,338packages,0vulns/warnings",
+      "evidence": "rustsec/assessment.json; rustsec/dataset.json; rustsec/provenance.json",
+      "limit_or_resume": "Policy unchanged; previous pre-fix auditwarning retained externally and prior r2execution explanation",
+      "independent_acceptance": {
+        "state": "APPROVED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "gitleaks",
+      "original_issue": "195generic-api-key findings in90JSON evidencefiles",
+      "current_correction": "195digests cryptographically recomposed;195AND exactpath/full-line rule-specific allowlists",
+      "execution_observation": "Before195exit10;after0exit0;4negativecontrols each1exit10; newdelivery359files0; all195 original diagnostic coordinates supplied to independent observation",
+      "evidence": "security/gitleaks-classification.json; security/native-rerun-ak93urr_/native-results.json; delivery-scanners/gitleaks.json",
+      "limit_or_resume": "Snapshot scope only;no broad SHA/directory/rule bypass;never infer historicalcontent",
+      "independent_acceptance": {
+        "state": "INCONCLUSIVE",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "history",
+      "original_issue": "195generic-api-key findings reported by originalsummary;rawhistory not accessed",
+      "current_correction": "Shared exact policy updated based on permitted snapshot occurrences;historyignore/fingerprints unchanged",
+      "execution_observation": "NOT EXECUTED: maintainer-only because history can reach prohibited material",
+      "evidence": "security/summary.md",
+      "limit_or_resume": "Maintainer must run real history and review remaining occurrences;POL-11 cannot be waived",
+      "independent_acceptance": {
+        "state": "UNVERIFIED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "opengrep",
+      "original_issue": "Dynamic-eval in2one-offD14 evidence scripts",
+      "current_correction": "No operational consumers in permitted scope;byte-exact relocation to.py.txt and provenance",
+      "execution_observation": "Before2exit1;after0exit0;freshactiveexec1exit1",
+      "evidence": "security/opengrep-relocation.json; security/native-rerun-ak93urr_/native-results.json",
+      "limit_or_resume": "Historical scripts never executed;policy unchanged;searchcoverage explicitlylimited",
+      "independent_acceptance": {
+        "state": "INCONCLUSIVE",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "osv",
+      "original_issue": "rustybuzz0.20.1 RUSTSEC-2026-0206 inlock despite absent activeprofile",
+      "current_correction": "usvgfork replaces functionaloptionalshaper withharfrust0.3.2;keeps text feature;rootlock excludesrustybuzz",
+      "execution_observation": "Nativeoffline allpackages rootlock0,zeroachados",
+      "evidence": "lock-scanners/osv-scanner.command.json; lock-scanners/osv-scanner.stdout.json",
+      "limit_or_resume": "Rootlock contract;do not claim archivedexperimentlocks remediated",
+      "independent_acceptance": {
+        "state": "APPROVED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "trivy",
+      "original_issue": "bytes1.11.0 CVE-2026-25541 / GHSA-434x-w66g-qw3r in application/vendor/iced_tiny_skia-0.14.0/Cargo.lock; original root lock had no finding",
+      "current_correction": "Retired both obsolete standalone vendor locks after consumer analysis; archive/Git nominal provenance retained. Root Cargo.lock bytes1.12.1 preexisting and unchanged.",
+      "execution_observation": "Full application before419files: vulnerable bytes matched; after417files: native exit0 and zero findings. Trivy before exit1; Grype before exit0 with one match under existing severity policy.",
+      "evidence": "lock-scanners/application/{before,after}/trivy.json; dependencies/lock-retirement/provenance.json",
+      "limit_or_resume": "Initial root-lock-only execution was insufficient for the original vendor target; superseded by full application corpus with actual before/after. No policy severity change.",
+      "independent_acceptance": {
+        "state": "UNVERIFIED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "grype",
+      "original_issue": "bytes1.11.0 CVE-2026-25541 / GHSA-434x-w66g-qw3r in application/vendor/iced_tiny_skia-0.14.0/Cargo.lock; original root lock had no finding",
+      "current_correction": "Retired both obsolete standalone vendor locks after consumer analysis; archive/Git nominal provenance retained. Root Cargo.lock bytes1.12.1 preexisting and unchanged.",
+      "execution_observation": "Full application before419files: vulnerable bytes matched; after417files: native exit0 and zero findings. Trivy before exit1; Grype before exit0 with one match under existing severity policy.",
+      "evidence": "lock-scanners/application/{before,after}/grype.json; dependencies/lock-retirement/provenance.json",
+      "limit_or_resume": "Initial root-lock-only execution was insufficient for the original vendor target; superseded by full application corpus with actual before/after. No policy severity change.",
+      "independent_acceptance": {
+        "state": "APPROVED",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    },
+    {
+      "phase": "malware",
+      "original_issue": "download_and_execute rule ininactivevendorCIworkflow",
+      "current_correction": "Remove upstreamCI outside productdistribution withnotice/provenance;retain originalobservation",
+      "execution_observation": "Originalfocusedbefore1/current0;newdeliveryYARA0",
+      "evidence": "../scanners/commands.json; delivery-scanners/yara.json",
+      "limit_or_resume": "CI was onlyread asdata;never executed;focusedscope only",
+      "independent_acceptance": {
+        "state": "INCONCLUSIVE",
+        "source": "validation/round3/verdict.txt",
+        "scope": "Exactly the named corpus/native inputs; no global acceptance. Round2 interrupted, not an acceptance source."
+      }
+    }
+  ]
+}

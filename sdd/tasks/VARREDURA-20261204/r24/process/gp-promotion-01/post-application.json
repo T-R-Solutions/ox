@@ -1,0 +1,76 @@
+{
+  "inputs_before": {
+    "scripts/lib/progress.sh": "1c357e39fa86bec3d9f8cbc7c111e1764fca33d671164d86d14daebad564dac8",
+    "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/progress.candidate.sh": "1c357e39fa86bec3d9f8cbc7c111e1764fca33d671164d86d14daebad564dac8",
+    "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/progress.original.sh.txt": "695d68dac7c0d3a692fbcacb5e24bd0ef0131f4f7533c52fdf6fe79baff3bbc3",
+    "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_governance_progress_candidate.py": "3e5715f6390c31a97cd065d71391d8cdf0ebc48872831ac93391bfbf37ef576f",
+    "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_progress_synthetic.py": "30c8d53ef0126b1cc1c3dc2842a1da4cb7104ffe2f31bce2f3eb6c8701becc30",
+    "scripts/tests/support.py": "4da516cedc3c116eb84b18eb18ff84804e9b1b2d06523892074c7b86f96c114b",
+    "scripts/lib/common.sh": "200411c6548855fb2fbf0e3d0ee8d321c721586bf3c04b414b05771fad79a779",
+    "scripts/lib/process.sh": "6f1509e6a733796340613b5a61c2a25318e46f6a9d477cd4035d9bc4f4323880",
+    "scripts/lib/reports.sh": "9a81bc5d2001833fbe224624c1bcf6327604137c28c2091171e30785faf3c635",
+    "scripts/lib/logs.sh": "285fc7d1afd0172139ca5ec3e254b73f2b425a2b4b4bb7d1f2e48ddd04a22ad9"
+  },
+  "inputs_after": {
+    "scripts/lib/progress.sh": "1c357e39fa86bec3d9f8cbc7c111e1764fca33d671164d86d14daebad564dac8",
+    "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/progress.candidate.sh": "1c357e39fa86bec3d9f8cbc7c111e1764fca33d671164d86d14daebad564dac8",
+    "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/progress.original.sh.txt": "695d68dac7c0d3a692fbcacb5e24bd0ef0131f4f7533c52fdf6fe79baff3bbc3",
+    "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_governance_progress_candidate.py": "3e5715f6390c31a97cd065d71391d8cdf0ebc48872831ac93391bfbf37ef576f",
+    "sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_progress_synthetic.py": "30c8d53ef0126b1cc1c3dc2842a1da4cb7104ffe2f31bce2f3eb6c8701becc30",
+    "scripts/tests/support.py": "4da516cedc3c116eb84b18eb18ff84804e9b1b2d06523892074c7b86f96c114b",
+    "scripts/lib/common.sh": "200411c6548855fb2fbf0e3d0ee8d321c721586bf3c04b414b05771fad79a779",
+    "scripts/lib/process.sh": "6f1509e6a733796340613b5a61c2a25318e46f6a9d477cd4035d9bc4f4323880",
+    "scripts/lib/reports.sh": "9a81bc5d2001833fbe224624c1bcf6327604137c28c2091171e30785faf3c635",
+    "scripts/lib/logs.sh": "285fc7d1afd0172139ca5ec3e254b73f2b425a2b4b4bb7d1f2e48ddd04a22ad9"
+  },
+  "inputs_unchanged": true,
+  "observations": [
+    {
+      "label": "applied-five-contracts",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-c",
+        "import hashlib\nimport importlib.util\nfrom pathlib import Path\nimport sys\nimport unittest\npath=Path(sys.argv[1])\nroot=Path(sys.argv[2])\nspec=importlib.util.spec_from_file_location(\"applied_progress_contract\",path)\nmodule=importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\nmodule.SUBJECT=root/\"scripts/lib/progress.sh\"\nmethod=\"test_candidate_is_the_exact_conditional_summary_change\"\nassert hasattr(module.GovernanceProgressContract,method)\ndef applied_relation(self):\n    original=(module.HERE/\"progress.original.sh.txt\").read_bytes()\n    candidate=(module.HERE/\"progress.candidate.sh\").read_bytes()\n    applied=module.SUBJECT.read_bytes()\n    self.assertEqual(hashlib.sha256(original).hexdigest(),\"695d68dac7c0d3a692fbcacb5e24bd0ef0131f4f7533c52fdf6fe79baff3bbc3\")\n    self.assertEqual(original.count(module.NEEDLE),1)\n    self.assertEqual(candidate,original.replace(module.NEEDLE,module.NEEDLE+module.ADDITION))\n    self.assertEqual(applied,candidate)\n    self.assertEqual(hashlib.sha256(applied).hexdigest(),\"1c357e39fa86bec3d9f8cbc7c111e1764fca33d671164d86d14daebad564dac8\")\nsetattr(module.GovernanceProgressContract,method,applied_relation)\nsuite=unittest.TestLoader().loadTestsFromTestCase(module.GovernanceProgressContract)\nassert suite.countTestCases()==5\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nassert result.testsRun==5\nraise SystemExit(not result.wasSuccessful())\n",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_governance_progress_candidate.py",
+        "/home/rodrigo/Projetos/ox"
+      ],
+      "cwd": "/home/rodrigo/Projetos/ox",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fa5040826eaf39560bd5878b6fc65fe78c06b12a326b1e45e7e19e452f094a8c"
+    },
+    {
+      "label": "applied-ten-streams",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_progress_synthetic.py"
+      ],
+      "cwd": "/home/rodrigo/Projetos/ox",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8cc88830b9c9055080bf2998fa46dd96c60c6e0b9f64f0192ca9ee55edb53a57"
+    },
+    {
+      "label": "syntax",
+      "argv": [
+        "/bin/bash",
+        "-n",
+        "/home/rodrigo/Projetos/ox/scripts/lib/progress.sh"
+      ],
+      "cwd": "/home/rodrigo/Projetos/ox",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "oracle_adaptation": "Only structural preimage assertion reanchored to preserved original bytes after promotion; equality to applied canonical and approved candidate checked. Four behavioral methods unchanged; SUBJECT explicitly canonical.",
+  "limits": [
+    "Five contract methods include ten nested stream boundary cases; ten stream methods also executed directly against canonical.",
+    "Real synthetic temporary fixtures and Bash/jq parser execution; no global discovery or historical --original rerun.",
+    "No test source, catalog, pin or baseline was edited by this regression."
+  ]
+}

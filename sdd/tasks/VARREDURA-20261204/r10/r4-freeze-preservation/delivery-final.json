@@ -1,0 +1,145 @@
+{
+  "inputs": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/run.py",
+      "sha256": "429483153780019b7df49a6690ecf7732ea50aad0f671c20bc15b2f2eb20af20"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/run_d2.py",
+      "sha256": "52ffde8dd5a66026863607f76d630d71a3caef3d77c9da1280fec3f543fc981a"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d3.py",
+      "sha256": "93a856d923c7edaf5ad0426fdecacf4af8463a809a6286f2af8609fb01495959"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d4.py",
+      "sha256": "af52186228091804b6b538c69c073c528325527554ee8c2f34620de9706b7c08"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d5.py",
+      "sha256": "ec345a9412e02859d117260d752a360fb0f657c507f6049fe18a6bd3dceba3c9"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d6.py",
+      "sha256": "2d8bece28fb64341eb5b449bf609f22df0fb12d2d167b79be96d3555ab8679d2"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d7.py",
+      "sha256": "28e3c3430b194786a0c5975e8ecdd1ecf1be815b33bcae200e6760d0bda18739"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d8.py",
+      "sha256": "c751b1d4e7d208b5df2673943adc09a584b6ecda957eb6552ac89dbfd80a3fd7"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d9.py",
+      "sha256": "aba388db3d34bca196c9864cf6664e8c392ec5b817f0ac1e1e73155ef91db6b3"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d10.py",
+      "sha256": "fdcd3b3c81fafa73d76da7efabbead40552c6bba7dac7182e3db59d8d8bcc06b"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d11.py",
+      "sha256": "fe545747cd71f8a6d77224d4fe3bc3e7cbc63eaefaaa8d1be2434cb69440f81c"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d12.py",
+      "sha256": "b86044215b536637c206a5b088dcd97da56be81b9057c12c7dad49bd87c5559a"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r4-freeze-preservation/method.py",
+      "sha256": "ce929eea1e2399834b71e9def9660eb403b879c1fe58850391d4b89d91ca9163"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r4-freeze-preservation/test_preservation.py",
+      "sha256": "f772226f9af770fa4a0d9103d70f6caecff9e62918aa24c5f4c38c8fc43446bd"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r4-freeze-preservation/prepare_readonly.py",
+      "sha256": "0a1ccc0e026fafe6a8a219c43ad434219544a9044faca79a252a484ad3cb3ac6"
+    }
+  ],
+  "readonly": {
+    "root": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/readonly-r4-freeze-_wb4y4mz",
+    "manifest": "manifest.json",
+    "sha256": "ea55109c0616b9fa5050f0f0f6b584fb0f39cfb6b4958e08cbed4952d75ead98",
+    "qualification": "readonly-qualification-final.json",
+    "checks": 590,
+    "complete_AST_equivalences": 24,
+    "outcomes_in_material": false
+  },
+  "tests": {
+    "command": [
+      "python3",
+      "-B",
+      "sdd/tasks/VARREDURA-20261204/r10/r4-freeze-preservation/test_preservation.py"
+    ],
+    "exit": 0,
+    "tests": 722,
+    "failures": 0,
+    "stdout": "tests-final.stdout",
+    "stderr": "tests-final.stderr",
+    "counterproof_execution": "tests-execution.json",
+    "counterproof_cases": 22,
+    "counterproof_failures": 22,
+    "counterproof_exit": 1
+  },
+  "scanner_execution": "scanners-final.json",
+  "scanner_summary": {
+    "ruff_exit": 0,
+    "opengrep_exit": 0,
+    "opengrep_findings": 0,
+    "opengrep_errors": 0,
+    "bandit_exit": 1,
+    "bandit_findings": 49,
+    "bandit_errors": 0,
+    "preimage_bandit_findings": 48,
+    "new_contextual_bandit": [
+      {
+        "path": "sdd/tasks/VARREDURA-20261204/r10/r4-freeze-preservation/test_preservation.py",
+        "test_id": "B404",
+        "reason": "Explicit subprocess import used only for constants/exceptions and patched collaborators; no actual child execution in fixtures."
+      }
+    ],
+    "baseline_or_policy_modified": false
+  },
+  "retained_large_stream": {
+    "command": [
+      "python3",
+      "-B",
+      "sdd/tasks/VARREDURA-20261204/r10/r4-freeze-preservation/test_preservation.py"
+    ],
+    "exit": 1,
+    "tests": 722,
+    "errors": 722,
+    "classification": "fixture preparation OSError122 before projected helper invocation",
+    "rawsource": "sdd/tasks/VARREDURA-20261204/r10/r4-freeze-preservation/tests-attempt1.stderr",
+    "raw_bytes": 1297147,
+    "raw_sha256": "21ca47589495f4abebc6f915eab8e0138b0d6366601d1b568ae8a3b456f2db4b",
+    "gzip": "tests-attempt1.stderr.gz",
+    "gzip_bytes": 19398,
+    "gzip_sha256": "c3cb2eb5a38268fce48afcbd3bbab9e6e83eb5cd6c3339de850d25ac23cf991f",
+    "reversible": true
+  },
+  "attempts": [
+    "Three sandbox starts failed on synthetic /tmp/.git mount EDQUOT before Python; no Git content read. Scoped authorized reruns succeeded, then default sandbox resumed.",
+    "First 722 tests had fixture preparation OSError122 writing helpers under private /tmp, before invoking projected helpers. Raw and reversible gzip retained.",
+    "Fixture directory moved to assigned HERE for demonstrated quota recovery, not Bandit counts; private temporary entries cleaned by TemporaryDirectory.",
+    "First readonly projection emission via ast.unparse produced38UP034 style findings only in projections. Preserved root/lint; source-segment emission retained24complete functionAST equivalences. Current operational sources stayed byte-identical."
+  ],
+  "preservation_contract": [
+    "D/D2/D3 retain two byte-identical aliases; D4-D12 publish each unique destination once after checking identical adjacent original calls.",
+    "Freeze preflights frozen plus all JSONs, reserves JSON descriptors, then exclusively creates frozen before original copies/checks/field calculation.",
+    "Ten diagnostic branches preflight four destinations, reserve binary/artifact before existing run reserves its log/receipt pair, copy/hash binary through its descriptor, and apply mode/atime/mtime using descriptor operations.",
+    "General save, run and all other AST outside freeze/diagnostic body remain identical to preserved inputs."
+  ],
+  "limits": [
+    "Fixtures execute selected helpers only; no historical startup/main, Cargo, rustc, real clones/location manifests, GUI or product subprocess.",
+    "Diagnostic metadata preservation covers file mode and nanosecond atime/mtime; no ownership or extended-attribute preservation claim.",
+    "Own empty/partial reservations remain after later errors; no rollback, multi-file atomicity, durability or arbitrary same-uid actor defense.",
+    "Readonly model effects are memory simulation, not native filesystem permission or lstat evidence.",
+    "No acceptance assigned."
+  ]
+}

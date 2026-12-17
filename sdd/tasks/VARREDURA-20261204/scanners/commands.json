@@ -1,0 +1,687 @@
+{
+  "schema": 1,
+  "method": "Reconstrução dos argv efetivos das chamadas focadas e recomputação de SHA-256 dos inputs copiados e saídas retidas.",
+  "limit": "Execução direta com imagens já ativas e mounts limitados. Os gates globais e a rotação de bases estão fora destes resultados.",
+  "observations": {
+    "ruff": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-lint-0iioetth/source:/project:ro,z",
+        "--workdir",
+        "/project",
+        "sha256:8cf322da34f777cef86f18f99266bfc1a7b545d6badbb8b365dd5885b7a8992c",
+        "check",
+        "--config",
+        "/project/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-fix",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "/project/tools/governance/scripts/check-ox.py",
+        "/project/tools/governance/tests/test_check_ox.py",
+        "/project/tools/governance/tests/test_instruction_routes.py"
+      ],
+      "image_id": "sha256:8cf322da34f777cef86f18f99266bfc1a7b545d6badbb8b365dd5885b7a8992c",
+      "version": "0.11.13",
+      "native_exit": 0,
+      "scope_files": [
+        {
+          "path": "scripts/config/native/bandit/bandit-baseline.json",
+          "sha256": "08024674462c7df5e0f1be46eb15bfd8d70f44994d99d26e526220406caaa6a2"
+        },
+        {
+          "path": "scripts/config/native/bandit/bandit.ini",
+          "sha256": "67677eb188e0d174372f885a5bdad9a0e3543b83fdf592e730a2502511d8b88e"
+        },
+        {
+          "path": "scripts/config/native/bandit/bandit.yaml",
+          "sha256": "6e8208e442237c5fe77b1907e8839aa741b6c37dc1c53404b4f135cb3cf781be"
+        },
+        {
+          "path": "scripts/config/native/ruff/ruff.toml",
+          "sha256": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb"
+        },
+        {
+          "path": "tools/governance/scripts/check-ox.py",
+          "sha256": "e9e07bb669577d8b893d5ac19b8a0e4e6e4eca2dab7154332d3eead7e5b1dd0f"
+        },
+        {
+          "path": "tools/governance/tests/test_check_ox.py",
+          "sha256": "cc51c7c635bce86dde812c8df446025d5f4982991273cdf2d7dfd5b95c1b13b0"
+        },
+        {
+          "path": "tools/governance/tests/test_instruction_routes.py",
+          "sha256": "636f3d3818268fdc73d3600e4c4bc65e548a7879a6a4a5bafac5d0536612abe4"
+        }
+      ],
+      "report": "/tmp/ox-focal-lint-0iioetth/ruff-absolute.json",
+      "report_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "observed": {
+        "findings": 0
+      }
+    },
+    "bandit": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-lint-0iioetth/source:/project:ro,z",
+        "--workdir",
+        "/project",
+        "sha256:4017dbc3a35b7687b748de5444823dad6339f09e6e7fb8c8b84a6b8f351bae8c",
+        "--quiet",
+        "--configfile",
+        "/project/scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "/project/scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "--baseline",
+        "/project/scripts/config/native/bandit/bandit-baseline.json",
+        "-f",
+        "json",
+        "/project/tools/governance/scripts/check-ox.py",
+        "/project/tools/governance/tests/test_check_ox.py",
+        "/project/tools/governance/tests/test_instruction_routes.py"
+      ],
+      "image_id": "sha256:4017dbc3a35b7687b748de5444823dad6339f09e6e7fb8c8b84a6b8f351bae8c",
+      "version": "1.9.4",
+      "native_exit": 0,
+      "scope_files": [
+        {
+          "path": "scripts/config/native/bandit/bandit-baseline.json",
+          "sha256": "08024674462c7df5e0f1be46eb15bfd8d70f44994d99d26e526220406caaa6a2"
+        },
+        {
+          "path": "scripts/config/native/bandit/bandit.ini",
+          "sha256": "67677eb188e0d174372f885a5bdad9a0e3543b83fdf592e730a2502511d8b88e"
+        },
+        {
+          "path": "scripts/config/native/bandit/bandit.yaml",
+          "sha256": "6e8208e442237c5fe77b1907e8839aa741b6c37dc1c53404b4f135cb3cf781be"
+        },
+        {
+          "path": "scripts/config/native/ruff/ruff.toml",
+          "sha256": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb"
+        },
+        {
+          "path": "tools/governance/scripts/check-ox.py",
+          "sha256": "e9e07bb669577d8b893d5ac19b8a0e4e6e4eca2dab7154332d3eead7e5b1dd0f"
+        },
+        {
+          "path": "tools/governance/tests/test_check_ox.py",
+          "sha256": "cc51c7c635bce86dde812c8df446025d5f4982991273cdf2d7dfd5b95c1b13b0"
+        },
+        {
+          "path": "tools/governance/tests/test_instruction_routes.py",
+          "sha256": "636f3d3818268fdc73d3600e4c4bc65e548a7879a6a4a5bafac5d0536612abe4"
+        }
+      ],
+      "report": "/tmp/ox-focal-lint-0iioetth/bandit-absolute.json",
+      "report_sha256": "2d6772e293dc9a8ac8ca79a183ad74b6a0be577d5adacd0f69e03e522127db04",
+      "observed": {
+        "findings": 0,
+        "errors": 0
+      }
+    },
+    "yara-before": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-yara-goiby42_/before:/project:ro,z",
+        "--workdir",
+        "/project",
+        "sha256:ba433fc14e379a9bd4ca35d7db8b8db6948c506cb0a921fe37d6d79617bbf19c",
+        "scan",
+        "--output-format",
+        "json",
+        "--recursive",
+        "/project/scripts/rules/yara-x/ox.yar",
+        "/project"
+      ],
+      "image_id": "sha256:ba433fc14e379a9bd4ca35d7db8b8db6948c506cb0a921fe37d6d79617bbf19c",
+      "version": "1.0.0",
+      "native_exit": 0,
+      "scope_files": [
+        {
+          "path": "application/vendor/tiny-skia-0.11.4/.github/workflows/main.yml",
+          "sha256": "79c7610ab5e6482fe0a4034013d4ae01cd1bd407b826ddde55dcc2c6aa8d8d0f"
+        },
+        {
+          "path": "application/vendor/tiny-skia-0.11.4/OX-NOTICE.md",
+          "sha256": "040ccfcf534f3c7a41cb4bb12bd2acf2f90b1e4433d7bbe287d38a51eedf6dfd"
+        },
+        {
+          "path": "application/vendor/tiny-skia-0.11.4/README.md",
+          "sha256": "aeb610335e01da13ca6fe6147c7eb66c02c2a2309d67e2036ed94c9ffaf8c19f"
+        },
+        {
+          "path": "scripts/rules/yara-x/ox.yar",
+          "sha256": "001ea5e8fb351d782479fd2298c1466d1d183f8674f868dc77ec279ae77dd7dd"
+        }
+      ],
+      "report": "/tmp/ox-focal-yara-goiby42_/before.json",
+      "report_sha256": "35b59f2962d5f0e6685957344caf392c7ebf3cf2fbbb3161da7d3eb29e9de5c4",
+      "observed": {
+        "findings": 1
+      },
+      "preparation": "Três arquivos vendor da revisão HEAD, blobs por caminho explícito"
+    },
+    "yara-current": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-yara-goiby42_/current:/project:ro,z",
+        "--workdir",
+        "/project",
+        "sha256:ba433fc14e379a9bd4ca35d7db8b8db6948c506cb0a921fe37d6d79617bbf19c",
+        "scan",
+        "--output-format",
+        "json",
+        "--recursive",
+        "/project/scripts/rules/yara-x/ox.yar",
+        "/project"
+      ],
+      "image_id": "sha256:ba433fc14e379a9bd4ca35d7db8b8db6948c506cb0a921fe37d6d79617bbf19c",
+      "version": "1.0.0",
+      "native_exit": 0,
+      "scope_files": [
+        {
+          "path": "application/vendor/tiny-skia-0.11.4/OX-NOTICE.md",
+          "sha256": "71b6ae6aa768fed2c763683fe73faa9679ec8452778a01a42dad7803a0bddbb5"
+        },
+        {
+          "path": "application/vendor/tiny-skia-0.11.4/README.md",
+          "sha256": "1eba4af03e7cade29a64eb124b48f33370a8e6ad01cb718b0e38d16775e680a9"
+        },
+        {
+          "path": "scripts/rules/yara-x/ox.yar",
+          "sha256": "001ea5e8fb351d782479fd2298c1466d1d183f8674f868dc77ec279ae77dd7dd"
+        }
+      ],
+      "report": "/tmp/ox-focal-yara-goiby42_/current.json",
+      "report_sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "observed": {
+        "findings": 0
+      },
+      "preparation": "README e notice do checkout atual, workflow removido"
+    },
+    "trivy": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-cve-c4q7cxqm/source:/project:ro,z",
+        "--workdir",
+        "/project",
+        "--mount",
+        "type=bind,src=/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/trivy/volume/databases/0.76.2/288cb5f94a00f6d79b81be3163c2bcdc4beb6d0164f97171343aa415f038c381,dst=/db,readonly",
+        "--env",
+        "TRIVY_CACHE_DIR=/db",
+        "sha256:ab2c55d4a4135fee93c79022a87a88999fae885f0d46270adb73e45aa3c2a8cf",
+        "--config",
+        "/project/scripts/config/native/trivy/trivy.yaml",
+        "fs",
+        "--quiet",
+        "--scanners",
+        "vuln",
+        "--cache-backend",
+        "memory",
+        "--ignorefile",
+        "/project/scripts/config/native/trivy/trivyignore",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--skip-check-update",
+        "--format",
+        "json",
+        "--list-all-pkgs",
+        "--include-dev-deps",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "/project"
+      ],
+      "image_id": "sha256:ab2c55d4a4135fee93c79022a87a88999fae885f0d46270adb73e45aa3c2a8cf",
+      "version": "0.76.2",
+      "native_exit": 0,
+      "scope_files": [
+        {
+          "path": "application/Cargo.lock",
+          "sha256": "c3066acf099183b579ed4591eb3555ade7198b9fac1485b95027def8c8b480dd"
+        },
+        {
+          "path": "scripts/config/native/grype/grype.yaml",
+          "sha256": "2c74ea98e34d7b4184e18af108376c785ed260775be4c77b9a51b1ad849953be"
+        },
+        {
+          "path": "scripts/config/native/trivy/trivy.yaml",
+          "sha256": "b713175dbb70162c0934d09b499fd2792b53c6b01ea15b15d180af59b38d4637"
+        },
+        {
+          "path": "scripts/config/native/trivy/trivyignore",
+          "sha256": "534119fe5ef9d0667b9a0fdc34ec5cf49c3a2b8634abfd4a6a2b9b7afdd27a34"
+        }
+      ],
+      "report": "/tmp/ox-focal-cve-c4q7cxqm/trivy.json",
+      "report_sha256": "642cb97f57eaae629be30c4c3f9aa1fb31916247211d6542bbcded6cb734f37f",
+      "observed": {
+        "packages": 345,
+        "bytes": "1.12.1",
+        "findings": 0
+      }
+    },
+    "grype": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-cve-c4q7cxqm/source:/project:ro,z",
+        "--workdir",
+        "/project",
+        "--mount",
+        "type=bind,src=/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/grype/volume/databases/0.121.3/eb5454c6fcf56cb3b73d2c32b96df3186193850d6b8dc0d978127f17c72500f5,dst=/db,readonly",
+        "--env",
+        "GRYPE_DB_CACHE_DIR=/db",
+        "sha256:bbffd0b0b025a0674ac2cfdc33ce4be03d36104e4738d523914134df7f0b4bcb",
+        "--config",
+        "/project/scripts/config/native/grype/grype.yaml",
+        "dir:/project",
+        "-o",
+        "json"
+      ],
+      "image_id": "sha256:bbffd0b0b025a0674ac2cfdc33ce4be03d36104e4738d523914134df7f0b4bcb",
+      "version": "0.121.3",
+      "native_exit": 0,
+      "scope_files": [
+        {
+          "path": "application/Cargo.lock",
+          "sha256": "c3066acf099183b579ed4591eb3555ade7198b9fac1485b95027def8c8b480dd"
+        },
+        {
+          "path": "scripts/config/native/grype/grype.yaml",
+          "sha256": "2c74ea98e34d7b4184e18af108376c785ed260775be4c77b9a51b1ad849953be"
+        },
+        {
+          "path": "scripts/config/native/trivy/trivy.yaml",
+          "sha256": "b713175dbb70162c0934d09b499fd2792b53c6b01ea15b15d180af59b38d4637"
+        },
+        {
+          "path": "scripts/config/native/trivy/trivyignore",
+          "sha256": "534119fe5ef9d0667b9a0fdc34ec5cf49c3a2b8634abfd4a6a2b9b7afdd27a34"
+        }
+      ],
+      "report": "/tmp/ox-focal-cve-c4q7cxqm/grype.json",
+      "report_sha256": "e9cd115a2b6c8556c7824db7116a2852661add8da03db926be6d12af39a58e1a",
+      "observed": {
+        "matches": 0
+      }
+    },
+    "osv": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-osv-ua18r6f8/source:/project:ro,z",
+        "--mount",
+        "type=bind,src=/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/osv-scanner/volume/databases/2.7.1/7eb26428616e95324ff26e4bd69bca58d2f01939295bb93853af6e0d4383af46,dst=/db,readonly",
+        "--env",
+        "OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY=/db",
+        "--env",
+        "OSV_SCALIBR_LOCAL_DB_CACHE_DIRECTORY=/db",
+        "--workdir",
+        "/project",
+        "sha256:11b6f38831c9e374bbbe679917e7401a484bd4fbaec28c3d7bff57268c566146",
+        "scan",
+        "source",
+        "--offline",
+        "--config",
+        "/project/scripts/config/native/osv-scanner/osv-scanner.toml",
+        "--format",
+        "json",
+        "--all-packages",
+        "--lockfile",
+        "/project/application/Cargo.lock"
+      ],
+      "image_id": "sha256:11b6f38831c9e374bbbe679917e7401a484bd4fbaec28c3d7bff57268c566146",
+      "version": "2.7.1",
+      "native_exit": 1,
+      "scope_files": [
+        {
+          "path": "application/Cargo.lock",
+          "sha256": "c3066acf099183b579ed4591eb3555ade7198b9fac1485b95027def8c8b480dd"
+        },
+        {
+          "path": "scripts/config/native/osv-scanner/osv-scanner.toml",
+          "sha256": "4ff7c0c2aa0eb183a286ac59666302ab3fe62a6122bffdde3bd390119f2903c9"
+        }
+      ],
+      "report": "/tmp/ox-focal-osv-ua18r6f8/osv.json",
+      "report_sha256": "d9a53323db7fe3ec7629da26a6a4f92dc2b9de51027501503a0570873efca060",
+      "observed": {
+        "packages": 345,
+        "findings": [
+          "RUSTSEC-2026-0206"
+        ]
+      }
+    },
+    "gitleaks-new-json": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-gitleaks-ice45im5/source:/project:ro,z",
+        "--volume",
+        "/tmp/ox-focal-gitleaks-ice45im5/out:/out:rw,z",
+        "--workdir",
+        "/project",
+        "sha256:45aeb5e533bff96ba43d08f615ba90ca3cf5f430afdb9fc883bf1e9fc5583f80",
+        "dir",
+        "--config",
+        "/project/scripts/config/native/gitleaks/gitleaks.toml",
+        "--redact=100",
+        "--ignore-gitleaks-allow",
+        "--exit-code",
+        "10",
+        "--report-format",
+        "json",
+        "--report-path",
+        "/out/report.json",
+        "/project"
+      ],
+      "image_id": "sha256:45aeb5e533bff96ba43d08f615ba90ca3cf5f430afdb9fc883bf1e9fc5583f80",
+      "version": "8.30.1",
+      "native_exit": 0,
+      "scope_files": [
+        {
+          "path": "scripts/config/native/gitleaks/gitleaks.toml",
+          "sha256": "e06be24706b2f3ef7940b82986754198d35afb5aeb31480d702346231b767777"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/dependencies/canonical-check/result.json",
+          "sha256": "da23ab3b7ade9535732f85bbefd681e6734c5ee0b4c4d55cf793e3fb4fa9cf14"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/dependencies/manifest.json",
+          "sha256": "19ed5d8ebabe990965690eb520e2f7937ded70123f5437706cbbe2bbe38ba0a8"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/dependencies/microprobe/origin.json",
+          "sha256": "4f2f3e58ce212fd745fdef3b658599677ec26b76504f648a655e7a3cc61ce53a"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/dependencies/microprobe/result.json",
+          "sha256": "aeb395a09bedbf055176ddfef3a3f7e398ab81304761e3e917f3356ebd8d227b"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/dependencies/renderer-baseline/attempt1.result.json",
+          "sha256": "5588419bcb5eca3b8561f0be989b06e3f1d07278dd4cc9af311b3e25bf07b7ee"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/link-origin-provenance.json",
+          "sha256": "029ac0cabf88deef8b49aa8e72022d0a258c1d8df1a011229499bcc99bfb165d"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/links-current.json",
+          "sha256": "c0ac6990a6e4595818a91489ede13baa890b69a5bf55e05fc47a530bfb229902"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/review-inputs.json",
+          "sha256": "24da5e59eca83f30219ca59a3223b7392471912cb0a2fa9d489b666a4ab15fc2"
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "sha256": "d3b52edd91c721aa52e5e6183d6bb3a0d905b1729c68cb86b418ec3b3737110f"
+        }
+      ],
+      "report": "/tmp/ox-focal-gitleaks-ice45im5/out/report.json",
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "observed": {
+        "findings": 0
+      }
+    },
+    "opengrep": {
+      "argv": [
+        "docker",
+        "run",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,mode=1777",
+        "--volume",
+        "/tmp/ox-focal-opengrep-pwlh9duj/source:/project:ro,z",
+        "--env",
+        "HOME=/tmp",
+        "--workdir",
+        "/project",
+        "sha256:e12eaec681626e1f82b5a08dbb4227a28d0e39e26a7804d6f8afa49da0f9fc4e",
+        "scan",
+        "--config",
+        "/project/scripts/rules/opengrep/ox.yml",
+        "--config",
+        "/project/scripts/rules/opengrep/rust.yml",
+        "--disable-version-check",
+        "--strict",
+        "--no-git-ignore",
+        "--experimental",
+        "--x-ignore-semgrepignore-files",
+        "--disable-nosem",
+        "--max-target-bytes",
+        "0",
+        "--taint-intrafile",
+        "--timeout",
+        "0",
+        "--timeout-threshold",
+        "0",
+        "--error",
+        "--json",
+        "/project"
+      ],
+      "image_id": "sha256:e12eaec681626e1f82b5a08dbb4227a28d0e39e26a7804d6f8afa49da0f9fc4e",
+      "version": "1.33.1",
+      "native_exit": 1,
+      "scope_files": [
+        {
+          "path": "scripts/rules/opengrep/ox.yml",
+          "sha256": "8f69f2c9e549ae5ed2c8485586f5ad1d287399b7ddd9b1d01249a40060550a68"
+        },
+        {
+          "path": "scripts/rules/opengrep/rust.yml",
+          "sha256": "5e6e678092134f47f782f59a401af07656fd6a253186cd7c57a5e48190e496a3"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-resume.py",
+          "sha256": "44b9563ff5649a0981b4001b143eefa68c94e6dbfb5bd612c9b2fa8bd255d75a"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-final-build.py",
+          "sha256": "4f1d831ce7db445de9194887aa0da954ba063a67427944228c234ae5cd17ea1e"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/dependencies/microprobe/src/main.rs",
+          "sha256": "548e1df2df33a149e94b223e1d21c7f04b846e3ff7650e3c57e74a80f648af44"
+        },
+        {
+          "path": "tools/governance/scripts/check-ox.py",
+          "sha256": "e9e07bb669577d8b893d5ac19b8a0e4e6e4eca2dab7154332d3eead7e5b1dd0f"
+        },
+        {
+          "path": "tools/governance/tests/test_check_ox.py",
+          "sha256": "cc51c7c635bce86dde812c8df446025d5f4982991273cdf2d7dfd5b95c1b13b0"
+        },
+        {
+          "path": "tools/governance/tests/test_instruction_routes.py",
+          "sha256": "636f3d3818268fdc73d3600e4c4bc65e548a7879a6a4a5bafac5d0536612abe4"
+        }
+      ],
+      "report": "/tmp/ox-focal-opengrep-pwlh9duj/opengrep.json",
+      "report_sha256": "463fd582b7dfde3c19a8d5748242624694ee041d2458464d4618b7740b222d32",
+      "observed": {
+        "findings": 2,
+        "errors": 0,
+        "scanned": 6
+      }
+    },
+    "clippy": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--keep-going",
+        "--",
+        "-W",
+        "clippy::all",
+        "-W",
+        "clippy::pedantic",
+        "-W",
+        "clippy::nursery",
+        "-W",
+        "clippy::cargo",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/rodrigo/Projetos/ox/application",
+      "native_exit": 101,
+      "environment_overrides": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CLIPPY_CONF_DIR": "/home/rodrigo/Projetos/ox/scripts/config/native/clippy"
+      },
+      "scope": "workspace application e políticas nativas, Cargo offline e locked",
+      "report": "/tmp/ox-focal-rust-gates-5vnjc6sf/clippy.stderr",
+      "report_sha256": "fc12598958ff78e3aa9a6f6211d6746c91205694ab1b6d47fde8b9313c83503d",
+      "observed": {
+        "duplicates": [
+          "kurbo",
+          "miniz_oxide"
+        ]
+      }
+    },
+    "deny": {
+      "argv": [
+        "cargo-deny",
+        "deny",
+        "--format",
+        "json",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/cargo-deny/deny.toml",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "check",
+        "licenses",
+        "bans",
+        "sources"
+      ],
+      "cwd": "/home/rodrigo/Projetos/ox/application",
+      "native_exit": 2,
+      "environment_overrides": {
+        "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+        "CLIPPY_CONF_DIR": "/home/rodrigo/Projetos/ox/scripts/config/native/clippy"
+      },
+      "scope": "workspace application e políticas nativas, Cargo offline e locked",
+      "report": "/tmp/ox-focal-rust-gates-5vnjc6sf/deny.stderr",
+      "report_sha256": "0cec9aee704df5f2e73668f2ef9b30116ad0d87f63c6649f07d42e36772131d9",
+      "observed": {
+        "duplicates": [
+          "kurbo",
+          "miniz_oxide"
+        ]
+      }
+    }
+  }
+}

@@ -1,12 +1,11 @@
 """Bind diagnostic compositor stages to recorded X11 client frames."""
 
 import argparse
-from hashlib import file_digest
 import json
-from pathlib import Path
 import re
+from hashlib import file_digest
+from pathlib import Path
 from statistics import median
-
 
 FIELD = re.compile(r"(\w+)=(\[[^\]]*\]|[^\s]+)")
 
@@ -23,7 +22,7 @@ def fingerprint(path):
 def correlate(summary_path, log, plan):
     config = json.loads(plan.read_bytes())
     summary = json.loads(summary_path.read_bytes())
-    cell, = summary["cells"]
+    (cell,) = summary["cells"]
     pending = None
     paired = {}
     diagnostic_count = 0
@@ -38,7 +37,10 @@ def correlate(summary_path, log, plan):
             if pending is None:
                 raise ValueError("Unpaired client frame")
             if (pending["pid"], pending["width"], pending["height"], pending["success"]) != (
-                current["pid"], current["physical_width"], current["physical_height"], current["success"]
+                current["pid"],
+                current["physical_width"],
+                current["physical_height"],
+                current["success"],
             ):
                 raise ValueError("Compositor/client frame identity mismatch")
             if int(current["unix_ns"]) < int(pending["unix_ns"]):
@@ -60,21 +62,28 @@ def correlate(summary_path, log, plan):
         names = config["stages"]
         if len(stages) != len(names) or len(fill_classes) != 16:
             raise ValueError("Unexpected diagnostic schema")
-        samples.append({
-            "sample": attempt["response"]["sample"],
-            "sequence": int(item["sequence"]),
-            "response_ms": float(attempt["response"]["elapsed_ms"]),
-            "frame_ms": float(frame["elapsed_ms"]),
-            "compositor_ms": int(item["total_ns"]) / 1e6,
-            "stages_ms": {name: value / 1e6 for name, value in zip(names, stages, strict=True)},
-            "classes_ms": [value / 1e6 for value in fill_classes],
-            "class_fills": json.loads(item["class_fills"]),
-        })
+        samples.append(
+            {
+                "sample": attempt["response"]["sample"],
+                "sequence": int(item["sequence"]),
+                "response_ms": float(attempt["response"]["elapsed_ms"]),
+                "frame_ms": float(frame["elapsed_ms"]),
+                "compositor_ms": int(item["total_ns"]) / 1e6,
+                "stages_ms": {name: value / 1e6 for name, value in zip(names, stages, strict=True)},
+                "classes_ms": [value / 1e6 for value in fill_classes],
+                "class_fills": json.loads(item["class_fills"]),
+            }
+        )
     return {
-        "cell": cell["cell"], "diagnostic_count": diagnostic_count,
+        "cell": cell["cell"],
+        "diagnostic_count": diagnostic_count,
         "sha256": {str(path): fingerprint(path) for path in (summary_path, log, plan)},
-        "stage_medians_ms": {name: median(row["stages_ms"][name] for row in samples) for name in names},
-        "fill_class_medians_ms": [median(row["classes_ms"][i] for row in samples) for i in range(16)],
+        "stage_medians_ms": {
+            name: median(row["stages_ms"][name] for row in samples) for name in names
+        },
+        "fill_class_medians_ms": [
+            median(row["classes_ms"][i] for row in samples) for i in range(16)
+        ],
         "samples": samples,
     }
 

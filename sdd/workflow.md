@@ -33,7 +33,7 @@ verificabilidade ([Rotas](#rotas)).
 | Situação | Quem executa |
 |---|---|
 | Rota Consulta | A raiz, diretamente, com fontes e limites |
-| Rota Local | A raiz, no escopo autorizado, com verificação focada |
+| Rota Local | A raiz executa no escopo autorizado e o aceite cabe ao verificador em contexto novo |
 | Rota Completa por coordenação conhecida, sem risco material | `ec_orquestrador_normal` |
 | Rota Completa com risco material, inclusive risco novo | `ec_orquestrador_alta` |
 | Contexto independente indisponível | Concluir análise e plano; bloquear a execução dependente e registrar a condição de retomada |
@@ -148,12 +148,16 @@ atualiza a documentação afetada e `sdd/project.md`, ou registra o motivo de n�
 
 ### 8. Validar
 
-1. O verificador (na rota Local, a raiz) executa os métodos e devolve, por AC, método executado,
-   inputs com papel, resultado observado e estado, sem hashes, além de comandos, exits e lacunas.
+1. O [verificador Codex](#papel-verificador), em contexto novo a cada rodada, inclusive na rota
+   Local, analisa o pedido inteiro e executa seus próprios testes sobre a entrega atual. Devolve,
+   por AC, método executado, inputs com papel, observado e esperado, estado e achados, sem hashes,
+   além de comandos, exits, cobertura e lacunas. O pacote e os limites são os do seu papel.
+   O teste ou parecer da execução não substitui essa observação.
    Toda task que cria ou altera layout também exige o parecer do
    [revisor visual](#papel-revisor-visual) sobre o resultado renderizado antes do aceite.
 2. O escritor do registro grava as linhas, roda `python3 sdd/tools/sddtask.py evidence --task <ID>`
-   com `--write` e depois com `--check --require-all`; exit 1 devolve os ACs indicados ao passo 1.
+   com `--write` e depois com `--check --require-all`. Pendência de critério, contexto ou evidência,
+   inclusive exit 1, segue o [retorno à análise](#coordenação-da-validação).
 
 - Inputs mínimos: registre só o que sustenta o AC — o `material` julgado, o `oráculo` que decide
   (teste, script ou referência) e `configuração` (lockfile, perfil, flags) apenas quando altera o
@@ -188,6 +192,9 @@ atualiza a documentação afetada e `sdd/project.md`, ou registra o motivo de n�
    conclusão; o caminho focado não é dispensa silenciosa nem verificação completa.
 3. Conferir o parecer obrigatório do [revisor visual](#papel-revisor-visual) quando houver
    criação ou alteração de layout. Repetir `evidence --check --require-all` com exit 0.
+   Conferir também a cobertura do pedido inteiro e a resolução das pendências pelo
+   [ciclo de validação](#coordenação-da-validação). Se o fechamento revelar pendência de
+   aceite, aplicar o retorno à análise.
 4. Marcar `Estado:` no cabeçalho e responder ao usuário com o resultado, os checks realmente
    executados e as pendências, incluindo a auditoria independente ainda pendente
    ([Evidência e retomada](#evidência-e-retomada)).
@@ -381,14 +388,54 @@ cada perfil aponta para o seu papel abaixo.
 - Vagas: a raiz mais `max_concurrent_threads_per_session` de `.codex/config.toml`, contando o
   orquestrador; limite menor do host prevalece. Com 1 vaga, implementar e verificar em sequência,
   cada um em contexto novo.
-- Toda delegação recebe por escrito: ID da task, pedido e permissões, itens `T-n` com a skill,
-  arquivos de que é dono, critérios, fatos e hipóteses, resultado esperado. Não depender de
-  histórico implícito. O revisor visual recebe os insumos permitidos pelo seu
-  [papel](#papel-revisor-visual), em contexto novo sem histórico da implementação.
+- Delegação de planejamento ou execução recebe por escrito o ID da task, pedido e permissões,
+  itens `T-n` com a skill, arquivos atribuídos, critérios, fatos, hipóteses e resultado esperado.
+  O verificador recebe exclusivamente o pacote do seu
+  [papel](#papel-verificador); o revisor visual recebe os insumos do
+  [seu papel](#papel-revisor-visual). Ambos começam em contexto novo sem histórico da execução.
 - Paralelizar só itens com escrita disjunta. O orquestrador (ou a raiz, na rota Local) é o único
   escritor de `sdd/tasks/<ID>.md`.
 - Especialistas não subdelegam. O mesmo perfil não torna independente um contexto que implementou.
   Não finalizar com trabalho delegado ativo.
+
+### Coordenação da validação
+
+A raiz ou o orquestrador é o controlador do fluxo e prepara cada rodada conforme o
+[papel verificador](#papel-verificador), sem enviar o registro integral da task. Qualifica
+o mecanismo real de contexto novo e a informação efetivamente recebida. Contexto herdado,
+metadados de equipe, mensagens, configuração e instruções automáticas também podem revelar
+a execução. `fork_turns="none"`, quando disponível, evita herança da conversa, mas pode
+receber metadados. Declarar contexto novo não prova isolamento. Se o mecanismo não entregar
+somente o pacote permitido, usar uma sessão Codex nova sem equipe ou histórico, com o perfil
+de validação existente e o contrato deste workflow. Não criar wrapper, lançador nem sandbox.
+Registrar mecanismo, insumos e limites reais como input de configuração da rodada. Qualquer
+contato indevido interrompe a validação dependente até uma nova rodada qualificada.
+
+Na CLI, iniciar `codex exec` em diretório de trabalho separado, fora do checkout, com uma
+cópia somente dos arquivos autorizados. Ler modelo e esforço do perfil de validação e
+fornecê-los à sessão. Usar sessão efêmera, sem retomada, sem configuração de usuário ou
+de projeto, sem agentes, apps, plugins, hooks, memória ou busca web, e com o controle nativo
+de ferramentas em somente leitura. Enviar pela entrada padrão o recorte do papel verificador,
+pedido, critérios, escopo e destino opaco. Preservar requisitos gerenciados e regras de
+execução aplicáveis. A [qualificação de referência](tasks/VALIDACAO-CODEX-20261203.md#8-validação)
+registra a versão e as opções observadas. Requalificar se a versão ou o ambiente mudar.
+
+O canal de retorno é opaco para o verificador e fornece somente um destino de entrega, sem
+nomes, perfis, identidades ou autoria dos participantes. O controlador recebe o parecer e
+encaminha toda pendência à raiz no papel de análise, preservando as observações anteriores.
+Rejeição, requisito omitido, lacuna, conflito, ausência ou desatualização de evidência e falha
+de contexto impedem fechamento. Não se resolvem apenas reenviando o mesmo resultado.
+
+A análise confronta o achado com o pedido e esclarecimentos autorizados, atualiza requisitos
+e critérios quando faltar cobertura e reavalia a rota. Seguem planejamento proporcional,
+execução da correção, testes e nova validação em contexto novo. Na Local, preservar as
+dispensas documentadas e revisar o plano proporcional antes da correção. Risco novo exige
+retriagem. Mudança de critério não pode reduzir a exigência original para acomodar a entrega.
+Repetir esse ciclo até cobertura integral com evidência atual. O limite de reauditorias
+externas em [Evidência e retomada](#evidência-e-retomada) não limita este ciclo interno.
+Um impedimento concreto de ambiente, acesso ou dependência interrompe somente o trabalho
+dependente. Registrar estado incompleto ou bloqueado, motivo, ACs afetados e condição
+verificável de retomada. Retomar pelo ponto necessário e obter nova validação antes de fechar.
 
 ### Papel orquestrador
 
@@ -412,10 +459,49 @@ item cuja dificuldade registrou.
 
 ### Papel verificador
 
-Revisão, testes e etapa 8 (passo 1), em contexto independente do implementador: examina o código
-real contra os REQ (consumidores, invariantes, segurança, falhas) com `software-testing` e a skill
-do item, usa oráculos independentes e confronta cada AC com a evidência. Não
-edita implementação, critérios, entradas do gate nem o registro; rejeição volta ao orquestrador.
+Agente Codex de observação e aceite técnico. Toda rodada começa em contexto novo, nas rotas
+Local e Completa. Sua entrada é somente este contrato e o pacote abaixo. Não precisa ler
+o inventário, a delegação nem os papéis dos outros agentes. Não busca nem recebe informações
+sobre quem analisou, planejou, executou ou testou a entrega.
+
+#### Pacote mínimo autorizado
+
+- Pedido original e esclarecimentos autorizados, com a origem preservada, ACs vigentes,
+  requisitos de aceite e regras pertinentes recortadas das autoridades, sem encaminhar a
+  task inteira ou fontes que exponham a coordenação.
+- Material atual a julgar, oráculos independentes e configuração necessária para os métodos,
+  caminhos e ferramentas permitidos explicitamente delimitados antes de usá-los. Inclui
+  `software-testing` e skills técnicas pertinentes, sem atribuições de itens ou pessoas.
+  Testes existentes podem ser material de exame crítico. Resultados prévios da execução
+  ficam fora do pacote.
+- Destino opaco para devolver o resultado e limites efetivos do contexto e do acesso.
+
+Excluir identidades operacionais, autoria e instruções dos demais agentes, conversas,
+planos, itens `T-n`, pareceres e histórico da execução. Se o próprio pedido tratar de
+governança de agentes, nomes genéricos de perfis podem constar do material julgado somente
+como objeto desse pedido. A exceção não expõe identidades nem atribuições da rodada.
+Material com informação excluída deve ser recortado antes do envio, preservando origem e
+conteúdo necessário ao aceite. Impossibilidade de avaliar com o pacote permitido impede o
+aceite. Contexto novo é separação por instruções, sem promessa de sandbox (POL-10).
+Contato incidental exige interromper a observação dependente, comunicar somente o limite
+e solicitar nova rodada sem explorar nem reproduzir o conteúdo indevido.
+
+Mapear cada parte do pedido original aos critérios e à observação correspondente. Requisito
+omitido nos ACs é achado que impede aceite, mesmo que todos os critérios enumerados passem.
+Examinar o material real (consumidores, invariantes, segurança e falhas pertinentes), escolher
+oráculos adequados e executar análises e testes próprios. Declarações de conclusão e testes
+da execução não provam atendimento. Não editar implementação, critérios, entradas do gate
+nem registro, e não subdelegar.
+
+Devolver ao destino opaco uma matriz pedido → critério → observação, com estado por AC,
+achado, observado e esperado, método, inputs com seus papéis, comandos e exits efetivos,
+cobertura e lacunas. Registrar requisitos sem critério separadamente. Usar os cinco estados.
+`APPROVED` exige observação atual suficiente. `REJECTED` indica não conformidade observada.
+`UNVERIFIED` indica observação ausente. `INCONCLUSIVE` indica evidência insuficiente ou
+conflitante. `NOT APPLICABLE` exige motivo vinculado ao escopo. Falta de ferramenta, permissão
+ou teste executado não vira aprovação. Só declarar cobertura integral quando cada requisito
+do pedido e cada AC obrigatório estiverem atendidos ou tiverem inaplicabilidade justificada.
+Toda pendência retorna no parecer, com condição de retomada quando houver impedimento.
 
 ### Papel revisor visual
 
@@ -453,8 +539,7 @@ de 1 MiB.
   restrições efetivas do ambiente sem presumir isolamento técnico. Evidência de uma captura
   sustenta apenas os critérios observáveis nessa captura.
 
-O parecer identifica o implementador responsável por um identificador opaco fornecido pela
-coordenação como destinatário das correções, sem detalhes técnicos da implementação, e devolve,
+O parecer usa um destino opaco fornecido pela coordenação e devolve,
 por AC, método, inputs, cobertura e limites, regra citada, resultado observado e estado do SDD.
 Cada achado inclui superfície/estado, evidência, impacto e severidade justificada. Usar a
 escala abaixo, vinculando o impacto à tarefa do usuário e aos critérios aplicáveis.
@@ -467,10 +552,9 @@ escala abaixo, vinculando o impacto à tarefa do usuário e aos critérios aplic
 | Baixa | Defeito localizado com impacto limitado no fluxo |
 
 Falha média ou superior, ou qualquer não conformidade com regra obrigatória aplicável,
-independentemente da severidade, produz `REJECTED` no AC afetado e pedido de refatoração ao
-implementador responsável. A raiz ou o orquestrador encaminha o parecer, mantém o aceite
-bloqueado e atribui a correção ao responsável. O revisor observa e emite parecer, sem editar
-a implementação, os critérios ou o registro.
+independentemente da severidade, produz `REJECTED` no AC afetado. A raiz ou o orquestrador
+encaminha as pendências pelo [retorno à análise](#coordenação-da-validação). O revisor observa
+e emite parecer, sem editar a implementação, os critérios ou o registro.
 
 Evidência ausente deixa o AC `UNVERIFIED`. Evidência insuficiente ou conflitante resulta em
 `INCONCLUSIVE`. `NOT APPLICABLE` exige motivo vinculado ao escopo. `APPROVED` exige observação

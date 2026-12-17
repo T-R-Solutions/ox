@@ -1,0 +1,77 @@
+sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/build.py:4:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 2 |   """Offline variant builds; shared Cargo target only, immutable frozen outputs."""
+ 3 |
+ 4 | / import difflib
+ 5 | | import hashlib
+ 6 | | import json
+ 7 | | import os
+ 8 | | import shutil
+ 9 | | import subprocess
+10 | | import stat
+11 | | import sys
+12 | | import time
+13 | | from contextlib import ExitStack, contextmanager
+14 | | from pathlib import Path
+   | |________________________^ I001
+15 |
+16 |   OUT = Path(__file__).resolve().parent
+   |
+   = help: Organize imports
+
+sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+   |
+ 1 | / import runpy
+ 2 | | import tarfile
+ 3 | | import tomllib
+ 4 | | import os
+ 5 | | import stat
+ 6 | | import time
+ 7 | | from contextlib import ExitStack, contextmanager
+ 8 | | from pathlib import Path
+   | |________________________^ I001
+ 9 |
+10 |   builder_path = Path(__file__).absolute().with_name("oxd14-build.py")
+   |
+   = help: Organize imports
+
+sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py:83:5: F811 Redefinition of unused `save` from line 25
+   |
+83 | def save(name, value):
+   |     ^^^^ F811
+84 |     write_output(OUT / name, json.dumps(value, indent=2) + "\n")
+   |
+   = help: Remove definition: `save`
+
+sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py:87:5: F811 Redefinition of unused `run` from line 24
+   |
+87 | def run(name, arguments, cwd=APP, env=None):
+   |     ^^^ F811
+88 |     environment = env or ENV
+89 |     paths = [OUT / (name + suffix) for suffix in (".stdout", ".stderr", ".json")]
+   |
+   = help: Remove definition: `run`
+
+sdd/tasks/VARREDURA-20261204/r6/producers-preservation/test_existing_producers.py:5:21: F401 [*] `pathlib.Path` imported but unused
+  |
+3 | import ast
+4 | import unittest
+5 | from pathlib import Path
+  |                     ^^^^ F401
+6 | from unittest import mock
+  |
+  = help: Remove unused import: `pathlib.Path`
+
+sdd/tasks/VARREDURA-20261204/r6/producers-preservation/test_preservation.py:349:13: E731 Do not assign a `lambda` expression, use a `def`
+    |
+347 |     def test_f0_standalone_native_and_union_outputs(self):
+348 |         for operation in ("native", "patch"):
+349 |             factory = lambda selected=operation: f0_fixture(selected)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ E731
+350 |             collision_cases(self, factory)
+351 |             collision_cases(self, factory, concurrent=True)
+    |
+    = help: Rewrite `factory` as a `def`
+
+Found 6 errors.
+[*] 3 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).

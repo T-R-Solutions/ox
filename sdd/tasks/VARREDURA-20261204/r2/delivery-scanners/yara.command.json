@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges:true",
+    "--user",
+    "1000:1000",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,mode=1777",
+    "--volume",
+    "/tmp/ox-r2-delivery-scanners-z0_bh7e1/project:/project:ro,z",
+    "--volume",
+    "/tmp/ox-r2-delivery-scanners-z0_bh7e1/out:/out:rw,z",
+    "--workdir",
+    "/project",
+    "sha256:ba433fc14e379a9bd4ca35d7db8b8db6948c506cb0a921fe37d6d79617bbf19c",
+    "scan",
+    "--output-format",
+    "json",
+    "--recursive",
+    "/project/scripts/rules/yara-x/ox.yar",
+    "/project"
+  ],
+  "exit": 0,
+  "files": 359
+}

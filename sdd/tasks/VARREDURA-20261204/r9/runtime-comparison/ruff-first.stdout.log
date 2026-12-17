@@ -1,0 +1,23 @@
+sdd/tasks/VARREDURA-20261204/r9/runtime-comparison/method.py:7:21: F401 [*] `pathlib.Path` imported but unused
+  |
+5 | import importlib.util
+6 | import sys
+7 | from pathlib import Path
+  |                     ^^^^ F401
+8 | from unittest import mock
+  |
+  = help: Remove unused import: `pathlib.Path`
+
+sdd/tasks/VARREDURA-20261204/r9/runtime-comparison/method.py:19:10: RUF021 [*] Parenthesize `a and b` expressions when chaining `and` and `or` together, to make the precedence clear
+   |
+17 |         isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id in CONSTANTS
+18 |                                             for target in node.targets)
+19 |     ) or isinstance(node, ast.FunctionDef) and node.name in {"retained_runtime", "runtime_compositor_diff"}]
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ RUF021
+20 |     main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "main")
+21 |     helper_present = any(isinstance(node, ast.FunctionDef) and node.name == "retained_runtime" for node in selected)
+   |
+   = help: Parenthesize the `and` subexpression
+
+Found 2 errors.
+[*] 2 fixable with the `--fix` option.

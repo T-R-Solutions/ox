@@ -121,6 +121,18 @@ def complete_recipe(text):
     return environment, tokens
 
 
+def validation_context_conflicts(workflow, template):
+    """Detect the two former self-validation escape hatches, without executing agents."""
+    stage = re.search(r"^### 8\. [^\n]*\n(.*?)(?=^### |^## |\Z)", workflow, re.M | re.S)
+    context = re.search(r"^Contexto do validador: (.+)$", template, re.M)
+    conflicts = set()
+    if stage and re.search(r"\([^)]*Local[^)]*\braiz\b[^)]*\)", stage.group(1), re.I):
+        conflicts.add("local-self-validation")
+    if context and re.search(r"\bmesmo contexto\b", context.group(1), re.I):
+        conflicts.add("inherited-context-option")
+    return conflicts
+
+
 class InstructionRoutes(unittest.TestCase):
     def test_routes_separate_known_coordination_from_material_risk(self):
         route_text = sections(agent_text(COMMON))["Rotas"]
@@ -353,6 +365,37 @@ class InstructionRoutes(unittest.TestCase):
                 owners.setdefault(piece, set()).add(path)
         shared = {piece: sorted(paths) for piece, paths in owners.items() if len(paths) > 1}
         self.assertEqual(shared, {}, "trecho de 8 palavras repetido: aponte para a fonte única")
+
+    def test_validation_has_no_local_or_template_self_acceptance_exception(self):
+        workflow, template = agent_text(COMMON), agent_text("sdd/templates/task.md")
+        self.assertEqual(validation_context_conflicts(workflow, template), set())
+        # The former instructions are controlled faults in memory, never workspace edits.
+        former_stage = re.sub(
+            r"(^### 8\. [^\n]*\n)",
+            r"\1O verificador (na rota Local, a raiz) executa os métodos.\n",
+            workflow, count=1, flags=re.M,
+        )
+        former_template = re.sub(
+            r"^Contexto do validador: .+$",
+            "Contexto do validador: <independente | mesmo contexto — motivo>",
+            template, count=1, flags=re.M,
+        )
+        cases = (
+            (former_stage, template, {"local-self-validation"}),
+            (workflow, former_template, {"inherited-context-option"}),
+            (former_stage, former_template,
+             {"local-self-validation", "inherited-context-option"}),
+        )
+        for candidate_workflow, candidate_template, expected in cases:
+            with self.subTest(conflicts=expected):
+                self.assertEqual(
+                    validation_context_conflicts(candidate_workflow, candidate_template), expected
+                )
+        reworded = re.sub(
+            r"^Contexto do validador: .+$", "Contexto do validador: <protocolo da rodada>",
+            template, count=1, flags=re.M,
+        )
+        self.assertEqual(validation_context_conflicts(workflow, reworded), set())
 
     def test_template_keeps_the_tables_the_validator_reads(self):
         if str(ROOT / "sdd/tools") not in sys.path:

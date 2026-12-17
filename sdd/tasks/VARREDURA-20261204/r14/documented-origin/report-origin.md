@@ -1,0 +1,17 @@
+# Origem do relatório da varredura do Ox
+
+O mantenedor produz a varredura completa com o comando `./scripts/automate.sh run --scope complete` a partir da raiz do Ox e com o Shared Toolbox configurado conforme o workflow. O runner do Ox seleciona os checks, prepara os inputs e aplica os critérios de cada fase. O Shared Toolbox fornece as imagens e bases dos scanners centrais, executa as ferramentas em contêineres e preserva suas saídas e códigos. O Ox consolida as avaliações em `results.json` e publica o arquivo junto aos logs. [Workflow do Ox](../../../../../sdd/workflow.md#verificação-completa) · [Trechos conferidos](sources.json)
+
+| Passo | Como o resultado é produzido | Referência no conjunto de fontes |
+|---|---|---|
+| Seleção | O Ox lê o catálogo e escolhe os checks. `plan` lista comandos em JSON. `run` prepara o ambiente temporário e executa a seleção. | OX-RUN, linhas 48–61 e 239–250 |
+| Execução | O Ox prepara o snapshot e passa o comando nativo ao adapter. Para scanners centrais, o Shared Toolbox monta as fontes em `/project` em leitura, usa as imagens e bases selecionadas e disponibiliza `/out` quando `--results` foi solicitado. | OX-RUN, linhas 239–250 · TOOLBOX, linhas 1–23, 34–37 e 73–80 |
+| Captura | O Shared Toolbox preserva o código nativo e distingue falhas de infraestrutura, timeout e interrupção. Os arquivos de stdout, stderr e diagnóstico são suportados pela plataforma. O runner do Ox também captura os streams das suas próprias fases em diretórios exclusivos. | TOOLBOX, linhas 14–17 e 82–92 · OX-RUN, linhas 98–117 |
+| Avaliação | O Ox confere a avaliação do adapter e a consistência do código reportado, preserva `tool_exit_code` quando fornecido e agrega os registros das fases. O resumo de governança projeta metadados limitados e sanitizados, com indicação de omissão ou truncamento. | OX-JSON, linhas 142–185 · OX-RUN, linhas 98–126 |
+| Publicação | A finalização chama a retenção e confere cada referência antes de anunciar a publicação. O nome retido segue `.local/logs/AAAA-MM-DD/<id>--results.json.log`. A política conserva até duas datas. | OX-PUB, linhas 34–49 e 58–85 · OX-RET, linhas 5–16 |
+
+Para o Gitleaks, o contrato do Ox documenta `gitleaks dir` com `redact=100`, `ignore-gitleaks-allow` e código 10 por achados. A fase `history` usa `gitleaks git` com a mesma política. A redação ocorre no scanner. A captura de streams e a projeção do resumo são etapas distintas do fluxo. [Trechos conferidos, OX-RUN e TOOLBOX](sources.json)
+
+O recorte preservado identifica a origem como `.local/logs/2026-12-03/ox-run-1hbtW7xo--results.json.log`. O recorte contém 14 fases, 195 coordenadas do Gitleaks nos arquivos correntes, com `file`, `line` e `rule`, e 31 coordenadas de evidência desatualizada. Para `history`, o recorte registra `findings`, código da fase 1 e código da ferramenta 10. Esses são os dados observáveis da execução histórica nesta análise. A documentação descreve os logs nativos e a publicação do resumo do Ox. A existência de um extrato adicional para `history` ou MIGRAÇÃO ainda depende de referência publicada pelo mantenedor. [Recorte nominal preservado](../../r2/validation/round3/original-diagnostics.json)
+
+A conferência atual foi documental. Os trechos do código fundamentam o fluxo vigente. O recorte histórico fundamenta a identificação do relatório e os metadados preservados daquela coleta. [Proveniência e trechos](sources.json)

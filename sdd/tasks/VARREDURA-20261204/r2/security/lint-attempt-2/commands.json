@@ -1,0 +1,132 @@
+[
+  {
+    "name": "ruff",
+    "image": "sha256:8cf322da34f777cef86f18f99266bfc1a7b545d6badbb8b365dd5885b7a8992c",
+    "argv": [
+      "/usr/bin/docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges:true",
+      "--user",
+      "1000:1000",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,mode=1777",
+      "--volume",
+      "/tmp/ox-r2-security-lint-t9ebseh9:/project:ro,z",
+      "--workdir",
+      "/project",
+      "sha256:8cf322da34f777cef86f18f99266bfc1a7b545d6badbb8b365dd5885b7a8992c",
+      "check",
+      "--config",
+      "/project/scripts/config/native/ruff/ruff.toml",
+      "--ignore-noqa",
+      "--no-fix",
+      "--no-cache",
+      "--output-format",
+      "json",
+      "/project/sdd/tasks/VARREDURA-20261204/r2/security/exercise.py"
+    ],
+    "exit": 0,
+    "observed": [],
+    "inputs": [
+      {
+        "path": "sdd/tasks/VARREDURA-20261204/r2/security/exercise.py",
+        "digest": "d96ff19641c70f9c1b883786b69e25aa498f06ddbeac2c15eef209eeb3f62608"
+      },
+      {
+        "path": "scripts/config/native/ruff/ruff.toml",
+        "digest": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb"
+      },
+      {
+        "path": "scripts/config/native/bandit/bandit.yaml",
+        "digest": "6e8208e442237c5fe77b1907e8839aa741b6c37dc1c53404b4f135cb3cf781be"
+      },
+      {
+        "path": "scripts/config/native/bandit/bandit.ini",
+        "digest": "67677eb188e0d174372f885a5bdad9a0e3543b83fdf592e730a2502511d8b88e"
+      },
+      {
+        "path": "scripts/config/native/bandit/bandit-baseline.json",
+        "digest": "08024674462c7df5e0f1be46eb15bfd8d70f44994d99d26e526220406caaa6a2"
+      }
+    ]
+  },
+  {
+    "name": "bandit",
+    "image": "sha256:4017dbc3a35b7687b748de5444823dad6339f09e6e7fb8c8b84a6b8f351bae8c",
+    "argv": [
+      "/usr/bin/docker",
+      "run",
+      "--rm",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges:true",
+      "--user",
+      "1000:1000",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,mode=1777",
+      "--volume",
+      "/tmp/ox-r2-security-lint-t9ebseh9:/project:ro,z",
+      "--workdir",
+      "/project",
+      "sha256:4017dbc3a35b7687b748de5444823dad6339f09e6e7fb8c8b84a6b8f351bae8c",
+      "--quiet",
+      "--configfile",
+      "/project/scripts/config/native/bandit/bandit.yaml",
+      "--ini",
+      "/project/scripts/config/native/bandit/bandit.ini",
+      "--ignore-nosec",
+      "--baseline",
+      "/project/scripts/config/native/bandit/bandit-baseline.json",
+      "-f",
+      "json",
+      "/project/sdd/tasks/VARREDURA-20261204/r2/security/exercise.py"
+    ],
+    "exit": 1,
+    "observed": [
+      {
+        "code": "B404",
+        "line": 7,
+        "message": "Consider possible security implications associated with the subprocess module."
+      },
+      {
+        "code": "B108",
+        "line": 36,
+        "message": "Probable insecure usage of temp file/directory."
+      },
+      {
+        "code": "B603",
+        "line": 44,
+        "message": "subprocess call - check for execution of untrusted input."
+      }
+    ],
+    "inputs": [
+      {
+        "path": "sdd/tasks/VARREDURA-20261204/r2/security/exercise.py",
+        "digest": "d96ff19641c70f9c1b883786b69e25aa498f06ddbeac2c15eef209eeb3f62608"
+      },
+      {
+        "path": "scripts/config/native/ruff/ruff.toml",
+        "digest": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb"
+      },
+      {
+        "path": "scripts/config/native/bandit/bandit.yaml",
+        "digest": "6e8208e442237c5fe77b1907e8839aa741b6c37dc1c53404b4f135cb3cf781be"
+      },
+      {
+        "path": "scripts/config/native/bandit/bandit.ini",
+        "digest": "67677eb188e0d174372f885a5bdad9a0e3543b83fdf592e730a2502511d8b88e"
+      },
+      {
+        "path": "scripts/config/native/bandit/bandit-baseline.json",
+        "digest": "08024674462c7df5e0f1be46eb15bfd8d70f44994d99d26e526220406caaa6a2"
+      }
+    ]
+  }
+]

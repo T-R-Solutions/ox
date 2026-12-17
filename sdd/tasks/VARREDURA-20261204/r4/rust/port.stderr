@@ -1,0 +1,160 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libm v0.2.16
+   Compiling crc32fast v1.5.5
+   Compiling simd-adler32 v0.3.10
+   Compiling version_check v0.9.5
+   Compiling cfg-if v1.0.5
+   Compiling adler2 v2.0.1
+   Compiling float-cmp v0.9.0
+   Compiling arrayvec v0.7.8
+   Compiling smallvec v1.16.5
+   Compiling log v0.4.35
+   Compiling bitflags v2.13.2
+   Compiling arrayref v0.3.9
+   Compiling tinyvec v1.13.3
+   Compiling siphasher v1.0.4
+   Compiling roxmltree v0.20.0
+   Compiling base64 v0.22.1
+   Compiling pico-args v0.5.0
+   Compiling xmlwriter v0.1.0
+   Compiling unicode-script v0.5.9
+   Compiling imagesize v0.13.0
+   Compiling unicode-vo v0.1.0
+   Compiling unicode-bidi v0.3.18
+   Compiling data-url v0.3.2
+   Compiling strict-num v0.1.1
+   Compiling miniz_oxide v0.9.1
+   Compiling fdeflate v0.3.7
+   Compiling simplecss v0.2.2
+   Compiling kurbo v0.11.3
+   Compiling slotmap v1.1.1
+   Compiling flate2 v1.1.11
+   Compiling png v0.18.1 (/home/rodrigo/Projetos/ox/application/vendor/png-0.18.1)
+   Compiling syn v3.0.10
+   Compiling svgtypes v0.15.3
+   Compiling core_maths v0.1.1
+   Compiling ttf-parser v0.25.1
+   Compiling bytemuck_derive v1.12.1
+   Compiling fontdb v0.23.0
+   Compiling bytemuck v1.25.2
+   Compiling font-types v0.10.1
+   Compiling tiny-skia-path v0.11.4
+   Compiling read-fonts v0.35.0
+   Compiling tiny-skia v0.11.4 (/home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4)
+warning: unused import: `tiny_skia_path::f32x2`
+  --> /home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4/src/wide/mod.rs:32:9
+   |
+32 | pub use tiny_skia_path::f32x2;
+   |         ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4/src/edge_builder.rs:244:24
+    |
+244 | pub fn edge_iter(path: &Path) -> PathEdgeIter {
+    |                        ^^^^^     ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                        |
+    |                        the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+244 | pub fn edge_iter(path: &Path) -> PathEdgeIter<'_> {
+    |                                              ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4/src/pixmap.rs:185:19
+    |
+185 |     pub fn as_ref(&self) -> PixmapRef {
+    |                   ^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+185 |     pub fn as_ref(&self) -> PixmapRef<'_> {
+    |                                      ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4/src/pixmap.rs:193:19
+    |
+193 |     pub fn as_mut(&mut self) -> PixmapMut {
+    |                   ^^^^^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+193 |     pub fn as_mut(&mut self) -> PixmapMut<'_> {
+    |                                          ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4/src/pixmap.rs:481:19
+    |
+481 |     pub fn as_ref(&self) -> PixmapRef {
+    |                   ^^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                   |
+    |                   the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+481 |     pub fn as_ref(&self) -> PixmapRef<'_> {
+    |                                      ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4/src/pixmap.rs:526:32
+    |
+526 |     pub(crate) fn as_subpixmap(&mut self) -> SubPixmapMut {
+    |                                ^^^^^^^^^     ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                |
+    |                                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+526 |     pub(crate) fn as_subpixmap(&mut self) -> SubPixmapMut<'_> {
+    |                                                          ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> /home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4/src/pixmap.rs:537:29
+    |
+537 |     pub(crate) fn subpixmap(&mut self, rect: IntRect) -> Option<SubPixmapMut> {
+    |                             ^^^^^^^^^                           ^^^^^^^^^^^^ the same lifetime is hidden here
+    |                             |
+    |                             the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+537 |     pub(crate) fn subpixmap(&mut self, rect: IntRect) -> Option<SubPixmapMut<'_>> {
+    |                                                                             ++++
+
+warning: hiding a lifetime that's named elsewhere is confusing
+  --> /home/rodrigo/Projetos/ox/application/vendor/tiny-skia-0.11.4/src/shaders/pattern.rs:87:10
+   |
+82 |         pixmap: PixmapRef<'a>,
+   |                           -- the lifetime is named here
+...
+87 |     ) -> Shader {
+   |          ^^^^^^ the same lifetime is hidden here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: consistently use `'a`
+   |
+87 |     ) -> Shader<'a> {
+   |                ++++
+
+warning: `tiny-skia` (lib) generated 8 warnings (run `cargo fix --lib -p tiny-skia` to apply 8 suggestions)
+   Compiling harfrust v0.3.2
+   Compiling usvg v0.45.1 (/home/rodrigo/Projetos/ox/application/vendor/usvg-0.45.1)
+   Compiling ox-dependency-port-tests v0.0.0 (/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r2/dependencies/port-harness)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.84s
+     Running tests/png18_codec.rs (/tmp/ox-varredura-r4-rust-oe5F0AAH/target/debug/deps/png18_codec-d627f4c91ffba38e)
+     Running tests/shaping.rs (/tmp/ox-varredura-r4-rust-oe5F0AAH/target/debug/deps/shaping-6c4624fb88ee889e)

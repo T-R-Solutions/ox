@@ -1,0 +1,152 @@
+**Promotion decision: INCONCLUSIVE — do not promote canonical candidate SHA-256 `47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d`.** The supplied functional projection passes the focused checks. Its binding to the absent canonical bytes remains metadata, so evidence is insufficient for unconditional promotion of that exact artifact. Nothing was applied or written.
+
+No separately addressable opaque output endpoint was supplied or available. This response returns the review; no external delivery was attempted.
+
+| Focus | State | Expected | Independent observation and limits |
+|---|---|---|---|
+| GC-01 | APPROVED, for the supplied projection | Exact 291-byte counterpart, pinned SHA, and both fields derived from nominated Rust sources | Recomputed both source hashes and independently rebuilt the counterpart byte-for-byte. Fields occur at lines 3 and 4. The full historical source member is absent; its provenance hash is metadata. |
+| GC-02 | INCONCLUSIVE | Preserve every prior functional field and all 219 records; add exactly two specified AND records; establish promotion sufficiency | Delivered candidate preserves the entire delivered original byte prefix, all 219 parsed records and every top-level field. Its suffix equals delivered `additions.toml`. Both additions contain exactly the specified functional fields. Semantic comparison: APPROVED. Canonical raw identity: UNVERIFIED. |
+| GC-03 | APPROVED, within tested scope | Native positive and mutation controls; retained default detection; explicit position/path limits | Executed all 18 supplied cases under both policies. Candidate suppresses the nominated lines and detects every supplied path/content mutation and synthetic secret. Moved and duplicated exact lines remain suppressed: numeric positions are not enforced. `/project/` received literal-expression checks only. |
+| LC-01 | APPROVED, for selected projections | Resolve the 31 named sources, compare maps, and reject changed counterparts | All 107 selected occurrences were independently checked against projected source lines. Resolver returned one error with the preimage map and zero with the current map. Unchanged counterpart resolves; moved/duplicated counterparts raise `ValueError: Link reference counterpart changed`. Original narratives and full Markdown bodies remain unobserved. |
+
+The map change adds one reference at source line 35 of `r5/validation/independent-verdict.md`, binding the historical `machete-native-assessment.json:3` target to the 291-byte counterpart. It preserves all 31 map entries and increases explicit references from 36 to 37.
+
+The resolver binds an occurrence using **source path, numeric source line and target text**, then verifies the destination’s whole-file SHA. A `:3` locator receives a range check; the resolver does not independently establish its semantic meaning. Gitleaks’ `regexTarget = "line"` matches line content anywhere in the permitted path. The moved/duplicate controls demonstrate that distinction.
+
+Native command and actual exits:
+
+```text
+<exact tools.json executable> dir --config <absolute policy path> \
+  --redact=100 --ignore-gitleaks-allow --exit-code 10 \
+  --report-format json --report-path - .
+```
+
+Each execution used its declared `case.root` as CWD and exactly `PATH=/usr/bin:/bin`, `LC_ALL=C.UTF-8`. Reports were captured in memory. All reported secrets were redacted. All findings below used `generic-api-key`; exit 10 denotes findings.
+
+| Case | Original: exit / findings / lines | Candidate: exit / findings / lines |
+|---|---|---|
+| positive | 10 / 2 / 3,4 | 0 / 0 |
+| wrong-path | 10 / 2 / 3,4 | 10 / 2 / 3,4 |
+| wrong-prefix | 10 / 2 / 3,4 | 10 / 2 / 3,4 |
+| key-1 | 10 / 2 / 3,4 | 10 / 1 / 3 |
+| digest-1 | 10 / 2 / 3,4 | 10 / 1 / 3 |
+| quote-1 | 10 / 2 / 3,4 | 10 / 1 / 3 |
+| punctuation-1 | 10 / 2 / 3,4 | 10 / 1 / 3 |
+| indent-1 | 10 / 2 / 3,4 | 10 / 1 / 3 |
+| spacing-1 | 10 / 2 / 3,4 | 10 / 1 / 3 |
+| key-2 | 10 / 2 / 3,4 | 10 / 1 / 4 |
+| digest-2 | 10 / 2 / 3,4 | 10 / 1 / 4 |
+| quote-2 | 10 / 2 / 3,4 | 10 / 1 / 4 |
+| punctuation-2 | 10 / 2 / 3,4 | 10 / 1 / 4 |
+| indent-2 | 10 / 2 / 3,4 | 10 / 1 / 4 |
+| spacing-2 | 10 / 2 / 3,4 | 10 / 1 / 4 |
+| builtin-synthetic | 10 / 3 / 3,4,8 | 10 / 1 / 8 |
+| moved-lines | 10 / 2 / 4,5 | 0 / 0 |
+| duplicate-line | 10 / 3 / 3,4,5 | 0 / 0 |
+
+There were 36 distinct native executions. Six executions covering the final three cases were repeated to recover truncated tool output; results agreed.
+
+`python3 -I -B inspect-links.py` exited **0**, returning the resolver observations above. Its wrapper exit does not mean every fixture resolved: the two expected exceptions were caught and reported. A separate audited invocation reproduced those observations and recorded 115 file reads, all within the package. Loader imports and top-level behavior were inspected before invocation; `check()`, `main()`, `governance_files()`, validators and repository tests were never called. Read-only Python hash/TOML/map analyses and inspection commands exited **0**.
+
+All twelve managed criterion lines matched their supplied origin hashes. Their broader acceptance states remain:
+
+| Requirement → criterion | State | Actual coverage and missing observation |
+|---|---|---|
+| REQ-01 → AC-01 | INCONCLUSIVE | Focused valid/broken links and changed counterpart detection observed. Closed-record resumption and stale task evidence behavior unobserved. |
+| REQ-02 → AC-02 | UNVERIFIED | No strict Clippy, Deny or effective vulnerability-scanner graph evidence. |
+| REQ-03 → AC-03 | UNVERIFIED | No Ruff/Bandit selection, RustSec database receipt or applicable native gate evidence. |
+| REQ-04 → AC-04 | INCONCLUSIVE | Focused Gitleaks projection and controls observed. Historical-source consumer classification, history, Opengrep and malware remediation remain unobserved. |
+| REQ-05 → AC-05 | UNVERIFIED | No authorized reconciliation of all 14 phases. |
+| REQ-02 → AC-06 | UNVERIFIED | SVG profile, renderer, raster buffers, native journeys and budgets unobserved. |
+| REQ-06 → AC-07 | UNVERIFIED | No application snapshot selection, relevant/irrelevant mutation or native Machete observation. The projected counterpart proves no historical execution. |
+| REQ-07 → AC-08 | UNVERIFIED | No native Opengrep vendor-boundary fixtures or argv observation. |
+| REQ-08 → AC-09 | UNVERIFIED | No qualified stabilized `run --scope complete` receipt. |
+| REQ-09 → AC-10 | INCONCLUSIVE | This independent round supplies fresh observations and returns gaps. The complete required remediation/validation workflow is unobserved. |
+| REQ-10 → AC-11 | UNVERIFIED | Qualified Ox/Toolbox report-origin documentation and claim-to-source comparison absent. |
+| REQ-04 / authorized blob requirement → AC-12 | UNVERIFIED | No revalidation of the 12 nominal blobs, two auxiliaries and 211 tree objects. |
+
+No criterion is marked NOT APPLICABLE merely because this package omits its evidence. **Whole-product acceptance is not established.**
+
+The clarification requiring documentation searches for missing input locations lacks an explicit managed criterion requiring that search. AC-11 addresses qualified documentation but does not establish that activity. This requirement remains **UNVERIFIED** and must remain open.
+
+Exact principal input bindings, recomputed from delivered bytes:
+
+| Input role | Bytes | SHA-256 |
+|---|---:|---|
+| Rust source: `sources/application/crates/ox-ui/src/tokens.rs` | 11787 | `2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036` |
+| Rust source: `sources/application/vendor/png-0.18.1/src/benchable_apis.rs` | 2016 | `be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9` |
+| Exact counterpart / positive fixture | 291 | `70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487` |
+| Delivered original policy | 95871 | `fff7e24d2ee4ed66c9e1ada0b221bcffb438b1fe7c88a7105b760c85f2bf9878` |
+| Delivered candidate policy | 96824 | `fb9ed0a3a871fe3cb68afe805e32aa2328eb9e2fc9e0eae50da7fff0855c930a` |
+| Delivered additions | 953 | `4b1a8b21fbf534ad249896544b5df63a5d3c1cc697102b13b53f21f36585d746` |
+| Projected preimage map | 16543 | `2f7d564986952854532a827431d0dcba80821bf021df1dfdee9ff8824a37c0bc` |
+| Projected current map | 16945 | `ec39442c4bae589621452146ff7a9add3f5dd1eb23084cf0d98f012906760dfb` |
+| Authorized Gitleaks executable | 21958840 | `88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509` |
+| Resolver implementation | 14729 | `0ceb57a4c7a32b5236e1d65e1c0e868b49518c1b3d15bd22bdb869894a0668be` |
+| `governance_support.py` loader dependency | 5993 | `3b104bff72c0a367b0893b512d42d8ff7027f292b131b401b208fe88812fd058` |
+| `sddtask.py` parser dependency | 32019 | `f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565` |
+
+The exact per-file source hashes are the `sha256` fields of the [current projected map](/tmp/material-links-ga50yc5a/corpus/tools/governance/config/link-origins.json), bound above. All 31 were recomputed and matched; their bytes equal their preimage counterparts. All 37 explicit references were checked against selected occurrences, and all 15 unique bound destination hashes were recomputed and matched.
+
+The three heading destinations actually read had these identities:
+
+| Destination under `corpus/` | Bytes | SHA-256 |
+|---|---:|---|
+| `sdd/constitution.md` | 196 | `2682513df4753c7ba415f242b1de900525ec74f83292b6e79818a95cb6a35ae8` |
+| `sdd/tasks/VALIDACAO-CODEX-20261203.md` | 172 | `dcd34fd3eb4814e7d50886c1343bb9e31fde9af7bde3ef82a9b9acdb26f2fc7a` |
+| `sdd/workflow.md` | 721 | `0445cca5c399e1a3567595eea1d8e70f41a0bf607f349a4728d8b515cd53bda2` |
+
+Exact scanner fixture bindings, each independently matching `case-inputs.json`:
+
+| Case | Bytes | SHA-256 |
+|---|---:|---|
+| positive; wrong-path; wrong-prefix | 291 each | `70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487` |
+| key-1 | 291 | `50b2222de869614d783e5d0d7e31ea52bcd6c3b4dcefe76474cda746810fac38` |
+| digest-1 | 291 | `378f5248231ac30293f08887b879aec53e6bbee220e64dbb8219b6a16b6c2c4a` |
+| quote-1 | 291 | `80e1ed58611874ea1fd468d1a8a37ad4cbeca29616bd6c62485fc355011ca729` |
+| punctuation-1 | 291 | `c56cafe76496fdbaa836c83ca103acc06c99f7c283f0cfe611ebbd6e39f521ab` |
+| indent-1 | 292 | `ef5b7cb6037736f28c33f281eee0183a467e5ac7b1bea435e69268e1af1a83f6` |
+| spacing-1 | 292 | `f85e9161075e1e3d969e21c34f4f0b9071fd2ebc4c8b4b030a595ae6c55c8d80` |
+| key-2 | 291 | `74b4ea6a716711e58055cbd51ee0a90eda623a815ebd4132dd310d3b3b42991d` |
+| digest-2 | 291 | `2cfa72df827f428c9e4fd27a88cb5efffe9f340242a04332705c23c88473318f` |
+| quote-2 | 291 | `202243d46177fae188975e5c17c5a061cdd3ca950dbb1184f0c8cb5458f94e33` |
+| punctuation-2 | 291 | `7dc5e93e852622bc2d2277f52ba4a274cadf996477c7b2add10b9c0ed7b694f8` |
+| indent-2 | 292 | `19741d55ce92050d7a5478b731ee5826cb42592c098a1b4eaae7be298916cef1` |
+| spacing-2 | 292 | `80fc471f637b94eb275ca56610b6ac23c08edfdcb51f78c1f47bf5ca15a76a66` |
+| builtin-synthetic | 372 | `1ae307781475e68ed734167dbe42c74c727bfb4db90fc2994e4ba96731dd9c7e` |
+| moved-lines | 292 | `ace1b4b82d1b1e07d3719e67bbf9ebc6d278794cda6bdf0fd2f14fcd9be314e4` |
+| duplicate-line | 405 | `37152b8126a05b55f43573099aadcfae52d9aff97a01f139c40a301aebf6a4dc` |
+
+The link boundary fixtures retain current map SHA `ec39442c…` and projected r5 source SHA `d00f8d073d140b808a93735713c515f70ce631b3840d9749b058a7dacf1204e1`. Their changed counterpart hashes are the moved/duplicate hashes above.
+
+Controlling metadata identities:
+
+```text
+review-contract.md       ca8ba8e0dc3a836d8455290ebd541a85baccc3b6c5045a5aa981ca9591f7e02d
+request.md               230c02a4799aa8135640b0e5e62b868a12618b4120b584cf4feaadc8c2a51fa8
+requirements.md          855cb8f03cb7c4e5f173e75bfbcfd491dd1e94bf546d7c9ca0833a5f07dfc354
+criteria.md              6ea7ddf40b91c213c74836a1e5396d4b53cda61cd81421f02b3b142110a57e52
+scope.md                 1664d60ba1dec4066f7e2a578316ec7c28a405ab65de8e4b2cac5ae832cb7330
+tools.json               e2c6a13663210869d4c7fa07dca4db5ad9e8761c3516e245048875986f727268
+method.json              71ebad5be185b669d89f953ef3f276152b551d6556ed443d25613eb1e5eaa467
+proposal.json            1a7e2ecd8302d7dc4e5f6c885667473b1b0784b23674be6e5fda4799de0ca090
+historical-member-pin.json 02a718e62ff8a8e65b8ef4116d8d896c6fac482de752fcb693e27849319aa49f
+source-oracles.json      d86340a5b72a2ae00cae94ad287e0f8fa865dfd24e8ea7da7d5073d06d209051
+projection-function.py.txt 0fc61a8ed4dc07d4c75475245fafe72bd8536ee12a4a7828260c8189a2ccfcb0
+projection-origin.json   a51eafc1e446619fede072473cc8a7ad7d47a9e16e1f9503ff6be1a401002ed3
+policy-projections.json  f36b3c555adf3c3193845dd28c3c095c475c7415845953f968bb19e552864a7e
+source-map-bindings.json 8efdf7a1fbb5a116d975fb913e26d058a1947a9178da226ee3ef6c452df98ac1
+selected-occurrences.json 569d0f62f17e31246a82f8e9171c9386faf17f6000edf709fd8620d2be02515c
+case-inputs.json         6ff850a38a6883dde4dc709585e851f5245f8303d6f75aaf16c72063d37c009c
+criterion-origins.json   a2ea4d3c87366d5e1b21a3a2d7984299e52d3b9a47a085b1223d0b385b099516
+inspect-links.py         0342b353f79ff1105e318a2be8ec7ac1514a2f2febf47f870440ea6d06f29c48
+```
+
+Remaining identity and coverage limits:
+
+- Raw original policy SHA `18b01dc84c1a621eb9cc5b9d468e5acb87e26ff97aefa9a6e26369bd7fd2bc3b`, raw candidate SHA `47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d`, and raw additions SHA `d9fc335423c96e0d41a046363c2eed79e982e7be0cf9b280aad10f21abdb1b87` are supplied metadata. Description-line positions and all delivered hashes matched; absent raw bytes prevent independent raw-hash recomputation.
+- Historical full-source SHA `d0656b1fda5564d935e67bc94bbd1762c9eb974db7478dd3f17dbcd30aa03d74` and projection-origin SHA `1a07a2d3ae5ad1185d495c37260db8eb3f4175923782bf4244eeef62cd0b5370` remain provenance metadata. No historical execution was inferred.
+- Canonical map SHA `ff8634b218b736e1e574a6200d39bce6927fdc5f422d5b944d7284640a6b5efb` remains metadata. Restoring original source/reference hashes reproduced the declared structured fields. Serialization using delivered formatting yielded `eee33b08c2c080f428cf45915e5c553106f6c2fe6470c56b5c7aa877fb03069b`; original byte layout is unavailable, so this does not establish a canonical-map defect.
+- Link-only sources and heading-only destinations cannot establish original-body parsing equivalence, narratives, prior acceptance or historical execution.
+- Native `/project/` behavior, other path representations, unprovided mutation combinations and broader scanner coverage remain unobserved.
+- Promotion can resume after qualified evidence independently binds the canonical candidate bytes to the tested functional projection while preserving the excluded-context boundary. Broader acceptance requires the missing observations listed for all twelve criteria and the undocumented search requirement.

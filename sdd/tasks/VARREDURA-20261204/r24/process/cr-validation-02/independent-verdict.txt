@@ -1,0 +1,78 @@
+**CR-01: REJECTED. O aceite integral permanece não demonstrado.**
+
+Não recebi histórico, identidades, atribuições ou instruções de equipe desta execução fora do pacote. Recebi as instruções gerais da sessão e o contrato fornecido. Não houve contato incidental que exigisse interromper a observação.
+
+Abri primeiro `material-manifest.json`. Os nove membros conferiram em tamanho e SHA-256 antes e depois dos testes. Não editei arquivos nem executei o coletor, scanners, runner global, Git ou rede.
+
+O candidato acrescenta somente duas linhas à preimagem:
+
+| Input e papel | Bytes | SHA-256 |
+|---|---:|---|
+| `r10/init-propagation/run_checks.py`: referência canônica | 3213 | `4c927faec5a2e84de2fe4b1a70c4b22a6029d68d4aff0738f0638804d18496cf` |
+| `run_checks_r10.original.py.txt`: preimagem; idêntica à referência | 3213 | `4c927faec5a2e84de2fe4b1a70c4b22a6029d68d4aff0738f0638804d18496cf` |
+| `run_checks_r10.py`: candidato | 3340 | `536445dd801958b66b5c54b3d378fef451af73632a012646d27df44ed09335d7` |
+| `test_capture_r10_names.py`: teste submetido, examinado antes da execução | 10653 | `573a561ac78d9d2315566a9ed9f8de7cd9ec73add318bd193029d2a587465b04` |
+
+Os demais inputs tiveram papéis de contrato e metodologia: `review-request.txt`, as duas skills e as duas referências de testes. Apliquei `software-testing`.
+
+O achado está na [guarda de `capture()`](/tmp/ox-r24-capture-review-rpmd2xf9/sdd/tasks/VARREDURA-20261204/r24/candidates/run_checks_r10.py:18) e na concatenação posterior de `name` com os sufixos. `isinstance(name, str)` aceita subclasses cujos operadores podem alterar o destino:
+
+```python
+class RedirectName(str):
+    def __add__(self, suffix):
+        return "../redirected" + suffix
+
+name = RedirectName("valid-name")
+```
+
+O conteúdo de `name` atende ao alfabeto permitido e passa pela expressão regular. Contudo, `name + suffix` despacha o método sobrescrito. Na fixture exclusivamente em memória, `capture()` abriu os três destinos no pai de `HERE` e chamou o filho simulado uma vez, sem rejeição.
+
+**Esperado:** destinos sempre filhos diretos de `HERE`; qualquer valor rejeitado deve falhar antes de consultas, criação de outputs ou filho. **Observado:** um tipo aceito redireciona todos os destinos. Isso viola o contrato da fronteira. Não demonstra exploração pelo caminho usual da CLI, que produz strings nativas.
+
+A retomada exige impedir esse redirecionamento na representação aceita e repetir os controles, incluindo subclasses. Não alterei implementação ou critérios.
+
+Os testes próprios produziram estas observações:
+
+| Controle | Resultado |
+|---|---|
+| Strings comuns: caracteres permitidos, separadores, traversal, controles, Unicode e tipos distintos de string | 71 casos aceitos; 179 rejeitados antes de qualquer efeito |
+| Preservação diante da preimagem | 60 combinações equivalentes: argv, cwd, identidade de env (`None`, vazio e explícito), bytes, receipt, impressão e retorno |
+| Exits brutos | `0`, `1`, `2` e `-9` preservados no receipt; retorno `None` mantido |
+| Destinos existentes | 12 combinações preservadas: três sufixos × arquivo, diretório, link e link pendente; nenhum open ou filho |
+| Contraprova da preimagem | Traversal reproduzido somente no armazenamento temporário em memória |
+| Subclasse aceita de `str` | Três destinos fora de `HERE`; teste independente do invariante falhou |
+
+Comandos e exits efetivos:
+
+| Execução | Exit | Interpretação |
+|---|---:|---|
+| `python -B -` para integridade | 127 | `python` indisponível |
+| `python3 -B -` para integridade inicial | 0 | Nove membros conformes |
+| `python3 -B sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py` | 1 | Cinco testes; zero failures, 15 errors por indisponibilidade de temporário gravável; inputs inalterados |
+| Duas primeiras versões do harness próprio, via `python3 -B -` | 1, 1 | Erros do harness: literal bytes e ligação do mock; excluídos da evidência comportamental |
+| Harness próprio corrigido, via `python3 -B -` | 0 | Controles acima concluídos e contraprova confirmada |
+| Teste independente `test_accepted_str_subtype_cannot_redirect_outputs`, via `python3 -B -` | 1 | Uma falha: destinos escaparam de `HERE` |
+| Integridade final e diff, via `python3 -B -` | 0 | Nove membros preservados; apenas a guarda acrescentada |
+
+As leituras nominais terminaram com exit 0. Não usei `--record`. A execução nativa bloqueada não foi convertida em aprovação; os controles posteriores usaram mocks em memória para filesystem e subprocesso. Eles não demonstram comportamento real de permissões, links ou concorrência do filesystem.
+
+A matriz do pedido e dos critérios permanece:
+
+| Pedido → critério | Estado | Observação, esperado e condição de retomada |
+|---|---|---|
+| ox; links e evidência → AC-01 | **UNVERIFIED** | Sem fontes ou fixtures dos links e registros. Retomar com casos válidos, defeituosos e evidência alterada autorizados. |
+| rust-clippy, deny, trivy, grype, osv → AC-02 | **UNVERIFIED** | Grafo e checks ausentes. Retomar com fontes consumidas e execução dos gates ou dependência impeditiva identificada. |
+| ruff, bandit, audit/RustSec → AC-03 | **UNVERIFIED** | Sem bindings, recibo da base ou checks aplicáveis. CR-01 não dispõe dos B108/B603. |
+| gitleaks, history, opengrep, malware → AC-04 | **UNVERIFIED** | Ocorrências e proveniência não fornecidas. Retomar com recortes e oráculos por causa, preservando detecção e retenção. |
+| Correspondência das 14 fases → AC-05 | **INCONCLUSIVE** | Integridade local e preimagem verificadas; falta a correspondência ocorrência → correção/pendência → observação por fase. Nenhuma aprovação histórica foi renovada. |
+| Compatibilidade SVG, renderer e comportamento nativo → AC-06 | **UNVERIFIED** | Sem grafo, assets, buffers ou jornadas X11/Wayland. Retomar com esses materiais e métodos autorizados. |
+| Integridade Cargo em `snapshot/application` → AC-07 | **UNVERIFIED** | Sem seletor ou fixtures pertinentes. Integridade deste pacote não prova vínculo dos inputs Cargo. |
+| Exclusão Opengrep ancorada → AC-08 | **UNVERIFIED** | Sem argv e fixture nativa pertinente. Retomar com vendor, vendorized e scripts/vendor conforme o critério. |
+| `run --scope complete` estabilizado → AC-09 | **UNVERIFIED** | Recibo não incluído; execução global não realizada. Retomar com recibo publicado, resultados e vínculos de integridade. |
+| SDD e pendências de validação; governance-tests → AC-10 | **UNVERIFIED** | Sem eventos das rodadas ou evidência atual da fase. Retomar com recortes factuais e configuração de contexto suficientes. |
+| Origem dos relatórios Ox/Toolbox → AC-11 | **UNVERIFIED** | Documentos qualificados não incluídos. Retomar com tabela afirmação → fonte/localizador/hash. |
+| Doze blobs, auxiliares e árvores → AC-12 | **UNVERIFIED** | Esses objetos não estão no pacote. Os nove membros verificados não os substituem. |
+| Pesquisa documental e projeção → AC-13 | **UNVERIFIED** | Sem fontes nominadas, metadados ou receita. Retomar com os objetos autorizados, preservando limites dos diagnósticos protegidos. |
+| Ambiente do helper shell → AC-14 | **UNVERIFIED** | Helper, preimagem e chamadores ausentes. Preservar `env` em `capture()` não demonstra filtragem por `support.environment`. |
+
+O requisito adicional **CR-01**, sem AC numerado próprio, foi avaliado separadamente e recebeu **REJECTED**. As 14 fases originais estão mapeadas acima, mas suas correções não foram demonstradas neste pacote. As falhas relatadas de ox, governance-tests e Bandit continuam pendentes de observação atual; nenhum exit bruto foi reinterpretado como exigência automática de falha global, e nenhuma baseline, pin ou disposição B603 foi aprovada.

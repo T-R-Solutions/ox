@@ -1,0 +1,147 @@
+**O pedido integral permanece incompleto e sem aceite.** A correção focada do ambiente passou nas observações autorizadas, mas Bandit retornou **445 achados residuais, exit 1**. Não há evidência admissível de uma nova execução completa sobre a entrega estabilizada.
+
+A observação foi independente, sem alterações, fixtures físicas, execução de payloads Bash, Git, rede ou varredura global.
+
+**Entradas e identidades observadas**
+
+Os cinco objetos canônicos foram abertos por descritores, sem seguir symlinks, exclusivamente para tamanho/SHA. Todos corresponderam a `applied-inputs.json`. Base dos caminhos: `/home/rodrigo/Projetos/ox/`.
+
+| Objeto canônico | Bytes | SHA-256 observado |
+|---|---:|---|
+| `scripts/config/native/gitleaks/gitleaks.toml` | 94.424 | `47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d` |
+| `scripts/tests/test_snapshots.py` | 16.106 | `2964f7a59474c84468b55f7dd76c5d67e8be37c1beeb3e7ba5565499eed43768` |
+| `scripts/config/automation.json` | 35.768 | `618e7c46fd616d01d9cd99c0a526b2e67806bec6e7854d14805e68ef844a0cbf` |
+| `scripts/config/native/bandit/bandit-baseline.json` | 218.911 | `aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a` |
+| `tools/governance/config/link-origins.json` | 19.521 | `ff8634b218b736e1e574a6200d39bce6927fdc5f422d5b944d7284640a6b5efb` |
+
+Há cópias exatas entregues da política Gitleaks atual, do harness atual e da baseline canônica. Para automação e mapa canônico, a observação externa comprova somente identidade: as estruturas entregues são projeções, incapazes de provar campos omitidos.
+
+Os demais papéis de entrada foram:
+
+| Entrada | Papel e identidade conferida | Limite |
+|---|---|---|
+| Políticas original/atual | Configuração exata; 93.481/94.424 bytes; hashes conferidos contra `policy-bindings.json` | Rótulos históricos não autorizam supressões |
+| Contraparte Machete | Projeção de 291 bytes; SHA `70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487` | Não é o relatório original completo |
+| Dois arquivos Rust nominados | Oráculos de digest; ambos conferidos contra `source-oracles.json` | Não compilados nem executados |
+| Harness anterior/atual e `support.py` | Fontes completas; hashes de `environment/provenance.json` conferidos | Métodos físicos não executados |
+| Inventário de chamadores | 28 fontes nominadas: 27 identidades atuais conferidas e uma identidade da referência anterior | A projeção contém imports/símbolos, sem argumentos omitidos |
+| Corpus estático | 317 caminhos únicos; todos os hashes entregues conferidos | 307 fontes exatas e dez projetadas |
+| Documentação | 11 excertos de seis fontes; hashes e intervalos conferidos | Pins das fontes completas são metadados fornecidos |
+| Consolidado publicado | 4.799 bytes; SHA `8885359a3fa721d5fad6b8aef6aa11ea9279adb6b903e26c530b0abbf3451b31` | Somente projeção estrutural autorizada |
+
+No consolidado `.local/logs/2026-12-06/ox-run-qCD9L5Gl--results.json.log`, observei `scope=complete`, **24 resultados** e **`product_acceptance=false`**. Nenhuma linha por check ou campo livre foi investigado.
+
+**Decisões focadas**
+
+| Foco | Estado | Observado versus esperado; cobertura e lacunas |
+|---|---|---|
+| GC-01 | **APPROVED**, consistência local | Reconstruí independentemente os 291 bytes usando os dois digests Rust e a função pura. Resultado idêntico à contraparte e ao pin do membro histórico; campos nas linhas 3/4. O bruto histórico e sua autenticação externa permanecem não observados. |
+| GC-02 | **APPROVED** | Política atual é exatamente a original acrescida dos 943 bytes entregues: todos os campos, comentários, descrições e 219 registros anteriores preservados; somente dois registros novos. Ambos vinculam `generic-api-key`, caminho exato e linha completa por `AND`. Nenhuma aprovação dos registros históricos foi inferida. |
+| GC-03 | **APPROVED**, controles relativos | Executei os 18 casos atuais e o positivo com política original. Caminho, prefixo, chave, digest, aspas, pontuação, indentação, espaçamento e segredo sintético tiveram a resposta discriminante esperada. A alternativa `/project/` passou somente na avaliação literal da expressão; seu comportamento nativo no contêiner está **UNVERIFIED**. |
+| LC-01 | **APPROVED**, projeção delimitada | `link_errors` examinou somente 31 fontes selecionadas, contendo 107 ocorrências. Preimagem: um erro; atual: zero. Controle inalterado passou; contrapartes movida/duplicada foram rejeitadas pelo digest integral. Não foram observados corpos omitidos nem o restante da governança. |
+| EV-01 | **APPROVED** | Fonte atual e binding conferidos. Quatro testes fornecidos passaram; mocks próprios também confirmaram overrides vazios, preservação dos mappings, retorno, falhas e interface do subprocesso. Nenhum Bash real foi iniciado. |
+| DR-01 | **APPROVED**, pesquisa delimitada | Recibo localizado, projeção exata reconstruída e diagnósticos insuficientes distinguidos com fontes. Permanecem quatro registros de links protegidos e um subteste com apenas metadados/proveniência de streams, sem diagnóstico atual suficiente para correção causal. |
+| ST-01 | **REJECTED**, aceite estático | Ruff: zero achados, exit 0. Bandit: 445 achados, exit 1, sem erros de análise. Identidades e baseline foram conferidas; isso não dispõe dos achados restantes. |
+| AP-01 | **APPROVED** | Cinco tamanhos/SHA canônicos conferidos pelo método fechado. A aprovação não abrange conteúdo externo, campos omitidos da automação ou equivalência integral do mapa projetado. |
+
+O delta do mapa contém uma única ocorrência nova, no documento selecionado, linha 35. A estrutura do mapa privado corresponde aos metadados fornecidos; seus 31 digests de fontes e 22 digests de endpoints foram adaptados às projeções. Portanto, seu hash local não é o hash do mapa canônico.
+
+Nos controles Gitleaks:
+
+| Casos | Exit nativo | Achados |
+|---|---:|---:|
+| Positivo, política original | 10 | 2 |
+| Positivo, política atual | 0 | 0 |
+| Caminho e prefixo incorretos | 10 cada | 2 cada |
+| Doze alterações de chave/digest/forma | 10 cada | 1 cada |
+| Segredo sintético adicional | 10 | 1 |
+| Linha movida e linha duplicada | 0 cada | 0 |
+
+Mover ou duplicar conteúdo idêntico conserva o casamento por conteúdo da linha. A política não vincula sua posição numérica; nesses controles, o resolver rejeitou a alteração pelo **digest do arquivo inteiro**.
+
+**Resultado estático e risco residual**
+
+Bandit encontrou **116 B603 LOW/HIGH confidence** e **329 B108 MEDIUM/MEDIUM confidence**, distribuídos em 166 arquivos.
+
+| Superfície | Observação | Disposição nesta rodada |
+|---|---|---|
+| `scripts/tests/test_snapshots.py:66`, B603 | Subprocesso explícito permanece; ambiente filtrado e interface passaram nos mocks | Controle AC-14 aprovado; B603 continua pendente, sem supressão |
+| `scripts/tests/test_gitleaks_manifest_exceptions.py:45`, B603 | Chamada em `scan`, linhas 35–49, inspecionada estaticamente | Sem execução física ou disposição contextual suficiente |
+| 164 fontes sob caminhos históricos | 114 B603 e 329 B108 | O caminho histórico não prova inatividade nem ausência de consumidores |
+| Dez fontes projetadas | 39 achados: cinco B603 e 34 B108 | Resultado vale para os bytes entregues; resultado integral canônico não observado |
+
+B603 exige avaliar a confiança dos argumentos, ambiente e executáveis consumidos. B108 exige distinguir referências documentais de acessos efetivos a caminhos temporários e verificar seus controles. A análise estática encontrou usos distintos; não sustenta uma dispensa coletiva.
+
+Dos **113 bindings de fontes**, 108 corresponderam a bytes exatos e cinco corresponderam apenas aos metadados canônicos de fontes projetadas. Os bindings de Ruff e baseline corresponderam. A baseline conserva os mesmos **187 registros**, alterando exclusivamente a raiz dos filenames de `/project/` para o corpus local.
+
+Dos 445 achados residuais, 266 estão em fontes com binding e 179 em fontes sem binding. **Um pin de fonte não representa aprovação do achado.** A projeção de automação também não fornece eventuais campos de disposição omitidos.
+
+**Documentação: origem e localização**
+
+| Afirmação examinada | Fonte nominal/localizador | Identidade dos excertos |
+|---|---|---|
+| Publicação e seleção do runner | Ox `scripts/README.md`, 119–126, 388–396, 448–471 | Prefixos SHA `c8f2ff24`, `edded549`, `7cc9b453` |
+| Retenção e evidência citada | Ox `docs/development/local-artifacts.md`, 5–16 | `7287909b` |
+| Confirmação da publicação e referências retidas | Ox `scripts/lib/lifecycle.sh`, 44–51, 79–89 | `ce74ab19`, `1bb589bd` |
+| Execução completa pelo mantenedor | Ox `sdd/workflow.md`, 273–287 | `c62db71a` |
+| Despacho, mounts, gates e streams | dev_audit `shared-toolbox/docs/consumer-integration.md`, 1–23, 34–37, 73–92 | `31095969`, `67153340`, `aee546c0` |
+| Localização dos volumes por ferramenta | dev_audit `shared-toolbox/docs/application.md`, 129–136 | `5586b5af` |
+
+A cadeia documental atribui à aplicação seleção, configuração nativa e interpretação dos gates; à Toolbox, imagens/bases e execução com captura de streams e códigos; ao runner, agregação e publicação dos diagnósticos. Os logs ficam sob `.local/logs/AAAA-MM-DD/`, com retenção de duas datas. Os volumes da Toolbox ficam sob `tools/NOME/volume/`; esses caminhos documentados não foram acessados.
+
+A seleção legada documentada tem 24 checks; `run --scope complete` atual seleciona 26. As 26 fases de terminal mencionadas incluem ciclo de vida e não podem ser equiparadas automaticamente a 26 checks. O consolidado observado contém 24 resultados, mas sua projeção não revela argv, execução individual ou integridade dos inputs.
+
+Isso explica o fluxo documentado e localiza os insumos permitidos. Não autentica brutos indisponíveis, não comprova produção de novos extratos sanitizados e não estabelece ausência global de diagnósticos.
+
+**Comandos e exits efetivos**
+
+Todos os comandos Python de observação usaram `/usr/bin/python3 -B`; execuções sujeitas a imports locais também usaram `PYTHONDONTWRITEBYTECODE=1`.
+
+| Comando/método executado | Resultado |
+|---|---|
+| `python3 -B inspect-applied-inputs.py` | Exit 0; cinco identidades conferidas |
+| `python3 -B inspect-published-input.py` | Exit 0; projeção estrutural acima |
+| `python3 -B inspect-links.py` | Exit 0; erros/raises por caso registrados acima |
+| `python3 -B environment/test_shell_environment.py environment/test_snapshots.py` | Exit 0; quatro testes passaram |
+| Mesmo comando com `environment/test_snapshots.before.py` | Exit 1; quatro falhas de filtragem e um erro por default ausente |
+| Python inline: comparação AST e mocks independentes | Exit 0; alterações restritas ao import e inicializador de ambiente; contratos adicionais passaram |
+| `python3 -B inspect-static.py ruff` | Exit 0; 317 fontes, zero achados |
+| `python3 -B inspect-static.py bandit` | Exit 1; 317 fontes, 445 achados, zero erros |
+| Reobservação Bandit em memória para coordenadas/contexto | Exit 1; mesmos totais; nenhum snippet de finding reproduzido |
+| Python inline: políticas, reconstrução, bindings, baseline e excertos | Exit 0 após corrigir o erro do observador descrito abaixo |
+
+Gitleaks usou o executável pinado de `tools.json`, em cada raiz nominal, com:
+
+```text
+{tool} dir --config {policy} --redact=100 --ignore-gitleaks-allow
+--exit-code 10 --report-format json --report-path - .
+```
+
+Ruff usou `check --no-cache --config policies/ruff.toml --output-format json`. Bandit foi invocado pelo módulo autorizado, com YAML, INI, `--ignore-nosec`, baseline local e JSON em memória. Em ambos, os argumentos de fontes foram exclusivamente os 317 caminhos de `static-sources.json`.
+
+A primeira versão do meu observador inline encerrou com **exit 1, `KeyError: 'rules'`**, antes das execuções Gitleaks: usei um nome incorreto para o campo `targetRules`. Corrigi somente o observador em memória; a execução seguinte concluiu com exit 0 e preservou os exits nativos apresentados.
+
+**Matriz pedido → todos os critérios → observação atual**
+
+Nenhum critério foi dispensado ou marcado `NOT APPLICABLE`.
+
+| Pedido/requisito | Critério | Estado | Observado / esperado; condição de retomada |
+|---|---|---|---|
+| Corrigir links e conservar detecção de evidência alterada; REQ-01 | AC-01 | **INCONCLUSIVE** | Resolver projetado passou e detectou contrapartes alteradas. Falta observar a retomada de registros fechados e demais casos de evidência; requer material/testes focados autorizados dessa fronteira. |
+| Corrigir dependências e scanners; REQ-02 | AC-02 | **UNVERIFIED** | Clippy estrito, Deny, grafo efetivo, Trivy, Grype e OSV não executados. Retomar com resultados atuais e inputs identificados no canal permitido. |
+| Entradas estáticas válidas e fontes revisadas; REQ-03/04 | AC-03 | **REJECTED** | Ruff passou; Bandit retornou 445 achados. RustSec/base não observados. Requer análise contextual, correção ou disposição qualificada por ocorrência, fechamento das lacunas de projeção e nova validação. |
+| Remediar Gitleaks/history/Opengrep/malware pela causa; REQ-04 | AC-04 | **INCONCLUSIVE** | Dois registros Gitleaks e controles focados passaram. Demais ocorrências e scanners carecem de evidência atual suficiente; preservar detecção e retenção na retomada. |
+| Reconciliar as 14 fases; REQ-05 | AC-05 | **UNVERIFIED** | Não há reconciliação admissível por fase entre ocorrência, causa, correção e resultado atual. Requer recortes e recibos qualificados, sem renovar aceite histórico. |
+| Preservar SVG, renderer e envelope nativo; REQ-02 | AC-06 | **UNVERIFIED** | Sem builds, PNG/SVG, buffers raster ou jornadas X11/Wayland. Requer observações atuais desses contratos. |
+| Integridade dos snapshots Cargo; REQ-06 | AC-07 | **UNVERIFIED** | Harness completo inspecionado estaticamente; fixtures e Machete não executados. Requer seleção/mutações e execução focal autorizadas. |
+| Exclusão Opengrep ancorada; REQ-07 | AC-08 | **UNVERIFIED** | Fixture nativa e argv não observados nesta rodada. Requer demonstrar exclusão exclusiva de `application/vendor` e detecção nos alvos próprios. |
+| Execução completa estabilizada; REQ-08 | AC-09 | **UNVERIFIED** | Consolidado localizado tem 24 resultados e aceite falso; não comprova a execução exigida. Requer recibo do mantenedor para `run --scope complete`, exit 0, sem falhas/bloqueios e inputs estáveis. |
+| Repetir o ciclo até fechamento verificado; REQ-09 | AC-10 | **INCONCLUSIVE** | Esta rodada registra pendências e retomadas; não comprova o ciclo integral de tratamento de todas elas. Requer eventos factuais admissíveis e nova validação após tratamento. |
+| Explicar produção dos relatórios; REQ-10 | AC-11 | **APPROVED** | Cadeia documental, responsabilidades, seleção, streams, gates e publicação confrontados com fontes e hashes. Aprovação documental; não autentica a execução original. |
+| Preservar/provar insumos históricos; REQ-04 | AC-12 | **UNVERIFIED** | Não houve revalidação nominal dos 12 blobs, dois auxiliares e 211 objetos de árvore. A contraparte de 291 bytes não substitui essa cobertura. |
+| Localizar insumos em Ox/dev_audit; REQ-11 | AC-13 | **APPROVED** | Pesquisa permitida distingue recibo localizado, projeção reconstruída e diagnósticos protegidos insuficientes, sem alegar ausência global ou nova execução. |
+| Filtrar ambiente preservando interface explícita; REQ-03/09 e requisito específico | AC-14 | **APPROVED** | Fonte atual, suporte, chamadas internas e mocks verificaram filtragem, defaults, overrides inclusive vazios, mappings, argv, captura, timeout, retorno e falhas. Subprocesso real permanece explícito, sem `nosec`; B603 continua pendente em AC-03. |
+
+Todos os requisitos fornecidos têm correspondência na matriz; não identifiquei requisito adicional sem critério no pacote autorizado.
+
+Para retomar o fechamento integral, ainda são necessários os diagnósticos atuais sanitizados dos quatro registros protegidos e do subteste, a classificação por consumidores das fontes históricas, o tratamento dos achados estáticos, as evidências nativas/dependências/scanners e dos 12 blobs, a reconciliação das fases e o recibo completo estabilizado do mantenedor. **A aprovação das correções focadas não constitui conclusão do pedido “100% corrigido e verificado”.**

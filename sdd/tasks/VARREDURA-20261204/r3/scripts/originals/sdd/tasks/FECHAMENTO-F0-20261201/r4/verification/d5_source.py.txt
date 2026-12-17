@@ -1,0 +1,69 @@
+"""Recompose source/license provenance and inspect exact D5 scanner preservation."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import tarfile
+import tomllib
+
+HERE = Path(__file__).resolve().parent
+ROOT = Path("/tmp/ox-f0-r4-candidate-D5")
+ARCHIVE = Path("/home/rodrigo/Projetos/ox/.cache/ox/cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f/tiny-skia-0.11.4.crate")
+
+
+def read(path):
+    assert all(not p.is_symlink() for p in [path, *path.parents])
+    return path.read_bytes()
+
+
+def body(source, function):
+    start = source.index("fn " + function + "(")
+    left = source.index("{", start)
+    depth, right = 1, left + 1
+    while depth:
+        depth += (source[right] == "{") - (source[right] == "}")
+        right += 1
+    return source[left:right]
+
+
+def main():
+    lock = tomllib.loads(read(Path("/tmp/ox-f0-r4-candidate-D2/application/Cargo.lock")).decode())
+    package, = [p for p in lock["package"] if p["name"] == "tiny-skia" and p["version"] == "0.11.4"]
+    assert hashlib.sha256(read(ARCHIVE)).hexdigest() == package["checksum"]
+    with tarfile.open(ARCHIVE) as tf:
+        members = tf.getmembers()
+        assert all(m.isfile() and m.name.startswith("tiny-skia-0.11.4/") and ".." not in Path(m.name).parts for m in members)
+        files = {m.name.split("/", 1)[1]: tf.extractfile(m).read() for m in members}
+    changed = [name for name, raw in files.items() if read(ROOT / "tiny-skia-0.11.4" / name) != raw]
+    assert tomllib.loads(files["Cargo.toml"].decode())["package"]["license"] == "BSD-3-Clause"
+    notices = [name for name in files if name.startswith("LICENSE")]
+    assert notices and all(read(ROOT / "tiny-skia-0.11.4" / name) == files[name] for name in notices)
+    old = files["src/painter.rs"].decode()
+    new = read(ROOT / "tiny-skia-0.11.4/src/painter.rs").decode()
+    compact = lambda s: re.sub(r"\s", "", s)
+    # Pixmap::fill_path occurs before PixmapMut::fill_path; select the implementation
+    # by its actual rejection branch rather than comparing the forwarding facade.
+    choices = [body(old[m.start():], "fill_path") for m in re.finditer(r"pub fn fill_path\(", old)]
+    original, = [compact(c) for c in choices if "is_too_big_for_math(path)" in c]
+    candidate = compact(body(new, "fill_path_impl"))
+    candidate = candidate.replace("blitter.set_device_clip(raster_clip);", "")
+    candidate = candidate.replace("self.fill_path_impl(&path,&paint,fill_rule,Transform::identity(),mask,raster_clip,)",
+                                  "self.fill_path(&path,&paint,fill_rule,Transform::identity(),mask)")
+    assert candidate == original, "Default scanner/body changed beyond opt-in blitter setter and recursion threading"
+    original_engine = read(Path("/tmp/ox-f0-r4-candidate-D2/iced_tiny_skia-0.14.0/src/engine.rs")).decode()
+    engine = read(ROOT / "iced_tiny_skia-0.14.0/src/engine.rs").decode()
+    reference_equal = body(original_engine, "draw_quad") == body(engine, "draw_quad_reference")
+    assert reference_equal
+    result = {"status": "D5_SOURCE_RECOMPOSED", "archive_members": len(files),
+              "archive_checksum_matches_qualified_lock": True, "license": "BSD-3-Clause",
+              "notices_exact_archive": notices, "archive_members_changed": changed,
+              "default_scanner_normalized_body_preserved": True,
+              "quad_reference_body_exact_D2": reference_equal,
+              "method": "Read archive against original qualified lock; compare each named member and license bytes; extract real function bodies and normalize only documented clip setter/recursion changes.",
+              "limits": "Current D5 sources observed before final freeze. No build or runtime claim. Native/raster replay, graph, source/build/binary bindings and final source snapshot remain separate."}
+    (HERE / "D5-source-independent.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

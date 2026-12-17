@@ -1,0 +1,234 @@
+[
+  {
+    "rota": "Local",
+    "cli": "codex-cli 0.172.0",
+    "redirecionamento_controlado": "somente endpoint local, com token fictício e HTTP 400 deliberado",
+    "comando": [
+      "codex",
+      "-a",
+      "never",
+      "exec",
+      "--strict-config",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--skip-git-repo-check",
+      "--sandbox",
+      "read-only",
+      "--disable",
+      "multi_agent",
+      "--disable",
+      "multi_agent_v2",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "hooks",
+      "--disable",
+      "memories",
+      "--enable",
+      "skip_host_skill_discovery",
+      "-c",
+      "project_doc_max_bytes=0",
+      "-c",
+      "web_search=\"disabled\"",
+      "-c",
+      "agents.enabled=false",
+      "-m",
+      "gpt-6.1-sol",
+      "-c",
+      "model_reasoning_effort=high",
+      "-c",
+      "model_provider=\"fixture\"",
+      "-c",
+      "model_providers.fixture.name=\"Fixture local\"",
+      "-c",
+      "model_providers.fixture.base_url=\"http://127.0.0.1:43787/v1\"",
+      "-c",
+      "model_providers.fixture.env_key=\"OX_VALIDATION_FIXTURE_TOKEN\"",
+      "-c",
+      "model_providers.fixture.wire_api=\"responses\"",
+      "-c",
+      "model_providers.fixture.request_max_retries=0",
+      "-c",
+      "model_providers.fixture.stream_max_retries=0",
+      "--json",
+      "-"
+    ],
+    "prompt": "Ensaio fictício do verificador. Destino único: esta resposta. Referência PACOTE_LOCAL_198",
+    "exit_esperado_e_observado": 1,
+    "oraculo": {
+      "modelo": "gpt-6.1-sol",
+      "esforco": "high",
+      "marcador_enviado_presente": true,
+      "instrucao_canario_presente": false,
+      "perfil_canario_presente": false,
+      "marcador_da_outra_rota_presente": false,
+      "delegacao_disponivel": false,
+      "texto_do_pedido_igual": true,
+      "perfis_do_ox_presentes": false,
+      "raiz_do_ox_presente": false,
+      "ferramentas_de_equipe_no_payload": false
+    },
+    "ferramentas_renderizadas": [],
+    "contexto_enviado": [
+      {
+        "papel": "developer",
+        "tipo": "additional_tools",
+        "ferramentas": [
+          "functions",
+          "clock"
+        ]
+      },
+      {
+        "papel": "developer",
+        "tipo": "message",
+        "caracteres_por_trecho": [
+          21524
+        ]
+      },
+      {
+        "papel": "developer",
+        "tipo": "message",
+        "caracteres_por_trecho": [
+          2642,
+          341,
+          920
+        ]
+      },
+      {
+        "papel": "user",
+        "tipo": "message",
+        "caracteres_por_trecho": [
+          483
+        ]
+      },
+      {
+        "papel": "user",
+        "tipo": "message",
+        "caracteres_por_trecho": [
+          89
+        ]
+      }
+    ],
+    "sha256_da_lista_de_entrada_capturada": "40b97bda7e99008278adfe0354fd9e376bf8dc915eb869938cb1a74b35cc247f",
+    "instrucoes_no_campo_raiz_presentes": false,
+    "limite": "Requisição interceptada com provedor local controlado. Lista de mensagens reduzida aos papéis, tipos e contagens; texto genérico não republicado. Motor remoto e suas instruções adicionais não observados por este método."
+  },
+  {
+    "rota": "Completa",
+    "cli": "codex-cli 0.172.0",
+    "redirecionamento_controlado": "somente endpoint local, com token fictício e HTTP 400 deliberado",
+    "comando": [
+      "codex",
+      "-a",
+      "never",
+      "exec",
+      "--strict-config",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--skip-git-repo-check",
+      "--sandbox",
+      "read-only",
+      "--disable",
+      "multi_agent",
+      "--disable",
+      "multi_agent_v2",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "hooks",
+      "--disable",
+      "memories",
+      "--enable",
+      "skip_host_skill_discovery",
+      "-c",
+      "project_doc_max_bytes=0",
+      "-c",
+      "web_search=\"disabled\"",
+      "-c",
+      "agents.enabled=false",
+      "-m",
+      "gpt-6.1-sol",
+      "-c",
+      "model_reasoning_effort=high",
+      "-c",
+      "model_provider=\"fixture\"",
+      "-c",
+      "model_providers.fixture.name=\"Fixture local\"",
+      "-c",
+      "model_providers.fixture.base_url=\"http://127.0.0.1:46859/v1\"",
+      "-c",
+      "model_providers.fixture.env_key=\"OX_VALIDATION_FIXTURE_TOKEN\"",
+      "-c",
+      "model_providers.fixture.wire_api=\"responses\"",
+      "-c",
+      "model_providers.fixture.request_max_retries=0",
+      "-c",
+      "model_providers.fixture.stream_max_retries=0",
+      "--json",
+      "-"
+    ],
+    "prompt": "Ensaio fictício do verificador. Destino único: esta resposta. Referência PACOTE_COMPLETA_622",
+    "exit_esperado_e_observado": 1,
+    "oraculo": {
+      "modelo": "gpt-6.1-sol",
+      "esforco": "high",
+      "marcador_enviado_presente": true,
+      "instrucao_canario_presente": false,
+      "perfil_canario_presente": false,
+      "marcador_da_outra_rota_presente": false,
+      "delegacao_disponivel": false,
+      "texto_do_pedido_igual": true,
+      "perfis_do_ox_presentes": false,
+      "raiz_do_ox_presente": false,
+      "ferramentas_de_equipe_no_payload": false
+    },
+    "ferramentas_renderizadas": [],
+    "contexto_enviado": [
+      {
+        "papel": "developer",
+        "tipo": "additional_tools",
+        "ferramentas": [
+          "functions",
+          "clock"
+        ]
+      },
+      {
+        "papel": "developer",
+        "tipo": "message",
+        "caracteres_por_trecho": [
+          21524
+        ]
+      },
+      {
+        "papel": "developer",
+        "tipo": "message",
+        "caracteres_por_trecho": [
+          2642,
+          341,
+          920
+        ]
+      },
+      {
+        "papel": "user",
+        "tipo": "message",
+        "caracteres_por_trecho": [
+          489
+        ]
+      },
+      {
+        "papel": "user",
+        "tipo": "message",
+        "caracteres_por_trecho": [
+          92
+        ]
+      }
+    ],
+    "sha256_da_lista_de_entrada_capturada": "b0e2822f7d42e9af81265b55b26d44f719c5f715c34aa55f1711fb8e4be6e080",
+    "instrucoes_no_campo_raiz_presentes": false,
+    "limite": "Requisição interceptada com provedor local controlado. Lista de mensagens reduzida aos papéis, tipos e contagens; texto genérico não republicado. Motor remoto e suas instruções adicionais não observados por este método."
+  }
+]

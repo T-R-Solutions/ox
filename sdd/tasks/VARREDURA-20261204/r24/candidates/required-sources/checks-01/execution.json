@@ -1,0 +1,104 @@
+{
+  "inputs_before": {
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/backends.sh": "e688414e7c53b82409cf6c4e6ee7f199db9647bde7d3de6f9f292d122a88d324",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/registry.sh": "fa7fd4541c22d03b5ade1dd8585ffac2640bddd45b078e5e92767c2c6e6e13b1",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/automation.json": "6a485f87ed20ba39b7eaad1c3f620439dc61420958687656667e1882211d1588",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_static_review_required_sources.py": "2c9a96411edae51a823fa4d16b64ebf173bb1adc4acec6153e554865cecd6c76",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py": "e7cae68c48d9170efdab76b8f5128fa72a5499604afe8c2c18e724904cf1bb39",
+    "scripts/lib/common.sh": "200411c6548855fb2fbf0e3d0ee8d321c721586bf3c04b414b05771fad79a779",
+    "scripts/lib/backends.sh": "2529b784b1bca47e362cab873793a2891504d7bf4db984026b30806a7f47c777",
+    "scripts/lib/registry.sh": "26a1ce6c3b9ef5665069eb6b74325e3b3085866d08f9c1775ffc005a1121e856",
+    "scripts/config/automation.json": "097066ae87da17eaf937f6c708568f48ce7743637eed3c0b0d6aab1f87ae063c",
+    "scripts/tests/support.py": "4da516cedc3c116eb84b18eb18ff84804e9b1b2d06523892074c7b86f96c114b",
+    "scripts/tests/test_backends.py": "0c94d5f81574f02084903372c251988dd6241a89b5e1beb4104977a5babff7af",
+    "scripts/checks/run.sh": "2359b53b6264fa0a4c18623e5305b1aeb830f24ce0b344a4a6ac4f6156b0d7f6"
+  },
+  "inputs_after": {
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/backends.sh": "e688414e7c53b82409cf6c4e6ee7f199db9647bde7d3de6f9f292d122a88d324",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/registry.sh": "fa7fd4541c22d03b5ade1dd8585ffac2640bddd45b078e5e92767c2c6e6e13b1",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/automation.json": "6a485f87ed20ba39b7eaad1c3f620439dc61420958687656667e1882211d1588",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_static_review_required_sources.py": "2c9a96411edae51a823fa4d16b64ebf173bb1adc4acec6153e554865cecd6c76",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py": "e7cae68c48d9170efdab76b8f5128fa72a5499604afe8c2c18e724904cf1bb39",
+    "scripts/lib/common.sh": "200411c6548855fb2fbf0e3d0ee8d321c721586bf3c04b414b05771fad79a779",
+    "scripts/lib/backends.sh": "2529b784b1bca47e362cab873793a2891504d7bf4db984026b30806a7f47c777",
+    "scripts/lib/registry.sh": "26a1ce6c3b9ef5665069eb6b74325e3b3085866d08f9c1775ffc005a1121e856",
+    "scripts/config/automation.json": "097066ae87da17eaf937f6c708568f48ce7743637eed3c0b0d6aab1f87ae063c",
+    "scripts/tests/support.py": "4da516cedc3c116eb84b18eb18ff84804e9b1b2d06523892074c7b86f96c114b",
+    "scripts/tests/test_backends.py": "0c94d5f81574f02084903372c251988dd6241a89b5e1beb4104977a5babff7af",
+    "scripts/checks/run.sh": "2359b53b6264fa0a4c18623e5305b1aeb830f24ce0b344a4a6ac4f6156b0d7f6"
+  },
+  "inputs_unchanged": true,
+  "observations": [
+    {
+      "label": "tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_static_review_required_sources.py"
+      ],
+      "cwd": "/tmp/ox-r24-required-checks-jguuyzon",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "badac35ef3088a1df25b0b4e4d4c5f443df32ec130d4a28f1251c2d0c5f7379f"
+    },
+    {
+      "label": "ruff",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--no-fix",
+        "--output-format",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_static_review_required_sources.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py"
+      ],
+      "cwd": "/tmp/ox-r24-required-checks-jguuyzon",
+      "exit": 0,
+      "stdout_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "bash-registry",
+      "argv": [
+        "/bin/bash",
+        "-n",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/registry.sh"
+      ],
+      "cwd": "/tmp/ox-r24-required-checks-jguuyzon",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "bash-backends",
+      "argv": [
+        "/bin/bash",
+        "-n",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/backends.sh"
+      ],
+      "cwd": "/tmp/ox-r24-required-checks-jguuyzon",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "HOME": "/tmp/ox-r24-required-checks-jguuyzon",
+    "TMPDIR": "/tmp/ox-r24-required-checks-jguuyzon",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "limits": [
+    "Only finite candidate fixture copies and nominal BA source bytes. No broad copier, historical execution, Toolbox, GUI or global discovery executed.",
+    "Native command continuation is a sentinel returning 73; checks prove preflight ordering only.",
+    "Fixture policy projection names only Bandit baseline; candidate production catalog retains every existing policy/pin unchanged.",
+    "Optional missing/symlink and Ruff paths preserve their prior continuation. All mutations remain in candidates or disposable fixture copies."
+  ]
+}

@@ -1,0 +1,1 @@
+This directory retains metadata for the immutable validation bundle. Its four temporary .py members are archived byte-exact in ../validation-material.tar.gz and material-retention.json locates the current private read-only lease. Rehydrate the complete bundle into a new isolated directory for validation; these are input objects, not additional operational tests.

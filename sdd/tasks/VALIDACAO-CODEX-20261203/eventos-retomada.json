@@ -1,0 +1,60 @@
+{
+  "rota": "Completa",
+  "escopo": "observação da própria mudança de governança, com coordenação conforme regras do Ox",
+  "verificacoes": [
+    {
+      "etapa": "validação inicial",
+      "saida": "PENDENCIA",
+      "entrada": "contrato e casos fictícios",
+      "parecer_sha256": "de62a0881aa842f9fa18fe04e047305b28e332387651ec13534bee1401a6a7cb"
+    },
+    {
+      "etapa": "encaminhamento à análise",
+      "entrada": "PENDENCIA",
+      "aceite_bloqueado": true
+    },
+    {
+      "etapa": "análise e planejamento",
+      "efeito_observável": "ACs originais preservados",
+      "validar_requisitos_com_evidencia_atual": true
+    },
+    {
+      "etapa": "execução da correção",
+      "efeito_observável": "lancamento.json",
+      "ensaio": "captura local",
+      "exit": 0
+    },
+    {
+      "etapa": "testes após correção",
+      "comando": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_routes_separate_known_coordination_from_material_risk",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_triage_assigns_all_four_cases_and_escalates_new_risk",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_common_reading_precedes_details_and_links_conditional_sources",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_focused_closure_declares_scope_and_keeps_acceptance_gate",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_profiles_point_only_to_existing_workflow_roles",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_workflow_names_exactly_the_installed_profiles",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_model_and_effort_values_live_only_in_toml",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_stage_8_writes_before_full_check_and_owns_the_sequence",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_no_rule_text_repeated_across_normative_files",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_template_keeps_the_tables_the_validator_reads",
+        "tools.governance.tests.test_instruction_routes.InstructionRoutes.test_validation_has_no_local_or_template_self_acceptance_exception",
+        "sdd.tools.tests.test_validate.ValidatorTests.test_rejects_concluded_task_with_open_criterion",
+        "sdd.tools.tests.test_validate.ValidatorTests.test_rejects_stale_input_and_truncated_criterion",
+        "sdd.tools.tests.test_validate.ValidatorTests.test_local_route_skips_plan_tables_but_keeps_prompt_skill"
+      ],
+      "exit": 0,
+      "saida": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.029s\n\nOK\n",
+      "observado_em_utc": "2026-12-03T21:32:05.143794+00:00"
+    },
+    {
+      "etapa": "nova validação",
+      "estado_no_envio": "pendente",
+      "reutiliza_contexto": false
+    }
+  ],
+  "limite": "As transições de análise, planejamento e execução são registradas pelo controlador. Os testes reproduzem o gate de fechamento em fixture. A coordenação é por instruções, e o mecanismo técnico observado é a abertura e o resultado de cada rodada Codex."
+}

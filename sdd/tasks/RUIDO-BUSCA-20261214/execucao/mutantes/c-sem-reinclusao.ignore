@@ -1,0 +1,22 @@
+# Ox — .ignore: superfície de busca ordinária de agentes (ripgrep e ferramentas da
+# crate `ignore`). Complementa o .gitignore, que já oculta target/, dist/, .local/,
+# .cache/, .inputs/, logs e temporários. Medição e justificativas:
+# sdd/tasks/RUIDO-BUSCA-20261214.md.
+#
+# NÃO é mecanismo de segurança, autorização ou isolamento (POL-10, POL-11): leitura por
+# caminho explícito, Git e os gates não são afetados, e nada aqui libera ou veda acesso.
+# Busca explícita no conteúdo excluído: rg --no-ignore-dot <padrão> <caminho>.
+
+# Evidências de tasks: logs, JSONL, saídas de scanners, capturas, rasters e artefatos
+# gerados de rodadas. Os registros sdd/tasks/<ID>.md continuam pesquisáveis e citam a
+# evidência por caminho.
+/sdd/tasks/*/
+
+# Exceção: pré-imagens do contrato vigente enquanto a ativação estiver pendente (GOV-11)
+# e linha de base da moratória citada em sdd/project.md.
+
+# Dados de scanners lidos pelos gates por caminho explícito: impressões digitais do
+# histórico (gitleaks) e baseline com trechos de código copiados (bandit), que duplicam
+# caminhos e fontes nas buscas.
+/scripts/config/native/gitleaks/gitleaks-history.ignore
+/scripts/config/native/bandit/bandit-baseline.json

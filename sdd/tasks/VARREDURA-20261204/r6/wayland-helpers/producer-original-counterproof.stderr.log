@@ -1,0 +1,31 @@
+test_d14_binds_normal_helpers_after_existing_binary_hash_loop (__main__.ProducerTests.test_d14_binds_normal_helpers_after_existing_binary_hash_loop) ... FAIL
+test_f0_build_emits_bound_helpers_without_running_cargo (__main__.ProducerTests.test_f0_build_emits_bound_helpers_without_running_cargo) ... FAIL
+
+======================================================================
+FAIL: test_d14_binds_normal_helpers_after_existing_binary_hash_loop (__main__.ProducerTests.test_d14_binds_normal_helpers_after_existing_binary_hash_loop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r6/wayland-helpers/test_producers.py", line 100, in test_d14_binds_normal_helpers_after_existing_binary_hash_loop
+    self.assertEqual(len(matches), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_f0_build_emits_bound_helpers_without_running_cargo (__main__.ProducerTests.test_f0_build_emits_bound_helpers_without_running_cargo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r6/wayland-helpers/test_producers.py", line 85, in test_f0_build_emits_bound_helpers_without_running_cargo
+    self.assertEqual(artifact.get("wayland_helpers"), {
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        name: {"path": str(root / "A/frozen" / name),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               "sha256": digest(root / "A/frozen" / name)} for name in NAMES
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+AssertionError: None != {'local-task': {'path': '/tmp/ox-helper-p[442 chars]4c'}}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (failures=2)

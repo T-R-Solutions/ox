@@ -26,7 +26,8 @@ catalog_load() {
                 (split("/")|all(.[];.!="" and .!="." and .!=".."))) and
              (.executable.sha256|type=="string" and test("^[a-f0-9]{64}$"))
            else true end) and
-          (.snapshot=="none" or .snapshot=="code" or .snapshot=="all") and
+          (.snapshot=="none" or .snapshot=="code" or .snapshot=="all" or
+             (.executor=="native" and .snapshot=="application")) and
           (.native_timeout==null or (.native_timeout|type=="number" and floor==. and .>0)) and
           (.tool|type=="string" and length>0)) and
       (. as $c | all(.checks[]; .policy==null or ($c.policies[.policy]|type=="string")))
@@ -183,7 +184,11 @@ native_command() {
             fi
             NATIVE+=(/project);;
         osv) NATIVE=(scan source --offline --config "${policy}" --format json --all-packages --lockfile /project/application/Cargo.lock);;
-        opengrep) NATIVE=(scan --config "${policy}" --config "/project/$(policy_path rust.yml)" --disable-version-check --strict --no-git-ignore --experimental --x-ignore-semgrepignore-files --disable-nosem --max-target-bytes 0 --taint-intrafile --timeout 0 --timeout-threshold 0 --error --json --exclude "/${OPENGREP_EXCLUDED_ROOT}" /project);;
+        opengrep)
+            NATIVE=(scan --config "${policy}" --config "/project/$(policy_path rust.yml)"
+                --disable-version-check --strict --no-git-ignore --experimental --x-ignore-semgrepignore-files
+                --disable-nosem --max-target-bytes 0 --taint-intrafile --timeout 0 --timeout-threshold 0
+                --error --json --project-root /project --exclude "/${OPENGREP_EXCLUDED_ROOT}" /project);;
         trivy) NATIVE=(--config "${policy}" fs --quiet --ignorefile "/project/$(policy_path trivyignore)" --offline-scan --skip-db-update --skip-java-db-update --skip-check-update --format json --output /out/report.json --list-all-pkgs --include-dev-deps --include-non-failures --exit-code 1 /project);;
         grype) NATIVE=(--config "${policy}" dir:/project -o json);;
         sbom) NATIVE=(--config "${policy}" scan dir:/project -o syft-json);;

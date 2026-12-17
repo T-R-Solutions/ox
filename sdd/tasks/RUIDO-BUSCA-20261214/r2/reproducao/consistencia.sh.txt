@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Consistência das exclusões entre raízes de busca na árvore real do Ox.
+# Uso: consistencia.sh <raiz do Ox> <binário multiplexado do ripgrep> <arquivo de globs da raiz> <dir de saída>
+# Referência: rg --files [--hidden] <podas> . na raiz. Para cada raiz de busca S com prefixo P,
+# a lista de S (normalizada para caminho relativo à raiz) deve ser igual às linhas da
+# referência que começam com P/. Só lê nomes de entradas de sdd/ (sem área vedada) e, na
+# referência, aplica as podas de globs (tools/auditor, .aws, .claude, ...) antes da leitura.
+# O diretório da própria task é removido das listas (auto-contaminação).
+set -u
+ROOT=$1; RGB=$2; GLOBS=$3; OUT=$4
+rg() { ( exec -a rg "$RGB" "$@" ) </dev/null; }
+mkdir -p "$OUT"
+cd "$ROOT" || exit 2
+mapfile -t G < "$GLOBS"
+self='^sdd/tasks/RUIDO-BUSCA-20261214(/|\.md$)'
+norm() { sed -e 's#^\./##' -e "s#^$ROOT/##" | sed -E "s#^#$1#" | sed -E 's#/\./#/#; s#^\./##' | grep -Ev "$self" | LC_ALL=C sort; }
+: > "$OUT/stderr.txt"
+for mode in default hidden; do
+  H=(); [[ $mode == hidden ]] && H=(--hidden)
+  rg --files "${H[@]}" "${G[@]}" . 2>>"$OUT/stderr.txt" | norm '' > "$OUT/ref-$mode.txt"
+  # forma | cwd | argumento | prefixo para normalizar
+  while IFS='|' read -r name cwd arg pre prefix; do
+    arg=${arg//@ROOT@/$ROOT}
+    if [[ -n $arg ]]; then (cd "$cwd" && rg --files "${H[@]}" "$arg" 2>>"$OUT/stderr.txt") | norm "$pre" > "$OUT/$mode-$name.txt"
+    else (cd "$cwd" && rg --files "${H[@]}" 2>>"$OUT/stderr.txt") | norm "$pre" > "$OUT/$mode-$name.txt"; fi
+    grep -E "^$prefix/" "$OUT/ref-$mode.txt" > "$OUT/exp-$mode-$name.txt" || true
+    extra=$(LC_ALL=C comm -13 "$OUT/exp-$mode-$name.txt" "$OUT/$mode-$name.txt" | wc -l)
+    miss=$(LC_ALL=C comm -23 "$OUT/exp-$mode-$name.txt" "$OUT/$mode-$name.txt" | wc -l)
+    LC_ALL=C comm -13 "$OUT/exp-$mode-$name.txt" "$OUT/$mode-$name.txt" > "$OUT/extra-$mode-$name.txt"
+    LC_ALL=C comm -23 "$OUT/exp-$mode-$name.txt" "$OUT/$mode-$name.txt" > "$OUT/falta-$mode-$name.txt"
+    st=OK; [[ $extra != 0 || $miss != 0 ]] && st=DIVERGE
+    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$mode" "$name" "$(wc -l < "$OUT/$mode-$name.txt")" "$extra" "$miss" "$st"
+  done <<'EOF'
+arg-sdd|.|sdd||sdd
+arg-sdd-barra|.|sdd/||sdd
+arg-ponto-sdd|.|./sdd||sdd
+arg-abs-sdd|.|@ROOT@/sdd||sdd
+arg-sdd-tasks|.|sdd/tasks||sdd/tasks
+cwd-sdd|sdd||sdd/|sdd
+cwd-sdd-ponto|sdd|.|sdd/|sdd
+cwd-sdd-arg-tasks|sdd|tasks|sdd/|sdd/tasks
+cwd-sdd-tasks|sdd/tasks||sdd/tasks/|sdd/tasks
+cwd-sdd-tasks-ponto|sdd/tasks|.|sdd/tasks/|sdd/tasks
+EOF
+done > "$OUT/consistencia.tsv"
+! grep -q DIVERGE "$OUT/consistencia.tsv"

@@ -25,8 +25,8 @@ impl Appearance {
     pub const fn label(self) -> &'static str {
         match self {
             Self::Light => "Claro",
-            Self::Dark => "Escuro · candidato",
-            Self::HighContrast => "Alto contraste · candidato",
+            Self::Dark => "Escuro",
+            Self::HighContrast => "Alto contraste",
         }
     }
     #[must_use]
@@ -206,7 +206,8 @@ pub fn input_style(p: Palette, status: text_input::Status) -> text_input::Style 
         } else {
             p.icon_primary
         },
-        placeholder: p.text_muted,
+        // Muted role; a third into the field in high contrast (token).
+        placeholder: p.field_placeholder,
         value: if disabled {
             p.text_muted
         } else {

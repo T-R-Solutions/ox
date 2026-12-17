@@ -1,3 +1,1776 @@
-title = "Ox — built-in Gitleaks rules, no local suppression"
+title = "Ox — built-in rules with exact reviewed evidence occurrences"
 [extend]
 useDefault = true
+
+# Each AND entry binds one reviewed JSON line to its exact repository file.
+# No path, digest family, rule, commit, or directory is excluded.
+# Review: sdd/tasks/VARREDURA-20261204/r2/security/gitleaks-classification.json
+# Gitleaks v8.30.1 README documents targetRules, condition AND, regexTarget line.
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 1 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/segments-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 2 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/segments-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 3 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/small-roi-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 4 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/small-roi-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 5 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/sources-current\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 6 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/sources-current\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 7 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/sources-modifier-current\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 8 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/sources-modifier-current\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 9 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/segments-source-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 10 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/segments-source-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 11 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/clone-sources-current\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 12 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/clone-sources-current\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 13 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/sources-bridge-current\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 14 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/sources-bridge-current\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 15 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/candidate-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 16 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/candidate-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 17 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/draw-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-segments-20261201-tj2vz8pq/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 18 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/draw-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-segments-20261201-tj2vz8pq/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 19 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/visual-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 20 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/visual-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 21 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/source-inputs\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 22 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/source-inputs\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 23 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/union-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 24 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/client/union-clone\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 25 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-after-checks\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 26 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-after-checks\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 27 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-final\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 28 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-final\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 29 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-before\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 30 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-before\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 31 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-summary\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 32 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-summary\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 33 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-coverage\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 34 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-coverage\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 35 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/A-initial\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 36 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/A-initial\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 37 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/C-initial\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 38 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/C-initial\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 39 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/B-initial\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 40 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/B-initial\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 41 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 42 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-client-20261201-nflmesyc/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 43 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-source-inputs\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D2/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 44 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-source-inputs\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D2/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 45 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 46 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 47 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 48 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 49 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D10/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 50 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D10/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 51 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D10/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 52 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D10/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 53 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D11/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 54 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D11/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 55 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D11/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 56 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D11/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 57 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D11/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 58 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D11/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 59 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D12/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 60 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D12/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 61 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D12/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 62 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D12/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 63 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D12/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 64 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D12/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 65 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-negative-source-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D4/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 66 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-negative-source-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D4/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 67 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D4/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 68 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D4/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 69 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D6/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 70 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D6/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 71 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D5/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 72 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D5/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 73 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D5/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 74 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D5/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 75 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D6/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 76 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D6/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 77 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-negative-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D7/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 78 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-negative-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D7/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 79 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D5/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 80 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D5/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 81 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D7/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 82 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D7/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 83 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D8/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 84 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D8/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 85 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/copied-inputs\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D3/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 86 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/copied-inputs\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D3/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 87 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D8/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 88 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D8/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 89 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D6/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 90 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D6/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 91 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D8/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 92 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D8/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 93 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D9-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D9/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 94 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D9-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D9/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 95 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D3/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 96 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r4-candidate-D3/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 97 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D3/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 98 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r4-candidate-D3/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 99 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D13/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 100 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D13/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 101 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-final-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 102 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-final-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 103 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-initial-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D13/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 104 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-initial-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D13/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 105 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-final-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D13/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 106 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-final-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D13/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 107 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D13/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 108 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D13/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 109 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 110 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 111 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D13/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 112 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D13/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 113 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-first-test-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 114 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-first-test-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 115 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-inherited-proof-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 116 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-inherited-proof-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 117 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-raster-negative-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 118 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-raster-negative-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 119 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-preparation-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 120 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-preparation-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 121 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-diagnostic-B/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 122 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-diagnostic-B/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 123 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 124 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 125 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D12P/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 126 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/pre-build-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D12P/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 127 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/final-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D12P/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 128 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/final-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D12P/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 129 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-diagnostic-B/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 130 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-diagnostic-B/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 131 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-diagnostic-B/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 132 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-diagnostic-B/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 133 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 134 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-source-copy\.json$''']
+regexes = ['''(?m)^  "/tmp/ox-f0-r5-candidate-D14/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 135 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D12P/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 136 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/post-build-bindings\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D12P/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 137 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D12P/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 138 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/source-copy\.json$''']
+regexes = ['''(?m)^    "/tmp/ox-f0-r5-candidate-D12P/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 139 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/verification/current-source-bindings\.json$''']
+regexes = ['''(?m)^    "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 140 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FECHAMENTO-F0-20261201/verification/current-source-bindings\.json$''']
+regexes = ['''(?m)^    "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 141 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 142 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 143 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-post-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 144 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-post-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 145 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-summary\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 146 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-summary\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 147 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 148 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 149 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-post-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/oxd14-instrumental/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 150 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-post-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/oxd14-instrumental/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 151 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/oxd14-instrumental/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 152 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/oxd14-instrumental/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 153 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-frozen-tests-examples\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 154 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-frozen-tests-examples\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 155 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-post-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 156 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-post-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 157 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2\.json$''']
+regexes = ['''(?m)^      "api-testing/references/access-control-matrix\.md": "f976a0a37386816b3067c8655779152ab55f5b8307df4d5052bb0b405e001ae1",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 158 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2\.json$''']
+regexes = ['''(?m)^      "application-security/references/bound-credentials-and-replay\.md": "1b395ca1306242f97719df0717deba77b8e309198f739265af5ce59e4a300323",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 159 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2\.json$''']
+regexes = ['''(?m)^      "application-security/references/imported/api-testing/access-control-matrix\.md": "5423aef399dc91b815dba2646161b2ec69fd92010533ed8fce04898e18e9a585",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 160 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2\.json$''']
+regexes = ['''(?m)^      "database-engineering/references/access-and-change\.md": "e243a93a0839564f2acf3bdf287ad86060fd5cfe667592c1d2f184862b2bb6ba",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 161 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2\.json$''']
+regexes = ['''(?m)^      "tool-output-engineering/references/token-measurement\.md": "05f7fb7d405b84e2680518031486b8a843b0891f47fd11464105b8f410ee3303",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 162 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-freeze\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 163 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-freeze\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 164 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/oxd14-final-instrumental/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 165 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/oxd14-final-instrumental/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 166 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-post-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/oxd14-final-instrumental/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 167 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-post-inputs\.json$''']
+regexes = ['''(?m)^  "/tmp/oxd14-final-instrumental/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 168 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-post-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 169 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-post-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 170 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 171 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-pre-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 172 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-control-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 173 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-control-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 174 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-after-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 175 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-after-inputs\.json$''']
+regexes = ['''(?m)^  "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 176 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-final-bindings\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 177 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-final-bindings\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 178 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-freeze\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 179 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-freeze\.json$''']
+regexes = ['''(?m)^    "/home/rodrigo/Projetos/ox/application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 180 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "docs/design/tokens\.json": "dae18b465baf166c0b77c8a72bff1ecb01ca0460328e7c1609306f98b3b28d71",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 181 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/api-testing/references/access-control-matrix\.md": "f976a0a37386816b3067c8655779152ab55f5b8307df4d5052bb0b405e001ae1",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 182 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/application-security/references/bound-credentials-and-replay\.md": "1b395ca1306242f97719df0717deba77b8e309198f739265af5ce59e4a300323",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 183 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/application-security/references/imported/api-testing/access-control-matrix\.md": "5423aef399dc91b815dba2646161b2ec69fd92010533ed8fce04898e18e9a585",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 184 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/database-engineering/references/access-and-change\.md": "e243a93a0839564f2acf3bdf287ad86060fd5cfe667592c1d2f184862b2bb6ba",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 185 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/tool-output-engineering/references/token-measurement\.md": "05f7fb7d405b84e2680518031486b8a843b0891f47fd11464105b8f410ee3303",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 186 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 187 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 188 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "docs/design/tokens\.json": "dae18b465baf166c0b77c8a72bff1ecb01ca0460328e7c1609306f98b3b28d71",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 189 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/api-testing/references/access-control-matrix\.md": "f976a0a37386816b3067c8655779152ab55f5b8307df4d5052bb0b405e001ae1",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 190 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/application-security/references/bound-credentials-and-replay\.md": "1b395ca1306242f97719df0717deba77b8e309198f739265af5ce59e4a300323",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 191 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/application-security/references/imported/api-testing/access-control-matrix\.md": "5423aef399dc91b815dba2646161b2ec69fd92010533ed8fce04898e18e9a585",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 192 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/database-engineering/references/access-and-change\.md": "e243a93a0839564f2acf3bdf287ad86060fd5cfe667592c1d2f184862b2bb6ba",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 193 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "\.codex/skills/tool-output-engineering/references/token-measurement\.md": "05f7fb7d405b84e2680518031486b8a843b0891f47fd11464105b8f410ee3303",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 194 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "application/crates/ox-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified SHA-256 field, occurrence 195 of 195"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs\.json$''']
+regexes = ['''(?m)^  "application/vendor/png-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Verified r4 Rust manifest SHA-256, occurrence 1 of 2"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA-20261204/r4/rust/inputs\.json$''']
+regexes = ['''(?m)^  "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Verified r4 Rust manifest SHA-256, occurrence 2 of 2"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA-20261204/r4/rust/inputs\.json$''']
+regexes = ['''(?m)^  "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 1 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/current\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 2 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/current\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 3 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/original\-counterproof\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 4 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/original\-counterproof\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 5 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/ruff\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 6 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/ruff\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9"$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 7 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/artifact\-boundary/current\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 8 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/artifact\-boundary/current\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9"$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 9 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/ruff\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 10 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/ruff\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 11 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/artifact\-boundary/current\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 12 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/artifact\-boundary/current\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 13 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/current\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 14 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/current\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9"$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 15 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/artifact\-boundary/original\-counterproof\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 16 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/artifact\-boundary/original\-counterproof\-v2\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 17 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/artifact\-boundary/original\-counterproof\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 18 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/artifact\-boundary/original\-counterproof\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9"$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 19 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/original\-counterproof\.receipt\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "candidate-awaiting-independent-review exact SHA-256 occurrence 20 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/gitleaks/original\-counterproof\.receipt\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9"$''']
+
+[[allowlists]]
+description = "independently-confirmed-Machete exact SHA-256 occurrence 21 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/focused\-controls/machete\-native\-assessment\.json$''']
+regexes = ['''(?m)^    "application/crates/ox\-ui/src/tokens\.rs": "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "independently-confirmed-Machete exact SHA-256 occurrence 22 of 22"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r5/focused\-controls/machete\-native\-assessment\.json$''']
+regexes = ['''(?m)^    "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs": "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']
+
+[[allowlists]]
+description = "Exact recorded digest field 1 in preserved projection"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r17/links\-recovery/targets/70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487\.txt$''']
+regexes = ['''(?m)^\ \ \ \ "application/crates/ox\-ui/src/tokens\.rs":\ "2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036",$''']
+
+[[allowlists]]
+description = "Exact recorded digest field 2 in preserved projection"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^(?:/project/)?sdd/tasks/VARREDURA\-20261204/r17/links\-recovery/targets/70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487\.txt$''']
+regexes = ['''(?m)^\ \ \ \ "application/vendor/png\-0\.18\.1/src/benchable_apis\.rs":\ "be9c486ebaaa698517b7c0ac5c4d9ecf812eee4e6454bd32dfcb790048b3a0f9",$''']

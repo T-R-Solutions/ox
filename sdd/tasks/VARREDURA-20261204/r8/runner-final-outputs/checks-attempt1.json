@@ -1,0 +1,39 @@
+[
+  {
+    "name": "current",
+    "command": [
+      "python3",
+      "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py",
+      "-q"
+    ],
+    "exit": 1
+  },
+  {
+    "name": "original",
+    "command": [
+      "python3",
+      "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py",
+      "--preimage",
+      "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/runner_backend.py.txt",
+      "-q",
+      "FinalOutputTests.test_init_existing_environment_all_kinds_blocks_snapshot_and_children",
+      "FinalOutputTests.test_report_every_destination_and_kind_blocks_child"
+    ],
+    "exit": 1
+  },
+  {
+    "name": "ruff",
+    "command": [
+      ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+      "check",
+      "--config",
+      "scripts/config/native/ruff/ruff.toml",
+      "--ignore-noqa",
+      "--no-cache",
+      "--no-fix",
+      "sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py",
+      "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py"
+    ],
+    "exit": 0
+  }
+]

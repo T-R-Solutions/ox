@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Independent examples from Cargo range rules and advisory boundaries."""
+
 import unittest
+from itertools import pairwise
+
 from review import Version, disposition, matches
 
 
@@ -19,7 +22,12 @@ class SemverTests(unittest.TestCase):
         self.assertFalse(matches("0.3.10", "<= 0.3.9"))
 
     def test_conjunction(self):
-        for actual, expected in [("0.2.8", False), ("0.2.9", True), ("0.2.10", True), ("0.3.0", False)]:
+        for actual, expected in [
+            ("0.2.8", False),
+            ("0.2.9", True),
+            ("0.2.10", True),
+            ("0.3.0", False),
+        ]:
             self.assertEqual(matches(actual, ">= 0.2.9, < 0.3.0"), expected)
 
     def test_caret_zero_major(self):
@@ -37,8 +45,17 @@ class SemverTests(unittest.TestCase):
         self.assertTrue(matches("1.0.1", "> 1.0.0"))
 
     def test_prerelease_admission_and_order(self):
-        ordered = ["1.0.0-alpha", "1.0.0-alpha.1", "1.0.0-alpha.beta", "1.0.0-beta", "1.0.0-beta.2", "1.0.0-beta.11", "1.0.0-rc.1", "1.0.0"]
-        for a, b in zip(ordered, ordered[1:]):
+        ordered = [
+            "1.0.0-alpha",
+            "1.0.0-alpha.1",
+            "1.0.0-alpha.beta",
+            "1.0.0-beta",
+            "1.0.0-beta.2",
+            "1.0.0-beta.11",
+            "1.0.0-rc.1",
+            "1.0.0",
+        ]
+        for a, b in pairwise(ordered):
             self.assertLess(Version(a), Version(b))
         self.assertFalse(matches("1.1.0-beta", ">= 1.0.0"))
         self.assertTrue(matches("1.0.0-beta", ">= 1.0.0-alpha"))
@@ -61,7 +78,12 @@ class SemverTests(unittest.TestCase):
         self.assertEqual(disposition("1.0.1", advisory), "affected")
 
     def test_withdrawn_precedes_range(self):
-        self.assertEqual(disposition("1.0.0", {"advisory": {"withdrawn": "2026-01-01"}, "versions": {"patched": []}}), "withdrawn")
+        self.assertEqual(
+            disposition(
+                "1.0.0", {"advisory": {"withdrawn": "2026-01-01"}, "versions": {"patched": []}}
+            ),
+            "withdrawn",
+        )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,94 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-04T23:58:30Z",
+  "metrics": {
+    "/tmp/ox-r6-loader-scans-qzoirsz3/current/test_artifact_boundary.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 162,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 162,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "104         elif mutation == \"sticky-mapped-tmp\":\n105             override = (Path(\"/tmp\"), stat.ST_UID, 65534)\n106         elif mutation == \"unsafe-tmp\":\n",
+      "col_offset": 29,
+      "end_col_offset": 35,
+      "filename": "/tmp/ox-r6-loader-scans-qzoirsz3/current/test_artifact_boundary.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 105,
+      "line_range": [
+        105
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "106         elif mutation == \"unsafe-tmp\":\n107             override = (Path(\"/tmp\"), stat.ST_MODE, stat.S_IFDIR | 0o777)\n108         elif mutation == \"non-directory-ancestor\":\n",
+      "col_offset": 29,
+      "end_col_offset": 35,
+      "filename": "/tmp/ox-r6-loader-scans-qzoirsz3/current/test_artifact_boundary.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 107,
+      "line_range": [
+        107
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "148         elif mutation == \"relative\":\n149             self.artifact[key] = str(binary.relative_to(\"/tmp\"))\n150         elif mutation == \"outside\":\n",
+      "col_offset": 56,
+      "end_col_offset": 62,
+      "filename": "/tmp/ox-r6-loader-scans-qzoirsz3/current/test_artifact_boundary.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 149,
+      "line_range": [
+        149
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    }
+  ]
+}

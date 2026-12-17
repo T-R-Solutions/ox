@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Medição r2 da superfície de busca pela raiz do Ox, mesmo método da r1 (seção 7, D-02):
+# rg --files [--hidden] <podas> . com e sem os .ignore (--no-ignore-dot), stdin em /dev/null;
+# texto = arquivos que o ripgrep pesquisa (rg -c ''), bytes por stat, linhas por rg -c ''.
+# Uso: medicao-r2.sh <raiz do Ox> <binário do ripgrep> <arquivo de globs> <dir de saída>
+set -u
+ROOT=$1; RGB=$2; GLOBS=$3; OUT=$4
+rg() { ( exec -a rg "$RGB" "$@" ) </dev/null; }
+mkdir -p "$OUT"; cd "$ROOT" || exit 2
+mapfile -t G < "$GLOBS"
+: > "$OUT/stderr.txt"
+printf 'modo\tarquivos\tbytes_arquivos\tarquivos_texto\tbytes_texto\tlinhas_texto\n' > "$OUT/medicao.tsv"
+for mode in default hidden; do
+  H=(); [[ $mode == hidden ]] && H=(--hidden)
+  for v in sem com; do
+    N=(); [[ $v == sem ]] && N=(--no-ignore-dot)
+    rg --files "${H[@]}" "${N[@]}" "${G[@]}" . 2>>"$OUT/stderr.txt" | sed 's#^\./##' | LC_ALL=C sort > "$OUT/files-$mode-$v.txt"
+    rg -c '' "${H[@]}" "${N[@]}" "${G[@]}" . 2>>"$OUT/stderr.txt" | sed 's#^\./##' | LC_ALL=C sort > "$OUT/text-$mode-$v.txt"
+    nf=$(wc -l < "$OUT/files-$mode-$v.txt")
+    bf=$(tr '\n' '\0' < "$OUT/files-$mode-$v.txt" | xargs -0 stat -c %s | awk '{s+=$1} END{print s+0}')
+    nt=$(wc -l < "$OUT/text-$mode-$v.txt")
+    bt=$(sed -E 's/:[0-9]+$//' "$OUT/text-$mode-$v.txt" | tr '\n' '\0' | xargs -0 stat -c %s | awk '{s+=$1} END{print s+0}')
+    lt=$(awk -F: '{s+=$NF} END{print s+0}' "$OUT/text-$mode-$v.txt")
+    printf '%s-%s\t%s\t%s\t%s\t%s\t%s\n' "$mode" "$v" "$nf" "$bf" "$nt" "$bt" "$lt" >> "$OUT/medicao.tsv"
+  done
+  LC_ALL=C comm -23 "$OUT/files-$mode-sem.txt" "$OUT/files-$mode-com.txt" > "$OUT/excl-$mode.txt"
+  LC_ALL=C comm -13 "$OUT/files-$mode-sem.txt" "$OUT/files-$mode-com.txt" > "$OUT/adicoes-$mode.txt"
+  # Oráculo independente: derivado só da lista sem .ignore e da regra do pedido.
+  awk '
+    /^sdd\/tasks\/SDD-PROPORCIONAL-20261210\/preimages\// {next}
+    $0=="sdd/tasks/SDD-PROPORCIONAL-20261210/baseline.json" {next}
+    /^sdd\/tasks\/[^\/]+\/./ {print; next}
+    $0=="scripts/config/native/gitleaks/gitleaks-history.ignore" || $0=="scripts/config/native/bandit/bandit-baseline.json" {print}
+  ' "$OUT/files-$mode-sem.txt" > "$OUT/exp-$mode.txt"
+done
+awk -F'\t' 'NR>1 {split($1,a,"-"); v[a[1]"-"a[2]]=$0}
+  END {
+    n=split("arquivos bytes_arquivos arquivos_texto bytes_texto linhas_texto", m, " ")
+    for (k=1; k<=2; k++) { mode=(k==1?"default":"hidden")
+      split(v[mode"-sem"], s, "\t"); split(v[mode"-com"], c, "\t")
+      for (i=1; i<=n; i++) printf "%s\t%s\t%s\t%s\t%.2f%%\n", mode, m[i], s[i+1], c[i+1], 100*(s[i+1]-c[i+1])/s[i+1] } }' "$OUT/medicao.tsv" > "$OUT/reducao.tsv"

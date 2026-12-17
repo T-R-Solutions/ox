@@ -1,0 +1,57 @@
+{
+  "source": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+  "fields": {
+    "app_binary": [
+      "x11",
+      "matrix"
+    ],
+    "test_binary": [
+      "x11",
+      "matrix"
+    ],
+    "native_app_binary": [
+      "x11",
+      "journey"
+    ],
+    "native_test_binary": [
+      "x11",
+      "journey"
+    ]
+  },
+  "fixture": {
+    "path": "/tmp/ox-artifact-boundary-<random>/<field>/build/ox",
+    "bytes": "fixture bytes: never execute\\n",
+    "normal_directory_mode": "0700 or 0755",
+    "normal_file_mode": "0700 or 0755",
+    "hash": "SHA-256 of fixture file bytes",
+    "output": "absent /tmp/ox-artifact-boundary-<random>/output"
+  },
+  "partitions_per_field": [
+    "0700 allowed",
+    "0755 allowed",
+    "sticky /tmp uid 65534 allowed",
+    "non-sticky group/other-writable /tmp denied",
+    "binary owner mismatch denied",
+    "ancestor owner mismatch denied",
+    "binary 0770 denied",
+    "binary 0707 denied",
+    "ancestor 0770 denied",
+    "experiment root 0707 denied",
+    "binary 0600 denied",
+    "binary 04700 denied",
+    "directory in binary position denied",
+    "FIFO in binary position denied",
+    "missing binary denied",
+    "changed bytes with prior hash denied",
+    "file symlink denied",
+    "ancestor symlink denied",
+    "parent traversal denied",
+    "literal dot component denied",
+    "non-directory ancestor metadata denied",
+    "relative path denied",
+    "outside /tmp path denied"
+  ],
+  "real_fixture_effects": "File modes, types, symlinks, bytes and lexical paths are real disposable fixtures; uid mismatch, mapped /tmp uid/mode and non-directory ancestor are lstat overrides.",
+  "side_effect_oracle": "Every rejection is before output creation, runpy.run_path, runtime_directory, compositor, matrix/journey helper, subprocess.run/Popen. All graphical collaborators are mocks.",
+  "limit": "No claim against an arbitrary process running as the same uid, no graphics/runtime acceptance, no actual chown to another uid."
+}

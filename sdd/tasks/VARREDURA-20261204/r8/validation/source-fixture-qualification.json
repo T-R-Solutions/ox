@@ -1,0 +1,76 @@
+{
+  "method": "Four nominal read-only transport observations; not independent acceptance and not supplied as outcomes to the verifier.",
+  "root": "/tmp/readonly-source-boundary-ygawokt3",
+  "cases": [
+    {
+      "argv": [
+        "--mode",
+        "snapshot",
+        "--fixture",
+        "positive"
+      ],
+      "exit": 0,
+      "observed_error": null,
+      "inventory_count": 29,
+      "native_processes": 0,
+      "stdout_sha256": "f5c6a85e51a0d41ee0a8b69a75e2df62f7a5cc7a570bce851f64857a85890c1c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--mode",
+        "snapshot",
+        "--fixture",
+        "missing-root"
+      ],
+      "exit": 0,
+      "observed_error": {
+        "message": "[Errno 2] No such file or directory: '/tmp/readonly-source-boundary-ygawokt3/fixtures/missing-root/application/vendor/usvg-0.45.1'",
+        "type": "FileNotFoundError"
+      },
+      "inventory_count": 0,
+      "native_processes": 0,
+      "stdout_sha256": "ca99621a86d44a248f0b7db46005d66ffba8809df315a80d4ca74a40a69d325b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--mode",
+        "prepare",
+        "--effect",
+        "existing",
+        "--index",
+        "16"
+      ],
+      "exit": 0,
+      "observed_error": {
+        "message": "Preserving existing runner output: /memory-evidence/client-build.json",
+        "type": "FileExistsError"
+      },
+      "inventory_count": 0,
+      "native_processes": 0,
+      "stdout_sha256": "51c6573311a566401647bebcf2270c1f8e6f1aef362d05dd4da7e5e1dbf5ef02",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "--mode",
+        "report",
+        "--effect",
+        "race",
+        "--index",
+        "2"
+      ],
+      "exit": 0,
+      "observed_error": {
+        "message": "/memory-evidence/coverage.json",
+        "type": "FileExistsError"
+      },
+      "inventory_count": 0,
+      "native_processes": 0,
+      "stdout_sha256": "0722416ea394eb7881d825b9780a3c9294db3d426a7c7716cffb6de0398e4830",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "retention_limit": "First transport qualification kept native stream digests only; raw streams were not persisted. A separate repeated capture preserves its own raw bytes and does not reconstruct the first invocation."
+}

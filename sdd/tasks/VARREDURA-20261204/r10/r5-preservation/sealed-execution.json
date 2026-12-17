@@ -1,0 +1,114 @@
+{
+  "executions": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py"
+      ],
+      "exit": 0,
+      "stdout": "tests-sealed.stdout",
+      "stderr": "tests-sealed.stderr"
+    },
+    {
+      "command": [
+        ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "scripts/config/native/ruff/ruff.toml",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/method.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py"
+      ],
+      "exit": 0,
+      "stdout": "ruff-sealed.stdout",
+      "stderr": "ruff-sealed.stderr"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run.py.txt",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d13.py.txt",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d14.py.txt",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_diagnostic.py.txt"
+      ],
+      "exit": 1,
+      "stdout": "bandit-originals.stdout",
+      "stderr": "bandit-originals.stderr"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/method.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py",
+        "/tmp/readonly-preservation-40b8rjzi/model.py"
+      ],
+      "exit": 1,
+      "stdout": "bandit-sealed.stdout",
+      "stderr": "bandit-sealed.stderr"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+      "sha256": "63f279373cda1afb97cf017d289e6956d41ee074ad1fd038c66565eb3378661e"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+      "sha256": "09178df26bf2191146a33223277470eff6da0107f445a6203723786e6c3b9487"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+      "sha256": "4356026c194d4e167e9fb173d2080174155e060ac335797d41aec6a52ec44c79"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+      "sha256": "24e6b62dc57ed1bba562d4c8180efe7e516201a9e204b246a98a997ae0914559"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/method.py",
+      "sha256": "1e438307871281bedfd328ead0272783f21785c7c3d0040bb592bae5950e555d"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+      "sha256": "cd6c7ae5550852cff3e3cfcdd87ec30a12ec415e1ed508388cf802d848f52b75"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py",
+      "sha256": "5a2e5396a756533578cd89cde7d0acb4d76e496f94f843c2657d7cf205fb321d"
+    }
+  ],
+  "bandit_original_count": 16,
+  "bandit_current_count": 17
+}

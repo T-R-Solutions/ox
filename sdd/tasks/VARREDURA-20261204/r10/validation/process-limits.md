@@ -1,0 +1,1 @@
+Prospective controller observations of this cycle; timestamps and hash links are not a signed native end-to-end trace. They cannot retrospectively prove all earlier steps. No previous verdict content or participant identity is supplied. Assess sufficiency against coordination-contract.md.

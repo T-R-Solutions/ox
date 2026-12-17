@@ -1,0 +1,229 @@
+{
+  "work": "/tmp/ox-required-native-gnrtiu_q",
+  "runtime": "/tmp/ox-r24-allocator-review-vlf69afq/runtime",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/ox-r24-allocator-review-vlf69afq/runtime",
+    "HOME": "/tmp/ox-required-native-gnrtiu_q/home",
+    "TMPDIR": "/tmp/ox-required-native-gnrtiu_q/tmp",
+    "XDG_CACHE_HOME": "/tmp/ox-required-native-gnrtiu_q/cache"
+  },
+  "inputs": {
+    "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini": {
+      "sha256": "67677eb188e0d174372f885a5bdad9a0e3543b83fdf592e730a2502511d8b88e",
+      "bytes": 73
+    },
+    "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml": {
+      "sha256": "6e8208e442237c5fe77b1907e8839aa741b6c37dc1c53404b4f135cb3cf781be",
+      "bytes": 284
+    },
+    "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit-baseline.json": {
+      "sha256": "aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a",
+      "bytes": 218911
+    },
+    "/tmp/ox-r24-allocator-review-vlf69afq/proposed-bandit-baseline.json": {
+      "sha256": "2fde0cff8e6f95200b9f88dbd36e7e529f3643c977e1ffbdebb3a12e09964e22",
+      "bytes": 227735
+    },
+    "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py.original.txt": {
+      "sha256": "0c94d5f81574f02084903372c251988dd6241a89b5e1beb4104977a5babff7af",
+      "bytes": 15615
+    },
+    "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py": {
+      "sha256": "e7cae68c48d9170efdab76b8f5128fa72a5499604afe8c2c18e724904cf1bb39",
+      "bytes": 15967
+    },
+    "/tmp/ox-r24-allocator-review-vlf69afq/sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py": {
+      "sha256": "f06142601a0cba626190f3f882d4fb7d74cd5c20f8cf11982f1002e5078cac27",
+      "bytes": 10811
+    },
+    "/tmp/ox-r24-bandit-native-6v466uzg/source/sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/test_metadata_preservation.py": {
+      "sha256": "d3402f3d29c99b9b3c889c72beadf0c3fbadd4d473b6ea5e59aa8b895dadb7a7",
+      "bytes": 17001
+    }
+  },
+  "inputs_after": {
+    "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini": "67677eb188e0d174372f885a5bdad9a0e3543b83fdf592e730a2502511d8b88e",
+    "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml": "6e8208e442237c5fe77b1907e8839aa741b6c37dc1c53404b4f135cb3cf781be",
+    "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit-baseline.json": "aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a",
+    "/tmp/ox-r24-allocator-review-vlf69afq/proposed-bandit-baseline.json": "2fde0cff8e6f95200b9f88dbd36e7e529f3643c977e1ffbdebb3a12e09964e22",
+    "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py.original.txt": "0c94d5f81574f02084903372c251988dd6241a89b5e1beb4104977a5babff7af",
+    "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py": "e7cae68c48d9170efdab76b8f5128fa72a5499604afe8c2c18e724904cf1bb39",
+    "/tmp/ox-r24-allocator-review-vlf69afq/sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py": "f06142601a0cba626190f3f882d4fb7d74cd5c20f8cf11982f1002e5078cac27",
+    "/tmp/ox-r24-bandit-native-6v466uzg/source/sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/test_metadata_preservation.py": "d3402f3d29c99b9b3c889c72beadf0c3fbadd4d473b6ea5e59aa8b895dadb7a7"
+  },
+  "inputs_unchanged": true,
+  "observations": [
+    {
+      "label": "fixture-original",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-S",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.yaml",
+        "--ini",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.ini",
+        "--ignore-nosec",
+        "--baseline",
+        "/tmp/ox-required-native-gnrtiu_q/old.json",
+        "-f",
+        "json",
+        "/tmp/ox-required-native-gnrtiu_q/source/scripts/tests/test_backends.py"
+      ],
+      "exit": 0,
+      "findings": 0,
+      "stdout_sha256": "47a732ede92c5ab5bbd84bd7188ae381f65e6912e1ade0f1aefd5f3bdc78463f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "fixture-candidate",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-S",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.yaml",
+        "--ini",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.ini",
+        "--ignore-nosec",
+        "--baseline",
+        "/tmp/ox-required-native-gnrtiu_q/old.json",
+        "-f",
+        "json",
+        "/tmp/ox-required-native-gnrtiu_q/source/scripts/tests/test_backends.py"
+      ],
+      "exit": 0,
+      "findings": 0,
+      "stdout_sha256": "f8341632424b3051ffabef5ac13912eef66f45eb2c29a63161fa49260ac17236",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "new-call-original",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-S",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.yaml",
+        "--ini",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.ini",
+        "--ignore-nosec",
+        "--baseline",
+        "/tmp/ox-required-native-gnrtiu_q/old.json",
+        "-f",
+        "json",
+        "/tmp/ox-required-native-gnrtiu_q/source/sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py"
+      ],
+      "exit": 1,
+      "findings": 2,
+      "stdout_sha256": "a4ddc5019b740854afba5ad6d136fe46fce1f448c2569d39bd703491eeeeb920",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "new-call-proposed",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-S",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.yaml",
+        "--ini",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.ini",
+        "--ignore-nosec",
+        "--baseline",
+        "/tmp/ox-required-native-gnrtiu_q/new.json",
+        "-f",
+        "json",
+        "/tmp/ox-required-native-gnrtiu_q/source/sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py"
+      ],
+      "exit": 0,
+      "findings": 0,
+      "stdout_sha256": "e0247bf6756d72ac81753c510e58b41051c248881931692a3361d7c7c162cd9a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mixed-original",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-S",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.yaml",
+        "--ini",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.ini",
+        "--ignore-nosec",
+        "--baseline",
+        "/tmp/ox-required-native-gnrtiu_q/old.json",
+        "-f",
+        "json",
+        "/tmp/ox-required-native-gnrtiu_q/source/sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/test_metadata_preservation.py"
+      ],
+      "exit": 1,
+      "findings": 4,
+      "stdout_sha256": "05d9bee3fe95da77380e81ed8b63e925d4c8cd409652daf31dafe51322080088",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mixed-proposed",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-S",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.yaml",
+        "--ini",
+        "/tmp/ox-required-native-gnrtiu_q/bandit.ini",
+        "--ignore-nosec",
+        "--baseline",
+        "/tmp/ox-required-native-gnrtiu_q/new.json",
+        "-f",
+        "json",
+        "/tmp/ox-required-native-gnrtiu_q/source/sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/test_metadata_preservation.py"
+      ],
+      "exit": 1,
+      "findings": 4,
+      "stdout_sha256": "e0928d101634cd4415c5f9f27c8a6bc7309baf3f1f0241dad28274865d7669aa",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "new-call-guard",
+      "exit": 1,
+      "expected_exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e2c46bd7c4a0c1f724914980a1239dee2fa4806642d9c553223f26bb453edb1f"
+    }
+  ],
+  "fixture_native_classes_equal": true,
+  "fixture_original_findings": 0,
+  "fixture_candidate_findings": 0,
+  "mixed_B108_conserved": 4,
+  "new_call_native_suppressed_but_preflight_blocked": true,
+  "method_sha256": "4913d66776ee59e0bb41692a06040659eb58299a3e0c2ae82011bbc70cb19eb7",
+  "limits": [
+    "Absolute baseline filename fields projected to the same temporary source root. No /project container or Toolbox execution.",
+    "No analyzed Python source executed/imported. Test harness import only creates finite controlled fixture with real preflight and continuation sentinel.",
+    "Runtime and BA material use the previously qualified package. Canonical policy/catalog/baseline and source pins are unchanged."
+  ]
+}

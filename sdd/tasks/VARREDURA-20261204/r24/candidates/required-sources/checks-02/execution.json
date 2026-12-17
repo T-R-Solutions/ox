@@ -1,0 +1,99 @@
+{
+  "inputs_before": {
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/backends.sh": "74e22046016146d5c2704c045e39704876fbb390529cb0dcac3380765f7e3e32",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/registry.sh": "fa7fd4541c22d03b5ade1dd8585ffac2640bddd45b078e5e92767c2c6e6e13b1",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/automation.json": "32b0d36f59bc4fa728b4fde6eb29975759d4ea4e9ea4eba5d63673e1ea20f2f0",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_static_review_required_sources.py": "1839ddc69505865b36ed7d6b828296c7efc4913d06995fa9574b3fa59826a332",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py": "e7cae68c48d9170efdab76b8f5128fa72a5499604afe8c2c18e724904cf1bb39",
+    "scripts/lib/backends.sh": "2529b784b1bca47e362cab873793a2891504d7bf4db984026b30806a7f47c777",
+    "scripts/lib/registry.sh": "26a1ce6c3b9ef5665069eb6b74325e3b3085866d08f9c1775ffc005a1121e856",
+    "scripts/config/automation.json": "097066ae87da17eaf937f6c708568f48ce7743637eed3c0b0d6aab1f87ae063c",
+    "scripts/tests/test_backends.py": "0c94d5f81574f02084903372c251988dd6241a89b5e1beb4104977a5babff7af"
+  },
+  "inputs_after": {
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/backends.sh": "74e22046016146d5c2704c045e39704876fbb390529cb0dcac3380765f7e3e32",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/registry.sh": "fa7fd4541c22d03b5ade1dd8585ffac2640bddd45b078e5e92767c2c6e6e13b1",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/automation.json": "32b0d36f59bc4fa728b4fde6eb29975759d4ea4e9ea4eba5d63673e1ea20f2f0",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_static_review_required_sources.py": "1839ddc69505865b36ed7d6b828296c7efc4913d06995fa9574b3fa59826a332",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py": "e7cae68c48d9170efdab76b8f5128fa72a5499604afe8c2c18e724904cf1bb39",
+    "scripts/lib/backends.sh": "2529b784b1bca47e362cab873793a2891504d7bf4db984026b30806a7f47c777",
+    "scripts/lib/registry.sh": "26a1ce6c3b9ef5665069eb6b74325e3b3085866d08f9c1775ffc005a1121e856",
+    "scripts/config/automation.json": "097066ae87da17eaf937f6c708568f48ce7743637eed3c0b0d6aab1f87ae063c",
+    "scripts/tests/test_backends.py": "0c94d5f81574f02084903372c251988dd6241a89b5e1beb4104977a5babff7af"
+  },
+  "inputs_unchanged": true,
+  "canonical_inputs_equal_preimages": true,
+  "observations": [
+    {
+      "label": "tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_static_review_required_sources.py"
+      ],
+      "cwd": "/tmp/ox-r24-required-final-wk0qdfo3",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1695183afd6b54fef61299aa22d64f992a3a6563946d6b82195bbae844a5f3ea"
+    },
+    {
+      "label": "ruff",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--no-fix",
+        "--output-format",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_static_review_required_sources.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/test_backends.py"
+      ],
+      "cwd": "/tmp/ox-r24-required-final-wk0qdfo3",
+      "exit": 0,
+      "stdout_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "bash-registry",
+      "argv": [
+        "/bin/bash",
+        "-n",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/registry.sh"
+      ],
+      "cwd": "/tmp/ox-r24-required-final-wk0qdfo3",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "bash-backends",
+      "argv": [
+        "/bin/bash",
+        "-n",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/required-sources/backends.sh"
+      ],
+      "cwd": "/tmp/ox-r24-required-final-wk0qdfo3",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "HOME": "/tmp/ox-r24-required-final-wk0qdfo3",
+    "TMPDIR": "/tmp/ox-r24-required-final-wk0qdfo3",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "limits": [
+    "Twelve isolated fixture contract tests, real static guard/schema, continuation sentinel73 only. No broad copier or historical execution.",
+    "Source pins for the reviewed cohort are checked independently before the existing optional/policy merge. Optional missing/symlink and Ruff continuation are preserved.",
+    "Only candidate catalog changed: cohort declaration, seven reviewed source pins and candidate fixture pin; every original policy and GE source binding is conserved.",
+    "Native scanner source controls remain separately recorded; no complete/Toolbox/GUI execution or promotion."
+  ]
+}

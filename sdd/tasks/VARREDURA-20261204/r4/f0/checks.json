@@ -1,0 +1,96 @@
+{
+  "commands": [
+    {
+      "phase": "ruff",
+      "argv": [
+        "/tmp/ox-r2-native-scanners-ixbah6u0/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-fix",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py"
+      ],
+      "env_override": {},
+      "exit_code": 1
+    },
+    {
+      "phase": "bandit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py"
+      ],
+      "env_override": {
+        "PYTHONPATH": "/tmp/ox-r2-native-scanners-ixbah6u0/bandit-runtime/opt/bandit/lib/python3.13/site-packages"
+      },
+      "exit_code": 1
+    },
+    {
+      "phase": "tests_current",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py"
+      ],
+      "env_override": {
+        "F0_TEST_ORIGINALS": "0"
+      },
+      "exit_code": 0
+    },
+    {
+      "phase": "tests_original",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py"
+      ],
+      "env_override": {
+        "F0_TEST_ORIGINALS": "1"
+      },
+      "exit_code": 1
+    }
+  ],
+  "inputs_before": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py": "1504d36eaf300e56887f223fa70512e3ca03769520ffb26f7c91c38bb8bc81f0",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py": "040f2f825712f0cd3f4a475ab66602a8a9d5e32caf4b272908db088232dfa4f2",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py": "18884594ca3ef56e576e2b3f2ad190a5f7079ebd81c08e446fc42ef0664522b9",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py": "7a1b47ca0fabbb1e5c89f1b2e208fc4f30de07e5c5489f500996e4ec06d1e376",
+    "sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py": "fa2c164fd33005ea28c04bbb85dcea79c037fc9eecf48ab663a15500d4718aae"
+  },
+  "inputs_after": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py": "1504d36eaf300e56887f223fa70512e3ca03769520ffb26f7c91c38bb8bc81f0",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py": "040f2f825712f0cd3f4a475ab66602a8a9d5e32caf4b272908db088232dfa4f2",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py": "18884594ca3ef56e576e2b3f2ad190a5f7079ebd81c08e446fc42ef0664522b9",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py": "7a1b47ca0fabbb1e5c89f1b2e208fc4f30de07e5c5489f500996e4ec06d1e376",
+    "sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py": "fa2c164fd33005ea28c04bbb85dcea79c037fc9eecf48ab663a15500d4718aae"
+  },
+  "stable": true,
+  "bandit_baseline": null,
+  "limits": [
+    "Only the four edited probe sources and their CLI guard regression were scanned.",
+    "Native graphical children and D-Bus were substituted in regression tests. No GUI experiment was run.",
+    "Foreign ownership was simulated by returning a different uid from lstat for the exact fixture path."
+  ]
+}

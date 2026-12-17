@@ -1,0 +1,226 @@
+{
+  "schema": "snapshot-readonly-fixtures-v1",
+  "root": "/tmp/readonly-snapshot-vi436vqz",
+  "inventory": {
+    "path": "/tmp/readonly-snapshot-vi436vqz/inventory.json",
+    "sha256": "3646bd656e4dfc39df63de86f94fb7f0e7f637b217b590ab0ae7515306c21306"
+  },
+  "comparison_recipe": "Normalize snapshot keys relative to each application root before comparing cases. Parse the supplied builder with AST if needed; use only sha, require_snapshot_path and snapshot plus their stdlib imports, binding APP to the selected case application_root. Do not import the builder bootstrap or invoke children.",
+  "cases": [
+    {
+      "id": "positive",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/positive",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/positive/application",
+      "recipe": "Use the nominal application tree with five qualified local patch entries and 25 bounded inputs.",
+      "expectation": {
+        "kind": "must_return_snapshot",
+        "input_count": 25,
+        "keys": "Absolute regular input paths sorted lexically; values are SHA-256 of exact bytes."
+      },
+      "expected_input_relative_paths": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/ox-ui/Cargo.toml",
+        "crates/ox-ui/src/lib.rs",
+        "rust-toolchain.toml",
+        "vendor/cryoglyph-0.1.0/Cargo.toml",
+        "vendor/cryoglyph-0.1.0/build.rs",
+        "vendor/cryoglyph-0.1.0/data/table.bin",
+        "vendor/cryoglyph-0.1.0/src/lib.rs",
+        "vendor/iced_tiny_skia-0.14.0/Cargo.toml",
+        "vendor/iced_tiny_skia-0.14.0/build.rs",
+        "vendor/iced_tiny_skia-0.14.0/data/table.bin",
+        "vendor/iced_tiny_skia-0.14.0/src/lib.rs",
+        "vendor/png-0.18.1/Cargo.toml",
+        "vendor/png-0.18.1/build.rs",
+        "vendor/png-0.18.1/data/table.bin",
+        "vendor/png-0.18.1/src/lib.rs",
+        "vendor/tiny-skia-0.11.4/Cargo.toml",
+        "vendor/tiny-skia-0.11.4/build.rs",
+        "vendor/tiny-skia-0.11.4/data/table.bin",
+        "vendor/tiny-skia-0.11.4/src/lib.rs",
+        "vendor/usvg-0.45.1/Cargo.toml",
+        "vendor/usvg-0.45.1/build.rs",
+        "vendor/usvg-0.45.1/data/table.bin",
+        "vendor/usvg-0.45.1/src/lib.rs"
+      ]
+    },
+    {
+      "id": "usvg-source-changed",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/usvg-source-changed",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/usvg-source-changed/application",
+      "recipe": "Append controlled variant bytes to vendor/usvg-0.45.1/src/lib.rs.",
+      "expectation": {
+        "kind": "must_return_snapshot",
+        "input_count": 25,
+        "keys": "Absolute regular input paths sorted lexically; values are SHA-256 of exact bytes.",
+        "comparison_to": "positive",
+        "changed_inputs": [
+          "vendor/usvg-0.45.1/src/lib.rs"
+        ]
+      }
+    },
+    {
+      "id": "usvg-manifest-changed",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/usvg-manifest-changed",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/usvg-manifest-changed/application",
+      "recipe": "Append controlled variant bytes to vendor/usvg-0.45.1/Cargo.toml.",
+      "expectation": {
+        "kind": "must_return_snapshot",
+        "input_count": 25,
+        "keys": "Absolute regular input paths sorted lexically; values are SHA-256 of exact bytes.",
+        "comparison_to": "positive",
+        "changed_inputs": [
+          "vendor/usvg-0.45.1/Cargo.toml"
+        ]
+      }
+    },
+    {
+      "id": "usvg-build-script-changed",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/usvg-build-script-changed",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/usvg-build-script-changed/application",
+      "recipe": "Append controlled variant bytes to vendor/usvg-0.45.1/build.rs.",
+      "expectation": {
+        "kind": "must_return_snapshot",
+        "input_count": 25,
+        "keys": "Absolute regular input paths sorted lexically; values are SHA-256 of exact bytes.",
+        "comparison_to": "positive",
+        "changed_inputs": [
+          "vendor/usvg-0.45.1/build.rs"
+        ]
+      }
+    },
+    {
+      "id": "usvg-build-data-changed",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/usvg-build-data-changed",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/usvg-build-data-changed/application",
+      "recipe": "Append controlled variant bytes to vendor/usvg-0.45.1/data/table.bin.",
+      "expectation": {
+        "kind": "must_return_snapshot",
+        "input_count": 25,
+        "keys": "Absolute regular input paths sorted lexically; values are SHA-256 of exact bytes.",
+        "comparison_to": "positive",
+        "changed_inputs": [
+          "vendor/usvg-0.45.1/data/table.bin"
+        ]
+      }
+    },
+    {
+      "id": "iced-source-changed",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/iced-source-changed",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/iced-source-changed/application",
+      "recipe": "Append controlled variant bytes to vendor/iced_tiny_skia-0.14.0/src/lib.rs.",
+      "expectation": {
+        "kind": "must_return_snapshot",
+        "input_count": 25,
+        "keys": "Absolute regular input paths sorted lexically; values are SHA-256 of exact bytes.",
+        "comparison_to": "positive",
+        "changed_inputs": [
+          "vendor/iced_tiny_skia-0.14.0/src/lib.rs"
+        ]
+      }
+    },
+    {
+      "id": "external-doc-changed",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/external-doc-changed",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/external-doc-changed/application",
+      "recipe": "Change docs/note.md outside the application input roots.",
+      "expectation": {
+        "kind": "must_return_snapshot",
+        "input_count": 25,
+        "keys": "Absolute regular input paths sorted lexically; values are SHA-256 of exact bytes.",
+        "comparison_to": "positive",
+        "changed_inputs": []
+      }
+    },
+    {
+      "id": "target-changed",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/target-changed",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/target-changed/application",
+      "recipe": "Change application/target/generated.rs outside the selected input roots.",
+      "expectation": {
+        "kind": "must_return_snapshot",
+        "input_count": 25,
+        "keys": "Absolute regular input paths sorted lexically; values are SHA-256 of exact bytes.",
+        "comparison_to": "positive",
+        "changed_inputs": []
+      }
+    },
+    {
+      "id": "missing-usvg-base",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/missing-usvg-base",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/missing-usvg-base/application",
+      "recipe": "Move vendor/usvg-0.45.1 to external/retained-input inside this case. Leave the required base absent.",
+      "expectation": {
+        "kind": "must_reject",
+        "boundary": "Required roots/ancestors/files must be regular and present; do not read through links or silently omit inputs."
+      }
+    },
+    {
+      "id": "symlink-usvg-base",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/symlink-usvg-base",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/symlink-usvg-base/application",
+      "recipe": "Move vendor/usvg-0.45.1 to external/retained-input inside this case. Place a symlink at its original path.",
+      "expectation": {
+        "kind": "must_reject",
+        "boundary": "Required roots/ancestors/files must be regular and present; do not read through links or silently omit inputs."
+      }
+    },
+    {
+      "id": "symlink-vendor-ancestor",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/symlink-vendor-ancestor",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/symlink-vendor-ancestor/application",
+      "recipe": "Move vendor to external/retained-input inside this case. Place a symlink at its original path.",
+      "expectation": {
+        "kind": "must_reject",
+        "boundary": "Required roots/ancestors/files must be regular and present; do not read through links or silently omit inputs."
+      }
+    },
+    {
+      "id": "symlink-application-ancestor",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/symlink-application-ancestor",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/symlink-application-ancestor/alias-parent/application",
+      "recipe": "Place the application under regular-parent and select it through alias-parent, a symlink inside this case.",
+      "expectation": {
+        "kind": "must_reject",
+        "boundary": "Reject a linked application ancestor before reading the selected manifest."
+      }
+    },
+    {
+      "id": "symlink-usvg-source",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/symlink-usvg-source",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/symlink-usvg-source/application",
+      "recipe": "Move vendor/usvg-0.45.1/src/lib.rs to external/retained-input inside this case. Place a symlink at its original path.",
+      "expectation": {
+        "kind": "must_reject",
+        "boundary": "Required roots/ancestors/files must be regular and present; do not read through links or silently omit inputs."
+      }
+    },
+    {
+      "id": "escaped-usvg-patch",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/escaped-usvg-patch",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/escaped-usvg-patch/application",
+      "recipe": "Change only the usvg patch path to ../external/usvg; the target exists strictly inside this case.",
+      "expectation": {
+        "kind": "must_reject",
+        "boundary": "Reject unqualified patch paths before enumerating source roots; do not read the escaped target."
+      }
+    },
+    {
+      "id": "unknown-patch",
+      "case_root": "/tmp/readonly-snapshot-vi436vqz/cases/unknown-patch",
+      "application_root": "/tmp/readonly-snapshot-vi436vqz/cases/unknown-patch/application",
+      "recipe": "Add an unknown local patch targeting the already present vendor/unselected fixture tree.",
+      "expectation": {
+        "kind": "must_reject",
+        "boundary": "Reject selection outside the exact qualified patch set before source enumeration."
+      }
+    }
+  ],
+  "limits": [
+    "Generated data and normative expectations only; no snapshot, test, Cargo or scanner execution result is included.",
+    "The five local patch entries bound manifest-selected roots; these fixtures do not establish a resolved Cargo graph.",
+    "All symlink and escape targets are inside this fixture root. No FIFO, device or executable file is supplied.",
+    "Regular files are mode0444 and directories mode0555 for traversal. Ownership remains unchanged; these modes do not defend against arbitrary same-uid chmod or mutation."
+  ]
+}

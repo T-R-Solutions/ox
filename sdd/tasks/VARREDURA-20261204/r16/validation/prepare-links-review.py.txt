@@ -1,0 +1,229 @@
+"""Build a positive, output-free read-only review package; never launch a reviewer."""
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit, unquote
+import collections
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import tempfile
+import unicodedata
+
+ROOT = Path('/home/rodrigo/Projetos/ox')
+BASE = 'sdd/tasks/VARREDURA-20261204/r16'
+PACKAGE = Path(tempfile.mkdtemp(prefix='material-links-'))
+ROWS = []
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(rel):
+    path = PurePosixPath(rel)
+    assert not path.is_absolute() and '..' not in path.parts and '.git' not in path.parts
+    assert path.parts[:2] != ('tools', 'auditor')
+    current = ROOT
+    for part in path.parts:
+        current /= part
+        assert not current.is_symlink(), rel
+    assert current.is_file(), rel
+    return current.read_bytes()
+
+
+def put(rel, data, source=None, transformation=None):
+    if isinstance(data, str):
+        data = data.encode()
+    dest = PACKAGE / rel
+    assert not dest.exists(), rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
+    row = {'path': rel, 'sha256': digest(data), 'bytes': len(data)}
+    if source:
+        row.update(source=source, source_sha256=digest(read(source)))
+    if transformation:
+        row['transformation'] = transformation
+    ROWS.append(row)
+    return dest
+
+
+def dump(rel, value, **kwargs):
+    return put(rel, json.dumps(value, indent=2, ensure_ascii=False) + '\n', **kwargs)
+
+
+def copy(rel, dest=None):
+    return put(dest or rel, read(rel), source=rel)
+
+
+for rel in (
+    'tools/governance/scripts/check-ox.py',
+    'tools/governance/scripts/governance_support.py',
+    'tools/governance/tests/test_check_ox.py',
+    'sdd/tools/sddtask.py', 'scripts/lib/files.sh', 'scripts/tests/support.py',
+    'scripts/tests/test_defaults.py', 'scripts/tests/test_snapshots.py',
+    'tools/governance/tests/test_security_quality.py',
+    '.codex/skills/software-testing/SKILL.md',
+    '.codex/skills/workspace-integrity-engineering/SKILL.md',
+    '.codex/skills/application-security/SKILL.md',
+):
+    copy(rel)
+for name in ('check-ox.py', 'test_check_ox.py', 'link-origins.json'):
+    copy(f'{BASE}/links/preimage/{name}.txt', f'preimages/{name}.txt')
+copy(f'{BASE}/source-diagnostics/files.sh.before.txt', 'preimages/files.sh.txt')
+
+# Importing this parser creates no inventory or validator execution.
+spec = importlib.util.spec_from_file_location('sddtask_review_parser', ROOT/'sdd/tools/sddtask.py')
+parser = importlib.util.module_from_spec(spec)
+import sys
+sys.modules[spec.name] = parser
+spec.loader.exec_module(parser)
+
+origin_bytes = read('tools/governance/config/link-origins.json')
+origins = json.loads(origin_bytes)
+old_origins = json.loads(read(f'{BASE}/links/preimage/link-origins.json.txt'))
+occurrences = json.loads(read(f'{BASE}/links/occurrences.json'))['occurrences']
+by_source = collections.defaultdict(collections.Counter)
+for row in occurrences:
+    by_source[row['source']][row['target']] += 1
+
+projected = {}
+occurrence_rows = []
+for source, wanted in sorted(by_source.items()):
+    raw = read(source)
+    source_lines = raw.decode().splitlines()
+    selected = [''] * len(source_lines)
+    observed = collections.Counter()
+    for number, line in parser.unfenced(source_lines):
+        for target in re.findall(r'\[[^\]]*\]\(([^)\s]+)(?:\s+"[^\"]*")?\)', re.sub(r'`[^`]*`', '', line)):
+            if target in wanted:
+                selected[number-1] += f'[reference]({target}) '
+                observed[target] += 1
+                occurrence_rows.append({'source': source, 'line': number, 'target': target})
+    assert observed == wanted, (source, observed, wanted)
+    data = ('\n'.join(selected) + '\n').encode()
+    projected[source] = data
+    for prefix in ('corpus', 'corpus-before'):
+        put(f'{prefix}/{source}', data, source=source,
+            transformation='Only selected literal link targets retained at original line numbers; labels replaced by reference; all other bytes omitted.')
+
+reference_destinations = {}
+ordinary_destinations = set()
+needed_fragments = collections.defaultdict(set)
+new_map, old_map = {}, {}
+for source in projected:
+    entry = json.loads(json.dumps(origins[source]))
+    entry['sha256'] = digest(projected[source])
+    new_map[source] = entry
+    if source in old_origins:
+        before = json.loads(json.dumps(old_origins[source]))
+        before['sha256'] = digest(projected[source])
+        old_map[source] = before
+    origin = PurePosixPath(entry['origin'])
+    ordinary_destinations.add(origin.as_posix())
+    refs = {(x['line'], x['target']): x for x in entry.get('links', [])}
+    for row in [r for r in occurrence_rows if r['source'] == source]:
+        ref = refs.get((row['line'], row['target']))
+        if ref:
+            destination_url = urlsplit(ref['destination'])
+            dest = unquote(destination_url.path)
+            reference_destinations[dest] = ref['sha256']
+            if destination_url.fragment:
+                needed_fragments[dest].add(unquote(destination_url.fragment).lower())
+            continue
+        parsed = urlsplit(row['target'])
+        path = unquote(parsed.path)
+        if not path or path.startswith('/'):
+            continue
+        parts = list(origin.parent.parts)
+        for part in PurePosixPath(path).parts:
+            if part == '..':
+                assert parts
+                parts.pop()
+            elif part != '.':
+                parts.append(part)
+        dest = PurePosixPath(*parts).as_posix()
+        ordinary_destinations.add(dest)
+        if parsed.fragment:
+            needed_fragments[dest].add(unquote(parsed.fragment).lower())
+
+destination_projections = {}
+for rel in sorted(ordinary_destinations | set(reference_destinations)):
+    assert not rel.startswith('tools/auditor/') and '.git' not in PurePosixPath(rel).parts
+    path = ROOT / rel
+    if path.is_dir():
+        for prefix in ('corpus', 'corpus-before'):
+            (PACKAGE/prefix/rel).mkdir(parents=True, exist_ok=True)
+        continue
+    if not path.exists():
+        # Lexical origin can validly be absent. It is not an accepted target.
+        continue
+    raw = read(rel)
+    if rel in reference_destinations:
+        assert digest(raw) == reference_destinations[rel], rel
+    if rel.endswith('.md'):
+        selected = [''] * len(raw.decode().splitlines())
+        seen = collections.defaultdict(list)
+        for number, line in parser.unfenced(raw.decode().splitlines()):
+            match = re.match(r'^#{1,6}\s+(.+?)\s*#*\s*$', line)
+            if not match:
+                continue
+            text = re.sub(r'[`*_]|<[^>]+>', '', match.group(1).strip()).lower()
+            slug = ''.join(c for c in text if c.isalnum() or c in ' -' or unicodedata.category(c) == 'Mn').replace(' ', '-')
+            count = len(seen[slug])
+            anchor = slug if count == 0 else f'{slug}-{count}'
+            seen[slug].append((number, line))
+            if anchor in needed_fragments[rel]:
+                for prior_number, prior_line in seen[slug]:
+                    selected[prior_number-1] = prior_line
+        data = ('\n'.join(selected) + '\n').encode()
+        transformation = 'Only required exact Markdown headings and preceding duplicates, with original line numbers; body and links omitted.'
+    else:
+        data = raw
+        transformation = None
+    destination_projections[rel] = data
+    for prefix in ('corpus', 'corpus-before'):
+        if not (PACKAGE/prefix/rel).exists():
+            put(f'{prefix}/{rel}', data, source=rel, transformation=transformation)
+for entry in new_map.values():
+    for ref in entry.get('links', []):
+        rel = unquote(urlsplit(ref['destination']).path)
+        ref['sha256'] = digest(destination_projections[rel])
+dump('corpus/tools/governance/config/link-origins.json', new_map,
+     source='tools/governance/config/link-origins.json',
+     transformation='Only selected 31 source entries; snapshot and heading-counterpart hashes rebound exclusively to neutral projections. Literal origins/occurrences/destinations unchanged.')
+dump('corpus-before/tools/governance/config/link-origins.json', old_map,
+     source=f'{BASE}/links/preimage/link-origins.json.txt',
+     transformation='Only selected source entries, rebound to same neutral projections.')
+dump('selected-occurrences.json', occurrence_rows)
+dump('source-map-bindings.json', {'canonical_sha256': digest(origin_bytes),
+    'entries': {key: origins[key] for key in projected}})
+
+automation = read('scripts/config/automation.json')
+settings = json.loads(automation)
+target = 'tools/governance/tests/test_check_ox.py'
+before = settings['reviews']['static']['sources'][target]
+after = digest(read(target))
+old_token = json.dumps(target) + ': ' + json.dumps(before)
+new_token = json.dumps(target) + ': ' + json.dumps(after)
+assert automation.count(old_token.encode()) == 1
+candidate = automation.replace(old_token.encode(), new_token.encode(), 1)
+assert json.loads(candidate)['reviews']['static']['sources'][target] == after
+dump('digest-change-proposal.json', {'config': 'scripts/config/automation.json',
+    'config_before_sha256': digest(automation), 'config_proposed_sha256': digest(candidate),
+    'operation': 'Replace exactly one source digest string, preserving every other byte.',
+    'json_pointer': '/reviews/static/sources/' + target.replace('/', '~1'),
+    'source': target, 'before': before, 'proposed': after,
+    'static_policy_files': settings['reviews']['static']['policy_files']})
+
+# No current or previous verdict/state section is delivered.
+specification = read('sdd/specs/verificacao-repositorio.md').decode().split('\n## Estado atual',1)[0]
+put('criteria.md', specification, source='sdd/specs/verificacao-repositorio.md',
+    transformation='Requirements and all twelve criteria only; state table and execution history omitted.')
+workflow = read('sdd/workflow.md').decode()
+role = workflow.split('### Papel verificador\n',1)[1].split('\n### ',1)[0]
+put('review-contract.md', '### Papel verificador\n' + role,
+    source='sdd/workflow.md', transformation='Verifier contract section only.')
+dump('package-materials.json', {'files': ROWS})
+print(json.dumps({'package': str(PACKAGE), 'files': len(ROWS),
+                  'sources': len(projected), 'occurrences': len(occurrence_rows)}))

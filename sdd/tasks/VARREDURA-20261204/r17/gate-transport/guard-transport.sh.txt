@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Read-only guard test. Only the NUL transport is modeled here.
+set -euo pipefail
+
+capture_readonly_nul() {
+    local destination=$1 descriptor producer producer_status=0 read_status=0
+    shift
+    local -a received=()
+    # shellcheck disable=SC2312 # The process substitution status is captured by wait below.
+    exec {descriptor}< <("$@") || return
+    producer=$!
+    mapfile -d '' -t received <&"${descriptor}" || read_status=$?
+    exec {descriptor}<&- || return
+    wait "${producer}" || producer_status=$?
+    if ((producer_status != 0)); then return "${producer_status}"; fi
+    if ((read_status != 0)); then return "${read_status}"; fi
+    local -n target_array=${destination}
+    # shellcheck disable=SC2034 # Nameref writes the caller-owned result array.
+    target_array=("${received[@]}")
+}
+
+verify_transport() {
+    local -a records=(original)
+    local code=0
+    capture_readonly_nul records printf 'first\nsecond\0\0last\0'
+    [[ ${#records[@]} == 3 && ${records[0]} == $'first\nsecond' && -z ${records[1]} && ${records[2]} == last ]]
+    records=(original)
+    failed_producer() { printf 'partial\0'; return 19; }
+    # shellcheck disable=SC2310 # This control explicitly observes the failing producer status.
+    capture_readonly_nul records failed_producer || code=$?
+    [[ ${code} == 19 && ${#records[@]} == 1 && ${records[0]} == original ]]
+    capture_readonly_nul records printf ''
+    [[ ${#records[@]} == 0 ]]
+    printf '%s\n' TRANSPORT_CHECKS_PASSED
+}
+
+case ${1:-} in
+    transport)
+        [[ $# == 1 ]]
+        verify_transport ;;
+    guard)
+        [[ $# == 4 ]]
+        # shellcheck disable=SC1090 # The validation scope binds both sources before calling this test.
+        source "$2"
+        # shellcheck disable=SC1090 # The validation scope binds both sources before calling this test.
+        source "$3"
+        export CONFIG='' RULE=''
+        capture_nul() { capture_readonly_nul "$@"; }
+        fail_check() { printf '%s\n' "$1"; exit 97; }
+        native_command() { printf '%s\n' NATIVE_BOUNDARY; exit 0; }
+        run_toolbox bandit "$4" "$4" '' '' ;;
+    *) exit 2 ;;
+esac

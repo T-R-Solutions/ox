@@ -1,0 +1,301 @@
+FEFFFEFFFFFFFEFFFFEFFEFF
+======================================================================
+ERROR: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=False, index=1, type='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 104, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    state.call()
+    ~~~~~~~~~~^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 77, in call
+    return module.run('sample', ['controlled', '--argument'], destination if override is None else override)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sdd/tasks/VARREDURA-20261204/r7/runner-preservation/runner_backend.py.txt", line 74, in run
+    (OUT / f"{name}.json").write_text(json.dumps(record, indent=2) + "\n")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-runner-evidence-z9hs4cjz/evidence/sample.json'
+
+======================================================================
+ERROR: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=True, index=1, type='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 104, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    state.call()
+    ~~~~~~~~~~^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 77, in call
+    return module.run('sample', ['controlled', '--argument'], destination if override is None else override)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sdd/tasks/VARREDURA-20261204/r7/runner-preservation/runner_backend.py.txt", line 74, in run
+    (OUT / f"{name}.json").write_text(json.dumps(record, indent=2) + "\n")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-runner-evidence-i5o6uvax/evidence/sample.json'
+
+======================================================================
+ERROR: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='client', separate=False, index=1, type='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 104, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    state.call()
+    ~~~~~~~~~~^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 78, in call
+    return module.run('sample', ['controlled', '--argument'], app)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sdd/tasks/VARREDURA-20261204/r7/runner-preservation/runner_client.py.txt", line 124, in run
+    (OUT / f"{name}.json").write_text(json.dumps(record, indent=2) + "\n")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-runner-evidence-wd6zltg3/evidence/sample.json'
+
+======================================================================
+ERROR: test_creation_race_at_every_output_keeps_competing_bytes_without_child (__main__.RunnerPreservationTests.test_creation_race_at_every_output_keeps_competing_bytes_without_child) (kind='backend', separate=True, index=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 125, in test_creation_race_at_every_output_keeps_competing_bytes_without_child
+    self.assertEqual(earlier.read_bytes(), b'')
+                     ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ox-runner-evidence-39z3__to/evidence/sample.json'
+
+======================================================================
+ERROR: test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target (__main__.RunnerPreservationTests.test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target) (type='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 179, in test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target
+    state.entry()
+    ~~~~~~~~~~~^^
+  File "/tmp/ox-toolchain-entry-aby3vt2p/entry.py", line 15, in entry
+    from pathlib import Path
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-toolchain-entry-aby3vt2p/records/coverage-environment-retry.json'
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=False, index=1, type='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=False, index=1, type='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=False, index=1, type='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=True, index=1, type='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=True, index=1, type='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=True, index=1, type='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=True, index=2, type='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 106, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    self.assertEqual(contents(state.root), before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'rep[58 chars]ctory', 'application': 'directory', 'evidence/sample.log': b''} != {'rep[58 chars]ctory', 'application': 'directory'}
+  {'application': 'directory',
+   'evidence': 'directory',
+-  'evidence/sample.log': b'',
+   'report.json': b'retained evidence\x00\xff'}
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=True, index=2, type='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 106, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    self.assertEqual(contents(state.root), before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'rep[41 chars]ctory', 'application': 'directory', 'evidence/sample.log': b''} != {'rep[41 chars]ctory', 'application': 'directory'}
+  {'application': 'directory',
+   'evidence': 'directory',
+-  'evidence/sample.log': b'',
+   'report.json': 'directory'}
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=True, index=2, type='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 106, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    self.assertEqual(contents(state.root), before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'rep[137 chars]ctory', 'application': 'directory', 'evidence/sample.log': b''} != {'rep[137 chars]ctory', 'application': 'directory'}
+  {'application': 'directory',
+   'evidence': 'directory',
+-  'evidence/sample.log': b'',
+   'report.json': ('link', '/tmp/ox-runner-evidence-mmpf8my3/retained-target'),
+   'retained-target': b'retained target\x00\xfe'}
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='backend', separate=True, index=2, type='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 106, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    self.assertEqual(contents(state.root), before)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'rep[90 chars]ctory', 'application': 'directory', 'evidence/sample.log': b''} != {'rep[90 chars]ctory', 'application': 'directory'}
+  {'application': 'directory',
+   'evidence': 'directory',
+-  'evidence/sample.log': b'',
+   'report.json': ('link', '/tmp/ox-runner-evidence-4bl603_h/retained-target')}
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='client', separate=False, index=1, type='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='client', separate=False, index=1, type='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_each_existing_output_kind_prevents_child_and_new_outputs (__main__.RunnerPreservationTests.test_each_existing_output_kind_prevents_child_and_new_outputs) (kind='client', separate=False, index=1, type='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 103, in test_each_existing_output_kind_prevents_child_and_new_outputs
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_creation_race_at_every_output_keeps_competing_bytes_without_child (__main__.RunnerPreservationTests.test_creation_race_at_every_output_keeps_competing_bytes_without_child) (kind='backend', separate=False, index=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 120, in test_creation_race_at_every_output_keeps_competing_bytes_without_child
+    with mock.patch.object(Path, 'open', race), self.assertRaises(FileExistsError):
+                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_creation_race_at_every_output_keeps_competing_bytes_without_child (__main__.RunnerPreservationTests.test_creation_race_at_every_output_keeps_competing_bytes_without_child) (kind='backend', separate=True, index=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 120, in test_creation_race_at_every_output_keeps_competing_bytes_without_child
+    with mock.patch.object(Path, 'open', race), self.assertRaises(FileExistsError):
+                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_creation_race_at_every_output_keeps_competing_bytes_without_child (__main__.RunnerPreservationTests.test_creation_race_at_every_output_keeps_competing_bytes_without_child) (kind='client', separate=False, index=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 120, in test_creation_race_at_every_output_keeps_competing_bytes_without_child
+    with mock.patch.object(Path, 'open', race), self.assertRaises(FileExistsError):
+                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target (__main__.RunnerPreservationTests.test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target) (type='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 178, in test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target (__main__.RunnerPreservationTests.test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target) (type='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 178, in test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target (__main__.RunnerPreservationTests.test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target) (type='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py", line 178, in test_coverage_existing_receipt_all_types_blocks_query_and_env_change_with_fresh_target
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.130s
+
+FAILED (failures=19, errors=5)

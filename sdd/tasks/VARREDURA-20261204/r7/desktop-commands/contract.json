@@ -1,0 +1,43 @@
+{
+  "entry_point": "checked_desktop_command(command)",
+  "local_definition": "Identical local function and immutable nine-path tuple in each of the eight source files; no new operational helper module",
+  "utilities": [
+    "/usr/bin/Xwayland",
+    "/usr/bin/xprop",
+    "/usr/bin/mutter",
+    "/usr/bin/gdbus",
+    "/usr/bin/dbus-broker",
+    "/usr/bin/pipewire",
+    "/usr/bin/gst-launch-1.0",
+    "/usr/bin/wireplumber",
+    "/usr/bin/pw-cli"
+  ],
+  "per_utility_sites": {
+    "/usr/bin/Xwayland": 4,
+    "/usr/bin/xprop": 4,
+    "/usr/bin/mutter": 4,
+    "/usr/bin/gdbus": 5,
+    "/usr/bin/dbus-broker": 1,
+    "/usr/bin/pipewire": 3,
+    "/usr/bin/gst-launch-1.0": 3,
+    "/usr/bin/wireplumber": 3,
+    "/usr/bin/pw-cli": 2
+  },
+  "site_count": 29,
+  "direct_literal_argv_heads": 27,
+  "existing_pipeline_argv_heads": 2,
+  "checks": [
+    "Exact allowed string literal path, no PATH/which lookup",
+    "Each of /, /usr and /usr/bin must be a real executable/searchable directory, uid0, no group/other write and no SUID/SGID",
+    "Executable must be a regular file, uid0, no group/other write, no SUID/SGID, have execute bits and pass os.access(X_OK)",
+    "Missing objects, symlinks, wrong type, wrong uid including65534, unsafe modes and unavailable access fail before the corresponding launch"
+  ],
+  "preserved": [
+    "All non-argv-head arguments and order",
+    "CWD, environment, PATH entries including private app picker zenity",
+    "Timeout/check, streams, pass_fds, sessions, stop/close cleanup",
+    "GST_DEBUG primary capture and pw-cli timeout fallback",
+    "All preexisting AST except required imports, exact guard calls and the29 desktop argv heads"
+  ],
+  "boundary": "A trusted root-owned installation is qualified; executable content/version is not pinned by this metadata guard and no protection against an arbitrary privileged installation writer is claimed. Namespace-mapped uid65534 is never promoted to trusted root."
+}

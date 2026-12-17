@@ -1,0 +1,52 @@
+{
+  "gitleaks": {
+    "path": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks",
+    "sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509"
+  },
+  "argv_template": [
+    "{tool}",
+    "dir",
+    "--config",
+    "{policy}",
+    "--redact=100",
+    "--ignore-gitleaks-allow",
+    "--exit-code",
+    "10",
+    "--report-format",
+    "json",
+    "--report-path",
+    "-",
+    "."
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C.UTF-8"
+  },
+  "scope": "Use this exact executable; do not enumerate its parent or inspect other checkout material.",
+  "bandit": {
+    "argv_prefix": [
+      "/usr/bin/python3",
+      "-B"
+    ],
+    "env": {
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/bandit"
+    },
+    "flags": [
+      "--quiet",
+      "--configfile",
+      "policies/bandit.yaml",
+      "--ini",
+      "policies/bandit.ini",
+      "--ignore-nosec"
+    ],
+    "library_path": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/bandit",
+    "library_scope": "Use the named Bandit installation through python -B -m bandit only. Do not enumerate the installation or its parent. Standard library is allowed."
+  },
+  "ruff": {
+    "path": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+    "sha256": "934898b2a680435c864137ae7b6e6b32a055b69f2bc92440c417c60786a1e883"
+  }
+}

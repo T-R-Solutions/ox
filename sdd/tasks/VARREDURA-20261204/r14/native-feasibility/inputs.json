@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "methods_executed": [],
+  "source_pins": {
+    "workflow": {
+      "path": "sdd/workflow.md",
+      "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3"
+    },
+    "registry": {
+      "path": "scripts/lib/registry.sh",
+      "sha256": "26a1ce6c3b9ef5665069eb6b74325e3b3085866d08f9c1775ffc005a1121e856"
+    },
+    "adapter": {
+      "path": "scripts/checks/run.sh",
+      "sha256": "2359b53b6264fa0a4c18623e5305b1aeb830f24ce0b344a4a6ac4f6156b0d7f6"
+    },
+    "lock": {
+      "path": "application/Cargo.lock",
+      "sha256": "64977ca2abcc18087303a582e8b5d035e08d86398e865484313ea4ea393c71d9"
+    },
+    "clippy_policy": {
+      "path": "scripts/config/native/clippy/clippy.toml",
+      "sha256": "bee6c2730af741461e72c3b0cf0d81633ddea963736da3739edcd87fca499e5a"
+    },
+    "deny_policy": {
+      "path": "scripts/config/native/cargo-deny/deny.toml",
+      "sha256": "3b397f5f93a510e2bfc8414beff0eff9c636274e6df8ca9559aad67535cc3298"
+    },
+    "clippy_history": {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/rust/receipt.json",
+      "sha256": "6cef758f709388777851fc8b34629bb73294c47e280190cca0a40b972fa19d32"
+    },
+    "deny_history": {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/deny-effective/integrated.command.json",
+      "sha256": "c99b8eb8130749b2c985928e7f6adfb6aff54e6df868fbb3316ace430f5d02fc"
+    },
+    "deny_assessment": {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/deny-effective/adapter-observation.json",
+      "sha256": "06828a15bd07d397153cee48265fd977b2f6e1757408b33bba655ad6701e4611"
+    },
+    "scanner_history": {
+      "path": "sdd/tasks/VARREDURA-20261204/r5/dependency-controls/scanners-receipt.json",
+      "sha256": "483f2c932b3ee7087a26a18bcf01d54f8b2b0baf6347112b1a0229f0d14533c5"
+    },
+    "gui_envelope": {
+      "path": "sdd/tasks/VARREDURA-20261204/r13/validation/gui-envelope.md",
+      "sha256": "13f9d234d54ec6fb12bec181a59ed875c3633b04d2d035c68580e5a0624e4860"
+    },
+    "gui_history": {
+      "path": "sdd/tasks/VARREDURA-20261204/r10/native-window/receipt.json",
+      "sha256": "197fde9c0c263688fc3260cfab52b0095110d9dd8f100297103be89a530aab3c"
+    },
+    "machete_adapter": {
+      "path": "sdd/tasks/VARREDURA-20261204/r12/machete-trace/integrated.command.json",
+      "sha256": "3ec2fe3dd4740a629c6bb6be1c8a3f53298e8ef634cb3e494c71b63cc5115a37"
+    },
+    "tools": {
+      "path": "sdd/tasks/VARREDURA-20261204/r13/validation/tools.json",
+      "sha256": "dcf0eac10dea3bc219a6083f12b212a3bd95ff11143549dd6434193c393892b3"
+    }
+  },
+  "lock_current_and_prior_scanners": "64977ca2abcc18087303a582e8b5d035e08d86398e865484313ea4ea393c71d9",
+  "clippy": {
+    "canonical_cwd": "application",
+    "prior_native_argv": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "--keep-going",
+      "--",
+      "-W",
+      "clippy::all",
+      "-W",
+      "clippy::pedantic",
+      "-W",
+      "clippy::nursery",
+      "-W",
+      "clippy::cargo",
+      "-D",
+      "warnings"
+    ]
+  },
+  "deny": {
+    "canonical_cwd": "application",
+    "reader_argv": [
+      "--version"
+    ],
+    "retained_version": "0.20.2",
+    "retained_binary_sha256": "f0f044feade2054507a76e3a222afbfb0bd17198ce34fb72a15f1963d65b832f",
+    "strict_subsets": [
+      "licenses",
+      "bans",
+      "sources"
+    ]
+  },
+  "scanners_prior_local_recipes": {
+    "osv": {
+      "image": "sha256:11b6f38831c9e374bbbe679917e7401a484bd4fbaec28c3d7bff57268c566146",
+      "native_arguments": [
+        "scan",
+        "source",
+        "--offline",
+        "--config",
+        "/project/scripts/config/native/osv-scanner/osv-scanner.toml",
+        "--format",
+        "json",
+        "--all-packages",
+        "--lockfile",
+        "/project/application/Cargo.lock"
+      ],
+      "cwd": "/project"
+    },
+    "trivy": {
+      "image": "sha256:ab2c55d4a4135fee93c79022a87a88999fae885f0d46270adb73e45aa3c2a8cf",
+      "native_arguments": [
+        "--config",
+        "/project/scripts/config/native/trivy/trivy.yaml",
+        "fs",
+        "--quiet",
+        "--scanners",
+        "vuln",
+        "--cache-backend",
+        "memory",
+        "--ignorefile",
+        "/project/scripts/config/native/trivy/trivyignore",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--skip-check-update",
+        "--format",
+        "json",
+        "--list-all-pkgs",
+        "--include-dev-deps",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "/project"
+      ],
+      "cwd": "/project"
+    },
+    "grype": {
+      "image": "sha256:bbffd0b0b025a0674ac2cfdc33ce4be03d36104e4738d523914134df7f0b4bcb",
+      "native_arguments": [
+        "--config",
+        "/project/scripts/config/native/grype/grype.yaml",
+        "dir:/project",
+        "-o",
+        "json"
+      ],
+      "cwd": "/project"
+    }
+  },
+  "gui": {
+    "stages_in_prior_receipt": [
+      "x11-matrix",
+      "x11-journey",
+      "wayland-journey",
+      "wayland-matrix",
+      "wayland-summary"
+    ],
+    "retained_binding_count": 32
+  },
+  "integrated_machete": {
+    "native_argv": [
+      "cargo-machete",
+      "machete",
+      "--skip-target-dir",
+      "--no-ignore",
+      "."
+    ],
+    "cwd_inside_prepared_snapshot": "application"
+  },
+  "qualification_attempts": [
+    {
+      "exit": 1,
+      "reason": "literal da checagem previa quebra de linha diferente na mesma frase do workflow"
+    },
+    {
+      "exit": 0,
+      "method": "normalização apenas dos espaços na checagem da frase, com hash dos bytes reais retido"
+    }
+  ]
+}

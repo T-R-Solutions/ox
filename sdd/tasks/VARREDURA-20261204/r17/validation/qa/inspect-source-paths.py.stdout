@@ -1,0 +1,339 @@
+{
+  "observations": [
+    {
+      "version": "current",
+      "base": "ordinary",
+      "relative": "file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/ordinary",
+        "file.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "/tmp/material-links-j5rcleyu/source-paths/ordinary/file.txt\n",
+      "stderr": ""
+    },
+    {
+      "version": "current",
+      "base": "ordinary",
+      "relative": "leaf",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/ordinary",
+        "leaf"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unscanned source symlink: /tmp/material-links-j5rcleyu/source-paths/ordinary/leaf\n"
+    },
+    {
+      "version": "current",
+      "base": "ordinary",
+      "relative": "ancestor/file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/ordinary",
+        "ancestor/file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unscanned source symlink: /tmp/material-links-j5rcleyu/source-paths/ordinary/ancestor\n"
+    },
+    {
+      "version": "current",
+      "base": "rootlink",
+      "relative": "file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/rootlink",
+        "file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unscanned source symlink: /tmp/material-links-j5rcleyu/source-paths/rootlink\n"
+    },
+    {
+      "version": "current",
+      "base": "missing-root",
+      "relative": "file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/missing-root",
+        "file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Invalid source root: /tmp/material-links-j5rcleyu/source-paths/missing-root\n"
+    },
+    {
+      "version": "current",
+      "base": "root-file",
+      "relative": "file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/root-file",
+        "file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Invalid source root: /tmp/material-links-j5rcleyu/source-paths/root-file\n"
+    },
+    {
+      "version": "current",
+      "base": "ordinary",
+      "relative": "../outside/file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/ordinary",
+        "../outside/file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "current",
+      "function": "source_selection",
+      "base": "rootlink",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_selection \"$2\" all",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/rootlink"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Unscanned source symlink: /tmp/material-links-j5rcleyu/source-paths/rootlink\n"
+    },
+    {
+      "version": "current",
+      "function": "source_selection",
+      "base": "missing-root",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_selection \"$2\" all",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/missing-root"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Invalid source root: /tmp/material-links-j5rcleyu/source-paths/missing-root\n"
+    },
+    {
+      "version": "current",
+      "function": "source_selection",
+      "base": "root-file",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_selection \"$2\" all",
+        "_",
+        "/tmp/material-links-j5rcleyu/scripts/lib/files.sh",
+        "/tmp/material-links-j5rcleyu/source-paths/root-file"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Invalid source root: /tmp/material-links-j5rcleyu/source-paths/root-file\n"
+    },
+    {
+      "version": "before",
+      "base": "ordinary",
+      "relative": "file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/ordinary",
+        "file.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "/tmp/material-links-j5rcleyu/source-paths/ordinary/file.txt\n",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "base": "ordinary",
+      "relative": "leaf",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/ordinary",
+        "leaf"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "base": "ordinary",
+      "relative": "ancestor/file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/ordinary",
+        "ancestor/file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "base": "rootlink",
+      "relative": "file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/rootlink",
+        "file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "base": "missing-root",
+      "relative": "file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/missing-root",
+        "file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "base": "root-file",
+      "relative": "file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/root-file",
+        "file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "base": "ordinary",
+      "relative": "../outside/file.txt",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_input_path resolved \"$2\" \"$3\"; status=$?; if ((status == 0)); then printf \"%s\n\" \"$resolved\"; fi; exit \"$status\"",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/ordinary",
+        "../outside/file.txt"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "function": "source_selection",
+      "base": "rootlink",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_selection \"$2\" all",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/rootlink"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "function": "source_selection",
+      "base": "missing-root",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_selection \"$2\" all",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/missing-root"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "before",
+      "function": "source_selection",
+      "base": "root-file",
+      "argv": [
+        "/bin/bash",
+        "-c",
+        "source \"$1\"; source_selection \"$2\" all",
+        "_",
+        "/tmp/material-links-j5rcleyu/preimages/files.sh.txt",
+        "/tmp/material-links-j5rcleyu/source-paths/root-file"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "sentinel_sha256": "60cf080cccb5ab657a35477e459438c7ddc304a998a97a15181bf5271453abcc"
+}

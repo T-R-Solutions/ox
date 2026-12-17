@@ -1,0 +1,4307 @@
+{
+  "rule": "B607",
+  "results": [
+    {
+      "candidates": [
+        {
+          "code": "46     read_fd, write_fd = os.pipe()\n47     xwayland = subprocess.Popen(\n48         [\n49             \"Xwayland\",\n50             \"-displayfd\",\n51             str(write_fd),\n52             \"-geometry\",\n53             resolution,\n54             \"-nolisten\",\n55             \"tcp\",\n56             \"-auth\",\n57             str(auth),\n58         ],\n59         env=env,\n60         cwd=directory,\n61         pass_fds=(write_fd,),\n62         start_new_session=True,\n63     )\n64     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 47,
+          "line_range": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "78         }\n79         subprocess.run(\n80             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n81             env=x11_env,\n82             cwd=directory,\n83             timeout=5,\n84             check=True,\n85         )\n86         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 79,
+          "line_range": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "253         with (directory / \"mutter.log\").open(\"w+\") as log:\n254             compositor = subprocess.Popen(\n255                 [\n256                     \"mutter\",\n257                     \"--headless\",\n258                     \"--no-x11\",\n259                     \"--virtual-monitor\",\n260                     resolution,\n261                     \"--wayland-display\",\n262                     display,\n263                 ],\n264                 cwd=directory,\n265                 env=env,\n266                 stdout=log,\n267                 stderr=subprocess.STDOUT,\n268                 start_new_session=True,\n269             )\n270             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 254,
+          "line_range": [
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "282                 )\n283                 subprocess.run(\n284                     [\n285                         \"gdbus\",\n286                         \"call\",\n287                         \"--session\",\n288                         \"--timeout\",\n289                         \"4\",\n290                         \"--dest\",\n291                         \"org.freedesktop.DBus\",\n292                         \"--object-path\",\n293                         \"/org/freedesktop/DBus\",\n294                         \"--method\",\n295                         \"org.freedesktop.DBus.ListNames\",\n296                     ],\n297                     cwd=directory,\n298                     env=env,\n299                     check=True,\n300                     timeout=5,\n301                 )\n302                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 283,
+          "line_range": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "46     read_fd, write_fd = os.pipe()\n47     xwayland = subprocess.Popen(\n48         [\n49             \"Xwayland\",\n50             \"-displayfd\",\n51             str(write_fd),\n52             \"-geometry\",\n53             resolution,\n54             \"-nolisten\",\n55             \"tcp\",\n56             \"-auth\",\n57             str(auth),\n58         ],\n59         env=env,\n60         cwd=directory,\n61         pass_fds=(write_fd,),\n62         start_new_session=True,\n63     )\n64     os.close(write_fd)\n",
+      "col_offset": 15,
+      "end_col_offset": 5,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 47,
+      "line_range": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "46     read_fd, write_fd = os.pipe()\n47     xwayland = subprocess.Popen(\n48         [\n49             \"Xwayland\",\n50             \"-displayfd\",\n51             str(write_fd),\n52             \"-geometry\",\n53             resolution,\n54             \"-nolisten\",\n55             \"tcp\",\n56             \"-auth\",\n57             str(auth),\n58         ],\n59         env=env,\n60         cwd=directory,\n61         pass_fds=(write_fd,),\n62         start_new_session=True,\n63     )\n64     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 47,
+          "line_range": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "78         }\n79         subprocess.run(\n80             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n81             env=x11_env,\n82             cwd=directory,\n83             timeout=5,\n84             check=True,\n85         )\n86         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 79,
+          "line_range": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "253         with (directory / \"mutter.log\").open(\"w+\") as log:\n254             compositor = subprocess.Popen(\n255                 [\n256                     \"mutter\",\n257                     \"--headless\",\n258                     \"--no-x11\",\n259                     \"--virtual-monitor\",\n260                     resolution,\n261                     \"--wayland-display\",\n262                     display,\n263                 ],\n264                 cwd=directory,\n265                 env=env,\n266                 stdout=log,\n267                 stderr=subprocess.STDOUT,\n268                 start_new_session=True,\n269             )\n270             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 254,
+          "line_range": [
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "282                 )\n283                 subprocess.run(\n284                     [\n285                         \"gdbus\",\n286                         \"call\",\n287                         \"--session\",\n288                         \"--timeout\",\n289                         \"4\",\n290                         \"--dest\",\n291                         \"org.freedesktop.DBus\",\n292                         \"--object-path\",\n293                         \"/org/freedesktop/DBus\",\n294                         \"--method\",\n295                         \"org.freedesktop.DBus.ListNames\",\n296                     ],\n297                     cwd=directory,\n298                     env=env,\n299                     check=True,\n300                     timeout=5,\n301                 )\n302                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 283,
+          "line_range": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "78         }\n79         subprocess.run(\n80             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n81             env=x11_env,\n82             cwd=directory,\n83             timeout=5,\n84             check=True,\n85         )\n86         if modifiers:\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 79,
+      "line_range": [
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "46     read_fd, write_fd = os.pipe()\n47     xwayland = subprocess.Popen(\n48         [\n49             \"Xwayland\",\n50             \"-displayfd\",\n51             str(write_fd),\n52             \"-geometry\",\n53             resolution,\n54             \"-nolisten\",\n55             \"tcp\",\n56             \"-auth\",\n57             str(auth),\n58         ],\n59         env=env,\n60         cwd=directory,\n61         pass_fds=(write_fd,),\n62         start_new_session=True,\n63     )\n64     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 47,
+          "line_range": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "78         }\n79         subprocess.run(\n80             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n81             env=x11_env,\n82             cwd=directory,\n83             timeout=5,\n84             check=True,\n85         )\n86         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 79,
+          "line_range": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "253         with (directory / \"mutter.log\").open(\"w+\") as log:\n254             compositor = subprocess.Popen(\n255                 [\n256                     \"mutter\",\n257                     \"--headless\",\n258                     \"--no-x11\",\n259                     \"--virtual-monitor\",\n260                     resolution,\n261                     \"--wayland-display\",\n262                     display,\n263                 ],\n264                 cwd=directory,\n265                 env=env,\n266                 stdout=log,\n267                 stderr=subprocess.STDOUT,\n268                 start_new_session=True,\n269             )\n270             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 254,
+          "line_range": [
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "282                 )\n283                 subprocess.run(\n284                     [\n285                         \"gdbus\",\n286                         \"call\",\n287                         \"--session\",\n288                         \"--timeout\",\n289                         \"4\",\n290                         \"--dest\",\n291                         \"org.freedesktop.DBus\",\n292                         \"--object-path\",\n293                         \"/org/freedesktop/DBus\",\n294                         \"--method\",\n295                         \"org.freedesktop.DBus.ListNames\",\n296                     ],\n297                     cwd=directory,\n298                     env=env,\n299                     check=True,\n300                     timeout=5,\n301                 )\n302                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 283,
+          "line_range": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "253         with (directory / \"mutter.log\").open(\"w+\") as log:\n254             compositor = subprocess.Popen(\n255                 [\n256                     \"mutter\",\n257                     \"--headless\",\n258                     \"--no-x11\",\n259                     \"--virtual-monitor\",\n260                     resolution,\n261                     \"--wayland-display\",\n262                     display,\n263                 ],\n264                 cwd=directory,\n265                 env=env,\n266                 stdout=log,\n267                 stderr=subprocess.STDOUT,\n268                 start_new_session=True,\n269             )\n270             try:\n",
+      "col_offset": 25,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 254,
+      "line_range": [
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "46     read_fd, write_fd = os.pipe()\n47     xwayland = subprocess.Popen(\n48         [\n49             \"Xwayland\",\n50             \"-displayfd\",\n51             str(write_fd),\n52             \"-geometry\",\n53             resolution,\n54             \"-nolisten\",\n55             \"tcp\",\n56             \"-auth\",\n57             str(auth),\n58         ],\n59         env=env,\n60         cwd=directory,\n61         pass_fds=(write_fd,),\n62         start_new_session=True,\n63     )\n64     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 47,
+          "line_range": [
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "78         }\n79         subprocess.run(\n80             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n81             env=x11_env,\n82             cwd=directory,\n83             timeout=5,\n84             check=True,\n85         )\n86         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 79,
+          "line_range": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "253         with (directory / \"mutter.log\").open(\"w+\") as log:\n254             compositor = subprocess.Popen(\n255                 [\n256                     \"mutter\",\n257                     \"--headless\",\n258                     \"--no-x11\",\n259                     \"--virtual-monitor\",\n260                     resolution,\n261                     \"--wayland-display\",\n262                     display,\n263                 ],\n264                 cwd=directory,\n265                 env=env,\n266                 stdout=log,\n267                 stderr=subprocess.STDOUT,\n268                 start_new_session=True,\n269             )\n270             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 254,
+          "line_range": [
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "282                 )\n283                 subprocess.run(\n284                     [\n285                         \"gdbus\",\n286                         \"call\",\n287                         \"--session\",\n288                         \"--timeout\",\n289                         \"4\",\n290                         \"--dest\",\n291                         \"org.freedesktop.DBus\",\n292                         \"--object-path\",\n293                         \"/org/freedesktop/DBus\",\n294                         \"--method\",\n295                         \"org.freedesktop.DBus.ListNames\",\n296                     ],\n297                     cwd=directory,\n298                     env=env,\n299                     check=True,\n300                     timeout=5,\n301                 )\n302                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 283,
+          "line_range": [
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "282                 )\n283                 subprocess.run(\n284                     [\n285                         \"gdbus\",\n286                         \"call\",\n287                         \"--session\",\n288                         \"--timeout\",\n289                         \"4\",\n290                         \"--dest\",\n291                         \"org.freedesktop.DBus\",\n292                         \"--object-path\",\n293                         \"/org/freedesktop/DBus\",\n294                         \"--method\",\n295                         \"org.freedesktop.DBus.ListNames\",\n296                     ],\n297                     cwd=directory,\n298                     env=env,\n299                     check=True,\n300                     timeout=5,\n301                 )\n302                 if with_xwayland:\n",
+      "col_offset": 16,
+      "end_col_offset": 17,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 283,
+      "line_range": [
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "43     read_fd, write_fd = os.pipe()\n44     xwayland = subprocess.Popen(\n45         [\n46             \"Xwayland\",\n47             \"-displayfd\",\n48             str(write_fd),\n49             \"-geometry\",\n50             resolution,\n51             \"-nolisten\",\n52             \"tcp\",\n53             \"-auth\",\n54             str(auth),\n55         ],\n56         env=env,\n57         cwd=directory,\n58         pass_fds=(write_fd,),\n59         start_new_session=True,\n60     )\n61     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 44,
+          "line_range": [
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "75         }\n76         subprocess.run(\n77             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n78             env=x11_env,\n79             cwd=directory,\n80             timeout=5,\n81             check=True,\n82         )\n83         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 76,
+          "line_range": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "250         with (directory / \"mutter.log\").open(\"w+\") as log:\n251             compositor = subprocess.Popen(\n252                 [\n253                     \"mutter\",\n254                     \"--headless\",\n255                     \"--no-x11\",\n256                     \"--virtual-monitor\",\n257                     resolution,\n258                     \"--wayland-display\",\n259                     display,\n260                 ],\n261                 cwd=directory,\n262                 env=env,\n263                 stdout=log,\n264                 stderr=subprocess.STDOUT,\n265                 start_new_session=True,\n266             )\n267             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 251,
+          "line_range": [
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "279                 )\n280                 subprocess.run(\n281                     [\n282                         \"gdbus\",\n283                         \"call\",\n284                         \"--session\",\n285                         \"--timeout\",\n286                         \"4\",\n287                         \"--dest\",\n288                         \"org.freedesktop.DBus\",\n289                         \"--object-path\",\n290                         \"/org/freedesktop/DBus\",\n291                         \"--method\",\n292                         \"org.freedesktop.DBus.ListNames\",\n293                     ],\n294                     cwd=directory,\n295                     env=env,\n296                     check=True,\n297                     timeout=5,\n298                 )\n299                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 280,
+          "line_range": [
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "43     read_fd, write_fd = os.pipe()\n44     xwayland = subprocess.Popen(\n45         [\n46             \"Xwayland\",\n47             \"-displayfd\",\n48             str(write_fd),\n49             \"-geometry\",\n50             resolution,\n51             \"-nolisten\",\n52             \"tcp\",\n53             \"-auth\",\n54             str(auth),\n55         ],\n56         env=env,\n57         cwd=directory,\n58         pass_fds=(write_fd,),\n59         start_new_session=True,\n60     )\n61     os.close(write_fd)\n",
+      "col_offset": 15,
+      "end_col_offset": 5,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 44,
+      "line_range": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "43     read_fd, write_fd = os.pipe()\n44     xwayland = subprocess.Popen(\n45         [\n46             \"Xwayland\",\n47             \"-displayfd\",\n48             str(write_fd),\n49             \"-geometry\",\n50             resolution,\n51             \"-nolisten\",\n52             \"tcp\",\n53             \"-auth\",\n54             str(auth),\n55         ],\n56         env=env,\n57         cwd=directory,\n58         pass_fds=(write_fd,),\n59         start_new_session=True,\n60     )\n61     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 44,
+          "line_range": [
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "75         }\n76         subprocess.run(\n77             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n78             env=x11_env,\n79             cwd=directory,\n80             timeout=5,\n81             check=True,\n82         )\n83         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 76,
+          "line_range": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "250         with (directory / \"mutter.log\").open(\"w+\") as log:\n251             compositor = subprocess.Popen(\n252                 [\n253                     \"mutter\",\n254                     \"--headless\",\n255                     \"--no-x11\",\n256                     \"--virtual-monitor\",\n257                     resolution,\n258                     \"--wayland-display\",\n259                     display,\n260                 ],\n261                 cwd=directory,\n262                 env=env,\n263                 stdout=log,\n264                 stderr=subprocess.STDOUT,\n265                 start_new_session=True,\n266             )\n267             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 251,
+          "line_range": [
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "279                 )\n280                 subprocess.run(\n281                     [\n282                         \"gdbus\",\n283                         \"call\",\n284                         \"--session\",\n285                         \"--timeout\",\n286                         \"4\",\n287                         \"--dest\",\n288                         \"org.freedesktop.DBus\",\n289                         \"--object-path\",\n290                         \"/org/freedesktop/DBus\",\n291                         \"--method\",\n292                         \"org.freedesktop.DBus.ListNames\",\n293                     ],\n294                     cwd=directory,\n295                     env=env,\n296                     check=True,\n297                     timeout=5,\n298                 )\n299                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 280,
+          "line_range": [
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "75         }\n76         subprocess.run(\n77             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n78             env=x11_env,\n79             cwd=directory,\n80             timeout=5,\n81             check=True,\n82         )\n83         if modifiers:\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 76,
+      "line_range": [
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "43     read_fd, write_fd = os.pipe()\n44     xwayland = subprocess.Popen(\n45         [\n46             \"Xwayland\",\n47             \"-displayfd\",\n48             str(write_fd),\n49             \"-geometry\",\n50             resolution,\n51             \"-nolisten\",\n52             \"tcp\",\n53             \"-auth\",\n54             str(auth),\n55         ],\n56         env=env,\n57         cwd=directory,\n58         pass_fds=(write_fd,),\n59         start_new_session=True,\n60     )\n61     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 44,
+          "line_range": [
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "75         }\n76         subprocess.run(\n77             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n78             env=x11_env,\n79             cwd=directory,\n80             timeout=5,\n81             check=True,\n82         )\n83         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 76,
+          "line_range": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "250         with (directory / \"mutter.log\").open(\"w+\") as log:\n251             compositor = subprocess.Popen(\n252                 [\n253                     \"mutter\",\n254                     \"--headless\",\n255                     \"--no-x11\",\n256                     \"--virtual-monitor\",\n257                     resolution,\n258                     \"--wayland-display\",\n259                     display,\n260                 ],\n261                 cwd=directory,\n262                 env=env,\n263                 stdout=log,\n264                 stderr=subprocess.STDOUT,\n265                 start_new_session=True,\n266             )\n267             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 251,
+          "line_range": [
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "279                 )\n280                 subprocess.run(\n281                     [\n282                         \"gdbus\",\n283                         \"call\",\n284                         \"--session\",\n285                         \"--timeout\",\n286                         \"4\",\n287                         \"--dest\",\n288                         \"org.freedesktop.DBus\",\n289                         \"--object-path\",\n290                         \"/org/freedesktop/DBus\",\n291                         \"--method\",\n292                         \"org.freedesktop.DBus.ListNames\",\n293                     ],\n294                     cwd=directory,\n295                     env=env,\n296                     check=True,\n297                     timeout=5,\n298                 )\n299                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 280,
+          "line_range": [
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "250         with (directory / \"mutter.log\").open(\"w+\") as log:\n251             compositor = subprocess.Popen(\n252                 [\n253                     \"mutter\",\n254                     \"--headless\",\n255                     \"--no-x11\",\n256                     \"--virtual-monitor\",\n257                     resolution,\n258                     \"--wayland-display\",\n259                     display,\n260                 ],\n261                 cwd=directory,\n262                 env=env,\n263                 stdout=log,\n264                 stderr=subprocess.STDOUT,\n265                 start_new_session=True,\n266             )\n267             try:\n",
+      "col_offset": 25,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 251,
+      "line_range": [
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "43     read_fd, write_fd = os.pipe()\n44     xwayland = subprocess.Popen(\n45         [\n46             \"Xwayland\",\n47             \"-displayfd\",\n48             str(write_fd),\n49             \"-geometry\",\n50             resolution,\n51             \"-nolisten\",\n52             \"tcp\",\n53             \"-auth\",\n54             str(auth),\n55         ],\n56         env=env,\n57         cwd=directory,\n58         pass_fds=(write_fd,),\n59         start_new_session=True,\n60     )\n61     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 44,
+          "line_range": [
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "75         }\n76         subprocess.run(\n77             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n78             env=x11_env,\n79             cwd=directory,\n80             timeout=5,\n81             check=True,\n82         )\n83         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 76,
+          "line_range": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "250         with (directory / \"mutter.log\").open(\"w+\") as log:\n251             compositor = subprocess.Popen(\n252                 [\n253                     \"mutter\",\n254                     \"--headless\",\n255                     \"--no-x11\",\n256                     \"--virtual-monitor\",\n257                     resolution,\n258                     \"--wayland-display\",\n259                     display,\n260                 ],\n261                 cwd=directory,\n262                 env=env,\n263                 stdout=log,\n264                 stderr=subprocess.STDOUT,\n265                 start_new_session=True,\n266             )\n267             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 251,
+          "line_range": [
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "279                 )\n280                 subprocess.run(\n281                     [\n282                         \"gdbus\",\n283                         \"call\",\n284                         \"--session\",\n285                         \"--timeout\",\n286                         \"4\",\n287                         \"--dest\",\n288                         \"org.freedesktop.DBus\",\n289                         \"--object-path\",\n290                         \"/org/freedesktop/DBus\",\n291                         \"--method\",\n292                         \"org.freedesktop.DBus.ListNames\",\n293                     ],\n294                     cwd=directory,\n295                     env=env,\n296                     check=True,\n297                     timeout=5,\n298                 )\n299                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 280,
+          "line_range": [
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "279                 )\n280                 subprocess.run(\n281                     [\n282                         \"gdbus\",\n283                         \"call\",\n284                         \"--session\",\n285                         \"--timeout\",\n286                         \"4\",\n287                         \"--dest\",\n288                         \"org.freedesktop.DBus\",\n289                         \"--object-path\",\n290                         \"/org/freedesktop/DBus\",\n291                         \"--method\",\n292                         \"org.freedesktop.DBus.ListNames\",\n293                     ],\n294                     cwd=directory,\n295                     env=env,\n296                     check=True,\n297                     timeout=5,\n298                 )\n299                 if with_xwayland:\n",
+      "col_offset": 16,
+      "end_col_offset": 17,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 280,
+      "line_range": [
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "47     read_fd, write_fd = os.pipe()\n48     xwayland = subprocess.Popen(\n49         [\n50             \"Xwayland\",\n51             \"-displayfd\",\n52             str(write_fd),\n53             \"-geometry\",\n54             resolution,\n55             \"-nolisten\",\n56             \"tcp\",\n57             \"-auth\",\n58             str(auth),\n59         ],\n60         env=env,\n61         cwd=directory,\n62         pass_fds=(write_fd,),\n63         start_new_session=True,\n64     )\n65     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 48,
+          "line_range": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "79         }\n80         subprocess.run(\n81             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n82             env=x11_env,\n83             cwd=directory,\n84             timeout=5,\n85             check=True,\n86         )\n87         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 80,
+          "line_range": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "259         with (directory / \"mutter.log\").open(\"w+\") as log:\n260             compositor = subprocess.Popen(\n261                 [\n262                     \"mutter\",\n263                     \"--headless\",\n264                     \"--no-x11\",\n265                     \"--virtual-monitor\",\n266                     resolution,\n267                     \"--wayland-display\",\n268                     display,\n269                 ],\n270                 cwd=directory,\n271                 env=env,\n272                 stdout=log,\n273                 stderr=subprocess.STDOUT,\n274                 start_new_session=True,\n275             )\n276             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 260,
+          "line_range": [
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "288                 )\n289                 subprocess.run(\n290                     [\n291                         \"gdbus\",\n292                         \"call\",\n293                         \"--session\",\n294                         \"--timeout\",\n295                         \"4\",\n296                         \"--dest\",\n297                         \"org.freedesktop.DBus\",\n298                         \"--object-path\",\n299                         \"/org/freedesktop/DBus\",\n300                         \"--method\",\n301                         \"org.freedesktop.DBus.ListNames\",\n302                     ],\n303                     cwd=directory,\n304                     env=env,\n305                     check=True,\n306                     timeout=5,\n307                 )\n308                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 289,
+          "line_range": [
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "47     read_fd, write_fd = os.pipe()\n48     xwayland = subprocess.Popen(\n49         [\n50             \"Xwayland\",\n51             \"-displayfd\",\n52             str(write_fd),\n53             \"-geometry\",\n54             resolution,\n55             \"-nolisten\",\n56             \"tcp\",\n57             \"-auth\",\n58             str(auth),\n59         ],\n60         env=env,\n61         cwd=directory,\n62         pass_fds=(write_fd,),\n63         start_new_session=True,\n64     )\n65     os.close(write_fd)\n",
+      "col_offset": 15,
+      "end_col_offset": 5,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 48,
+      "line_range": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "47     read_fd, write_fd = os.pipe()\n48     xwayland = subprocess.Popen(\n49         [\n50             \"Xwayland\",\n51             \"-displayfd\",\n52             str(write_fd),\n53             \"-geometry\",\n54             resolution,\n55             \"-nolisten\",\n56             \"tcp\",\n57             \"-auth\",\n58             str(auth),\n59         ],\n60         env=env,\n61         cwd=directory,\n62         pass_fds=(write_fd,),\n63         start_new_session=True,\n64     )\n65     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 48,
+          "line_range": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "79         }\n80         subprocess.run(\n81             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n82             env=x11_env,\n83             cwd=directory,\n84             timeout=5,\n85             check=True,\n86         )\n87         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 80,
+          "line_range": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "259         with (directory / \"mutter.log\").open(\"w+\") as log:\n260             compositor = subprocess.Popen(\n261                 [\n262                     \"mutter\",\n263                     \"--headless\",\n264                     \"--no-x11\",\n265                     \"--virtual-monitor\",\n266                     resolution,\n267                     \"--wayland-display\",\n268                     display,\n269                 ],\n270                 cwd=directory,\n271                 env=env,\n272                 stdout=log,\n273                 stderr=subprocess.STDOUT,\n274                 start_new_session=True,\n275             )\n276             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 260,
+          "line_range": [
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "288                 )\n289                 subprocess.run(\n290                     [\n291                         \"gdbus\",\n292                         \"call\",\n293                         \"--session\",\n294                         \"--timeout\",\n295                         \"4\",\n296                         \"--dest\",\n297                         \"org.freedesktop.DBus\",\n298                         \"--object-path\",\n299                         \"/org/freedesktop/DBus\",\n300                         \"--method\",\n301                         \"org.freedesktop.DBus.ListNames\",\n302                     ],\n303                     cwd=directory,\n304                     env=env,\n305                     check=True,\n306                     timeout=5,\n307                 )\n308                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 289,
+          "line_range": [
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "79         }\n80         subprocess.run(\n81             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n82             env=x11_env,\n83             cwd=directory,\n84             timeout=5,\n85             check=True,\n86         )\n87         if modifiers:\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 80,
+      "line_range": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "47     read_fd, write_fd = os.pipe()\n48     xwayland = subprocess.Popen(\n49         [\n50             \"Xwayland\",\n51             \"-displayfd\",\n52             str(write_fd),\n53             \"-geometry\",\n54             resolution,\n55             \"-nolisten\",\n56             \"tcp\",\n57             \"-auth\",\n58             str(auth),\n59         ],\n60         env=env,\n61         cwd=directory,\n62         pass_fds=(write_fd,),\n63         start_new_session=True,\n64     )\n65     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 48,
+          "line_range": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "79         }\n80         subprocess.run(\n81             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n82             env=x11_env,\n83             cwd=directory,\n84             timeout=5,\n85             check=True,\n86         )\n87         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 80,
+          "line_range": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "259         with (directory / \"mutter.log\").open(\"w+\") as log:\n260             compositor = subprocess.Popen(\n261                 [\n262                     \"mutter\",\n263                     \"--headless\",\n264                     \"--no-x11\",\n265                     \"--virtual-monitor\",\n266                     resolution,\n267                     \"--wayland-display\",\n268                     display,\n269                 ],\n270                 cwd=directory,\n271                 env=env,\n272                 stdout=log,\n273                 stderr=subprocess.STDOUT,\n274                 start_new_session=True,\n275             )\n276             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 260,
+          "line_range": [
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "288                 )\n289                 subprocess.run(\n290                     [\n291                         \"gdbus\",\n292                         \"call\",\n293                         \"--session\",\n294                         \"--timeout\",\n295                         \"4\",\n296                         \"--dest\",\n297                         \"org.freedesktop.DBus\",\n298                         \"--object-path\",\n299                         \"/org/freedesktop/DBus\",\n300                         \"--method\",\n301                         \"org.freedesktop.DBus.ListNames\",\n302                     ],\n303                     cwd=directory,\n304                     env=env,\n305                     check=True,\n306                     timeout=5,\n307                 )\n308                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 289,
+          "line_range": [
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "259         with (directory / \"mutter.log\").open(\"w+\") as log:\n260             compositor = subprocess.Popen(\n261                 [\n262                     \"mutter\",\n263                     \"--headless\",\n264                     \"--no-x11\",\n265                     \"--virtual-monitor\",\n266                     resolution,\n267                     \"--wayland-display\",\n268                     display,\n269                 ],\n270                 cwd=directory,\n271                 env=env,\n272                 stdout=log,\n273                 stderr=subprocess.STDOUT,\n274                 start_new_session=True,\n275             )\n276             try:\n",
+      "col_offset": 25,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 260,
+      "line_range": [
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "47     read_fd, write_fd = os.pipe()\n48     xwayland = subprocess.Popen(\n49         [\n50             \"Xwayland\",\n51             \"-displayfd\",\n52             str(write_fd),\n53             \"-geometry\",\n54             resolution,\n55             \"-nolisten\",\n56             \"tcp\",\n57             \"-auth\",\n58             str(auth),\n59         ],\n60         env=env,\n61         cwd=directory,\n62         pass_fds=(write_fd,),\n63         start_new_session=True,\n64     )\n65     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 48,
+          "line_range": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "79         }\n80         subprocess.run(\n81             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n82             env=x11_env,\n83             cwd=directory,\n84             timeout=5,\n85             check=True,\n86         )\n87         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 80,
+          "line_range": [
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "259         with (directory / \"mutter.log\").open(\"w+\") as log:\n260             compositor = subprocess.Popen(\n261                 [\n262                     \"mutter\",\n263                     \"--headless\",\n264                     \"--no-x11\",\n265                     \"--virtual-monitor\",\n266                     resolution,\n267                     \"--wayland-display\",\n268                     display,\n269                 ],\n270                 cwd=directory,\n271                 env=env,\n272                 stdout=log,\n273                 stderr=subprocess.STDOUT,\n274                 start_new_session=True,\n275             )\n276             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 260,
+          "line_range": [
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "288                 )\n289                 subprocess.run(\n290                     [\n291                         \"gdbus\",\n292                         \"call\",\n293                         \"--session\",\n294                         \"--timeout\",\n295                         \"4\",\n296                         \"--dest\",\n297                         \"org.freedesktop.DBus\",\n298                         \"--object-path\",\n299                         \"/org/freedesktop/DBus\",\n300                         \"--method\",\n301                         \"org.freedesktop.DBus.ListNames\",\n302                     ],\n303                     cwd=directory,\n304                     env=env,\n305                     check=True,\n306                     timeout=5,\n307                 )\n308                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 289,
+          "line_range": [
+            289,
+            290,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "288                 )\n289                 subprocess.run(\n290                     [\n291                         \"gdbus\",\n292                         \"call\",\n293                         \"--session\",\n294                         \"--timeout\",\n295                         \"4\",\n296                         \"--dest\",\n297                         \"org.freedesktop.DBus\",\n298                         \"--object-path\",\n299                         \"/org/freedesktop/DBus\",\n300                         \"--method\",\n301                         \"org.freedesktop.DBus.ListNames\",\n302                     ],\n303                     cwd=directory,\n304                     env=env,\n305                     check=True,\n306                     timeout=5,\n307                 )\n308                 if with_xwayland:\n",
+      "col_offset": 16,
+      "end_col_offset": 17,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 289,
+      "line_range": [
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "29     read_fd, write_fd = os.pipe()\n30     xwayland = subprocess.Popen(\n31         [\n32             \"Xwayland\",\n33             \"-displayfd\",\n34             str(write_fd),\n35             \"-geometry\",\n36             resolution,\n37             \"-nolisten\",\n38             \"tcp\",\n39             \"-auth\",\n40             str(auth),\n41         ],\n42         env=env,\n43         cwd=directory,\n44         pass_fds=(write_fd,),\n45         start_new_session=True,\n46     )\n47     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 30,
+          "line_range": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "61         }\n62         subprocess.run(\n63             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n64             env=x11_env,\n65             cwd=directory,\n66             timeout=5,\n67             check=True,\n68         )\n69         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 62,
+          "line_range": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "199         with (directory / \"mutter.log\").open(\"w+\") as log:\n200             compositor = subprocess.Popen(\n201                 [\n202                     \"mutter\",\n203                     \"--headless\",\n204                     \"--no-x11\",\n205                     \"--virtual-monitor\",\n206                     resolution,\n207                     \"--wayland-display\",\n208                     display,\n209                 ],\n210                 cwd=directory,\n211                 env=env,\n212                 stdout=log,\n213                 stderr=subprocess.STDOUT,\n214                 start_new_session=True,\n215             )\n216             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 200,
+          "line_range": [
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "228                 )\n229                 subprocess.run(\n230                     [\n231                         \"gdbus\",\n232                         \"call\",\n233                         \"--session\",\n234                         \"--timeout\",\n235                         \"4\",\n236                         \"--dest\",\n237                         \"org.freedesktop.DBus\",\n238                         \"--object-path\",\n239                         \"/org/freedesktop/DBus\",\n240                         \"--method\",\n241                         \"org.freedesktop.DBus.ListNames\",\n242                     ],\n243                     cwd=directory,\n244                     env=env,\n245                     check=True,\n246                     timeout=5,\n247                 )\n248                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 229,
+          "line_range": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "29     read_fd, write_fd = os.pipe()\n30     xwayland = subprocess.Popen(\n31         [\n32             \"Xwayland\",\n33             \"-displayfd\",\n34             str(write_fd),\n35             \"-geometry\",\n36             resolution,\n37             \"-nolisten\",\n38             \"tcp\",\n39             \"-auth\",\n40             str(auth),\n41         ],\n42         env=env,\n43         cwd=directory,\n44         pass_fds=(write_fd,),\n45         start_new_session=True,\n46     )\n47     os.close(write_fd)\n",
+      "col_offset": 15,
+      "end_col_offset": 5,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 30,
+      "line_range": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "29     read_fd, write_fd = os.pipe()\n30     xwayland = subprocess.Popen(\n31         [\n32             \"Xwayland\",\n33             \"-displayfd\",\n34             str(write_fd),\n35             \"-geometry\",\n36             resolution,\n37             \"-nolisten\",\n38             \"tcp\",\n39             \"-auth\",\n40             str(auth),\n41         ],\n42         env=env,\n43         cwd=directory,\n44         pass_fds=(write_fd,),\n45         start_new_session=True,\n46     )\n47     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 30,
+          "line_range": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "61         }\n62         subprocess.run(\n63             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n64             env=x11_env,\n65             cwd=directory,\n66             timeout=5,\n67             check=True,\n68         )\n69         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 62,
+          "line_range": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "199         with (directory / \"mutter.log\").open(\"w+\") as log:\n200             compositor = subprocess.Popen(\n201                 [\n202                     \"mutter\",\n203                     \"--headless\",\n204                     \"--no-x11\",\n205                     \"--virtual-monitor\",\n206                     resolution,\n207                     \"--wayland-display\",\n208                     display,\n209                 ],\n210                 cwd=directory,\n211                 env=env,\n212                 stdout=log,\n213                 stderr=subprocess.STDOUT,\n214                 start_new_session=True,\n215             )\n216             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 200,
+          "line_range": [
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "228                 )\n229                 subprocess.run(\n230                     [\n231                         \"gdbus\",\n232                         \"call\",\n233                         \"--session\",\n234                         \"--timeout\",\n235                         \"4\",\n236                         \"--dest\",\n237                         \"org.freedesktop.DBus\",\n238                         \"--object-path\",\n239                         \"/org/freedesktop/DBus\",\n240                         \"--method\",\n241                         \"org.freedesktop.DBus.ListNames\",\n242                     ],\n243                     cwd=directory,\n244                     env=env,\n245                     check=True,\n246                     timeout=5,\n247                 )\n248                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 229,
+          "line_range": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "61         }\n62         subprocess.run(\n63             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n64             env=x11_env,\n65             cwd=directory,\n66             timeout=5,\n67             check=True,\n68         )\n69         if modifiers:\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 62,
+      "line_range": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "29     read_fd, write_fd = os.pipe()\n30     xwayland = subprocess.Popen(\n31         [\n32             \"Xwayland\",\n33             \"-displayfd\",\n34             str(write_fd),\n35             \"-geometry\",\n36             resolution,\n37             \"-nolisten\",\n38             \"tcp\",\n39             \"-auth\",\n40             str(auth),\n41         ],\n42         env=env,\n43         cwd=directory,\n44         pass_fds=(write_fd,),\n45         start_new_session=True,\n46     )\n47     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 30,
+          "line_range": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "61         }\n62         subprocess.run(\n63             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n64             env=x11_env,\n65             cwd=directory,\n66             timeout=5,\n67             check=True,\n68         )\n69         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 62,
+          "line_range": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "199         with (directory / \"mutter.log\").open(\"w+\") as log:\n200             compositor = subprocess.Popen(\n201                 [\n202                     \"mutter\",\n203                     \"--headless\",\n204                     \"--no-x11\",\n205                     \"--virtual-monitor\",\n206                     resolution,\n207                     \"--wayland-display\",\n208                     display,\n209                 ],\n210                 cwd=directory,\n211                 env=env,\n212                 stdout=log,\n213                 stderr=subprocess.STDOUT,\n214                 start_new_session=True,\n215             )\n216             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 200,
+          "line_range": [
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "228                 )\n229                 subprocess.run(\n230                     [\n231                         \"gdbus\",\n232                         \"call\",\n233                         \"--session\",\n234                         \"--timeout\",\n235                         \"4\",\n236                         \"--dest\",\n237                         \"org.freedesktop.DBus\",\n238                         \"--object-path\",\n239                         \"/org/freedesktop/DBus\",\n240                         \"--method\",\n241                         \"org.freedesktop.DBus.ListNames\",\n242                     ],\n243                     cwd=directory,\n244                     env=env,\n245                     check=True,\n246                     timeout=5,\n247                 )\n248                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 229,
+          "line_range": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "199         with (directory / \"mutter.log\").open(\"w+\") as log:\n200             compositor = subprocess.Popen(\n201                 [\n202                     \"mutter\",\n203                     \"--headless\",\n204                     \"--no-x11\",\n205                     \"--virtual-monitor\",\n206                     resolution,\n207                     \"--wayland-display\",\n208                     display,\n209                 ],\n210                 cwd=directory,\n211                 env=env,\n212                 stdout=log,\n213                 stderr=subprocess.STDOUT,\n214                 start_new_session=True,\n215             )\n216             try:\n",
+      "col_offset": 25,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 200,
+      "line_range": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "29     read_fd, write_fd = os.pipe()\n30     xwayland = subprocess.Popen(\n31         [\n32             \"Xwayland\",\n33             \"-displayfd\",\n34             str(write_fd),\n35             \"-geometry\",\n36             resolution,\n37             \"-nolisten\",\n38             \"tcp\",\n39             \"-auth\",\n40             str(auth),\n41         ],\n42         env=env,\n43         cwd=directory,\n44         pass_fds=(write_fd,),\n45         start_new_session=True,\n46     )\n47     os.close(write_fd)\n",
+          "col_offset": 15,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 30,
+          "line_range": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "61         }\n62         subprocess.run(\n63             [\"xprop\", \"-root\", \"RESOURCE_MANAGER\"],\n64             env=x11_env,\n65             cwd=directory,\n66             timeout=5,\n67             check=True,\n68         )\n69         if modifiers:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 62,
+          "line_range": [
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "199         with (directory / \"mutter.log\").open(\"w+\") as log:\n200             compositor = subprocess.Popen(\n201                 [\n202                     \"mutter\",\n203                     \"--headless\",\n204                     \"--no-x11\",\n205                     \"--virtual-monitor\",\n206                     resolution,\n207                     \"--wayland-display\",\n208                     display,\n209                 ],\n210                 cwd=directory,\n211                 env=env,\n212                 stdout=log,\n213                 stderr=subprocess.STDOUT,\n214                 start_new_session=True,\n215             )\n216             try:\n",
+          "col_offset": 25,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 200,
+          "line_range": [
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "228                 )\n229                 subprocess.run(\n230                     [\n231                         \"gdbus\",\n232                         \"call\",\n233                         \"--session\",\n234                         \"--timeout\",\n235                         \"4\",\n236                         \"--dest\",\n237                         \"org.freedesktop.DBus\",\n238                         \"--object-path\",\n239                         \"/org/freedesktop/DBus\",\n240                         \"--method\",\n241                         \"org.freedesktop.DBus.ListNames\",\n242                     ],\n243                     cwd=directory,\n244                     env=env,\n245                     check=True,\n246                     timeout=5,\n247                 )\n248                 if with_xwayland:\n",
+          "col_offset": 16,
+          "end_col_offset": 17,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 229,
+          "line_range": [
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "228                 )\n229                 subprocess.run(\n230                     [\n231                         \"gdbus\",\n232                         \"call\",\n233                         \"--session\",\n234                         \"--timeout\",\n235                         \"4\",\n236                         \"--dest\",\n237                         \"org.freedesktop.DBus\",\n238                         \"--object-path\",\n239                         \"/org/freedesktop/DBus\",\n240                         \"--method\",\n241                         \"org.freedesktop.DBus.ListNames\",\n242                     ],\n243                     cwd=directory,\n244                     env=env,\n245                     check=True,\n246                     timeout=5,\n247                 )\n248                 if with_xwayland:\n",
+      "col_offset": 16,
+      "end_col_offset": 17,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 229,
+      "line_range": [
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "28     broker.setblocking(False)\n29     process = subprocess.Popen(\n30         [\"dbus-broker\", f\"--controller={broker.fileno()}\", f\"--machine-id={uuid.uuid4().hex}\"],\n31         pass_fds=(broker.fileno(),),\n32         start_new_session=True,\n33         env={\"PATH\": \"/usr/bin:/bin\"},\n34     )\n35     broker.close()\n",
+          "col_offset": 14,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 29,
+          "line_range": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "81     try:\n82         subprocess.run(\n83             [\n84                 \"gdbus\",\n85                 \"call\",\n86                 \"--timeout\",\n87                 \"4\",\n88                 \"--address\",\n89                 f\"unix:path={path}\",\n90                 \"--dest\",\n91                 \"org.freedesktop.DBus\",\n92                 \"--object-path\",\n93                 \"/org/freedesktop/DBus\",\n94                 \"--method\",\n95                 \"org.freedesktop.DBus.ListNames\",\n96             ],\n97             env={\"PATH\": \"/usr/bin:/bin\"},\n98             check=True,\n99             timeout=5,\n100         )\n101     finally:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 82,
+          "line_range": [
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "28     broker.setblocking(False)\n29     process = subprocess.Popen(\n30         [\"dbus-broker\", f\"--controller={broker.fileno()}\", f\"--machine-id={uuid.uuid4().hex}\"],\n31         pass_fds=(broker.fileno(),),\n32         start_new_session=True,\n33         env={\"PATH\": \"/usr/bin:/bin\"},\n34     )\n35     broker.close()\n",
+      "col_offset": 14,
+      "end_col_offset": 5,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 29,
+      "line_range": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "28     broker.setblocking(False)\n29     process = subprocess.Popen(\n30         [\"dbus-broker\", f\"--controller={broker.fileno()}\", f\"--machine-id={uuid.uuid4().hex}\"],\n31         pass_fds=(broker.fileno(),),\n32         start_new_session=True,\n33         env={\"PATH\": \"/usr/bin:/bin\"},\n34     )\n35     broker.close()\n",
+          "col_offset": 14,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 29,
+          "line_range": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "81     try:\n82         subprocess.run(\n83             [\n84                 \"gdbus\",\n85                 \"call\",\n86                 \"--timeout\",\n87                 \"4\",\n88                 \"--address\",\n89                 f\"unix:path={path}\",\n90                 \"--dest\",\n91                 \"org.freedesktop.DBus\",\n92                 \"--object-path\",\n93                 \"/org/freedesktop/DBus\",\n94                 \"--method\",\n95                 \"org.freedesktop.DBus.ListNames\",\n96             ],\n97             env={\"PATH\": \"/usr/bin:/bin\"},\n98             check=True,\n99             timeout=5,\n100         )\n101     finally:\n",
+          "col_offset": 8,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 82,
+          "line_range": [
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "81     try:\n82         subprocess.run(\n83             [\n84                 \"gdbus\",\n85                 \"call\",\n86                 \"--timeout\",\n87                 \"4\",\n88                 \"--address\",\n89                 f\"unix:path={path}\",\n90                 \"--dest\",\n91                 \"org.freedesktop.DBus\",\n92                 \"--object-path\",\n93                 \"/org/freedesktop/DBus\",\n94                 \"--method\",\n95                 \"org.freedesktop.DBus.ListNames\",\n96             ],\n97             env={\"PATH\": \"/usr/bin:/bin\"},\n98             check=True,\n99             timeout=5,\n100         )\n101     finally:\n",
+      "col_offset": 8,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 82,
+      "line_range": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "167         except subprocess.TimeoutExpired:\n168             subprocess.run(\n169                 [\"pw-cli\", \"list-objects\", \"Node\"],\n170                 env=env,\n171                 cwd=path.parent,\n172                 timeout=2,\n173                 stdout=log,\n174                 stderr=subprocess.STDOUT,\n175             )\n176             raise\n",
+          "col_offset": 12,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 168,
+          "line_range": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "305     with (output / \"pipewire.log\").open(\"x\") as pipewire_log:\n306         pw = subprocess.Popen(\n307             [\"pipewire\"],\n308             env=env,\n309             cwd=directory,\n310             start_new_session=True,\n311             stdout=pipewire_log,\n312             stderr=subprocess.STDOUT,\n313         )\n314         policy = None\n",
+          "col_offset": 13,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 306,
+          "line_range": [
+            306,
+            307,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "316             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n317             policy = subprocess.Popen(\n318                 [\"wireplumber\", \"--profile\", \"policy\"],\n319                 env=env,\n320                 cwd=directory,\n321                 start_new_session=True,\n322                 stdout=pipewire_log,\n323                 stderr=subprocess.STDOUT,\n324             )\n325             time.sleep(0.15)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 317,
+          "line_range": [
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "167         except subprocess.TimeoutExpired:\n168             subprocess.run(\n169                 [\"pw-cli\", \"list-objects\", \"Node\"],\n170                 env=env,\n171                 cwd=path.parent,\n172                 timeout=2,\n173                 stdout=log,\n174                 stderr=subprocess.STDOUT,\n175             )\n176             raise\n",
+      "col_offset": 12,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 168,
+      "line_range": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "167         except subprocess.TimeoutExpired:\n168             subprocess.run(\n169                 [\"pw-cli\", \"list-objects\", \"Node\"],\n170                 env=env,\n171                 cwd=path.parent,\n172                 timeout=2,\n173                 stdout=log,\n174                 stderr=subprocess.STDOUT,\n175             )\n176             raise\n",
+          "col_offset": 12,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 168,
+          "line_range": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "305     with (output / \"pipewire.log\").open(\"x\") as pipewire_log:\n306         pw = subprocess.Popen(\n307             [\"pipewire\"],\n308             env=env,\n309             cwd=directory,\n310             start_new_session=True,\n311             stdout=pipewire_log,\n312             stderr=subprocess.STDOUT,\n313         )\n314         policy = None\n",
+          "col_offset": 13,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 306,
+          "line_range": [
+            306,
+            307,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "316             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n317             policy = subprocess.Popen(\n318                 [\"wireplumber\", \"--profile\", \"policy\"],\n319                 env=env,\n320                 cwd=directory,\n321                 start_new_session=True,\n322                 stdout=pipewire_log,\n323                 stderr=subprocess.STDOUT,\n324             )\n325             time.sleep(0.15)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 317,
+          "line_range": [
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "305     with (output / \"pipewire.log\").open(\"x\") as pipewire_log:\n306         pw = subprocess.Popen(\n307             [\"pipewire\"],\n308             env=env,\n309             cwd=directory,\n310             start_new_session=True,\n311             stdout=pipewire_log,\n312             stderr=subprocess.STDOUT,\n313         )\n314         policy = None\n",
+      "col_offset": 13,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 306,
+      "line_range": [
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "167         except subprocess.TimeoutExpired:\n168             subprocess.run(\n169                 [\"pw-cli\", \"list-objects\", \"Node\"],\n170                 env=env,\n171                 cwd=path.parent,\n172                 timeout=2,\n173                 stdout=log,\n174                 stderr=subprocess.STDOUT,\n175             )\n176             raise\n",
+          "col_offset": 12,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 168,
+          "line_range": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "305     with (output / \"pipewire.log\").open(\"x\") as pipewire_log:\n306         pw = subprocess.Popen(\n307             [\"pipewire\"],\n308             env=env,\n309             cwd=directory,\n310             start_new_session=True,\n311             stdout=pipewire_log,\n312             stderr=subprocess.STDOUT,\n313         )\n314         policy = None\n",
+          "col_offset": 13,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 306,
+          "line_range": [
+            306,
+            307,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "316             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n317             policy = subprocess.Popen(\n318                 [\"wireplumber\", \"--profile\", \"policy\"],\n319                 env=env,\n320                 cwd=directory,\n321                 start_new_session=True,\n322                 stdout=pipewire_log,\n323                 stderr=subprocess.STDOUT,\n324             )\n325             time.sleep(0.15)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 317,
+          "line_range": [
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "316             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n317             policy = subprocess.Popen(\n318                 [\"wireplumber\", \"--profile\", \"policy\"],\n319                 env=env,\n320                 cwd=directory,\n321                 start_new_session=True,\n322                 stdout=pipewire_log,\n323                 stderr=subprocess.STDOUT,\n324             )\n325             time.sleep(0.15)\n",
+      "col_offset": 21,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 317,
+      "line_range": [
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "167         except subprocess.TimeoutExpired:\n168             subprocess.run(\n169                 [\"pw-cli\", \"list-objects\", \"Node\"],\n170                 env=env,\n171                 cwd=path.parent,\n172                 timeout=2,\n173                 stdout=log,\n174                 stderr=subprocess.STDOUT,\n175             )\n176             raise\n",
+          "col_offset": 12,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 168,
+          "line_range": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "274     with (output / \"pipewire.log\").open(\"x\") as pipewire_log:\n275         pw = subprocess.Popen(\n276             [\"pipewire\"],\n277             env=env,\n278             cwd=directory,\n279             start_new_session=True,\n280             stdout=pipewire_log,\n281             stderr=subprocess.STDOUT,\n282         )\n283         policy = None\n",
+          "col_offset": 13,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 275,
+          "line_range": [
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "285             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n286             policy = subprocess.Popen(\n287                 [\"wireplumber\", \"--profile\", \"policy\"],\n288                 env=env,\n289                 cwd=directory,\n290                 start_new_session=True,\n291                 stdout=pipewire_log,\n292                 stderr=subprocess.STDOUT,\n293             )\n294             time.sleep(0.15)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 286,
+          "line_range": [
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "167         except subprocess.TimeoutExpired:\n168             subprocess.run(\n169                 [\"pw-cli\", \"list-objects\", \"Node\"],\n170                 env=env,\n171                 cwd=path.parent,\n172                 timeout=2,\n173                 stdout=log,\n174                 stderr=subprocess.STDOUT,\n175             )\n176             raise\n",
+      "col_offset": 12,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 168,
+      "line_range": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "167         except subprocess.TimeoutExpired:\n168             subprocess.run(\n169                 [\"pw-cli\", \"list-objects\", \"Node\"],\n170                 env=env,\n171                 cwd=path.parent,\n172                 timeout=2,\n173                 stdout=log,\n174                 stderr=subprocess.STDOUT,\n175             )\n176             raise\n",
+          "col_offset": 12,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 168,
+          "line_range": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "274     with (output / \"pipewire.log\").open(\"x\") as pipewire_log:\n275         pw = subprocess.Popen(\n276             [\"pipewire\"],\n277             env=env,\n278             cwd=directory,\n279             start_new_session=True,\n280             stdout=pipewire_log,\n281             stderr=subprocess.STDOUT,\n282         )\n283         policy = None\n",
+          "col_offset": 13,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 275,
+          "line_range": [
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "285             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n286             policy = subprocess.Popen(\n287                 [\"wireplumber\", \"--profile\", \"policy\"],\n288                 env=env,\n289                 cwd=directory,\n290                 start_new_session=True,\n291                 stdout=pipewire_log,\n292                 stderr=subprocess.STDOUT,\n293             )\n294             time.sleep(0.15)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 286,
+          "line_range": [
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "274     with (output / \"pipewire.log\").open(\"x\") as pipewire_log:\n275         pw = subprocess.Popen(\n276             [\"pipewire\"],\n277             env=env,\n278             cwd=directory,\n279             start_new_session=True,\n280             stdout=pipewire_log,\n281             stderr=subprocess.STDOUT,\n282         )\n283         policy = None\n",
+      "col_offset": 13,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 275,
+      "line_range": [
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "167         except subprocess.TimeoutExpired:\n168             subprocess.run(\n169                 [\"pw-cli\", \"list-objects\", \"Node\"],\n170                 env=env,\n171                 cwd=path.parent,\n172                 timeout=2,\n173                 stdout=log,\n174                 stderr=subprocess.STDOUT,\n175             )\n176             raise\n",
+          "col_offset": 12,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 168,
+          "line_range": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "274     with (output / \"pipewire.log\").open(\"x\") as pipewire_log:\n275         pw = subprocess.Popen(\n276             [\"pipewire\"],\n277             env=env,\n278             cwd=directory,\n279             start_new_session=True,\n280             stdout=pipewire_log,\n281             stderr=subprocess.STDOUT,\n282         )\n283         policy = None\n",
+          "col_offset": 13,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 275,
+          "line_range": [
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "285             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n286             policy = subprocess.Popen(\n287                 [\"wireplumber\", \"--profile\", \"policy\"],\n288                 env=env,\n289                 cwd=directory,\n290                 start_new_session=True,\n291                 stdout=pipewire_log,\n292                 stderr=subprocess.STDOUT,\n293             )\n294             time.sleep(0.15)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 286,
+          "line_range": [
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            292,
+            293
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "285             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n286             policy = subprocess.Popen(\n287                 [\"wireplumber\", \"--profile\", \"policy\"],\n288                 env=env,\n289                 cwd=directory,\n290                 start_new_session=True,\n291                 stdout=pipewire_log,\n292                 stderr=subprocess.STDOUT,\n293             )\n294             time.sleep(0.15)\n",
+      "col_offset": 21,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 286,
+      "line_range": [
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "94     top = (1800 - round((height + 35) * scale)) // 2 - border\n95     subprocess.run(\n96         [\n97             \"gst-launch-1.0\",\n98             \"-q\",\n99             \"pipewiresrc\",\n100             f\"path={remote.node}\",\n101             \"num-buffers=1\",\n102             \"!\",\n103             \"videoconvert\",\n104             \"!\",\n105             \"videocrop\",\n106             f\"left={left}\",\n107             f\"right={left}\",\n108             f\"top={top}\",\n109             f\"bottom={top}\",\n110             \"!\",\n111             \"pngenc\",\n112             \"snapshot=true\",\n113             \"compression-level=9\",\n114             \"!\",\n115             \"filesink\",\n116             f\"location={path}\",\n117         ],\n118         env=env,\n119         cwd=output,\n120         check=True,\n121         timeout=8,\n122     )\n123 \n",
+          "col_offset": 4,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 95,
+          "line_range": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "302     with (output / \"pipewire.log\").open(\"x\") as log:\n303         pipewire = subprocess.Popen(\n304             [\"pipewire\"],\n305             env=env,\n306             cwd=directory,\n307             start_new_session=True,\n308             stdout=log,\n309             stderr=subprocess.STDOUT,\n310         )\n311         policy = None\n",
+          "col_offset": 19,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 303,
+          "line_range": [
+            303,
+            304,
+            305,
+            306,
+            307,
+            308,
+            309,
+            310
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "313             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n314             policy = subprocess.Popen(\n315                 [\"wireplumber\", \"--profile\", \"policy\"],\n316                 env=env,\n317                 cwd=directory,\n318                 start_new_session=True,\n319                 stdout=log,\n320                 stderr=subprocess.STDOUT,\n321             )\n322             time.sleep(0.2)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 314,
+          "line_range": [
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "94     top = (1800 - round((height + 35) * scale)) // 2 - border\n95     subprocess.run(\n96         [\n97             \"gst-launch-1.0\",\n98             \"-q\",\n99             \"pipewiresrc\",\n100             f\"path={remote.node}\",\n101             \"num-buffers=1\",\n102             \"!\",\n103             \"videoconvert\",\n104             \"!\",\n105             \"videocrop\",\n106             f\"left={left}\",\n107             f\"right={left}\",\n108             f\"top={top}\",\n109             f\"bottom={top}\",\n110             \"!\",\n111             \"pngenc\",\n112             \"snapshot=true\",\n113             \"compression-level=9\",\n114             \"!\",\n115             \"filesink\",\n116             f\"location={path}\",\n117         ],\n118         env=env,\n119         cwd=output,\n120         check=True,\n121         timeout=8,\n122     )\n123 \n",
+      "col_offset": 4,
+      "end_col_offset": 5,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 95,
+      "line_range": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "94     top = (1800 - round((height + 35) * scale)) // 2 - border\n95     subprocess.run(\n96         [\n97             \"gst-launch-1.0\",\n98             \"-q\",\n99             \"pipewiresrc\",\n100             f\"path={remote.node}\",\n101             \"num-buffers=1\",\n102             \"!\",\n103             \"videoconvert\",\n104             \"!\",\n105             \"videocrop\",\n106             f\"left={left}\",\n107             f\"right={left}\",\n108             f\"top={top}\",\n109             f\"bottom={top}\",\n110             \"!\",\n111             \"pngenc\",\n112             \"snapshot=true\",\n113             \"compression-level=9\",\n114             \"!\",\n115             \"filesink\",\n116             f\"location={path}\",\n117         ],\n118         env=env,\n119         cwd=output,\n120         check=True,\n121         timeout=8,\n122     )\n123 \n",
+          "col_offset": 4,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 95,
+          "line_range": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "302     with (output / \"pipewire.log\").open(\"x\") as log:\n303         pipewire = subprocess.Popen(\n304             [\"pipewire\"],\n305             env=env,\n306             cwd=directory,\n307             start_new_session=True,\n308             stdout=log,\n309             stderr=subprocess.STDOUT,\n310         )\n311         policy = None\n",
+          "col_offset": 19,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 303,
+          "line_range": [
+            303,
+            304,
+            305,
+            306,
+            307,
+            308,
+            309,
+            310
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "313             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n314             policy = subprocess.Popen(\n315                 [\"wireplumber\", \"--profile\", \"policy\"],\n316                 env=env,\n317                 cwd=directory,\n318                 start_new_session=True,\n319                 stdout=log,\n320                 stderr=subprocess.STDOUT,\n321             )\n322             time.sleep(0.2)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 314,
+          "line_range": [
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "302     with (output / \"pipewire.log\").open(\"x\") as log:\n303         pipewire = subprocess.Popen(\n304             [\"pipewire\"],\n305             env=env,\n306             cwd=directory,\n307             start_new_session=True,\n308             stdout=log,\n309             stderr=subprocess.STDOUT,\n310         )\n311         policy = None\n",
+      "col_offset": 19,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 303,
+      "line_range": [
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "94     top = (1800 - round((height + 35) * scale)) // 2 - border\n95     subprocess.run(\n96         [\n97             \"gst-launch-1.0\",\n98             \"-q\",\n99             \"pipewiresrc\",\n100             f\"path={remote.node}\",\n101             \"num-buffers=1\",\n102             \"!\",\n103             \"videoconvert\",\n104             \"!\",\n105             \"videocrop\",\n106             f\"left={left}\",\n107             f\"right={left}\",\n108             f\"top={top}\",\n109             f\"bottom={top}\",\n110             \"!\",\n111             \"pngenc\",\n112             \"snapshot=true\",\n113             \"compression-level=9\",\n114             \"!\",\n115             \"filesink\",\n116             f\"location={path}\",\n117         ],\n118         env=env,\n119         cwd=output,\n120         check=True,\n121         timeout=8,\n122     )\n123 \n",
+          "col_offset": 4,
+          "end_col_offset": 5,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 95,
+          "line_range": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "302     with (output / \"pipewire.log\").open(\"x\") as log:\n303         pipewire = subprocess.Popen(\n304             [\"pipewire\"],\n305             env=env,\n306             cwd=directory,\n307             start_new_session=True,\n308             stdout=log,\n309             stderr=subprocess.STDOUT,\n310         )\n311         policy = None\n",
+          "col_offset": 19,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 303,
+          "line_range": [
+            303,
+            304,
+            305,
+            306,
+            307,
+            308,
+            309,
+            310
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "313             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n314             policy = subprocess.Popen(\n315                 [\"wireplumber\", \"--profile\", \"policy\"],\n316                 env=env,\n317                 cwd=directory,\n318                 start_new_session=True,\n319                 stdout=log,\n320                 stderr=subprocess.STDOUT,\n321             )\n322             time.sleep(0.2)\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 314,
+          "line_range": [
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "313             wait_for((directory / \"pipewire-0\").is_socket, \"private PipeWire socket\")\n314             policy = subprocess.Popen(\n315                 [\"wireplumber\", \"--profile\", \"policy\"],\n316                 env=env,\n317                 cwd=directory,\n318                 start_new_session=True,\n319                 stdout=log,\n320                 stderr=subprocess.STDOUT,\n321             )\n322             time.sleep(0.2)\n",
+      "col_offset": 21,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 314,
+      "line_range": [
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "code": "83                 def formatted(text, variant=v):\n84                     p = subprocess.run(\n85                         [\n86                             \"rustfmt\",\n87                             \"--edition\",\n88                             \"2024\",\n89                             \"--emit\",\n90                             \"stdout\",\n91                             \"--config\",\n92                             \"skip_children=true\",\n93                         ],\n94                         input=text,\n95                         text=True,\n96                         capture_output=True,\n97                         cwd=ROOT / variant / \"application\",\n98                     )\n99                     if not (p.returncode == 0):\n",
+      "col_offset": 24,
+      "end_col_offset": 21,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/runtime_bindings.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 84,
+      "line_range": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "code": "40 def formatted(source):\n41     result = subprocess.run(\n42         [\"rustfmt\", \"--edition\", \"2024\", \"--emit\", \"stdout\"],\n43         input=source,\n44         capture_output=True,\n45         check=True,\n46     )\n47     return result.stdout\n",
+      "col_offset": 13,
+      "end_col_offset": 5,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_candidate.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 41,
+      "line_range": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "code": "180         ENV[\"CARGO_LLVM_COV_TARGET_DIR\"] = str(target)\n181         sysroot = subprocess.check_output(\n182             [\"rustc\", \"--print\", \"sysroot\"], cwd=APP, env=ENV, text=True\n183         ).strip()\n184         llvm = Path(sysroot) / \"lib/rustlib/x86_64-unknown-linux-gnu/bin\"\n",
+      "col_offset": 18,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 181,
+      "line_range": [
+        181,
+        182,
+        183
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "532         with destination.open(\"xb\") as output, (OUT / f\"{name}.log\").open(\"xb\") as error:\n533             result = subprocess.run(\n534                 [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n535                 cwd=cwd,\n536                 env=ENV,\n537                 stdout=output,\n538                 stderr=error,\n539                 check=False,\n540             )\n541         if result.returncode:\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 533,
+          "line_range": [
+            533,
+            534,
+            535,
+            536,
+            537,
+            538,
+            539,
+            540
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "709     with raw.open(\"xb\") as output, (OUT / \"candidate-metadata.log\").open(\"xb\") as error:\n710         result = subprocess.run(\n711             [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n712             cwd=app,\n713             env=ENV,\n714             stdout=output,\n715             stderr=error,\n716             check=False,\n717         )\n718     if result.returncode:\n",
+          "col_offset": 17,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 710,
+          "line_range": [
+            710,
+            711,
+            712,
+            713,
+            714,
+            715,
+            716,
+            717
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "1227     with raw.open(\"xb\") as output, (OUT / \"union-metadata.log\").open(\"xb\") as errors:\n1228         result = subprocess.run(\n1229             [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n1230             cwd=app,\n1231             env=ENV,\n1232             stdout=output,\n1233             stderr=errors,\n1234             check=False,\n1235         )\n1236     if result.returncode:\n",
+          "col_offset": 17,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 1228,
+          "line_range": [
+            1228,
+            1229,
+            1230,
+            1231,
+            1232,
+            1233,
+            1234,
+            1235
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "532         with destination.open(\"xb\") as output, (OUT / f\"{name}.log\").open(\"xb\") as error:\n533             result = subprocess.run(\n534                 [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n535                 cwd=cwd,\n536                 env=ENV,\n537                 stdout=output,\n538                 stderr=error,\n539                 check=False,\n540             )\n541         if result.returncode:\n",
+      "col_offset": 21,
+      "end_col_offset": 13,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 533,
+      "line_range": [
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "532         with destination.open(\"xb\") as output, (OUT / f\"{name}.log\").open(\"xb\") as error:\n533             result = subprocess.run(\n534                 [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n535                 cwd=cwd,\n536                 env=ENV,\n537                 stdout=output,\n538                 stderr=error,\n539                 check=False,\n540             )\n541         if result.returncode:\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 533,
+          "line_range": [
+            533,
+            534,
+            535,
+            536,
+            537,
+            538,
+            539,
+            540
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "709     with raw.open(\"xb\") as output, (OUT / \"candidate-metadata.log\").open(\"xb\") as error:\n710         result = subprocess.run(\n711             [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n712             cwd=app,\n713             env=ENV,\n714             stdout=output,\n715             stderr=error,\n716             check=False,\n717         )\n718     if result.returncode:\n",
+          "col_offset": 17,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 710,
+          "line_range": [
+            710,
+            711,
+            712,
+            713,
+            714,
+            715,
+            716,
+            717
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "1227     with raw.open(\"xb\") as output, (OUT / \"union-metadata.log\").open(\"xb\") as errors:\n1228         result = subprocess.run(\n1229             [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n1230             cwd=app,\n1231             env=ENV,\n1232             stdout=output,\n1233             stderr=errors,\n1234             check=False,\n1235         )\n1236     if result.returncode:\n",
+          "col_offset": 17,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 1228,
+          "line_range": [
+            1228,
+            1229,
+            1230,
+            1231,
+            1232,
+            1233,
+            1234,
+            1235
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "709     with raw.open(\"xb\") as output, (OUT / \"candidate-metadata.log\").open(\"xb\") as error:\n710         result = subprocess.run(\n711             [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n712             cwd=app,\n713             env=ENV,\n714             stdout=output,\n715             stderr=error,\n716             check=False,\n717         )\n718     if result.returncode:\n",
+      "col_offset": 17,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 710,
+      "line_range": [
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    },
+    {
+      "candidates": [
+        {
+          "code": "532         with destination.open(\"xb\") as output, (OUT / f\"{name}.log\").open(\"xb\") as error:\n533             result = subprocess.run(\n534                 [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n535                 cwd=cwd,\n536                 env=ENV,\n537                 stdout=output,\n538                 stderr=error,\n539                 check=False,\n540             )\n541         if result.returncode:\n",
+          "col_offset": 21,
+          "end_col_offset": 13,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 533,
+          "line_range": [
+            533,
+            534,
+            535,
+            536,
+            537,
+            538,
+            539,
+            540
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "709     with raw.open(\"xb\") as output, (OUT / \"candidate-metadata.log\").open(\"xb\") as error:\n710         result = subprocess.run(\n711             [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n712             cwd=app,\n713             env=ENV,\n714             stdout=output,\n715             stderr=error,\n716             check=False,\n717         )\n718     if result.returncode:\n",
+          "col_offset": 17,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 710,
+          "line_range": [
+            710,
+            711,
+            712,
+            713,
+            714,
+            715,
+            716,
+            717
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        },
+        {
+          "code": "1227     with raw.open(\"xb\") as output, (OUT / \"union-metadata.log\").open(\"xb\") as errors:\n1228         result = subprocess.run(\n1229             [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n1230             cwd=app,\n1231             env=ENV,\n1232             stdout=output,\n1233             stderr=errors,\n1234             check=False,\n1235         )\n1236     if result.returncode:\n",
+          "col_offset": 17,
+          "end_col_offset": 9,
+          "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+          "issue_confidence": "HIGH",
+          "issue_cwe": {
+            "id": 78,
+            "link": "https://cwe.mitre.org/data/definitions/78.html"
+          },
+          "issue_severity": "LOW",
+          "issue_text": "Starting a process with a partial executable path",
+          "line_number": 1228,
+          "line_range": [
+            1228,
+            1229,
+            1230,
+            1231,
+            1232,
+            1233,
+            1234,
+            1235
+          ],
+          "test_id": "B607",
+          "test_name": "start_process_with_partial_path"
+        }
+      ],
+      "code": "1227     with raw.open(\"xb\") as output, (OUT / \"union-metadata.log\").open(\"xb\") as errors:\n1228         result = subprocess.run(\n1229             [\"cargo\", \"metadata\", \"--locked\", \"--offline\", \"--format-version=1\"],\n1230             cwd=app,\n1231             env=ENV,\n1232             stdout=output,\n1233             stderr=errors,\n1234             check=False,\n1235         )\n1236     if result.returncode:\n",
+      "col_offset": 17,
+      "end_col_offset": 9,
+      "filename": "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Starting a process with a partial executable path",
+      "line_number": 1228,
+      "line_range": [
+        1228,
+        1229,
+        1230,
+        1231,
+        1232,
+        1233,
+        1234,
+        1235
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html",
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path"
+    }
+  ]
+}

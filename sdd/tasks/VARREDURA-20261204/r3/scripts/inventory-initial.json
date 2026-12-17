@@ -1,0 +1,4085 @@
+{
+  "schema_version": 1,
+  "source_report": "/tmp/ox-run-WUmzx48z/ruff/tool/stdout.log",
+  "source_report_sha256": "d7a153132d5370592805b329f44b04376df245ca9ede8c882d295109d9c35217",
+  "findings": 1481,
+  "files": 176,
+  "consumer_scan": {
+    "source_roots": [
+      "sdd/tasks/FECHAMENTO-F0-20261201",
+      "sdd/tasks/INTEGRACAO-D14-20261202",
+      "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201"
+    ],
+    "source_files": 187,
+    "external_roots": [
+      "scripts",
+      "tools/governance",
+      "sdd/tools",
+      "application/crates",
+      "application/tools"
+    ],
+    "exact_full_path_reference_files": [],
+    "limits": [
+      "No global search; no other task/history/cache/Git content inspected.",
+      "Basename matches are conservative possible consumers, not proof of resolved calls.",
+      "Absence of external full-path reference does not establish absence of dynamic consumers.",
+      "No source has been moved or changed by this inventory."
+    ]
+  },
+  "files_inventory": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+      "sha256": "511cce6afe1c36be5c275dc445727fc583862908abab3806038ec1347092b497",
+      "bytes": 17668,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+          "line": 36,
+          "kind": "possible-source-consumer",
+          "text": "assert identity(TASK/'gui/ox-f0-mutter-probe-bound.py')['sha256']==next(x['sha256'] for x in journal['before'] if x['path']=='/tmp/ox-f0-mutter-probe.py')"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+      "sha256": "ebc1f7d458c0f08c179cabbc7cd143b8e249f09df836e01d32bdac10a9da814f",
+      "bytes": 15448,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+      "sha256": "e54358f9d389f3113fea7864575a7450102e5639cf89b6dee2e9f7f00042b426",
+      "bytes": 17939,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+          "line": 21,
+          "kind": "possible-source-consumer",
+          "text": "MUTTER = LEGACY / \"ox-f0-mutter-probe-union.py\""
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+      "sha256": "0d39fa7cca6114f2e1ef649bcb7dbe745a91afa3b050c5c0f78b7ba984361b75",
+      "bytes": 12796,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 268,
+          "kind": "possible-source-consumer",
+          "text": "\"ox-f0-mutter-probe.py\", \"ox-f0-private-bus-probe.py\","
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 270,
+          "kind": "possible-source-consumer",
+          "text": "\"ox-f0-mutter-probe.py\", \"ox-f0-private-bus-probe.py\","
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+          "line": 16,
+          "kind": "possible-source-consumer",
+          "text": "*(Path('/tmp')/n for n in ('ox-f0-mutter-probe.py','ox-f0-private-bus-probe.py','ox-f0-x11-modifier-bridge.py','ox-f0-wayland-journey.py')),"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+          "line": 31,
+          "kind": "possible-source-consumer",
+          "text": "assert row['path']=='/tmp/ox-f0-mutter-probe.py'"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+          "line": 36,
+          "kind": "possible-source-consumer",
+          "text": "assert identity(TASK/'gui/ox-f0-mutter-probe-bound.py')['sha256']==next(x['sha256'] for x in journal['before'] if x['path']=='/tmp/ox-f0-mutter-probe.py')"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py",
+      "sha256": "0b902b3d4c427843f8cf8553a3a0b256c5aa279ada96059bf1726d2f294c87d6",
+      "bytes": 2986,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 18,
+          "kind": "possible-source-consumer",
+          "text": "bus = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-private-bus-probe.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 268,
+          "kind": "possible-source-consumer",
+          "text": "\"ox-f0-mutter-probe.py\", \"ox-f0-private-bus-probe.py\","
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "line": 15,
+          "kind": "possible-source-consumer",
+          "text": "bus = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-private-bus-probe.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 18,
+          "kind": "possible-source-consumer",
+          "text": "bus = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-private-bus-probe.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 270,
+          "kind": "possible-source-consumer",
+          "text": "\"ox-f0-mutter-probe.py\", \"ox-f0-private-bus-probe.py\","
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "line": 15,
+          "kind": "possible-source-consumer",
+          "text": "bus = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-private-bus-probe.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+          "line": 20,
+          "kind": "possible-source-consumer",
+          "text": "PRIV_BUS = LEGACY / \"ox-f0-private-bus-probe.py\""
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+          "line": 16,
+          "kind": "possible-source-consumer",
+          "text": "*(Path('/tmp')/n for n in ('ox-f0-mutter-probe.py','ox-f0-private-bus-probe.py','ox-f0-x11-modifier-bridge.py','ox-f0-wayland-journey.py')),"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+      "sha256": "0fd6c54d114c66d300c63c4c6a40ac7a0341b0fe099c45ae02d1bfc2a6af9bda",
+      "bytes": 13253,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+          "line": 157,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(LEGACY / \"ox-f0-wayland-journey-final.py\"))"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+      "sha256": "fe8a596c3c2fadd5c17bce0044446aadb2cdb77153022e1c2be29154c5b7661a",
+      "bytes": 11158,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 209,
+          "kind": "possible-source-consumer",
+          "text": "harness = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-journey.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 269,
+          "kind": "possible-source-consumer",
+          "text": "\"ox-f0-x11-modifier-bridge.py\", \"ox-f0-wayland-journey.py\","
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "line": 206,
+          "kind": "possible-source-consumer",
+          "text": "harness = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-journey.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 211,
+          "kind": "possible-source-consumer",
+          "text": "harness = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-journey.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 271,
+          "kind": "possible-source-consumer",
+          "text": "\"ox-f0-x11-modifier-bridge.py\", \"ox-f0-wayland-journey.py\","
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "line": 184,
+          "kind": "possible-source-consumer",
+          "text": "harness = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-journey.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+          "line": 16,
+          "kind": "possible-source-consumer",
+          "text": "journey = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-journey.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+          "line": 16,
+          "kind": "possible-source-consumer",
+          "text": "*(Path('/tmp')/n for n in ('ox-f0-mutter-probe.py','ox-f0-private-bus-probe.py','ox-f0-x11-modifier-bridge.py','ox-f0-wayland-journey.py')),"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+      "sha256": "d0c1c6255ee2b28be4c9dacc2aac3a9a3523e099f9d0ca33987bdb4d35c2c510",
+      "bytes": 12305,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "I001": 2,
+        "E402": 1,
+        "BLE001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 216,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-matrix.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "line": 213,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-matrix.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 218,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-matrix.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "line": 191,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-matrix.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+          "line": 206,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(LEGACY / \"ox-f0-wayland-matrix.py\"))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+          "line": 25,
+          "kind": "possible-source-consumer",
+          "text": "collector = runpy.run_path(str(TASK / \"gui/ox-f0-wayland-matrix.py\"))"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-x11-modifier-bridge.py",
+      "sha256": "3b8ff8730cf3657310c4a9760988eacdb793c86294ff35611d5871eb0656f326",
+      "bytes": 2812,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 57,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-x11-modifier-bridge.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 269,
+          "kind": "possible-source-consumer",
+          "text": "\"ox-f0-x11-modifier-bridge.py\", \"ox-f0-wayland-journey.py\","
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "line": 54,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-x11-modifier-bridge.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 57,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-x11-modifier-bridge.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 271,
+          "kind": "possible-source-consumer",
+          "text": "\"ox-f0-x11-modifier-bridge.py\", \"ox-f0-wayland-journey.py\","
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "line": 52,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-x11-modifier-bridge.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+          "line": 127,
+          "kind": "possible-source-consumer",
+          "text": "bridge = runpy.run_path(str(LEGACY / \"ox-f0-x11-modifier-bridge.py\"))[\"modifier_bridge\"]"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+          "line": 16,
+          "kind": "possible-source-consumer",
+          "text": "*(Path('/tmp')/n for n in ('ox-f0-mutter-probe.py','ox-f0-private-bus-probe.py','ox-f0-x11-modifier-bridge.py','ox-f0-wayland-journey.py')),"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/summarize-wayland.py",
+      "sha256": "35f0122b19e581e7d3d553cc988bfd082ce38c1b240e92d6884ab545fd3abcfd",
+      "bytes": 4402,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Summarize an explicitly selected Wayland measurement directory.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py",
+          "line": 73,
+          "kind": "possible-source-consumer",
+          "text": "summarize = runpy.run_path(str(TASK / \"gui\" / \"summarize-wayland.py\"))[\"summarize_cell\"]"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+          "line": 17,
+          "kind": "possible-source-consumer",
+          "text": "wayland = runpy.run_path(str(TASK / \"gui/summarize-wayland.py\"))[\"summarize_cell\"]"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+          "line": 26,
+          "kind": "possible-source-consumer",
+          "text": "summarize = runpy.run_path(str(TASK / \"gui/summarize-wayland.py\"))[\"summarize_cell\"]"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py",
+          "line": 132,
+          "kind": "possible-source-consumer",
+          "text": "summarize = runpy.run_path(str(PREVIOUS / 'gui/summarize-wayland.py'))['summarize_cell']"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+          "line": 136,
+          "kind": "possible-source-consumer",
+          "text": "summarize = runpy.run_path(str(PREVIOUS / 'gui/summarize-wayland.py'))['summarize_cell']"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/acquire.py",
+      "sha256": "ebeb4faa41293c3248872e0c0394cbe52f0d13e981557f2f58f24d131947577b",
+      "bytes": 5144,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "UP017": 1
+      },
+      "docstring": "Public textual evidence only; no package acquisition and no private upload.\n\nReads only this task's dependencies.json; writes only r2/dependencies and\nr2/origin. URLs use fixed primary hosts; package download endpoints are absent.\nEach HTTP body is capped at 1 MiB. Fresh acquisition uses --fetch; offline\nanalysis lives separately. This script neither executes fetched content nor\nrefreshes cargo-audit.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/review.py",
+      "sha256": "248718fb179c556512509fc10935275b72131762ecdeabe196baa8abb5df60de",
+      "bytes": 10372,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "RUF021": 1
+      },
+      "docstring": "Offline, bounded review of named manifests, lock and archived RustSec text.\n\nNo directory discovery, subprocess, network or fetched-code execution. Reads\nonly this task's named inputs, application root/lock/toolchain, the 16 own\nmanifests and exact manifest/license paths declared in the existing inventories.\nAll path components must be non-symlink; outputs are only in r2/dependencies.\nThe SemVer requirement parser deliberately supports only the full-three-number\ncomparisons/caret grammar found in this snapshot and fails on other grammar.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/test_review.py",
+          "line": 4,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/dependencies/compare.py",
+          "line": 57,
+          "kind": "possible-source-consumer",
+          "text": "spec=importlib.util.spec_from_file_location('rustsec_review',TASK/'r2/dependencies/review.py')"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-review-final.py",
+          "line": 5,
+          "kind": "possible-source-consumer",
+          "text": "review=runpy.run_path(str(OLD/'review.py'),run_name='import_only')"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/test_review.py",
+      "sha256": "8683c19aa60b887e0c60cc4bf95cd2fe0cbfbff3c5e1b9b28955b0055535fd2f",
+      "bytes": 3132,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "B905": 1,
+        "RUF007": 1
+      },
+      "docstring": "Independent examples from Cargo range rules and advisory boundaries.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/origin/review.py",
+      "sha256": "084240a4b25202efa7b3c217716e5fb7627b16c0e1fdcc5569c1dc379a0f2d41",
+      "bytes": 4798,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Review exact iced_tiny_skia identities; no network, enumeration or archive.\n\nReads only task inputs, lock and the three explicit paths for iced_tiny_skia\n0.14.1 authorized by the orchestrator. Refuses symlink path components. Writes\nonly this origin directory. HTML is parsed as text, never executed.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/dependencies/compare.py",
+          "line": 57,
+          "kind": "possible-source-consumer",
+          "text": "spec=importlib.util.spec_from_file_location('rustsec_review',TASK/'r2/dependencies/review.py')"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-review-final.py",
+          "line": 5,
+          "kind": "possible-source-consumer",
+          "text": "review=runpy.run_path(str(OLD/'review.py'),run_name='import_only')"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/verification/observe.py",
+      "sha256": "a39857c94b4b78333cf9b54ad19c0e91d1975d1f7cc5d2c682e8cf99181ed088",
+      "bytes": 10266,
+      "mode": "0o644",
+      "ruff_count": 16,
+      "ruff_rules": {
+        "I001": 1,
+        "E701": 11,
+        "B007": 1,
+        "B905": 2,
+        "RUF007": 1
+      },
+      "docstring": "Independent offline observation of explicitly released F0 r2 artifacts.\n\nOnly named task artifacts/public-text bodies, current root/own Cargo\nconfiguration and one explicitly released exact registry archive are read.\nNo cache discovery, subprocesses, extraction or network.\nOutput is restricted to /tmp/ox-f0-r2-verify-result.json.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/build.py",
+      "sha256": "08d55461bb0137bbfa774044ebe404179212002815c5779560a5602cb06e0027",
+      "bytes": 8064,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Offline variant builds; shared Cargo target only, immutable frozen outputs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/checks.py",
+          "line": 6,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-backend.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-check-freeze.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-checks.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "b=runpy.run_path('/tmp/oxd14-build.py',run_name='module');globals().update(b)"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-svg-change.py",
+          "line": 3,
+          "kind": "possible-source-consumer",
+          "text": "b=runpy.run_path('/tmp/oxd14-build.py',run_name='module');globals().update(b)"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-svg.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/checks.py",
+      "sha256": "754274e42e6393b545150b13f6786e1b642d365dc1f8cb1ca69e3e67ab66bbdf",
+      "bytes": 1036,
+      "mode": "0o644",
+      "ruff_count": 7,
+      "ruff_rules": {
+        "I001": 1,
+        "F401": 4,
+        "E701": 2
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/finalize.py",
+      "sha256": "40cd52821fc577050861c47673c56343378b050d1de55c92a6422776c01c67e8",
+      "bytes": 4377,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "E701": 3,
+        "E702": 1
+      },
+      "docstring": "Hash only named baseline manifest inputs, variants and frozen binaries.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d13.py",
+          "line": 32,
+          "kind": "possible-source-consumer",
+          "text": "helper = runpy.run_path(str(OUT / 'finalize.py'))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d14.py",
+          "line": 60,
+          "kind": "possible-source-consumer",
+          "text": "graph_fn = runpy.run_path(str(OUT / 'finalize.py'))['graph']"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/prepare.py",
+      "sha256": "ed47a62cbb2b04d56201c118b165e3674004a1ae17fefea954b6c2516c407619",
+      "bytes": 4522,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "F401": 1
+      },
+      "docstring": "Bounded clone of the 194 previously identified regular files; no discovery.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/runtime_bindings.py",
+      "sha256": "638b65ae556dd9f76d32558e667f1291365642081eeaef662d61766bc7d3287f",
+      "bytes": 3735,
+      "mode": "0o644",
+      "ruff_count": 14,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 7,
+        "E701": 4,
+        "E731": 1,
+        "B023": 1
+      },
+      "docstring": "Bind post-build cfg(test) additions to runtime sources of frozen build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/dependencies/compare.py",
+      "sha256": "f5becf9716af256df909b1de0ce9fa9f2c66c3a9d4d97e2f46c6654897fcfa12",
+      "bytes": 5714,
+      "mode": "0o644",
+      "ruff_count": 6,
+      "ruff_rules": {
+        "I001": 1,
+        "E701": 2,
+        "E731": 2,
+        "E702": 1
+      },
+      "docstring": "Compare only the frozen metadata, explicit source manifest and RustSec selection.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/equivalence/recompose.py",
+      "sha256": "dd13f4b3cb32ca8563461599631fb143045a7d9a1cca7f149929e5535b29efee",
+      "bytes": 2580,
+      "mode": "0o644",
+      "ruff_count": 6,
+      "ruff_rules": {
+        "E702": 5,
+        "E701": 1
+      },
+      "docstring": "Recompose named raw RGBA corpus; no image toolkit or source discovery.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/equivalence/replay.py",
+      "sha256": "ff342b56bccd52903d96384c0931b4c7474e6f8774457d311edbc7d5a2b2e05f",
+      "bytes": 1717,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E701": 1
+      },
+      "docstring": "Explicit offline replay; coordinate CPU with GUI owner before running.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/bridge_replay.py",
+          "line": 45,
+          "kind": "possible-source-consumer",
+          "text": "spec = importlib.util.spec_from_file_location('strict_patches', BASE / 'verification/patches_replay.py')"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py",
+      "sha256": "5d3683d9315d33011d46165a3166824eacb0ec266aeb7ab01da42e9f5e1320f3",
+      "bytes": 4942,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Retain measured F0 cells and reduce them to the adopted budget checks.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+          "line": 15,
+          "kind": "possible-source-consumer",
+          "text": "old = runpy.run_path(str(TASK / \"r3/gui/archive_measurements.py\"))"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py",
+      "sha256": "7dd4774d09d6c3c3931a54e2b4cfddafcc9cd45bed60c1ac768fedaf015d1dfa",
+      "bytes": 3011,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1,
+        "B023": 1
+      },
+      "docstring": "Compare native F0 screenshots without masking differences.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+          "line": 16,
+          "kind": "possible-source-consumer",
+          "text": "compare = runpy.run_path(str(TASK / \"r3/gui/compare_pixels.py\"))[\"compare\"]"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+      "sha256": "621e6def85b4cefa1422ffcf823205a43682dd2087a9c5530ac55a28bb8b5055",
+      "bytes": 9522,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Run the F0 collectors against an explicitly bound experimental build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+          "line": 22,
+          "kind": "possible-source-consumer",
+          "text": "native = runpy.run_path(str(TASK / \"r3/gui/run_native.py\"))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py",
+          "line": 22,
+          "kind": "possible-source-consumer",
+          "text": "native = runpy.run_path(str(TASK / \"r3/gui/run_native.py\"))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py",
+          "line": 19,
+          "kind": "possible-source-consumer",
+          "text": "LAUNCHER = PREVIOUS / 'r3/gui/run_native.py'"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+          "line": 20,
+          "kind": "possible-source-consumer",
+          "text": "LAUNCHER = PREVIOUS / 'r3/gui/run_native.py'"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/journeys_replay.py",
+          "line": 100,
+          "kind": "possible-source-consumer",
+          "text": "launcher = ROOT / 'sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py'"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/matrix_replay.py",
+          "line": 59,
+          "kind": "possible-source-consumer",
+          "text": "launcher = ROOT / 'sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py'"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/aggregate.py",
+      "sha256": "fbf09a101acceb680bb4bcc860929505831610f3c526418b8e9d199d9c8577c2",
+      "bytes": 2379,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "E702": 2,
+        "E701": 2
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/summarize.py",
+      "sha256": "ef725c2efe1aa0d729a276e50711c419e5aadefdeeb5ac6fbe279dd2af0d1445",
+      "bytes": 3782,
+      "mode": "0o644",
+      "ruff_count": 12,
+      "ruff_rules": {
+        "I001": 1,
+        "E701": 2,
+        "E702": 9
+      },
+      "docstring": "Recompute X11 measurement summaries from explicitly named stable raw logs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/summarize_wayland.py",
+      "sha256": "e158b1f0a7d976bae47b86709d3224271b5b4559c8d7cb00860b3fefcf572aac",
+      "bytes": 3293,
+      "mode": "0o644",
+      "ruff_count": 8,
+      "ruff_rules": {
+        "I001": 1,
+        "E701": 3,
+        "E702": 4
+      },
+      "docstring": "Recompute explicitly named stable Wayland corpus without executing GUI.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/origin/verify_origin.py",
+      "sha256": "686416b84a444de814fca2ab09a211da80fbf50029037134b7e8d8ecd600f155",
+      "bytes": 3164,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Verify the authorized crates.io archive against pinned official metadata.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_advisories.py",
+      "sha256": "26de48dae4afed83d51fcbaef9f07dbeed49d66e36564b445f7649dabbfa2118",
+      "bytes": 4599,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Independent release-only interval evaluation of archived official advisories.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_candidate.py",
+      "sha256": "dfcd3eba9772c0fdeb241929ff15d0320a58223a76d53f0349c94949ff73e84b",
+      "bytes": 7637,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Bounded candidate identity and graph check from named artifacts, no Cargo.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_focus.py",
+      "sha256": "c9034e5b4611ed26f59b263342ae173c0630eb2b20ff1518573f775febb21db2",
+      "bytes": 1812,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Recompute exact RGB focus-return comparison from six archived native PNGs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_measurements.py",
+      "sha256": "2406216301a249ea3c07e6b2e04904cbefe11a699d221a607208499aa88d96e3",
+      "bytes": 10550,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Independent reduction of exact named F0 GUI raw inputs; no collector imports.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_origin.py",
+      "sha256": "3032acce06a853a174a86b80bcaee8557d81bf843d82f26dd525f866f2d2ed6c",
+      "bytes": 5793,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Independent offline origin check; no producer verifier or bindings as oracle.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_metadata.py",
+      "sha256": "59b77084596e5f3c15470c9ccd4c898f993533244939b43752b648d7672c1bac",
+      "bytes": 2870,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Independent locked/offline Cargo metadata replay of exactly three clones.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py",
+      "sha256": "8e597c8a66541b98f31b8a56113ddc205e33ebf33fb9c714369c9bf3adb64438",
+      "bytes": 3710,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Verifier's direct replay of identified compiled test executables; no build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/finalize_d2.py",
+      "sha256": "692b79946cdc4de078c79d7037834e11aa574b6c3e6cd5b50dcae10e211eb214",
+      "bytes": 5381,
+      "mode": "0o644",
+      "ruff_count": 12,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 4,
+        "E701": 1,
+        "E731": 1,
+        "RUF001": 4
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+      "sha256": "734c564896eacefe9b4bb8b6b4b38d2a3e56c445987a42aa374dee65f06bf08b",
+      "bytes": 5883,
+      "mode": "0o644",
+      "ruff_count": 8,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "F401": 1,
+        "E702": 5
+      },
+      "docstring": "Local r4 fixes against pristine 0.14.0; no transplant from another release.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+      "sha256": "0b21b48ad4108e16afd19647dbec6269b26d37d95034685d5bbf95f5c6f49ef3",
+      "bytes": 2068,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/prepare.py",
+      "sha256": "9907cc4d50ce1fe43d48c9f282694920c96c8af7403ee813890d5ae8123c028e",
+      "bytes": 3150,
+      "mode": "0o644",
+      "ruff_count": 5,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E701": 1,
+        "E702": 2
+      },
+      "docstring": "Exact r3 B allowlist plus pristine qualified archive; no tree discovery.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/prepare_d2.py",
+      "sha256": "d741427a4a325e9bf831d6a7af6dc9e773991ec08b3520986188c241a3099672",
+      "bytes": 1808,
+      "mode": "0o644",
+      "ruff_count": 6,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 4
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/report.py",
+      "sha256": "f1f5c24a27595b2ab9dba3efcd4d5dc4a4912edb66610aaf6074db564ff6ddc8",
+      "bytes": 4096,
+      "mode": "0o644",
+      "ruff_count": 5,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 1,
+        "E701": 1,
+        "B007": 1
+      },
+      "docstring": "Bounded identities and source impact; no Cargo or source discovery outside D.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/run.py",
+      "sha256": "63f5c58fefe466f5472fb61dc331f77d7fc22e4c2a7b1364edd831985c9afa2f",
+      "bytes": 3861,
+      "mode": "0o644",
+      "ruff_count": 15,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 6,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/prepare_d2.py",
+          "line": 22,
+          "kind": "possible-source-consumer",
+          "text": "s=(OUT/'run.py').read_text().replace(\"ROOT=Path('/tmp/ox-f0-r4-candidate-D')\",\"ROOT=Path('/tmp/ox-f0-r4-candidate-D2')\").replace(\"def run(label,cmd,extra={}):\",\"def run(label,cmd,extra={}):\\n    label='D2-'+label\").replace(\"OUT/'native-compile.log'\",\"OUT/'D2-native-compile.log'\").replace(\"variant='D'\",\"variant='D2'\").replace(\"save('D-artifact.json',d)\",\"save('D2-artifact.json',d)\")"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/run_d2.py",
+      "sha256": "6cd4fddf146189091079f2953293a505b6649dee21642ae68153ea73a570164a",
+      "bytes": 3890,
+      "mode": "0o644",
+      "ruff_count": 15,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 6,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/prepare_d2.py",
+          "line": 23,
+          "kind": "possible-source-consumer",
+          "text": "(OUT/'run_d2.py').write_text(s)"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+      "sha256": "5433143cbda788b650c4dd4ca231560900cbce29783bf28bdbb4882a12dcb5c6",
+      "bytes": 3954,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Archive specified r4 GUI runs and summarize their observed checks.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+      "sha256": "b87fd334de14f9734967b740ed24512abe5c2b37cf619bc3dafe389af3587957",
+      "bytes": 2083,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Exercise the limiting Wayland cell with the unchanged F0 collector.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py",
+      "sha256": "2e88a0b2dbbe694e570ef53986a1c4f42402c1710b04d8e902c47b0f103d628a",
+      "bytes": 1718,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Run just the limiting X11 cell for profiling, using the unchanged collector.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/finalize_d12.py",
+      "sha256": "933fa1e43101de7a0ab82b5e9c9213ece3f3a1dd85b10e3cc7bea9b257c1c486",
+      "bytes": 8164,
+      "mode": "0o644",
+      "ruff_count": 41,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 33,
+        "E731": 3,
+        "E701": 3
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+      "sha256": "d9a6272f27b21074b13d70359a4b190d8125041ae70966b3c8f4d6fd253b0d01",
+      "bytes": 6417,
+      "mode": "0o644",
+      "ruff_count": 19,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 18
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+      "sha256": "075aa1445c25038ae0ac8efa8caa37ad834d7a2713ec871ba0d6f623e9b9f4b6",
+      "bytes": 6329,
+      "mode": "0o644",
+      "ruff_count": 26,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 25
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+      "sha256": "466e35816ea6a5b9fa870d0246ae01faed8518d7669cc0dff2a66757f36b5131",
+      "bytes": 4647,
+      "mode": "0o644",
+      "ruff_count": 13,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 12
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+      "sha256": "98bf8e1820dd54f69c24b9eae8c673cb912bac5820f26b2ea807210eacc91570",
+      "bytes": 4055,
+      "mode": "0o644",
+      "ruff_count": 8,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 7
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+      "sha256": "7fede5430449acbf4f3382fd443b8ecd9a984edb90ba920857f0e7bd0cb60d48",
+      "bytes": 2316,
+      "mode": "0o644",
+      "ruff_count": 13,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 11,
+        "E701": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+      "sha256": "ab3acac4352e83638489105f1f87fc55a64f03e54468cdbc942afef383a2a382",
+      "bytes": 2839,
+      "mode": "0o644",
+      "ruff_count": 7,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d10.py",
+      "sha256": "a12291c1a124e0b4417c8808203593879c67eb7a45762f6d183f700e5e38df90",
+      "bytes": 8125,
+      "mode": "0o644",
+      "ruff_count": 27,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 25
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d11.py",
+      "sha256": "f0dfd4ca0377ed6325d013572abdae73cebbf803a54efd8ddbefa0d31951b8d3",
+      "bytes": 2194,
+      "mode": "0o644",
+      "ruff_count": 24,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 21,
+        "E701": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d12.py",
+      "sha256": "daa8625705f588cfc63be072ca8d8b956c50b6fb510bd39423cb7db4fb22cf73",
+      "bytes": 1324,
+      "mode": "0o644",
+      "ruff_count": 12,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 10
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+      "sha256": "ab4ca846fc9d97bddfd8067acb5a3b97283d19bf53c50868a49d8bf683f724c5",
+      "bytes": 1926,
+      "mode": "0o644",
+      "ruff_count": 19,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E731": 1,
+        "E702": 15,
+        "E701": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d7.py",
+      "sha256": "ed7f52a8c72c71028cb72c8b9fdd2bcab534743374b69879a66951b3654a5793",
+      "bytes": 4795,
+      "mode": "0o644",
+      "ruff_count": 15,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 13
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d8.py",
+      "sha256": "ee74b75f05c4d2a2713a26d0f9759ea38c6033cc4694006077614e1e5529a75d",
+      "bytes": 6964,
+      "mode": "0o644",
+      "ruff_count": 19,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 17
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d10.py",
+      "sha256": "6387b02b809f2e5669b4d4915240e3ceff6a260abf693be19bdcd7edc278f793",
+      "bytes": 5253,
+      "mode": "0o644",
+      "ruff_count": 16,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 7,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d10.py",
+          "line": 120,
+          "kind": "possible-source-consumer",
+          "text": "(OUT/'run_d10.py').write_text(s)"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d11.py",
+          "line": 19,
+          "kind": "possible-source-consumer",
+          "text": "s=(OUT/'run_d10.py').read_text().replace(\"candidate-D10'\",\"candidate-D11'\").replace(\"label='D10-'\",\"label='D11-'\").replace('D10-native-compile','D11-native-compile').replace('D10-renderer-compile','D11-renderer-compile').replace(\"variant='D10'\",\"variant='D11'\").replace('D10-artifact.json','D11-artifact.json').replace(\"OUT/'D10-offscreen'\",\"OUT/'D11-offscreen'\").replace(\"OUT/'D10-independent-output'\",\"OUT/'D11-independent-output'\")"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d11.py",
+      "sha256": "ba9871527000400f551831781583f535c3715165423db6e50339ac8f2e25e1ad",
+      "bytes": 5253,
+      "mode": "0o644",
+      "ruff_count": 16,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 7,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d11.py",
+          "line": 20,
+          "kind": "possible-source-consumer",
+          "text": "(OUT/'run_d11.py').write_text(s)"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d12.py",
+          "line": 10,
+          "kind": "possible-source-consumer",
+          "text": "s=(OUT/'run_d11.py').read_text().replace(\"candidate-D11'\",\"candidate-D12'\").replace(\"label='D11-'\",\"label='D12-'\").replace('D11-native-compile','D12-native-compile').replace('D11-renderer-compile','D12-renderer-compile').replace(\"variant='D11'\",\"variant='D12'\").replace('D11-artifact.json','D12-artifact.json').replace(\"OUT/'D11-offscreen'\",\"OUT/'D12-offscreen'\").replace(\"OUT/'D11-independent-output'\",\"OUT/'D12-independent-output'\")"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d12.py",
+      "sha256": "f2a98b552a3f4c4713a52d9c06fdae37799d6fb634f710bbe08bff5e3d65c2f9",
+      "bytes": 5253,
+      "mode": "0o644",
+      "ruff_count": 16,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 7,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d12.py",
+          "line": 11,
+          "kind": "possible-source-consumer",
+          "text": "(OUT/'run_d12.py').write_text(s)"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d3.py",
+      "sha256": "fd909081879b3c4c9bddb52db2530103576974f7e102bb5e1d8dda7776194fce",
+      "bytes": 4215,
+      "mode": "0o644",
+      "ruff_count": 15,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 6,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d7.py",
+          "line": 76,
+          "kind": "possible-source-consumer",
+          "text": "s=(OUT/'run_d3.py').read_text().replace(\"candidate-D3'\",\"candidate-D7'\").replace(\"label='D3-'\",\"label='D7-'\").replace('D3-native-compile','D7-native-compile').replace(\"variant='D3'\",\"variant='D7'\").replace('D3-artifact.json','D7-artifact.json').replace(\"save('artifact.json',d)\",\"save('D7-artifact.json',d)\").replace(\"OUT/'offscreen'\",\"OUT/'D7-offscreen'\")"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d4.py",
+      "sha256": "ab7492c65a4b10fdb0729d5d50d4bd53c56cdd76a5e5f24f6ab5faca423c54ed",
+      "bytes": 4221,
+      "mode": "0o644",
+      "ruff_count": 15,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 6,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+          "line": 62,
+          "kind": "possible-source-consumer",
+          "text": "s=(OUT/'run_d4.py').read_text().replace(\"candidate-D4'\",\"candidate-D5'\").replace(\"label='D4-'\",\"label='D5-'\").replace('D4-native-compile','D5-native-compile').replace(\"variant='D4'\",\"variant='D5'\").replace('D4-artifact.json','D5-artifact.json').replace(\"OUT/'D4-offscreen'\",\"OUT/'D5-offscreen'\")"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d5.py",
+      "sha256": "7e882e94bce16d5fbf226d9d66032b727e9786572429ea8a5c3497bd2adcd3a3",
+      "bytes": 5244,
+      "mode": "0o644",
+      "ruff_count": 16,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 7,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+          "line": 63,
+          "kind": "possible-source-consumer",
+          "text": "(OUT/'run_d5.py').write_text(s)"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d6.py",
+      "sha256": "560cc1a1d268be9b174c8b663b633b4b0c3665227b8d4dfa092a11bda5989d12",
+      "bytes": 5244,
+      "mode": "0o644",
+      "ruff_count": 16,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 7,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d8.py",
+          "line": 114,
+          "kind": "possible-source-consumer",
+          "text": "s=(OUT/'run_d6.py').read_text().replace(\"candidate-D6'\",\"candidate-D8'\").replace(\"label='D6-'\",\"label='D8-'\").replace('D6-native-compile','D8-native-compile').replace('D6-renderer-compile','D8-renderer-compile').replace(\"variant='D6'\",\"variant='D8'\").replace('D6-artifact.json','D8-artifact.json').replace(\"OUT/'D6-offscreen'\",\"OUT/'D8-offscreen'\").replace(\"OUT/'D6-independent-output'\",\"OUT/'D8-independent-output'\")"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d7.py",
+      "sha256": "ed2de8a0dc8833613e1256fbc63de918ba658b1bb1138f80f3a7fe38550fafd9",
+      "bytes": 4221,
+      "mode": "0o644",
+      "ruff_count": 15,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 6,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d7.py",
+          "line": 77,
+          "kind": "possible-source-consumer",
+          "text": "(OUT/'run_d7.py').write_text(s)"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d8.py",
+      "sha256": "53ff944e6b14a201d2ee3ecd42f0f5c0d77fb6dfcccf4b555ba4c8d7c1f4b177",
+      "bytes": 5244,
+      "mode": "0o644",
+      "ruff_count": 16,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 7,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d10.py",
+          "line": 119,
+          "kind": "possible-source-consumer",
+          "text": "s=(OUT/'run_d8.py').read_text().replace(\"candidate-D8'\",\"candidate-D10'\").replace(\"label='D8-'\",\"label='D10-'\").replace('D8-native-compile','D10-native-compile').replace('D8-renderer-compile','D10-renderer-compile').replace(\"variant='D8'\",\"variant='D10'\").replace('D8-artifact.json','D10-artifact.json').replace(\"OUT/'D8-offscreen'\",\"OUT/'D10-offscreen'\").replace(\"OUT/'D8-independent-output'\",\"OUT/'D10-independent-output'\")"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d8.py",
+          "line": 115,
+          "kind": "possible-source-consumer",
+          "text": "(OUT/'run_d8.py').write_text(s)"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d9.py",
+      "sha256": "7369494fea5f3080f7bfe18700beaed52cb7a18ee5115e0b468929a801930e7d",
+      "bytes": 5240,
+      "mode": "0o644",
+      "ruff_count": 16,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "E701": 7,
+        "B006": 1,
+        "E702": 6
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d11_source.py",
+      "sha256": "c24114d8e2f4bb34bf5c786dda7504c4cb88e8a953170bfb4cb3dac45f2b515f",
+      "bytes": 3961,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1,
+        "F841": 1
+      },
+      "docstring": "Recompose source/license provenance and inspect exact D11 scanner preservation.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d12_source.py",
+      "sha256": "f8edd0de5ac870d02ec010b1497a10787c5703f2ff806054efee37e2030de8c6",
+      "bytes": 4046,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Recompose source/license provenance and inspect exact D12 scanner preservation.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d2.py",
+      "sha256": "8ed7ec6318737d993e137ec587ecb32db83b84dbb20393e68149529491c5b82f",
+      "bytes": 4016,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Read-only independent recomposition of named D2 artifacts, not a replay.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/prepare_d2.py",
+          "line": 23,
+          "kind": "possible-source-consumer",
+          "text": "(OUT/'run_d2.py').write_text(s)"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/final_bindings.py",
+          "line": 6,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d10.py",
+          "line": 6,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d11.py",
+          "line": 6,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d12.py",
+          "line": 6,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d5.py",
+          "line": 6,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d6.py",
+          "line": 6,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d8.py",
+          "line": 6,
+          "kind": "local-module-import"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d5_source.py",
+      "sha256": "230940aafc16e365b34fa339c635a4ed4feb92d057e1c624f4ccb07ac028a895",
+      "bytes": 3970,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Recompose source/license provenance and inspect exact D5 scanner preservation.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d_gui.py",
+      "sha256": "d3184380144dc35d21014aeab49bb2421d79e3c6e8c97e675da57495745b3878",
+      "bytes": 6351,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "B905": 1
+      },
+      "docstring": "Independent D GUI raw reduction; no GUI or producer modules executed.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/journeys.py",
+          "line": 4,
+          "kind": "local-module-import"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/diagnostics.py",
+      "sha256": "8cd78f59132959475340efdb67ea7e65cecd39b43f13338ab7b70a492c3a320b",
+      "bytes": 3342,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Own reduction of D3 diagnostic raw inputs; callable helpers for successors.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/matrix.py",
+          "line": 5,
+          "kind": "local-module-import"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/final_bindings.py",
+      "sha256": "8ba9da5fc07ad0c8840f059bb91a3e52e3592a041b71c2a640c97bcf684d5ca1",
+      "bytes": 4981,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Read-only D12 source/frozen/impact checks against exact nominal manifests.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/journeys.py",
+      "sha256": "6c084edcea4f47ad56d3ccb8a1c8e4ebbcd62b1af03204bb8539ed5ecc71888c",
+      "bytes": 3223,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "B905": 1
+      },
+      "docstring": "Own PPM focus reduction and inspection of explicitly archived journey logs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/journeys_replay.py",
+          "line": 133,
+          "kind": "possible-source-consumer",
+          "text": "prior_script = ROOT / 'sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/journeys.py'"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/matrix.py",
+      "sha256": "e3e07edae37887fdd38431768b7527876e975fe009c2152a71647076b24b844c",
+      "bytes": 2963,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Independent D12 matrix reduction from exact nominal raw runs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 216,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-matrix.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "line": 213,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-matrix.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 218,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-matrix.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "line": 191,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(Path(__file__).with_name(\"ox-f0-wayland-matrix.py\")))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+          "line": 206,
+          "kind": "possible-source-consumer",
+          "text": "module = runpy.run_path(str(LEGACY / \"ox-f0-wayland-matrix.py\"))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+          "line": 25,
+          "kind": "possible-source-consumer",
+          "text": "collector = runpy.run_path(str(TASK / \"gui/ox-f0-wayland-matrix.py\"))"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d10.py",
+      "sha256": "3bdcdc99ce53fa065672c34bf1701990c3a6098c04e0a5634c4ed8f7e5ff7431",
+      "bytes": 2568,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Replay Cargo metadata offline in the coordinated window; never build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d11.py",
+      "sha256": "91f0daa0b7b597e3e2156b4e5e7b180d245177f186f073baac2d52181662f679",
+      "bytes": 2564,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Replay Cargo metadata offline in the coordinated window; never build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d12.py",
+      "sha256": "85452448dfa03d455e47726534a1a3f69d2c74e68e6a241ca329c597db90e197",
+      "bytes": 2564,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Replay Cargo metadata offline in the coordinated window; never build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d5.py",
+      "sha256": "6147e05b5a839173065ade015aee707e435ca1893e7977dcfedb8bf7dd5f8a42",
+      "bytes": 2557,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Replay Cargo metadata offline in the coordinated window; never build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d6.py",
+      "sha256": "10935c965cf5f0b5ed61c8375f21a67a1dd23658477d79eb298a47706e345792",
+      "bytes": 2562,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Replay Cargo metadata offline in the coordinated window; never build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d8.py",
+      "sha256": "ca42ecf67b38c1888659d957a639068587cf2ffe837e0cb32acc1e2641f7bd21",
+      "bytes": 2562,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Replay Cargo metadata offline in the coordinated window; never build.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/origin.py",
+      "sha256": "9e2db1199bc116f6e94f9ac5dd09a3187799295eb236fc98b7131d9a40dfd8e2",
+      "bytes": 4057,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Recompute origin bindings from named archived official responses and archive.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/patches.py",
+      "sha256": "177cf1bebe710bf5e8eb1b382e8da65da4ca0856b000b0cecbba01f3d35b6231",
+      "bytes": 4134,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Strict in-memory application of consolidated diffs to qualified archives.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/prepare_renderer.py",
+      "sha256": "ab58d08e3708669214e62c27c34cc6022e8143293986cc72d17a6b55a479e894",
+      "bytes": 2186,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Freeze the exact named D3 test executable; does not run it.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d10.py",
+      "sha256": "a5d190bc4d0f8c6f074c997a76b8c83bce8afb3d3b5040ee8d2e4c9fcd89f2a9",
+      "bytes": 4276,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Run the exact frozen D10 renderer executable in the coordinated CPU window.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d11.py",
+      "sha256": "21b9cdcdad23df56b47c40eb1bff36bfc36d1462d894ee5ad45e001bdf78a860",
+      "bytes": 4548,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Run the exact frozen D11 renderer executable in the coordinated CPU window.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d12.py",
+      "sha256": "637d8f6d6fd79d4b413acb25277545d699a27fbc89c0cfbd12b1894feb30d72e",
+      "bytes": 4892,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Run the exact frozen D12 renderer executable in the coordinated CPU window.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d5.py",
+      "sha256": "77b7567be3e27a9a364a4b579ca93f09e213bfba17d6e684a0ad2e6a1dbd427f",
+      "bytes": 4163,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Run the exact frozen D5 renderer executable in the coordinated CPU window.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d6.py",
+      "sha256": "f2df07fcdbf45c88a2b0e64e6ea7bc64dcd871307cbe4b2189a12ecefe6e2f8f",
+      "bytes": 4023,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Run the exact frozen D6 renderer executable in the coordinated CPU window.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d8.py",
+      "sha256": "3f3ef4e2acac8304950dc4bebad59a6c07b5c33567e28b239c97b7d122136da0",
+      "bytes": 4261,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Run the exact frozen D8 renderer executable in the coordinated CPU window.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/x11_metrics.py",
+      "sha256": "4ce23fdd60716869f9fdbb18bd7b33274d159415548556201cabe542dc6c5354",
+      "bytes": 5321,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Own reduction of nominally authorized X11 diagnostic raw logs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d_gui.py",
+          "line": 5,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/diagnostics.py",
+          "line": 4,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/matrix.py",
+          "line": 6,
+          "kind": "local-module-import"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gui/decompose.py",
+      "sha256": "f9ed2902affbd16df97ec0dbaf5545e1ee4bbd70f84bf7d8cf6b43e699783a67",
+      "bytes": 2934,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "B905": 1,
+        "RUF007": 1
+      },
+      "docstring": "Decompose the X11 timing of one recorded cell without changing its oracle.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gui/profile_stages.py",
+      "sha256": "a725e55e6abc83c266896de06c3e8932e52e542b9543ece65818fb42289538f2",
+      "bytes": 3602,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Bind diagnostic compositor stages to recorded X11 client frames.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+      "sha256": "a5bde4cd7c7d641af49312d2534309b235056e340f68914dece76f2882feaadb",
+      "bytes": 7867,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Recompose source/artifact bindings, active graph and inherited backend impact.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d13.py",
+          "line": 32,
+          "kind": "possible-source-consumer",
+          "text": "helper = runpy.run_path(str(OUT / 'finalize.py'))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d14.py",
+          "line": 60,
+          "kind": "possible-source-consumer",
+          "text": "graph_fn = runpy.run_path(str(OUT / 'finalize.py'))['graph']"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d13.py",
+      "sha256": "2a8757fa9ab13c291dea518bbcf172772799b883d400d17ef32ac7ee648aef0b",
+      "bytes": 7121,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 3
+      },
+      "docstring": "Finalize D13 source bindings and inherited graph/backend impact without Cargo.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d14.py",
+      "sha256": "2d823601e36775a3ea458299c42085bdeac925af7d3ca482a2e4555bd70ae410",
+      "bytes": 9620,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 3
+      },
+      "docstring": "Bind and publish final D14 source patches; no Cargo or GUI execution.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare.py",
+      "sha256": "e462ae0274a6263405cb50b6e0e5def64af6dfc3518a5cd6a991ffc7b1c555e0",
+      "bytes": 3397,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Copy only the 389 frozen D12 inputs; add the single authorized profile override.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare_d13.py",
+      "sha256": "7398e5bc588d7fd1020e0389cf88c644ae0e78015d6da04847faec1ed29f4791",
+      "bytes": 5070,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Create D13 from D12P and test the single measured AA scanner hypothesis.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d13.py",
+          "line": 54,
+          "kind": "possible-source-consumer",
+          "text": "save('D13-rebuild.json', {'candidate': 'D13', 'root': str(ROOT), 'base': str(BASE), 'base_manifest': str(OUT / 'pre-build-inputs.json'), 'base_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'candidate_manifest': str(OUT / 'D13-pre-build-inputs.json'), 'candidate_manifest_sha256': sha(OUT / 'D13-pre-build-inputs.json'), 'inputs': 389, 'runtime_patch': str(OUT / 'D13-iced_tiny_skia-0.14.0_src_engine.rs.diff'), 'tests_patch': str(OUT / 'D13-iced_tiny_skia-0.14.0_src_f0_repaint.rs.diff'), 'profile': artifact['profile'], 'commands': ['python3 prepare_d13.py', 'python3 run_d13.py integral (in"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare_d14.py",
+      "sha256": "0c23914790f5602e20d7e1471c63ed75d08a5f6a298cc796f976c6e296945a1d",
+      "bytes": 6393,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Create a conservative opaque-only D14 experiment from frozen D13 sources.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare_diagnostic.py",
+      "sha256": "afd522cfafcc1c5cbb115d6167931dc6a84fad4bae404960c30aa7c42af55df1",
+      "bytes": 12945,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Instrument a new nominal D12P copy; preserve the acceptance candidate.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/rebuild_d14.py",
+      "sha256": "058821110bf4028c325aff809007ae74d4378a5f0b534ad3813c7949b618285b",
+      "bytes": 1614,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1
+      },
+      "docstring": "Reconstruct final D14 sources in a fresh nominal root, without build/download.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d14.py",
+          "line": 82,
+          "kind": "possible-source-consumer",
+          "text": "save('D14-rebuild.json', {'candidate': 'D14', 'root': str(ROOT), 'base_D13_manifest': str(OUT / 'D13-pre-build-inputs.json'), 'base_D13_manifest_sha256': sha(OUT / 'D13-pre-build-inputs.json'), 'base_D12_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'base_D12_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'final_manifest': str(OUT / 'D14-pre-build-inputs.json'), 'final_manifest_sha256': sha(OUT / 'D14-pre-build-inputs.json'), 'source_deltas': str(OUT / 'D14-source-deltas.json'), 'source_deltas_sha256': sha(OUT / 'D14-source-deltas.json'), 'method': 'Eithe"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay.py",
+      "sha256": "2af445aec7154af74961b8bcf028d0fcade26377dfafd2ed286ebe5d68bdd228",
+      "bytes": 4387,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Local replay of the frozen optimized renderer against retained D12/D2 oracles.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/bridge_replay.py",
+          "line": 45,
+          "kind": "possible-source-consumer",
+          "text": "spec = importlib.util.spec_from_file_location('strict_patches', BASE / 'verification/patches_replay.py')"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_d13.py",
+      "sha256": "7c3536ec350c860f00e9b2a1fa76dbd666850c33b3583f8df297f02200a91bfc",
+      "bytes": 4631,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Local replay of the frozen optimized renderer against retained D12/D2 oracles.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d13.py",
+          "line": 54,
+          "kind": "possible-source-consumer",
+          "text": "save('D13-rebuild.json', {'candidate': 'D13', 'root': str(ROOT), 'base': str(BASE), 'base_manifest': str(OUT / 'pre-build-inputs.json'), 'base_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'candidate_manifest': str(OUT / 'D13-pre-build-inputs.json'), 'candidate_manifest_sha256': sha(OUT / 'D13-pre-build-inputs.json'), 'inputs': 389, 'runtime_patch': str(OUT / 'D13-iced_tiny_skia-0.14.0_src_engine.rs.diff'), 'tests_patch': str(OUT / 'D13-iced_tiny_skia-0.14.0_src_f0_repaint.rs.diff'), 'profile': artifact['profile'], 'commands': ['python3 prepare_d13.py', 'python3 run_d13.py integral (in"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_d14.py",
+      "sha256": "fad0ee1a5cc658894ccb7fddf2293d4e215fbde5463d67076daf5480532ef041",
+      "bytes": 5200,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Local replay of the frozen optimized renderer against retained D12/D2 oracles.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_diagnostic.py",
+      "sha256": "31f9d244aa005824c393f7b6c180f3bceab80deaba8d9f836aa7684135c0a49e",
+      "bytes": 4427,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Local replay of the frozen optimized renderer against retained D12/D2 oracles.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+      "sha256": "79a5ee14072ddeb30160ae49b604d6cefeecdc5cf064acdc09ea0cef9be15a9a",
+      "bytes": 6034,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Offline D12P build, checks and immutable artifact publication.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/prepare_d2.py",
+          "line": 22,
+          "kind": "possible-source-consumer",
+          "text": "s=(OUT/'run.py').read_text().replace(\"ROOT=Path('/tmp/ox-f0-r4-candidate-D')\",\"ROOT=Path('/tmp/ox-f0-r4-candidate-D2')\").replace(\"def run(label,cmd,extra={}):\",\"def run(label,cmd,extra={}):\\n    label='D2-'+label\").replace(\"OUT/'native-compile.log'\",\"OUT/'D2-native-compile.log'\").replace(\"variant='D'\",\"variant='D2'\").replace(\"save('D-artifact.json',d)\",\"save('D2-artifact.json',d)\")"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+      "sha256": "0a6441658fce396f6c98de3f2c1a342be3fd2de4ee156fdaa08615e1d55f21cc",
+      "bytes": 6309,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Offline D12P build, checks and immutable artifact publication.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d13.py",
+          "line": 54,
+          "kind": "possible-source-consumer",
+          "text": "save('D13-rebuild.json', {'candidate': 'D13', 'root': str(ROOT), 'base': str(BASE), 'base_manifest': str(OUT / 'pre-build-inputs.json'), 'base_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'candidate_manifest': str(OUT / 'D13-pre-build-inputs.json'), 'candidate_manifest_sha256': sha(OUT / 'D13-pre-build-inputs.json'), 'inputs': 389, 'runtime_patch': str(OUT / 'D13-iced_tiny_skia-0.14.0_src_engine.rs.diff'), 'tests_patch': str(OUT / 'D13-iced_tiny_skia-0.14.0_src_f0_repaint.rs.diff'), 'profile': artifact['profile'], 'commands': ['python3 prepare_d13.py', 'python3 run_d13.py integral (in"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+      "sha256": "843aed10d4aedc7357465bd16da24f9a984e7242ac547a947b23e8601535e6fc",
+      "bytes": 7244,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Offline D12P build, checks and immutable artifact publication.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d14.py",
+          "line": 82,
+          "kind": "possible-source-consumer",
+          "text": "save('D14-rebuild.json', {'candidate': 'D14', 'root': str(ROOT), 'base_D13_manifest': str(OUT / 'D13-pre-build-inputs.json'), 'base_D13_manifest_sha256': sha(OUT / 'D13-pre-build-inputs.json'), 'base_D12_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'base_D12_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'final_manifest': str(OUT / 'D14-pre-build-inputs.json'), 'final_manifest_sha256': sha(OUT / 'D14-pre-build-inputs.json'), 'source_deltas': str(OUT / 'D14-source-deltas.json'), 'source_deltas_sha256': sha(OUT / 'D14-source-deltas.json'), 'method': 'Eithe"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+      "sha256": "2759dcd6ca419da76e52b8876e14a5f99b8f856b0f812a0b6a6ea336862376bb",
+      "bytes": 6226,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Offline D12P build, checks and immutable artifact publication.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/bindings.py",
+      "sha256": "44f9e1f862503413785e5e2abf97ddf50250a15f39c22a6be72e99b3a6df9c17",
+      "bytes": 4830,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Check current explicit D12/D12P paths, no directory discovery or rebuilding.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/source-bindings.py",
+          "line": 39,
+          "kind": "possible-source-consumer",
+          "text": "command='python3 sdd/tasks/FECHAMENTO-F0-20261201/verification/source-bindings.py',"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/cargo_review.py",
+      "sha256": "29fb14b06203ae5448cf4017fc8de8a8bdf9994884667539edf6989a434d5e07",
+      "bytes": 4693,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Inspect explicit Cargo checks and preserved environment failures, do not run Cargo.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/contrast.py",
+      "sha256": "c463110031d934475776069acd4d9d76beb80ea11d30cb415906164a4e36b10b",
+      "bytes": 2986,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E402": 1
+      },
+      "docstring": "Recompose explicitly archived A/B contrast; keep both valid failures.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/critical.py",
+      "sha256": "742545542316586bf723aff207818a9d5136a034a6b02a26d2c30ef287b97d2c",
+      "bytes": 1979,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "E402": 2
+      },
+      "docstring": "Independent reduction of the two named algorithm-candidate critical probes.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/diagnostic_reduce.py",
+      "sha256": "1bb44b7e9c6384576cc046dfb6907a656c6cc9dd4465fcd8dfe753523bf61463",
+      "bytes": 4567,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "E402": 1,
+        "B905": 1
+      },
+      "docstring": "Independent stage/class reduction of one explicitly archived diagnostic cell.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/gates_scope.py",
+      "sha256": "3ac4f7c628d9894e93578e0f2c128f1cad7872e5245d3210b8bdb2c6058a2a7e",
+      "bytes": 2410,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Preflight the explicit current evidence inputs before focused SDD gates.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/journeys.py",
+      "sha256": "3573dc4948596d7a770da51f4a31f109749eb343eb91bb992d49f5664196a925",
+      "bytes": 5863,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "B905": 1
+      },
+      "docstring": "Recompose focus pixels and inspect named native journey assertions.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/journeys_replay.py",
+          "line": 133,
+          "kind": "possible-source-consumer",
+          "text": "prior_script = ROOT / 'sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/journeys.py'"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/matrix_reduce.py",
+      "sha256": "ea7fdd34e41d14cfb2edb7a2402a4b6550ca9e1d9638ddf6944ddf5fb01211b0",
+      "bytes": 4401,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E402": 1
+      },
+      "docstring": "Independent twelve-cell reduction from a named archived bundle.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/critical.py",
+          "line": 9,
+          "kind": "local-module-import"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/patch_replay.py",
+      "sha256": "3237775cc387bda2997453e15c29a55c76fb9abf9c8e04bd6ba791aed6567bb7",
+      "bytes": 4366,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Apply only named delivery diffs in memory and compare exact candidate bytes.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/reduce_gui.py",
+      "sha256": "1d07728e613effd71d14689161be6c1289116f1bdec0bd2f1c23b6eb7a0edecf",
+      "bytes": 7083,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Independent raw reduction. Read only the explicitly supplied archived cell.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/contrast.py",
+          "line": 9,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/critical.py",
+          "line": 10,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/diagnostic_reduce.py",
+          "line": 10,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/matrix_reduce.py",
+          "line": 9,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/matrix_replay.py",
+          "line": 27,
+          "kind": "possible-source-consumer",
+          "text": "spec = importlib.util.spec_from_file_location('raw_f0_parser', ROOT / 'sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/reduce_gui.py')"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/replay_renderer.py",
+      "sha256": "0d64f36d9fe5db5b24c915e9b2e31ac200c0d5dc0293b10da58d30be4158450c",
+      "bytes": 7262,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Independent frozen renderer replay, with all new outputs owned here.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py",
+      "sha256": "47b3e3207b8e64591433977ed7dcf70714cac83edddc89448a82755e9ec2695e",
+      "bytes": 11278,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Bounded offline F0 checks; reads application sources and task-owned outputs only.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+      "sha256": "e2ab463013aa9e5339ab3696f9eb60b43363f8f5ed6ac702a9615883b903579e",
+      "bytes": 46620,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Prepare a bounded application-only clone and instrument its iced_winit copy.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_x11.py",
+      "sha256": "55a3ebbf2a7ecdd5011c5dd5547f167ad8e202217de79618d5b9751256851be7",
+      "bytes": 38675,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "B905": 1,
+        "RUF007": 1
+      },
+      "docstring": "Clone-only X11 collector; compositor and scheduling belong to the caller.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+          "line": 68,
+          "kind": "possible-source-consumer",
+          "text": "runner = runpy.run_path(str(gui_evidence.parent / \"runner_x11.py\"))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+          "line": 65,
+          "kind": "possible-source-consumer",
+          "text": "runner = runpy.run_path(str(gui_evidence.parent / \"runner_x11.py\"))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+          "line": 68,
+          "kind": "possible-source-consumer",
+          "text": "runner = runpy.run_path(str(gui_evidence.parent / \"runner_x11.py\"))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+          "line": 62,
+          "kind": "possible-source-consumer",
+          "text": "runner = runpy.run_path(str(gui_evidence.parent / \"runner_x11.py\"))"
+        },
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+          "line": 119,
+          "kind": "possible-source-consumer",
+          "text": "path = TASK / \"runner_x11.py\""
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+      "sha256": "201346412faaada9acdfa528010131ffa1687a54286ce04c30040c2c9179356c",
+      "bytes": 8076,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "B007": 1,
+        "E701": 1
+      },
+      "docstring": "Bounded independent recomposition of the new native journal and local notices.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose.py",
+      "sha256": "da648375b604c1123a906f8d1eb0d5e59ca58d3187ee4acc93ce862dd29ee8e2",
+      "bytes": 8494,
+      "mode": "0o644",
+      "ruff_count": 26,
+      "ruff_rules": {
+        "I001": 1,
+        "E731": 1,
+        "E702": 17,
+        "E701": 7
+      },
+      "docstring": "Independent read-only recomposition; writes only this verification directory.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/source-bindings.py",
+      "sha256": "c1c9fa58c8c0163fe6d974798ad45a8036b79628e2cbaeca98e5f3fed0a4a70e",
+      "bytes": 3197,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "UP017": 1
+      },
+      "docstring": "Hash exact already-reviewed source lists; never discovers files or runs generators.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py",
+      "sha256": "ee872f2c7fcb7b0bd66bf55e5ce65e11b5dd109f5779be77fb169fcf1d9e59d7",
+      "bytes": 9628,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "B905": 1
+      },
+      "docstring": "Run a bound F0 matrix or native journey and retain the observed inputs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/matrix_replay.py",
+          "line": 66,
+          "kind": "possible-source-consumer",
+          "text": "assert execution['wrapper_snapshot'] == 'sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py'"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "sha256": "22e7eeb0fb625e6b58bca5f1043932fe1952ccfd0b77df223af78d56276ef488",
+      "bytes": 11112,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "B905": 1
+      },
+      "docstring": "Run a bound F0 matrix or native journey and retain the observed inputs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/journeys_replay.py",
+          "line": 101,
+          "kind": "possible-source-consumer",
+          "text": "runner = BASE / 'gui/native-round.py'"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/matrix_replay.py",
+          "line": 65,
+          "kind": "possible-source-consumer",
+          "text": "'sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py', str(artifact_path), 'matrix', 'matrix']"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "sha256": "b0b6fd6e0d9b3da7d187204045b253b406aff27c5da42c02016bdc731d3545be",
+      "bytes": 5904,
+      "mode": "0o644",
+      "ruff_count": 30,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 19,
+        "E741": 1,
+        "E731": 1,
+        "E701": 7
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "sha256": "f9dd984436cf76a377f0106333ba22727a0d3b92cc1311d2e4e25fe6b362137b",
+      "bytes": 4912,
+      "mode": "0o644",
+      "ruff_count": 33,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 24,
+        "E741": 1,
+        "E731": 1,
+        "E701": 5
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-backend.py",
+      "sha256": "475b1401966a31d1e2c8501ecd483a585fb057a75061a18928b87cbea06a53af",
+      "bytes": 1397,
+      "mode": "0o644",
+      "ruff_count": 15,
+      "ruff_rules": {
+        "I001": 1,
+        "F821": 10,
+        "E702": 3,
+        "E701": 1
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+      "sha256": "a73beefdf13d25bbeb11e130bbc8fce1ad3f01d9411e35b23170ff9e5ce5ba43",
+      "bytes": 3108,
+      "mode": "0o644",
+      "ruff_count": 18,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "F401": 1,
+        "E702": 9,
+        "E701": 5,
+        "E731": 1
+      },
+      "docstring": "",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-backend.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-check-freeze.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-checks.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "b=runpy.run_path('/tmp/oxd14-build.py',run_name='module');globals().update(b)"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-svg-change.py",
+          "line": 3,
+          "kind": "possible-source-consumer",
+          "text": "b=runpy.run_path('/tmp/oxd14-build.py',run_name='module');globals().update(b)"
+        },
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-svg.py",
+          "line": 2,
+          "kind": "possible-source-consumer",
+          "text": "globals().update(runpy.run_path('/tmp/oxd14-build.py',run_name='module'))"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-cache.py",
+      "sha256": "291cca1f5c4b931aee62f805b979646ac5371e61bc961e5fc0bc3d51510c1a61",
+      "bytes": 1790,
+      "mode": "0o644",
+      "ruff_count": 14,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "F401": 1,
+        "E702": 7,
+        "E741": 1,
+        "E701": 3
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-check-freeze.py",
+      "sha256": "56fbac168d6d8ba3f83444fbbc0d6681b41c2265ff27193187e9dd80e8ada9f9",
+      "bytes": 2850,
+      "mode": "0o644",
+      "ruff_count": 38,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "F821": 21,
+        "E702": 15
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-checks.py",
+      "sha256": "b6dc0f0a4c86ae8dca685f397fc67b235c46cd2e17a5bff355826cb25ec00c05",
+      "bytes": 1208,
+      "mode": "0o644",
+      "ruff_count": 9,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 2,
+        "F821": 4,
+        "E701": 2
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-analyze.py",
+      "sha256": "6d5fac205bc6efe7b710ab53e6147a6f9a167cc2b89df7a66d7e5ca1bcc7a03a",
+      "bytes": 7710,
+      "mode": "0o644",
+      "ruff_count": 70,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 44,
+        "E741": 1,
+        "E731": 1,
+        "E701": 22
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage.py",
+      "sha256": "b66815135d4567bc4845762e7a75a5c98f6f2b4ba78b2c6dd961a403217a21ce",
+      "bytes": 3327,
+      "mode": "0o644",
+      "ruff_count": 29,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "F821": 21,
+        "E702": 5,
+        "E701": 1
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-dependencies.py",
+      "sha256": "f4d1dc92fba47b395697b07373dbe1549590015259aff5d8ec48d8c04340cefa",
+      "bytes": 5316,
+      "mode": "0o644",
+      "ruff_count": 24,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 15,
+        "E741": 1,
+        "E731": 2,
+        "E701": 3,
+        "E712": 1
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-impact.py",
+      "sha256": "44ffcc5b83c6bcd7ce5f2f02b4186e032dee3063402eda76fc5e85c1e7add8e0",
+      "bytes": 1948,
+      "mode": "0o644",
+      "ruff_count": 14,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 7,
+        "E741": 2,
+        "E731": 1,
+        "E701": 2
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py",
+      "sha256": "1c50a3177d3acffabdc1d751e39412987b70b8c254d0f086ab8ececca1fd5215",
+      "bytes": 5136,
+      "mode": "0o644",
+      "ruff_count": 79,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 2,
+        "F821": 54,
+        "E702": 18,
+        "E402": 1,
+        "E701": 3
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-notices.py",
+      "sha256": "1bf901f6e40e421a04f7580e8512e21f795e130db3fb52715adf54c166fe68db",
+      "bytes": 5138,
+      "mode": "0o644",
+      "ruff_count": 31,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "F401": 1,
+        "E702": 23,
+        "E741": 1,
+        "E731": 1,
+        "E701": 3
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py",
+      "sha256": "c506684623b747bb00075b9a137d9aad34a2a8daf1f013d97567603004ef1e95",
+      "bytes": 1437,
+      "mode": "0o644",
+      "ruff_count": 22,
+      "ruff_rules": {
+        "E401": 1,
+        "I001": 1,
+        "F821": 14,
+        "E702": 5,
+        "E701": 1
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-review-final.py",
+      "sha256": "2d321385730a6c37bda23f0a75c381c2a32fe0dffe47ca9c5f9029b9720b7e90",
+      "bytes": 4384,
+      "mode": "0o644",
+      "ruff_count": 31,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "E702": 23,
+        "E741": 1,
+        "E731": 1,
+        "E701": 4
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-svg-change.py",
+      "sha256": "00e2045f9d7cc1b7fb16f962b6d5b03e4faad3531757658a1bd3be5f2048b447",
+      "bytes": 3041,
+      "mode": "0o644",
+      "ruff_count": 36,
+      "ruff_rules": {
+        "I001": 1,
+        "F401": 2,
+        "E401": 1,
+        "E702": 18,
+        "F821": 12,
+        "E701": 2
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-svg.py",
+      "sha256": "ff82e91fd731b38d2010593bd84537a8158981d2c4ecbbc0341c9fb804fddc28",
+      "bytes": 1266,
+      "mode": "0o644",
+      "ruff_count": 22,
+      "ruff_rules": {
+        "I001": 1,
+        "F821": 17,
+        "E702": 3,
+        "E701": 1
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-integrate.py",
+      "sha256": "46a146481df9c8a531fcac83b5853b7332174619b3fee288dd7456cd1904fcca",
+      "bytes": 5773,
+      "mode": "0o644",
+      "ruff_count": 9,
+      "ruff_rules": {
+        "I001": 1,
+        "E401": 1,
+        "F401": 1,
+        "E731": 1,
+        "E701": 2,
+        "E702": 3
+      },
+      "docstring": "",
+      "role": "historical-authoring-candidate",
+      "reason": "Archived one-off authoring source with fixed temporary workspace; requires manifest/consumer confirmation before inert representation.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/recover-renderer.py",
+      "sha256": "fd380834da2de7aec66d2c5ecffbc14447f71f92aeae04b141f2320560ffd9bf",
+      "bytes": 5493,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Recover the verified 0.14.0 source tree from retained product inputs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/advisories_replay.py",
+      "sha256": "5be0f3a1b19655396b8d6d12302012854c4245bae823b5d179f310b982f8baa5",
+      "bytes": 5587,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 3
+      },
+      "docstring": "Select every matching advisory from the retained complete tree and read its body.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py",
+      "sha256": "ce418f4dca2bd7fbb262d75273922c89a8c2befdbe67a7a1786846fbce1b8f57",
+      "bytes": 4842,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 1
+      },
+      "docstring": "Current backend/history observation in the coordinated exclusive window.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/bridge_replay.py",
+      "sha256": "26a29c56074935895d6500960e21fa7e1b5a2586223d11c0aa55289afc941f72",
+      "bytes": 7853,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 3
+      },
+      "docstring": "Check final compiler units, source deltas and frozen binary bindings.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/cache_replay.py",
+      "sha256": "852c72714b086db483f12790a57aee7a977ccbe72ebe9bed2780c9729ca561cf",
+      "bytes": 3773,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Verify only lock-nominated registry archives and sparse entries.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls_replay.py",
+      "sha256": "c63d64b6744cd439e0655a824ed58c10a7b1c07439ab2d9230826f04955d991a",
+      "bytes": 3975,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 3
+      },
+      "docstring": "Run the four exact frozen functional suites with scoped local fixtures.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/coverage_replay.py",
+      "sha256": "9450fbcc00f324b1c59bcfeb3a5408b0dde0c436f742179c6b7e0c89a1b70df8",
+      "bytes": 10464,
+      "mode": "0o644",
+      "ruff_count": 32,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 20,
+        "E701": 9,
+        "B007": 2
+      },
+      "docstring": "Independent LCOV/source-line eligibility and denominator recomposition.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/final_gates_replay.py",
+      "sha256": "c6a6487afae2a8d495fb252c5c442ebfb91a0e9a173ff28434195ea3b940500f",
+      "bytes": 4841,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "E402": 1,
+        "E702": 1
+      },
+      "docstring": "Run only the three authorized focused governance checks; preserve own outputs.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/graph_replay.py",
+      "sha256": "1a291f7b7375e82eeab0e3f30d67649ce5aa1079cd9e7bfa3b42ed6e966bac1e",
+      "bytes": 3907,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Recompose a named Linux metadata result and compare with the 213-node baseline.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/inherited_notices_replay.py",
+      "sha256": "76830fc290a0bed89377885a50486e802ea503488a6e138a6585a4d502c36681",
+      "bytes": 5940,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 3
+      },
+      "docstring": "Reobserve retained license texts and their exact package applicability.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/journeys_replay.py",
+      "sha256": "c8ce4f8e94e167f1330f5f365680e569d734ecaa8b2500493c3922452f3c727f",
+      "bytes": 9724,
+      "mode": "0o644",
+      "ruff_count": 32,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 19,
+        "E701": 10,
+        "B905": 2
+      },
+      "docstring": "Recompose final journey records and complete focus pixels from manifested raw paths.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/matrix_replay.py",
+      "sha256": "354a7138a674e8569710c69ce3d3d4407f04fdc8c1ee90d92d3f04eaea932beb",
+      "bytes": 7084,
+      "mode": "0o644",
+      "ruff_count": 5,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 4
+      },
+      "docstring": "Independently reduce current retained raw observations with the reviewed F0 parser.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/notices_replay.py",
+      "sha256": "12797fa0143ec903d7e8c3ae894549af0ea1b81036b08734f640a397994d5e0b",
+      "bytes": 4908,
+      "mode": "0o644",
+      "ruff_count": 3,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 2
+      },
+      "docstring": "Read the thirty affected package identities, declared notices and source references.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/origin_replay.py",
+      "sha256": "0cafb9eaa935d37704f0d4fa76105d18bf9fc01623536fc306f60c695ec89488",
+      "bytes": 3853,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Check recovered source against named retained official origin responses only.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/patches_replay.py",
+      "sha256": "36506e9f64d2cebe397eaa1ccd3c1545629dfbb384780f6b98b10238d0d36444",
+      "bytes": 8325,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Strict in-memory reconstruction of the two integrated vendors.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/bridge_replay.py",
+          "line": 45,
+          "kind": "possible-source-consumer",
+          "text": "spec = importlib.util.spec_from_file_location('strict_patches', BASE / 'verification/patches_replay.py')"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py",
+      "sha256": "edfbb992ec02513f6a7c6f9e6d565fcb26fed73efbf90e3ca3958c6f8197f2af",
+      "bytes": 6345,
+      "mode": "0o644",
+      "ruff_count": 2,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 1
+      },
+      "docstring": "Execute the current frozen renderer and compare complete exported buffers.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/zune_replay.py",
+      "sha256": "c2c01ee28ac1aaaaf06c3d491ada961a78e0e0d8c6a1c85112ea798c78f5b9fb",
+      "bytes": 2617,
+      "mode": "0o644",
+      "ruff_count": 1,
+      "ruff_rules": {
+        "I001": 1
+      },
+      "docstring": "Bind the retained Zlib notices to the exact two published VCS revisions.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/check.py",
+      "sha256": "f571834f8f949c355642e719c3fff2638bb2dce2b416ced432f7707abcb033ba",
+      "bytes": 2604,
+      "mode": "0o644",
+      "ruff_count": 10,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 8,
+        "E701": 1
+      },
+      "docstring": "Read-only, fixed-scope integrity check of current preflight material.\n\nNo Cargo/index lookup, historical execution, encoder, candidate or product access.\nAll paths are validated before reading; historical paths are never dereferenced.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/dependencies.py",
+      "sha256": "cdaaf17bff17000343aa910c616b73c3bf7df1875abd0991f74bb31e305c5a02",
+      "bytes": 13275,
+      "mode": "0o644",
+      "ruff_count": 43,
+      "ruff_rules": {
+        "I001": 1,
+        "F401": 1,
+        "UP022": 1,
+        "E702": 28,
+        "E701": 12
+      },
+      "docstring": "Offline package/archive, source, notice and Linux closure observations.\n\nFixed product-free scope: exact lock packages in confirmed crates.io cache, isolated\nempty dependency package, explicit Cargo config ancestry, no historical execution.\nMetadata may unpack exact dependencies in the explicitly delegated Cargo cache.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/finish.py",
+      "sha256": "5f35a507a15d38e2a7c9e4655f936cfda1d61c58744bc4efb3a1e46542b1c487",
+      "bytes": 3630,
+      "mode": "0o644",
+      "ruff_count": 7,
+      "ruff_rules": {
+        "I001": 1,
+        "E702": 4,
+        "E701": 2
+      },
+      "docstring": "Bind observed Cargo graph and prepare fixed-scope handoff. No Cargo execution.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/admission.py",
+      "sha256": "690ef6db6ea332ab7eab4662414383d696dd45b0ec2476d9b36265a522610b89",
+      "bytes": 5028,
+      "mode": "0o644",
+      "ruff_count": 14,
+      "ruff_rules": {
+        "I001": 1,
+        "E701": 7,
+        "E702": 6
+      },
+      "docstring": "Prepare concrete immutable admission inputs after coordination signal.\n\nNo Engine or candidate execution. Oracle is the actually compiled neutral fixture.\nRepeated snapshot occurrences are charged independently even when bytes are reused.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+          "line": 54,
+          "kind": "possible-source-consumer",
+          "text": "for name in ('fixture.rs','supervisor.py','admission.py','execute.py'):"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+          "line": 69,
+          "kind": "possible-source-consumer",
+          "text": "([sys.executable,'-B',str(SOURCE/'admission.py')],ROOT)]"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+          "line": 15,
+          "kind": "local-module-import"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+      "sha256": "dcb723f102448fec52a212a22596dc8b5495af1eee57cd4907c3a6e5d67c86f1",
+      "bytes": 5359,
+      "mode": "0o644",
+      "ruff_count": 24,
+      "ruff_rules": {
+        "I001": 1,
+        "F401": 1,
+        "E701": 12,
+        "E702": 10
+      },
+      "docstring": "Explicitly released execution only. phases neutral/deps; own logs, no shell.\n\nThe deps phase is prepared for coordination to run separately with jobs=2.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/inspect.py",
+      "sha256": "0fca79c5bc7253765499bb6d3876d19425bae0508867c9d41d9e5b56ec2fa043",
+      "bytes": 4606,
+      "mode": "0o644",
+      "ruff_count": 11,
+      "ruff_rules": {
+        "I001": 1,
+        "E701": 6,
+        "E702": 4
+      },
+      "docstring": "Read/reconcile observed neutral outputs and concrete admission identities.\n\nNo Engine, candidate or child execution. Retain small raw files in task for review.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/supervisor.py",
+      "sha256": "d9b104cb53370b9ae06de9e229ebd8be1af3a2de7436529da55338f8a108dc51",
+      "bytes": 9003,
+      "mode": "0o644",
+      "ruff_count": 35,
+      "ruff_rules": {
+        "I001": 1,
+        "E701": 19,
+        "E702": 15
+      },
+      "docstring": "Finite neutral process/real-file-effect tests, not persistence-engine tests.\n\nOnly fixed fixture executable, new own run dirs, own Popen child kill/wait. Streams\nare drained concurrently, bounded frames, all raw bytes/events retained. Never\nrelaunches an operation after uncertain outcome. Run only on coordination signal.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/admission.py",
+          "line": 11,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+          "line": 54,
+          "kind": "possible-source-consumer",
+          "text": "for name in ('fixture.rs','supervisor.py','admission.py','execute.py'):"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+          "line": 68,
+          "kind": "possible-source-consumer",
+          "text": "([sys.executable,'-B',str(SOURCE/'supervisor.py'),'--run-id',args.observation],ROOT),"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+          "line": 14,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/inspect.py",
+          "line": 9,
+          "kind": "local-module-import"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/prepare.py",
+      "sha256": "f06a72860bf875fac31f2ed8d09c64acb994b7650815744c442c44444f630256",
+      "bytes": 10299,
+      "mode": "0o644",
+      "ruff_count": 4,
+      "ruff_rules": {
+        "I001": 1,
+        "F401": 1,
+        "B023": 2
+      },
+      "docstring": "Fixed-scope offline fixture preparation. Never executes historical programs.\n\nRun from repository root. Existing historical/raw bytes must match, never overwrite.\nGenerated reports are deterministic and fail on concurrent/unexpected changes.",
+      "role": "replay-source-retained",
+      "reason": "Executable/recomposition source; no evidence sufficient to retire this source contract.",
+      "possible_source_consumers": [
+        {
+          "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+          "line": 78,
+          "kind": "possible-source-consumer",
+          "text": "save('rebuild.json', {'candidate': 'D12P', 'root': str(ROOT), 'control': str(BASE), 'control_manifest': str(CONTROL / 'D12-pre-build-inputs.json'), 'control_manifest_sha256': sha(CONTROL / 'D12-pre-build-inputs.json'), 'inputs': 389, 'pre_build_manifest': str(OUT / 'pre-build-inputs.json'), 'pre_build_manifest_sha256': sha(OUT / 'pre-build-inputs.json'), 'patch': str(OUT / 'profile.diff'), 'patch_sha256': sha(OUT / 'profile.diff'), 'profile': artifact['profile'], 'prepare': str(OUT / 'prepare.py'), 'runner': str(OUT / 'run.py'), 'commands': ['python3 prepare.py', 'python3 run.py build', 'pytho"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/check.py",
+          "line": 9,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/dependencies.py",
+          "line": 16,
+          "kind": "local-module-import"
+        },
+        {
+          "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/finish.py",
+          "line": 5,
+          "kind": "local-module-import"
+        }
+      ],
+      "action": "pending-review",
+      "original_bytes_preserved": true
+    }
+  ]
+}

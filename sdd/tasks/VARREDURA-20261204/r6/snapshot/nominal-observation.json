@@ -1,0 +1,91 @@
+{
+  "method": "Causal snapshot comparison on real disposable files; both builder versions loaded through SourceFileLoader, with only four fixed roots projected.",
+  "declared_selection": {
+    "path": "application/Cargo.toml",
+    "sha256": "f41642ae09554fe80d90f03f66ae0e2cdd8d247790e09a987ca9574a849779c2",
+    "local_patches": [
+      {
+        "name": "cryoglyph",
+        "path": "vendor/cryoglyph-0.1.0"
+      },
+      {
+        "name": "png",
+        "path": "vendor/png-0.18.1"
+      },
+      {
+        "name": "iced_tiny_skia",
+        "path": "vendor/iced_tiny_skia-0.14.0"
+      },
+      {
+        "name": "tiny-skia",
+        "path": "vendor/tiny-skia-0.11.4"
+      },
+      {
+        "name": "usvg",
+        "path": "vendor/usvg-0.45.1"
+      }
+    ]
+  },
+  "fixture_comparison": {
+    "previous_count": 21,
+    "current_count": 25,
+    "preserved_input_count": 21,
+    "preserved_hashes_equal": true,
+    "preserved_relative_order_equal": true,
+    "added": [
+      {
+        "path": "fixture/application/vendor/usvg-0.45.1/Cargo.toml",
+        "sha256": "b88bad8e63bc532e947888efddd785f722857ded91d361951305f771ed458b3f"
+      },
+      {
+        "path": "fixture/application/vendor/usvg-0.45.1/build.rs",
+        "sha256": "594ae4a36f7be7af57db4aa8ad0af03ca54ad531c645453258533982df06ab92"
+      },
+      {
+        "path": "fixture/application/vendor/usvg-0.45.1/data/table.bin",
+        "sha256": "8e61969c2eaf7012ee02e408bfc35d214296ccdcb2730f5faa0b0570839569df"
+      },
+      {
+        "path": "fixture/application/vendor/usvg-0.45.1/src/lib.rs",
+        "sha256": "8b5671ff8dc1e0b4df89374e73c4ebe039904b079c2f014eb3d5e37267f40c4d"
+      }
+    ]
+  },
+  "real_mutations": [
+    {
+      "path": "fixture/application/vendor/usvg-0.45.1/src/lib.rs",
+      "before_sha256": "8b5671ff8dc1e0b4df89374e73c4ebe039904b079c2f014eb3d5e37267f40c4d",
+      "after_sha256": "f5ebaf88848506d30ad997055ed7eafe23571ad9410157b73a6575a04ab21629",
+      "only_expected_input_changed": true
+    },
+    {
+      "path": "fixture/application/vendor/usvg-0.45.1/Cargo.toml",
+      "before_sha256": "b88bad8e63bc532e947888efddd785f722857ded91d361951305f771ed458b3f",
+      "after_sha256": "997ffeff80946d10caaf8b066a0517e5cb8a0a819e2d01345979afef0e1f06c3",
+      "only_expected_input_changed": true
+    },
+    {
+      "path": "fixture/application/vendor/usvg-0.45.1/build.rs",
+      "before_sha256": "594ae4a36f7be7af57db4aa8ad0af03ca54ad531c645453258533982df06ab92",
+      "after_sha256": "2c2e27b7963219524517d849f88fde9fea0aa708207ed0e3b833bc4f202ac771",
+      "only_expected_input_changed": true
+    },
+    {
+      "path": "fixture/application/vendor/usvg-0.45.1/data/table.bin",
+      "before_sha256": "8e61969c2eaf7012ee02e408bfc35d214296ccdcb2730f5faa0b0570839569df",
+      "after_sha256": "2431d905c08b4315b55317d78a92090a3f169cfc415fb6cb82a38378dc11318b",
+      "only_expected_input_changed": true
+    },
+    {
+      "path": "fixture/application/vendor/iced_tiny_skia-0.14.0/src/lib.rs",
+      "before_sha256": "b44ffbc4ef9cea05be05a4928e8ef4375133d81fa3d4964a0111b5e0407bf852",
+      "after_sha256": "851f03c7306ef0cce9fb2d7abf6301f68ba2dd30131856fecf589735e407371d",
+      "only_expected_input_changed": true
+    }
+  ],
+  "limits": [
+    "Coverage is bound to the five declared local patches, not a resolved Cargo dependency graph.",
+    "All listed source/build mutations are fixture bytes. No application source file was changed or snapshot enumerated on the checkout.",
+    "Virtual mutations, path guards and before-enumeration refusals are bound to test_snapshot.py and its current test transcript."
+  ]
+}

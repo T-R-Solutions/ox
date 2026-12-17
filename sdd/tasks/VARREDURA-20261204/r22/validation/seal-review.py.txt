@@ -1,0 +1,71 @@
+"""Seal and reversibly retain the nominated fresh package, with no prior outputs."""
+from pathlib import Path
+import gzip
+import hashlib
+import io
+import json
+import os
+import stat
+import tarfile
+
+PACKAGE=Path('/tmp/material-retention-nbjxbi05')
+OUT=Path('/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r22/validation')
+rows=[]
+directories=[]
+for directory,dirs,files in os.walk(PACKAGE,followlinks=False):
+    parent=Path(directory)
+    directories.append(parent)
+    for name in dirs+files:
+        p=parent/name
+        info=p.lstat()
+        assert not stat.S_ISLNK(info.st_mode),p
+        if stat.S_ISREG(info.st_mode):
+            data=p.read_bytes()
+            rows.append({'path':p.relative_to(PACKAGE).as_posix(),'bytes':len(data),
+                         'sha256':hashlib.sha256(data).hexdigest()})
+        else:
+            assert stat.S_ISDIR(info.st_mode),p
+manifest=PACKAGE/'manifest.json'
+assert not manifest.exists()
+manifest.write_text(json.dumps({'entries':sorted(rows,key=lambda r:r['path'])},indent=2)+'\n')
+for row in rows:
+    (PACKAGE/row['path']).chmod(0o444)
+manifest.chmod(0o444)
+for directory in reversed(directories):
+    directory.chmod(0o555)
+
+stream=io.BytesIO()
+with tarfile.open(fileobj=stream,mode='w',format=tarfile.PAX_FORMAT) as archive:
+    for name in sorted([r['path'] for r in rows]+['manifest.json']):
+        p=PACKAGE/name
+        info=archive.gettarinfo(str(p),arcname=name)
+        info.uid=info.gid=0
+        info.uname=info.gname=''
+        info.mtime=0
+        info.pax_headers={}
+        with p.open('rb') as f:
+            archive.addfile(info,f)
+raw=stream.getvalue()
+packed=gzip.compress(raw,compresslevel=9,mtime=0)
+assert len(packed)<1048576
+archive_path=OUT/'sealed-material.tar.gz'
+assert not archive_path.exists()
+archive_path.write_bytes(packed)
+with tarfile.open(fileobj=io.BytesIO(gzip.decompress(packed)),mode='r:') as archive:
+    for item in archive.getmembers():
+        assert item.isfile()
+        assert archive.extractfile(item).read()==(PACKAGE/item.name).read_bytes()
+summary={'package':str(PACKAGE),'manifest_entries':len(rows),'regular_files':len(rows)+1,
+    'symlinks':0,'manifest_sha256':hashlib.sha256(manifest.read_bytes()).hexdigest(),
+    'prompt_sha256':hashlib.sha256((PACKAGE/'prompt.txt').read_bytes()).hexdigest(),
+    'archive':{'path':str(archive_path),'bytes':len(packed),
+               'sha256':hashlib.sha256(packed).hexdigest(),'tar_bytes':len(raw),
+               'tar_sha256':hashlib.sha256(raw).hexdigest(),'member_bytes_preserved':True}}
+(OUT/'package-location.json').write_text(json.dumps(summary,indent=2)+'\n')
+for name in ('manifest.json','prompt.txt','scope.md','request.md','criteria.md',
+             'requirements.md','review-contract.md','objects.json','tools.json',
+             'criterion-origins.json'):
+    destination=OUT/name
+    assert not destination.exists()
+    destination.write_bytes((PACKAGE/name).read_bytes())
+print(json.dumps(summary))

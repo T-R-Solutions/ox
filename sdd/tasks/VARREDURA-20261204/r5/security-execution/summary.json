@@ -1,0 +1,163 @@
+{
+  "input_count": 1113,
+  "python_count": 241,
+  "drift": [],
+  "results": [
+    {
+      "phase": "ruff",
+      "exit": 0,
+      "findings": 0,
+      "by_rule": {},
+      "errors": 0,
+      "raw_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "raw_bytes": 2
+    },
+    {
+      "phase": "bandit",
+      "exit": 1,
+      "findings": 519,
+      "by_rule": {
+        "B404": 71,
+        "B603": 110,
+        "B108": 304,
+        "B607": 33,
+        "B102": 1
+      },
+      "errors": 0,
+      "raw_sha256": "2ca21b17d1b8ee66d4c119ec1d208d4fec10529ebf20a0e4cfe1d250def65b09",
+      "raw_bytes": 2026290,
+      "by_severity": {
+        "LOW": 214,
+        "MEDIUM": 305
+      }
+    },
+    {
+      "phase": "gitleaks",
+      "exit": 10,
+      "findings": 22,
+      "by_rule": {
+        "generic-api-key": 22
+      },
+      "errors": 0,
+      "raw_sha256": "e3ff6c41ce15880fe7891c205e00a45858742725fbb740211cfd06ca905490de",
+      "raw_bytes": 14048,
+      "locations": [
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/current-v2.receipt.json",
+          15
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/current-v2.receipt.json",
+          16
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/original-counterproof-v2.receipt.json",
+          17
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/original-counterproof-v2.receipt.json",
+          18
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/ruff.receipt.json",
+          19
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/ruff.receipt.json",
+          20
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/current.receipt.json",
+          15
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/current.receipt.json",
+          16
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/ruff-v2.receipt.json",
+          19
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/ruff-v2.receipt.json",
+          20
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/current-v2.receipt.json",
+          15
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/current-v2.receipt.json",
+          16
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/current.receipt.json",
+          15
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/current.receipt.json",
+          16
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/original-counterproof-v2.receipt.json",
+          17
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/original-counterproof-v2.receipt.json",
+          18
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/original-counterproof.receipt.json",
+          17
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/original-counterproof.receipt.json",
+          18
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/original-counterproof.receipt.json",
+          17
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/gitleaks/original-counterproof.receipt.json",
+          18
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/focused-controls/machete-native-assessment.json",
+          103
+        ],
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/focused-controls/machete-native-assessment.json",
+          187
+        ]
+      ]
+    },
+    {
+      "phase": "opengrep",
+      "exit": 1,
+      "findings": 1,
+      "by_rule": {
+        "ox.python.dynamic-eval": 1
+      },
+      "errors": 0,
+      "raw_sha256": "0116917651b95a3a62ea08ef28bfafd34ea8b6df49199c5bbb70ef1fa7f09196",
+      "raw_bytes": 41736,
+      "locations": [
+        [
+          "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/test_artifact_boundary.py",
+          26
+        ]
+      ]
+    },
+    {
+      "phase": "yara",
+      "exit": 0,
+      "findings": 0,
+      "by_rule": {},
+      "errors": 0,
+      "raw_sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "raw_bytes": 42
+    }
+  ],
+  "previous_collection_limit": "The earlier projection used relative filenames and missed one new test; replay uses exact absolute paths from the new snapshot."
+}

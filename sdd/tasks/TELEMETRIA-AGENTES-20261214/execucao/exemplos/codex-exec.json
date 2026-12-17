@@ -1,0 +1,199 @@
+{
+  "esquema": "ox-agent-telemetry/1",
+  "estado": "ok",
+  "identidade": {
+    "tarefa": {
+      "estado": "AVAILABLE",
+      "valor": "TELEMETRIA-AGENTES-20261214",
+      "origem": "declarado pelo operador (--task)"
+    },
+    "papel": {
+      "estado": "AVAILABLE",
+      "valor": "exemplo",
+      "origem": "declarado pelo operador (--role)"
+    },
+    "rodada": {
+      "estado": "AVAILABLE",
+      "valor": 1,
+      "origem": "declarado pelo operador (--round)"
+    },
+    "agente": "codex-cli",
+    "versao_agente": {
+      "estado": "UNAVAILABLE",
+      "causa": "não emitido por codex exec --json"
+    },
+    "modelos": {
+      "estado": "UNAVAILABLE",
+      "causa": "não emitido por codex exec --json"
+    },
+    "sessoes": {
+      "estado": "AVAILABLE",
+      "valor": [
+        "0199a0b1-0000-7000-8000-000000000001"
+      ],
+      "origem": "thread.started.thread_id"
+    }
+  },
+  "fonte": {
+    "formato": "codex-exec",
+    "sha256": "c3f5a4629489130dfcf6fd6d9888fc2db940e32d6e8a206e97efa49997a5a3bf",
+    "bytes": 1503,
+    "linhas": 13,
+    "contrato": "codex exec --json (codex-rs): turn.completed.usage = snapshot cumulativo da thread (total_token_usage), não delta por turno; cached_input_tokens ⊂ input_tokens; reasoning_output_tokens ⊂ output_tokens quando presente; eventos sem carimbo de tempo. Base: formato público do codex-rs; não conferido com documentação local nem dados reais nesta onda (Codex CLI 0.172.0 instalado, não executado)."
+  },
+  "registros": {
+    "validos": 13,
+    "vazios": 0,
+    "json_invalido": 0,
+    "excessivos": 0,
+    "truncados": 0,
+    "duplicados": 0,
+    "conflitantes": 0,
+    "incompletos": 0,
+    "ignorados": 0,
+    "por_tipo": {
+      "item.completed": 6,
+      "item.started": 3,
+      "item.updated": 1,
+      "thread.started": 1,
+      "turn.completed": 1,
+      "turn.started": 1
+    }
+  },
+  "tempo": {
+    "inicio": {
+      "estado": "UNAVAILABLE",
+      "causa": "nenhum carimbo de tempo nos registros"
+    },
+    "fim": {
+      "estado": "UNAVAILABLE",
+      "causa": "nenhum carimbo de tempo nos registros"
+    },
+    "duracao_ms": {
+      "estado": "UNAVAILABLE",
+      "causa": "início ou fim indisponível"
+    },
+    "duracao_fornecedor_ms": {
+      "estado": "UNAVAILABLE",
+      "causa": "não emitido por codex exec --json"
+    },
+    "duracao_api_fornecedor_ms": {
+      "estado": "UNAVAILABLE",
+      "causa": "não emitido por codex exec --json"
+    }
+  },
+  "tokens": {
+    "nativo": {
+      "contrato": "OpenAI: cached_input_tokens ⊂ input_tokens; reasoning_output_tokens ⊂ output_tokens; total_tokens = input_tokens + output_tokens",
+      "campos": {
+        "input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 24000,
+          "origem": "turn.completed.usage (último snapshot)"
+        },
+        "cached_input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 20000,
+          "origem": "turn.completed.usage (último snapshot)"
+        },
+        "output_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 1500,
+          "origem": "turn.completed.usage (último snapshot)"
+        },
+        "reasoning_output_tokens": {
+          "estado": "UNAVAILABLE",
+          "causa": "campo ausente no último snapshot"
+        },
+        "total_tokens": {
+          "estado": "UNAVAILABLE",
+          "causa": "campo ausente no último snapshot"
+        }
+      }
+    },
+    "normalizado": {
+      "entrada_total": {
+        "estado": "AVAILABLE",
+        "valor": 24000,
+        "origem": "turn.completed.usage (último): input_tokens (inclui cache)"
+      },
+      "entrada_sem_cache": {
+        "estado": "AVAILABLE",
+        "valor": 4000,
+        "origem": "turn.completed.usage (último): input_tokens − cached_input_tokens"
+      },
+      "cache_leitura": {
+        "estado": "AVAILABLE",
+        "valor": 20000,
+        "origem": "turn.completed.usage (último): cached_input_tokens"
+      },
+      "cache_escrita": {
+        "estado": "UNAVAILABLE",
+        "causa": "escrita de cache não reportada pelo formato"
+      },
+      "saida_total": {
+        "estado": "AVAILABLE",
+        "valor": 1500,
+        "origem": "turn.completed.usage (último): output_tokens (inclui raciocínio)"
+      },
+      "raciocinio": {
+        "estado": "UNAVAILABLE",
+        "causa": "reasoning_output_tokens ausente nesta fonte"
+      },
+      "total": {
+        "estado": "AVAILABLE",
+        "valor": 25500,
+        "origem": "turn.completed.usage (último): input_tokens + output_tokens"
+      }
+    }
+  },
+  "atividade": {
+    "turnos_externos": {
+      "estado": "AVAILABLE",
+      "valor": 1,
+      "origem": "eventos turn.started"
+    },
+    "requisicoes_internas": {
+      "estado": "UNAVAILABLE",
+      "causa": "codex exec --json não identifica requisições ao modelo; não estimado por ferramentas"
+    },
+    "chamadas_ferramentas": {
+      "estado": "AVAILABLE",
+      "valor": 4,
+      "origem": "itens de ferramenta distintos por item.id"
+    },
+    "ferramentas_por_tipo": {
+      "command_execution": 1,
+      "file_change": 1,
+      "mcp_tool_call": 1,
+      "todo_list": 1
+    },
+    "compactacoes": {
+      "estado": "UNAVAILABLE",
+      "causa": "formato não emite evento de compactação conhecido"
+    },
+    "pico_contexto_tokens": {
+      "estado": "UNAVAILABLE",
+      "causa": "formato não reporta ocupação da janela de contexto"
+    },
+    "janela_contexto_tokens": {
+      "estado": "UNAVAILABLE",
+      "causa": "formato não reporta a janela de contexto"
+    }
+  },
+  "resultado": {
+    "estado": "AVAILABLE",
+    "valor": "concluido",
+    "origem": "estado do último turno (turn.completed/turn.failed)"
+  },
+  "intervencoes_humanas": {
+    "estado": "UNAVAILABLE",
+    "causa": "execução não interativa: intervenções não observáveis no formato (use --interventions)"
+  },
+  "manifesto_inputs": {
+    "estado": "UNAVAILABLE",
+    "causa": "não solicitado (--inputs ausente)"
+  },
+  "diagnosticos": [],
+  "diagnosticos_omitidos": 0
+}

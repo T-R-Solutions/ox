@@ -1,0 +1,78 @@
+RF-01, RF-02, RF-03 e RF-04: **APPROVED no escopo delimitado**. Nenhuma não conformidade foi observada nesse material. Isso não estabelece autenticidade das fontes, remediação integral ou aceite de uma execução completa.
+
+| Pedido | Estado | Observado frente ao esperado |
+|---|---|---|
+| RF-01 — preservação e reconstrução independente | APPROVED | Reconstrução própria, sem chamar o helper, produziu exatamente os 654.519 bytes da referência. Preservados os 4.361 pares únicos, oito pares de políticas e todos os campos originais. Reordenações válidas foram aceitas; pares ausentes, extras, alterados e caminhos duplicados foram rejeitados. |
+| RF-02 — scanner nativo no mesmo caminho | APPROVED | Gitleaks e política com hashes conferidos: **oito detecções antes, exit nativo 10; zero depois, exit nativo 0**. Mesmo caminho nominal, valores preservados e política inalterada. |
+| RF-03 — validação ancorada externamente | APPROVED | Referência conferida independentemente contra tamanho/hash externos. Helper exige três argumentos externos obrigatórios, aceita somente `bytes` e rejeita entradas inválidas com `ValueError`, inclusive sob `-O`. Origem comparada literalmente, sem acesso ao local indicado. |
+| RF-04 — exame crítico e controles próprios | APPROVED | Oito métodos de teste fornecidos passaram em cada modo. Controles próprios executaram, **por modo**, quatro aceitações com igualdade exata e 154 rejeições com `ValueError`. Nenhuma tentativa de I/O detectada nas 316 chamadas totais; inspeção estática corroborou ausência de operações de I/O e de `assert`. |
+
+Os inputs tiveram papéis distintos. A referência foi o oráculo de bytes; o documento atual foi o candidato; `external-pins.json` forneceu a âncora externa. Os testes fornecidos foram material examinado e executado, sem autoridade sobre o resultado.
+
+Definindo `N = sdd/tasks/VARREDURA-20261204/r21/focused-scans/inputs.json`, estas foram as identidades verificadas:
+
+| Input / papel | Identidade |
+|---|---|
+| `cases/before/N` — referência | 654.519 bytes; SHA-256 `5cab761e3cd29da72ab486ab36133055620d94dc48baf332cb38d416a798504a` |
+| `cases/after/N` — candidato | 820.649 bytes; SHA-256 `750c3a9550addf3b0e10b92d32e5174e553d4ec2d7d1d4d7eb964fc4bc16a22f` |
+| `external-pins.json` — pins externos | 221 bytes; SHA-256 `f8de1ef316367c058e638cb8c1cdc0a7c38a8ce3715de10664b7cebca745ac06` |
+| `reconstruct.py` — helper julgado | 4.590 bytes; SHA-256 `82b90fa5e8183ce41693474fcf196f1915ecca51b6eaff3b06c6692d08f39592` |
+| `test_contract.py` — testes fornecidos | 5.866 bytes; SHA-256 `74d84914139f044db7868b92cc4701329be10ea557ac11960c60477ca7a2e607` |
+| `policy.toml` — configuração nativa | 94.424 bytes; SHA-256 `47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d` |
+| Executável Gitleaks nominado | SHA-256 `88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509` |
+
+O pin de origem foi usado somente como literal: `.local/tasks/VARREDURA-20261204/recovery-r4/focused-r21-j_01h65b/inputs.json`.
+
+Os testes fornecidos cobrem casos relevantes, mas não bastavam isoladamente: as duplicatas estavam concentradas no topo, origem e serialização; faltava observação dinâmica de I/O. Os controles próprios acrescentaram duplicatas em políticas e linhas, chaves equivalentes por escape JSON, duplicatas conflitantes de caminhos, equivalências indevidas entre booleanos/números, alterações de todos os campos originais, origens inválidas, pins inválidos e três formas de reancoragem interna. Todas tiveram o resultado esperado em Python normal e otimizado.
+
+Os comandos e exits efetivamente observados foram:
+
+| Comando | Resultado |
+|---|---|
+| `cat review-contract.md request.md requirements.md criteria.md scope.md objects.json tools.json helper-contract.json` | exit 0 |
+| `cat manifest.json` | exit 0 |
+| `cat .codex/skills/software-testing/SKILL.md .codex/skills/application-security/SKILL.md reconstruct.py test_contract.py external-pins.json` | exit 0 |
+| `cat .codex/skills/software-testing/references/case-design.md .codex/skills/software-testing/references/suite-quality.md` | exit 0 |
+| `/usr/bin/python3 -B -`, com scripts inline de manifesto, reconstrução independente/identidades e conferência final | três execuções, exits 0 |
+| `/usr/bin/python3 -B -` e `/usr/bin/python3 -B -O -`, com os mesmos controles próprios em memória | exits 0; 158 chamadas por modo |
+| Harness Python do scanner, `/usr/bin/python3 -B -` | exit 0; códigos nativos registrados separadamente |
+
+Os comandos dos testes fornecidos foram:
+
+```text
+/usr/bin/python3 -B test_contract.py reconstruct.py cases/after/sdd/tasks/VARREDURA-20261204/r21/focused-scans/inputs.json cases/before/sdd/tasks/VARREDURA-20261204/r21/focused-scans/inputs.json external-pins.json
+/usr/bin/python3 -B -O test_contract.py reconstruct.py cases/after/sdd/tasks/VARREDURA-20261204/r21/focused-scans/inputs.json cases/before/sdd/tasks/VARREDURA-20261204/r21/focused-scans/inputs.json external-pins.json
+```
+
+Ambos terminaram com **exit 0**, oito métodos executados por modo.
+
+O argv nativo, repetido com cwd respectivamente em `/tmp/material-reconstruction-y476z2uj/cases/before` e `/tmp/material-reconstruction-y476z2uj/cases/after`, foi:
+
+```text
+/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks dir --config /tmp/material-reconstruction-y476z2uj/policy.toml --redact=100 --ignore-gitleaks-allow --exit-code 10 --report-format json --report-path - .
+```
+
+O ambiente foi exatamente o fornecido: `PATH=/usr/bin:/bin`, `LC_ALL=C.UTF-8`, `PYTHONDONTWRITEBYTECODE=1`. As oito ocorrências anteriores eram `generic-api-key`, no caminho nominal, linhas 2036–2039 e 2147–2150, coluna 54. Nenhum valor de payload foi exposto.
+
+A matriz abaixo distingue a evidência estreita dos **quatorze critérios integrais**, que continuam sem observação suficiente para aprovação:
+
+| Pedido/requisito → critério | Estado integral | Cobertura atual e lacuna |
+|---|---|---|
+| REQ-01 → AC-01 | UNVERIFIED | Sem testes de links e retomada de evidências. |
+| REQ-02 → AC-02 | UNVERIFIED | Sem grafo efetivo, Clippy, Deny ou resolução dos scanners de dependências. |
+| REQ-03; RF-01/03 → AC-03 | UNVERIFIED | Preservação dos campos observada; bindings Ruff/Bandit, fontes selecionadas e base RustSec não examinados. |
+| REQ-04; RF-01/02/03/04 → AC-04 | UNVERIFIED | Comportamento da representação perante Gitleaks comprovado; consumidores, autenticidade e demais scanners permanecem sem prova. |
+| REQ-05; RF-01/04 → AC-05 | UNVERIFIED | Objetos atuais e limites identificados; sem reconciliação das 14 fases. |
+| REQ-02 → AC-06 | UNVERIFIED | Sem testes SVG/PNG, buffers ou jornadas nativas. |
+| REQ-06 → AC-07 | UNVERIFIED | Sem fixtures de seleção/integridade Cargo ou execução Machete. |
+| REQ-07 → AC-08 | UNVERIFIED | Sem fixture nativa e exame do argv Opengrep. |
+| REQ-08 → AC-09 | UNVERIFIED | Sem recibo atual de `run --scope complete`. |
+| REQ-09; RF-04 → AC-10 | UNVERIFIED | Rodada atual independente e testes próprios observados; ciclo integral de correção e revalidação indisponível. |
+| REQ-10 → AC-11 | UNVERIFIED | Documentação qualificada Ox/Toolbox fora deste pacote. |
+| REQ-04/11 → AC-12 | UNVERIFIED | Os 12 blobs, auxiliares e árvores não foram disponibilizados para esta prova. |
+| REQ-11 → AC-13 | UNVERIFIED | Sem documentos qualificados e insumos autorizados para a pesquisa Ox/dev_audit. |
+| Critério complementar → AC-14 | UNVERIFIED | Helper shell, fontes anterior/atual e chamadores não examinados. |
+
+Não identifiquei requisito omitido do mapeamento fornecido. A conclusão integral exige os materiais e métodos específicos das lacunas acima, em contexto autorizado.
+
+O procedimento respeitou o pacote: leitura inicial nominada, verificação dos 24 membros antes de qualquer descoberta — descoberta não foi utilizada — e conferência final dos mesmos tamanhos/hashes. Nenhum dos 4.361 caminhos enumerados nem a localização de origem foi aberto. Não houve edição, escrita de destino, rede, Git, subdelegação ou execução completa. A aprovação permanece exclusivamente sobre RF-01 a RF-04 e os objetos identificados.

@@ -1,0 +1,95 @@
+{
+  "commands": [
+    {
+      "phase": "ruff",
+      "argv": [
+        "/tmp/ox-r2-native-scanners-ixbah6u0/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-fix",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/candidate-paths/test_candidate_paths.py"
+      ],
+      "env_override": {},
+      "exit_code": 1,
+      "findings": 1
+    },
+    {
+      "phase": "bandit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/candidate-paths/test_candidate_paths.py"
+      ],
+      "env_override": {
+        "PYTHONPATH": "/tmp/ox-r2-native-scanners-ixbah6u0/bandit-runtime/opt/bandit/lib/python3.13/site-packages"
+      },
+      "exit_code": 1,
+      "findings": 25,
+      "rules": {
+        "B108": 23,
+        "B404": 1,
+        "B603": 1
+      },
+      "errors": []
+    }
+  ],
+  "inputs_before": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py": "63f27483d95378c71828b175f7b14b736ca4029d5262cfee853f9fdfb804b21f",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py": "b9aa7485e69c8ef01b18dc47d2ee8472218c17122e7db7db5cbcdac8d6b4de6e",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py": "7bf1cd00cb3987980e3920611ee5f1510b6aa6dd868ca774cb158da4befc3062",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py": "68e10653d0c81b6b8a245d93fc8eebd5ac7b841fa71fa49a93773c374bcdd9e4",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py": "7a8fbbe0e658c85c0c10404868db1ae708070e0fc83881e38f525eceddc15ca2",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py": "5feea5edb521991f56885b8da49b53c569fab4ab3f994ab44483c825970d49a5",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py": "ae63c240da031f3282d0d437343a1f9f29986177e89f5719b5763caabc7b5fcd",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py": "1dcb4ecf468cd76a3cec41882b8732e351f68f6b77ef414ed3c1dd1ffa36250f",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py": "f00e1b429b8b55a1a74dcc503adf70b31315e98d544bc1cb9c76e39242f0db04",
+    "sdd/tasks/VARREDURA-20261204/r4/candidate-paths/test_candidate_paths.py": "422e232c943d5ec64fc2435209cec66a73b16a1faa56c0dd1868bc765b2ec37f"
+  },
+  "inputs_after": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py": "63f27483d95378c71828b175f7b14b736ca4029d5262cfee853f9fdfb804b21f",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py": "b9aa7485e69c8ef01b18dc47d2ee8472218c17122e7db7db5cbcdac8d6b4de6e",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py": "7bf1cd00cb3987980e3920611ee5f1510b6aa6dd868ca774cb158da4befc3062",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py": "68e10653d0c81b6b8a245d93fc8eebd5ac7b841fa71fa49a93773c374bcdd9e4",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py": "7a8fbbe0e658c85c0c10404868db1ae708070e0fc83881e38f525eceddc15ca2",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py": "5feea5edb521991f56885b8da49b53c569fab4ab3f994ab44483c825970d49a5",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py": "ae63c240da031f3282d0d437343a1f9f29986177e89f5719b5763caabc7b5fcd",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py": "1dcb4ecf468cd76a3cec41882b8732e351f68f6b77ef414ed3c1dd1ffa36250f",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py": "f00e1b429b8b55a1a74dcc503adf70b31315e98d544bc1cb9c76e39242f0db04",
+    "sdd/tasks/VARREDURA-20261204/r4/candidate-paths/test_candidate_paths.py": "422e232c943d5ec64fc2435209cec66a73b16a1faa56c0dd1868bc765b2ec37f"
+  },
+  "stable": true,
+  "bandit_baseline": null
+}

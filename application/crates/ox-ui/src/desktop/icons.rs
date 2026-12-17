@@ -8,22 +8,12 @@ pub(super) enum Kind {
     Folder,
     Repository,
     Plus,
-    Panels,
     Search,
     Settings,
     Activity,
     Destination(Surface),
-    Close,
     /// Availability notice marker.
     Info,
-    /// Extension / plugin entry.
-    Plugin,
-    /// Downward disclosure chevron.
-    Chevron,
-    /// Bottom tool-window dock.
-    Dock,
-    /// Operation status dot.
-    Status,
 }
 struct Icon(Kind);
 impl<Message> Widget<Message, Theme, iced::Renderer> for Icon {
@@ -135,10 +125,6 @@ fn draw_kind(kind: Kind, shape: &mut impl FnMut(f32, f32, f32, f32, bool)) {
             shape(7.25, 2.0, 1.5, 12.0, false);
             shape(2.0, 7.25, 12.0, 1.5, false);
         }
-        Kind::Panels => {
-            shape(1.0, 2.0, 14.0, 12.0, true);
-            shape(5.0, 2.0, 1.4, 12.0, false);
-        }
         Kind::Search => {
             shape(2.0, 1.0, 10.0, 10.0, true);
             shape(11.0, 11.0, 2.0, 2.0, false);
@@ -157,33 +143,6 @@ fn draw_kind(kind: Kind, shape: &mut impl FnMut(f32, f32, f32, f32, bool)) {
             shape(1.0, 1.0, 14.0, 14.0, true);
             shape(7.25, 4.0, 1.5, 1.5, false);
             shape(7.25, 7.0, 1.5, 5.0, false);
-        }
-        Kind::Plugin => {
-            shape(2.0, 5.0, 10.0, 9.0, true);
-            shape(5.0, 2.0, 1.4, 3.0, false);
-            shape(9.0, 2.0, 1.4, 3.0, false);
-            shape(12.0, 8.0, 3.0, 1.4, false);
-        }
-        Kind::Chevron => {
-            for n in 0_u8..5 {
-                let f = f32::from(n);
-                shape(3.0 + f, 6.0 + f, 1.4, 1.4, false);
-                shape(11.6 - f, 6.0 + f, 1.4, 1.4, false);
-            }
-        }
-        Kind::Dock => {
-            shape(1.0, 2.0, 14.0, 12.0, true);
-            shape(1.0, 9.0, 14.0, 1.4, false);
-        }
-        Kind::Status => {
-            shape(5.0, 5.0, 6.0, 6.0, false);
-        }
-        Kind::Close => {
-            for n in 2_u8..14 {
-                let f = f32::from(n);
-                shape(f, f, 1.4, 1.4, false);
-                shape(15.0 - f, f, 1.4, 1.4, false);
-            }
         }
         Kind::Destination(surface) => draw_destination(surface, shape),
         Kind::Activity => {

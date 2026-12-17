@@ -1,0 +1,135 @@
+{
+  "material_files": 8,
+  "material_pins": [
+    {
+      "path": "original-policy.toml",
+      "sha256": "18b01dc84c1a621eb9cc5b9d468e5acb87e26ff97aefa9a6e26369bd7fd2bc3b",
+      "bytes": 93481
+    },
+    {
+      "path": "candidate-policy.toml",
+      "sha256": "47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d",
+      "bytes": 94424
+    },
+    {
+      "path": "additions.toml",
+      "sha256": "d9fc335423c96e0d41a046363c2eed79e982e7be0cf9b280aad10f21abdb1b87",
+      "bytes": 943
+    },
+    {
+      "path": "contract.json",
+      "sha256": "1a7e2ecd8302d7dc4e5f6c885667473b1b0784b23674be6e5fda4799de0ca090",
+      "bytes": 2102
+    },
+    {
+      "path": "fixtures.json",
+      "sha256": "6285a99da4bfe86033527d7d31bf23b6bdda1266daccf819dc3e2ba47db29c17",
+      "bytes": 1758
+    },
+    {
+      "path": "case-inputs.json",
+      "sha256": "04013322888a74dad0b9480fa397687dc5802f8401c9410de9f5f0d4c4ea77e8",
+      "bytes": 7296
+    },
+    {
+      "path": "method.json",
+      "sha256": "71ebad5be185b669d89f953ef3f276152b551d6556ed443d25613eb1e5eaa467",
+      "bytes": 3524
+    }
+  ],
+  "inputs": [
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/original-policy.toml",
+      "sha256": "18b01dc84c1a621eb9cc5b9d468e5acb87e26ff97aefa9a6e26369bd7fd2bc3b"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/candidate-policy.toml",
+      "sha256": "47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/additions.toml",
+      "sha256": "d9fc335423c96e0d41a046363c2eed79e982e7be0cf9b280aad10f21abdb1b87"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/contract.json",
+      "sha256": "1a7e2ecd8302d7dc4e5f6c885667473b1b0784b23674be6e5fda4799de0ca090"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/fixtures.json",
+      "sha256": "6285a99da4bfe86033527d7d31bf23b6bdda1266daccf819dc3e2ba47db29c17"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/case-inputs.json",
+      "sha256": "04013322888a74dad0b9480fa397687dc5802f8401c9410de9f5f0d4c4ea77e8"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/method.json",
+      "sha256": "71ebad5be185b669d89f953ef3f276152b551d6556ed443d25613eb1e5eaa467"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/manifest.json",
+      "sha256": "abf90a1dbb8b814c894001b7e19fe2524ed2d0b798b1709d80a981751079f128"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/targets/70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487.txt",
+      "sha256": "70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487"
+    }
+  ],
+  "native": [
+    {
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks",
+        "dir",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/gitleaks/gitleaks.toml",
+        "--redact=100",
+        "--ignore-gitleaks-allow",
+        "--exit-code",
+        "10",
+        "--report-format",
+        "json",
+        "--report-path",
+        "-",
+        "."
+      ],
+      "cwd": "/tmp/ox-r18-final-gitleaks-material-st246s50",
+      "exit_code": 10,
+      "findings": [
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/targets/70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487.txt",
+          "line": 3,
+          "rule": "generic-api-key"
+        },
+        {
+          "path": "sdd/tasks/VARREDURA-20261204/r17/links-recovery/targets/70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487.txt",
+          "line": 4,
+          "rule": "generic-api-key"
+        }
+      ],
+      "policy_sha256": "18b01dc84c1a621eb9cc5b9d468e5acb87e26ff97aefa9a6e26369bd7fd2bc3b"
+    },
+    {
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks",
+        "dir",
+        "--config",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material/candidate-policy.toml",
+        "--redact=100",
+        "--ignore-gitleaks-allow",
+        "--exit-code",
+        "10",
+        "--report-format",
+        "json",
+        "--report-path",
+        "-",
+        "."
+      ],
+      "cwd": "/tmp/ox-r18-final-gitleaks-material-st246s50",
+      "exit_code": 0,
+      "findings": [],
+      "policy_sha256": "47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d"
+    }
+  ],
+  "canonical_policy_unchanged": true,
+  "gitleaks_metadata_only_prior_audit": "execution/material-audit/command.json"
+}

@@ -2,7 +2,8 @@
 use iced::widget::svg::{Handle, Svg};
 use std::sync::OnceLock;
 
-pub(super) fn signature(high_contrast: bool) -> Svg<'static> {
+/// The signature at a canvas size (58×18 title bar, 64×20 start header).
+pub(super) fn signature_sized(high_contrast: bool, width: f32, height: f32) -> Svg<'static> {
     static COLOR: OnceLock<Handle> = OnceLock::new();
     static WHITE: OnceLock<Handle> = OnceLock::new();
     let handle = if high_contrast {
@@ -22,5 +23,5 @@ pub(super) fn signature(high_contrast: bool) -> Svg<'static> {
             })
             .clone()
     };
-    Svg::new(handle).width(128).height(40)
+    Svg::new(handle).width(width).height(height)
 }

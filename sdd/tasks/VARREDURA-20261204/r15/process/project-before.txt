@@ -1,0 +1,173 @@
+# Ox — estado do projeto
+
+Estado atual apenas. Autorizações anteriores não renovam permissões; o pedido vigente
+e a política do [workflow](workflow.md#operações-git-e-permissões) delimitam a execução.
+
+## Identidade e fase
+
+- Produto: Ox — aplicativo desktop agent-first, local-first e extensível.
+- Fase: `implementation-foundation`. Estado do aplicativo: `bootstrap-implemented`.
+
+## Escopo autorizado vigente
+
+| Data | Task | Escopo | Exclusões |
+|---|---|---|---|
+| 2026-12-04 | [VARREDURA-20261204](tasks/VARREDURA-20261204.md) | Correções locais da automação, scripts históricos operacionais, preservação dos originais, retomada de evidências e checks focados | Conteúdo vedado pela POL-11, bruto de history, novos downloads, stage/commit, publicação e verificação completa |
+| 2026-12-03 | [VALIDACAO-CODEX-20261203](tasks/VALIDACAO-CODEX-20261203.md) | Contexto de validação Codex, cobertura do pedido, devolução à análise e qualificação focada | Conteúdo vedado pela POL-11, alteração do produto, publicação, stage/commit, downloads e verificação completa |
+| 2026-12-02 | [INTEGRACAO-D14-20261202](tasks/INTEGRACAO-D14-20261202.md) | Decisão, integração local e aceite de Q08/Q10 no build do produto, com reavaliação do F0 | Conteúdo vedado pela POL-11, ampliação do F0, persistência, publicação, stage/commit e verificação completa |
+| 2026-12-01 | [FECHAMENTO-F0-20261201](tasks/FECHAMENTO-F0-20261201.md) | Revalidação da fundação no envelope F0 e correção experimental de raster e latência usando a fonte já adquirida de `iced_tiny_skia 0.14.0` | Conteúdo vedado pela POL-11, ampliação do envelope, promoção ao produto, stage/commit, novos downloads e verificação completa |
+| 2026-12-01 | [PREFLIGHT-PERSISTENCIA-20261201](tasks/PREFLIGHT-PERSISTENCIA-20261201.md) | Revisão offline dos pré-requisitos da comparação SQLite e snapshots versionados | Ensaios dependem do F0 e da revisão prévia, D5/D6 dependem de decisões próprias |
+
+Pedidos novos definem seu próprio escopo; o pedido original é o limite de permissão.
+As autorizações de AUDITORIA-KIT-20261124 e MIGRACAO-AUDITOR-20260822 são históricas,
+substituídas para este trabalho; não autorizam manutenção, acesso ao kit ou reinstalação
+do lançador.
+
+## Auditoria independente
+
+Desde 2026-11-30, o Codex atua no checkout canônico sem lançador isolado. A separação
+por instruções está adotada no [ADR de coesão](decisions/coesao-governanca-separacao-instrucoes.md).
+Custódia, vedação e exceção de commits: [regra constitucional](constitution.md#integridade-evidência-e-autorização).
+Resposta ao parecer: [workflow](workflow.md#evidência-e-retomada).
+
+## Stack e organização
+
+- Produto: Rust 1.99.1 (pinado), edition 2024, Iced 0.14.0; workspace virtual em
+  `application/` com 16 crates (`application/crates/<crate>/src|tests`). Linux x86_64.
+- Governança: Python 3.11+ stdlib em `sdd/tools/` e `tools/governance/`. Não valida o
+  produto Rust.
+- Visual: [DESIGN.md](../DESIGN.md) e [surfaces](../docs/design/surfaces.md), baseline RQ-01. Revisão de
+  layout conforme [papel revisor visual](workflow.md#papel-revisor-visual).
+
+## Estado das capacidades
+
+Specs vivas em [specs/](specs/README.md). As 10 migradas em 2026-11-23 têm ACs `(herdado)`:
+o estado vem do modelo anterior e a evidência bruta foi removida. Limites conhecidos:
+
+- `f0-gate`: o fechamento histórico no envelope adotado está preservado; a revisão
+  r7 do F0 retoma os 22 critérios como UNVERIFIED porque os scripts de verificação
+  foram corrigidos, com os originais conservados byte a byte. Isso exige nova
+  observação dos inputs atuais e não declara regressão funcional do aplicativo.
+  O D14 está integrado no build
+  dev Linux x86_64 com forks locais de `iced_tiny_skia 0.14.0` e `tiny-skia 0.11.4`.
+  Q08 foi aprovado nas 12 células da matriz nativa. Os máximos de resposta e frame
+  foram 98,352 ms e 68,864 ms em X11 via Xwayland e 68,527 ms e 48,122 ms em
+  Wayland. RSS e CPU ociosa passaram em todas as células. Seis jornadas X11 e
+  a jornada Wayland passaram no executável normal, com retorno de foco X11
+  idêntico em RGB. Q10 foi aprovado no grafo efetivo e no snapshot RustSec de
+  2026-12-01. O aviso de `ttf-parser 0.25.1` segue a exceção vigente. O perfil
+  SVG do Ox preserva os assets embutidos e exclui o processamento de texto
+  SVG e a compilação de `rustybuzz`. Os resultados anteriores ficam na
+  [revalidação do F0](tasks/FECHAMENTO-F0-20261201.md#revisão-r5--2026-12-01).
+  [Integração do D14](tasks/INTEGRACAO-D14-20261202.md) · [Matriz nativa](tasks/INTEGRACAO-D14-20261202/gui/matrix-report.md)
+- `local-persistence`: AC-01–07 UNVERIFIED. A [preparação da comparação](tasks/PREFLIGHT-PERSISTENCIA-20261201.md)
+  recompôs 83 payloads, mapeou 54 variantes, resolveu 159 dependências Linux,
+  passou no Cargo check offline e verificou seis casos neutros e o limite de admissão.
+  Plano aprovado. Congelamento e prontidão pré-ensaio INCONCLUSIVE por ausência do
+  notice aplicável à revisão exata de `iced_tiny_skia 0.14.1` no pacote do
+  experimento. Ensaios aguardam a revisão do congelamento e o aceite da
+  preparação no grafo que será ensaiado. D5/D6 permanecem pendentes.
+- `ide-shell`: AC-02, AC-03, AC-07 e AC-08 APPROVED. AC-01 e AC-04–06 INCONCLUSIVE.
+  A seleção troca a tela da bancada e a assinatura usa os SVGs originais.
+  [Navegação e marca](tasks/NAVEGACAO-MARCA-20261201.md)
+- `bootstrap` AC-02 e `local-task-ui` AC-05 APPROVED; os demais ACs de produto INCONCLUSIVE
+  ou UNVERIFIED.
+- Agentes reais, grafo e persistência de tarefas: não implementados.
+
+## Fluxo de trabalho
+
+Fonte de skills: `.codex/skills`, com descoberta CLI/IDE qualificada na
+[transição](../docs/decisions/skills-agents-discovery.md). Correção de localização registrada na r3 de
+[FLUXO-SDD-20261130](tasks/FLUXO-SDD-20261130.md). Coesão atual e evidência:
+[spec do fluxo](specs/fluxo-sdd.md) e [task de coesão concluída](tasks/COESAO-SDD-20261201.md).
+
+Validação Codex e retorno à análise em qualificação na
+[VALIDACAO-CODEX-20261203](tasks/VALIDACAO-CODEX-20261203.md), com três critérios próprios
+na spec do fluxo. A segunda validação Codex aprovou os três critérios após observar o
+lançamento nas duas rotas, os casos fictícios e o retorno à análise. A auditoria
+independente posterior segue pendente.
+
+A [correção da varredura de 3 de dezembro](tasks/VARREDURA-20261204.md) teve as correções locais aplicadas na r2; o aceite integral permanece incompleto.
+A revisão r14 reabre análise e planejamento após parecer r13 REJECTED:535Bandit e faltas nativas/processuais permanecem;195coordenadas Gitleaks e12blobs+2aux/211árvores foram reobservados com limites. Foram acrescentados critérios explícitos para explicar a origem dos relatórios com docs Ox/Toolbox e mapear os12blobs autorizados. Fontes documentais e viabilidade nativa são o novo escopo, sem repetir gates idênticos ou contornar readonly. A revisão r13 reabriu análise e planejamento após interrupção r12 INCONCLUSIVE por categoria de identidade operacional excluída. Houve leitura inicial truncada e nenhum teste/scanner independente; a origem da categoria permanece indeterminada. O diagnóstico nativo único sem pacote/arquivos/ferramentas não reproduziu a categoria; controles gerenciados preservados e resultado somente categorial, sem prova global de exclusividade. Reconstrução positiva executada após matriz: seis documentos rederivados/oito testes, helper de projeção e colisão com14testes, Ruff0. QA candidato preserva309fontes anteriores+quatro métodos/testes novos, schemas e metadados sem alteração funcional de políticas. Coleta R13 confirmou3582arquivos/313Python estáveis: quatro scanners0 e535Bandit nas mesmas coordenadas; os309Python anteriores intactos. Selagem/validação dependentes ainda pendentes, sem inferir causa exclusiva da categoria. A revisão r12 reabriu análise e planejamento após parecer r11 REJECTED. A sessão confirmou535Bandit e observações favoráveis dos reparos de cobertura/inventário/contexto lexical, mas somente AC08 tem aceite integral. Permanecem gates/GUI/integração/complete e lacunas de contexto; catálogo e instruções automáticas relatados não permitem certificar exclusividade. A execução r12 derivou21linhas de oito contrapartes positivas sem abrir os três manifests; controles Gitleaks positivos/negativos passaram, preservando limites de origem. O trace nominal Machete liga dois eventos de cwd/argv e conta com16negativos modelados, sem transpor o ensaio para aceite independente. Métodos/materiais e tentativas estão retidos; a próxima sessão começa por categorias de contexto observadas, mantendo controles gerenciados. Coleta r12 confirmou3374arquivos/309Python sem drift, quatro scanners0 e Bandit535 com coordenadas idênticas à r11. Selagem/validação r12 em andamento. A revisão r11 executou o plano após parecer r10 REJECTED e matriz nominal. O checador de inventário passou em13métodos e Ruff; distingue414arquivos consumidos, cinco referências e419materiais de aplicação, além das configurações. A primeira preparação recusou igualdade incorreta entre dois conjuntos de414: a interseção é409 e a união419. Houve retorno à análise/matriz e contraprovas por membro antes da nova coleta. O parser de cobertura passou18métodos; o reparo sequencial dos dois destinos finais passou cinco métodos e repetiu as18regressões, preservando as contraprovas e o estágio anterior. A coleta sucessora r11 observou3189arquivos/307Python sem drift, após preservar a primeira com3156 e corrigir os dois métodos de inventário: Ruff/Gitleaks/Opengrep/YARA0 e Bandit535 (329médias/206baixas,nenhuma alta/erro). Os três acréscimos são de fontes novas de testes/execução; a nova validação independente ainda está pendente. Novos controles contextuais abrangem14alocações e29chamadas guardadas, sem disposição coletiva de segurança. Permanecem532Bandit, com88imports e50comparações individualizados sem baseline;279B108 e115B603 sem disposição integral. O parecer confirmou174coordenadas Gitleaks e resolveu a interpretação do universo Deny, mas apontou qualificação insuficiente do JSON de cobertura e definição inconsistente da contagem de aplicação do pacote. Os gates/GUI independentes,21coordenadas históricas e run completo seguem pendentes. A revisão r10 corrigiu os quatro consumidores r5, os doze freezes e dez modos diagnósticos r4, os seis destinos do finalizador e a propagação de falhas no init do backend, após retorno à análise e matriz. Testes focais, contraprovas e Ruff passaram; a integração também corrigiu o transporte dos testes e seu executor antes de selar. O grafo efetivo e o Deny nativo não reproduziram os conflitos estáticos do universo metadata; políticas e dependências ficaram intactas. Novos materiais delimitam174linhas históricas,50comparações B108, células públicas de frescor e eventos factuais dos ciclos, sem aceite antecipado. A repetição nativa r10 passou nas12células e jornadas, com32inputs estáveis e nenhuma compilação detectada em280amostras; o limite é amostral e não equivale a aceite independente. A primeira tentativa parou por quota antes das medições e foi preservada. A primeira coleta conjunta confirmou290fontes sem drift e encontrou um erro Ruff numa cópia intermediária do método. Após análise/matriz e reparo sem excluir fontes, a sucessora observou2885arquivos/290Python: Ruff/Gitleaks/Opengrep/YARA0, Bandit532 (329médias/203baixas, sem alta/erro) e nenhum drift. A sessão independente r10 terminou REJECTED; o registro preserva o parecer e o retorno integral à r11, sem disposição coletiva dos avisos. O parecer r9 REJECTED e Bandit525 permanecem preservados, sem aprovação coletiva dos avisos. A correção r8 dos reparos anteriormente apontados permanece preservada. Os doze runners passaram a reservar log/recibo antes dos filhos; os dois runners centrais incluem os cinco forks e os assets consumidos, com proteção dos destinos iniciais. Init e coverage-report também preservam saídas, apoiados por contraprovas e controle real da equivalência JSON. Os dois formatters receberam binding do sucessor atual com preservação de recibo e contraprovas; o parecer independente r8 confirmou o Bandit residual e apontou perda de runtime no oráculo que corta após o primeiro cfg(test). A r9 implementou sufixos exatos vinculados com preservação de código posterior e terminadores, dezesseis métodos locais e contraprovas das preimagens; aguarda nova validação independente. O Deny foi qualificado no ambiente local, mantendo explícito o impedimento de cache/escrita do transporte readonly, sem afrouxar o gate oficial. A coleta r9 sobre 2364 arquivos/269 Python terminou sem drift: Ruff/Gitleaks/Opengrep/YARA 0 e Bandit 525 (327 médias/198 baixas, nenhuma alta ou erro), com dois B108 novos nas fixtures e corpus idêntico ao pacote independente. A sessão nativa r9 terminou com CLI0 e parecer REJECTED; seus estados e limites estão preservados. A coleta final r8 sobre2152arquivos/266Python terminou sem drift: quatro scanners0 e Bandit523 (325médios/198baixos,nenhum B607/alto/erro); as oito adições são de fontes novas e os dois B607 deformatters foram removidos. O inventário final Cargo foi corrigido e reobservado em fixtures e Machete nativo; as chamadas desktop receberam paths absolutos com guardas. Os dois runners receberam bindings atuais da toolchain e reservas exclusivas de resultados, com14 métodos controlados e Ruff passando. A coleta focal corrigida r7 sobre1869arquivos/260Python terminou sem drift: Ruff/Gitleaks/Opengrep/YARA0 e Bandit517 (322médias/195baixas,nenhuma alta). O corpus Python coincide em nomes/hashes com o pacote independente selado; a coleta anterior que omitiu um teste permanece registrada como limitada. A observação independente r7 preserva564relativos; a reprodução absoluta no mesmo pacote confirma517 e a diferença instrumental47,sem aceite dos avisos. RustSec e comparações integrais de buffers têm novos oráculos readonly preparados. A matriz nativa r7 passou nas12células na segunda tentativa, com21de278amostras contendo compilação e sem promessa de exclusividade; a primeira falha permanece preservada. O parecer r7 está preservado e as pendências percorrerão nova validação após as correções r8; o run completo continua pendente. Vinte fontes na r4
+receberam correções de preservação de logs/recibos, validação de binários e caminhos
+temporários e preflight de patches experimentais. As contraprovas detectaram os
+defeitos nos originais preservados. A matriz nominal e os testes de implementação
+passaram, assim como a reobservação Rust/raster. A coleta focal de 689 inputs e 232
+fontes Python terminou sem drift e devolveu três ocorrências Ruff dos testes à
+correção. Os 19 casos D14 e o Ruff configurado passaram após o ajuste pontual.
+A segunda coleta observou 718 inputs sem drift, com Ruff, Opengrep e YARA aprovados na execução.
+Bandit manteve 501 ocorrências contextuais; dois alertas Gitleaks do
+manifesto correspondem a hashes de fontes conferidos e aguardam revisão independente.
+O parecer r4 identificou escritas truncantes ainda presentes no builder D14 e no replay
+do renderer. Sua coleta Bandit alcançou 496 ocorrências em 187 fontes, com cobertura
+diferente das 501 em 232 fontes da execução. Os dois falsos positivos Gitleaks foram
+comprovados, e duas exceções exatas com contraprovas foram implementadas na r5.
+Sete replays/builders receberam reservas antes de efeitos; o launcher ganhou controles
+de propriedade/modo. O pacote independente foi ampliado para 241 fontes Python e
+416 inputs Rust. Os testes de preservação e artefatos passaram na execução; o aceite
+aguarda a nova sessão independente. A matriz nominal
+r5 passou antes das atribuições, e AC-10 agora explicita a observação do ciclo obrigatório.
+A coleta nativa da execução passou em X11 e nas jornadas, mas uma célula Wayland
+violou o orçamento e teve seus brutos preservados para diagnóstico focal. Dois replays
+isolados passaram, mas a matriz Wayland pós-correção falhou em outra célula sob forte
+pressão do host; AC-06 continua sem aceite, aguardando matriz integral em janela controlada.
+Deny, audit, OSV, Trivy e Grype focais passaram offline no lock atual, sem substituir
+o run completo ou a revisão independente.
+A coleta focal r5 normalizada, em 1113 inputs e 241 fontes Python sem drift, passou
+em Ruff/YARA; Bandit apontou 519 ocorrências e Opengrep apontou exec dinâmico no teste
+novo. Gitleaks apontou 22 locais em recibos; a proveniência dos hashes foi conferida
+na execução e a disposição independente continua pendente. O parecer r5 confirmou snapshot sem usvg e auxiliares Wayland sem binding; ambos
+foram corrigidos na r6 e estão em revalidação. A jornada e seis células Wayland r6
+passaram numericamente, com zero drift, mas houve compilação concorrente observada;
+a exclusividade não foi comprovada. A coleta completa pública tem 26 checks, e
+continua dependendo do recibo permitido do mantenedor.
+O aceite depende das correções, nova validação Codex e do resultado de `run --scope complete`
+sobre a entrega estabilizada, além da resolução das pendências enumeradas.
+A revisão r3 trata o novo run `ox-run-WUmzx48z`: 1481 achados Ruff em 176 scripts
+históricos e falhas de evidência desatualizada nos checks de governança. Os 1175
+itens informados foram reconciliados como grupos das 1481 ocorrências Ruff. Foram
+corrigidos 187 scripts operacionais, com os originais preservados byte a byte.
+A coleta final em 227 fontes Python zerou Ruff e Opengrep; Gitleaks/YARA também
+passaram. Bandit caiu de 2099 para 485 ocorrências (279 médias e 206 baixas), sem
+alta ou erro do scanner. As ocorrências restantes têm classificação e condições
+de retomada, sem baseline nova nem aceitação automática. A task permanece incompleta.
+Os snapshots de Machete/Geiger/Coverage passaram a vincular as entradas consumidas
+da aplicação e sua configuração. O Opengrep recebeu raiz explícita para conservar
+a exclusão estreita de application/vendor. As contraprovas nativas detectam mudanças
+relevantes e continuam analisando application/vendorized e scripts/vendor.
+A inicialização da validação independente foi bloqueada pelo filesystem e a
+repetição foi cancelada durante aprovação; não há novo aceite dessa revisão.
+O grafo atual usa kurbo 0.11.3 e miniz_oxide 0.9.1 únicos. PNG foi atualizado
+nos forks, e usvg conserva texto opcional com HarfRust no lugar de rustybuzz.
+Os dois locks standalone obsoletos dos vendors foram retirados com proveniência;
+o lock do workspace e os binários ensaiados permaneceram iguais nessa retirada.
+Clippy/Deny estritos, workspace, codecs, raster, 12 células nativas e jornadas
+passaram na execução delimitada. RustSec foi renovado até 2026-12-09; Audit,
+OSV, Trivy/Grype da aplicação inteira e Ruff/Bandit das 39 fontes ativas passaram.
+Os 195 falsos positivos de Gitleaks receberam comprovação individual e regras
+exatas; dois scripts de evidência sem consumidor operacional viraram transcrições
+byte-idênticas. Links históricos têm origem vinculada aos bytes e o CI upstream
+inativo foi retirado com proveniência. Na r2, o aceite independente preservou AC-01
+no recorte original e aprovou AC-03; a r3 retomou a cobertura atual como UNVERIFIED.
+Os demais critérios mantêm limites de ambiente/histórico, envelope nativo e uma
+divergência na cópia temporária da licença OFL, sem alteração do canônico. O
+inventário corretivo separado não renova o parecer. Os limites por fase ficam no registro. History completo e auditoria independente externa
+permanecem a cargo do mantenedor. Resultados anteriores do produto conservam seus
+inputs observados; a requalificação desta mudança é tratada pelo AC-06 da task.
+
+## Comandos
+
+Do SDD: no [workflow](workflow.md). Do produto, em `application/`:
+
+```bash
+cargo test --workspace --locked --offline
+cargo clippy --workspace --all-targets --locked --offline -- -D warnings
+cargo run -p ox-app --bin ox
+```
+
+Verificação completa: [workflow](workflow.md#verificação-completa).
+Automação Bash: [scripts/README.md](../scripts/README.md).
+
+## Decisões pendentes
+
+[docs/decisions/open-questions.md](../docs/decisions/open-questions.md) (RQ-03).

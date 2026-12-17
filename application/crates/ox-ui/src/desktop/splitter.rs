@@ -7,11 +7,13 @@ struct Splitter {
     rest: Color,
     /// Interaction color while hovered or dragged.
     color: Color,
+    width: f32,
+    draggable: bool,
     active: bool,
 }
 impl Widget<Message, Theme, iced::Renderer> for Splitter {
     fn size(&self) -> Size<Length> {
-        Size::new(Length::Fixed(6.0), Length::Fill)
+        Size::new(Length::Fixed(self.width), Length::Fill)
     }
     fn layout(
         &mut self,
@@ -19,7 +21,7 @@ impl Widget<Message, Theme, iced::Renderer> for Splitter {
         _: &iced::Renderer,
         limits: &layout::Limits,
     ) -> layout::Node {
-        layout::Node::new(limits.resolve(6, Length::Fill, Size::ZERO))
+        layout::Node::new(limits.resolve(self.width, Length::Fill, Size::ZERO))
     }
     fn update(
         &mut self,
@@ -32,10 +34,12 @@ impl Widget<Message, Theme, iced::Renderer> for Splitter {
         shell: &mut iced::advanced::Shell<'_, Message>,
         _: &Rectangle,
     ) {
-        if matches!(
-            event,
-            iced::Event::Mouse(mouse::Event::ButtonPressed(mouse::Button::Left))
-        ) && cursor.is_over(layout.bounds())
+        if self.draggable
+            && matches!(
+                event,
+                iced::Event::Mouse(mouse::Event::ButtonPressed(mouse::Button::Left))
+            )
+            && cursor.is_over(layout.bounds())
         {
             shell.publish(Message::SidebarStart(
                 cursor.position().map_or(0.0, |p| p.x - layout.bounds().x),
@@ -55,22 +59,14 @@ impl Widget<Message, Theme, iced::Renderer> for Splitter {
     ) {
         use iced::advanced::Renderer as _;
         let b = layout.bounds();
-        let engaged = self.active || cursor.is_over(b);
+        let engaged = self.draggable && (self.active || cursor.is_over(b));
+        let width = if engaged { 4.0 } else { 1.0 };
         renderer.fill_quad(
             renderer::Quad {
                 bounds: Rectangle {
-                    x: b.x
-                        + if self.active || cursor.is_over(b) {
-                            1.0
-                        } else {
-                            2.5
-                        },
+                    x: b.x + (b.width - width) / 2.0,
                     y: b.y,
-                    width: if self.active || cursor.is_over(b) {
-                        4.0
-                    } else {
-                        1.0
-                    },
+                    width,
                     height: b.height,
                 },
                 ..Default::default()
@@ -86,17 +82,25 @@ impl Widget<Message, Theme, iced::Renderer> for Splitter {
         _: &Rectangle,
         _: &iced::Renderer,
     ) -> mouse::Interaction {
-        if self.active || cursor.is_over(layout.bounds()) {
+        if self.draggable && (self.active || cursor.is_over(layout.bounds())) {
             mouse::Interaction::ResizingHorizontally
         } else {
             mouse::Interaction::None
         }
     }
 }
-pub(super) fn divider<'a>(rest: Color, color: Color, active: bool) -> Element<'a, Message> {
+pub(super) fn divider<'a>(
+    rest: Color,
+    color: Color,
+    openness: f32,
+    draggable: bool,
+    active: bool,
+) -> Element<'a, Message> {
     Element::new(Splitter {
         rest,
         color,
+        width: openness.mul_add(5.0, 1.0),
+        draggable,
         active,
     })
 }

@@ -1,0 +1,1351 @@
+{
+  "method": "Read-only AST source facts. Absolute path targets and non-Python material were not accessed.",
+  "sources": {
+    "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/check.py": {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/check.py",
+      "sha256": "6966afcf8a08166021c600269e8b750bb526361477897765bd9d805e1e802c96",
+      "size": 3480,
+      "module_path_bindings": [],
+      "absolute_literals": [],
+      "process_calls": [],
+      "imports": [
+        {
+          "line": 8,
+          "statement": "import json"
+        },
+        {
+          "line": 9,
+          "statement": "from pathlib import Path"
+        },
+        {
+          "line": 11,
+          "statement": "from prepare import BUILD, ROOT, TASK, safe, sha"
+        }
+      ],
+      "functions": [
+        {
+          "name": "read",
+          "line": 14,
+          "end_line": 15,
+          "parameters": [
+            "path"
+          ]
+        },
+        {
+          "name": "main",
+          "line": 18,
+          "end_line": 82,
+          "parameters": []
+        }
+      ],
+      "file_operations": [
+        {
+          "line": 15,
+          "function": "read",
+          "method": "read_bytes",
+          "receiver": "safe(path)",
+          "mode": null
+        }
+      ],
+      "path_guards": [
+        {
+          "line": 22,
+          "function": "main",
+          "text": "p.is_relative_to(TASK / 'historical')",
+          "truncated": false
+        },
+        {
+          "line": 30,
+          "function": "main",
+          "text": "p.is_relative_to(BUILD / 'raw')",
+          "truncated": false
+        },
+        {
+          "line": 63,
+          "function": "main",
+          "text": "p.is_relative_to(BUILD / 'dependency-source')",
+          "truncated": false
+        },
+        {
+          "line": 71,
+          "function": "main",
+          "text": "p.is_relative_to(BUILD / 'notices')",
+          "truncated": false
+        }
+      ]
+    },
+    "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/dependencies.py": {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/dependencies.py",
+      "sha256": "cfc9706787380785a303d15263d08a3c76f6cbc284fc5c616c094e96a201f263",
+      "size": 16492,
+      "module_path_bindings": [
+        {
+          "line": 24,
+          "statement": "TARGET = 'x86_64-unknown-linux-gnu'"
+        }
+      ],
+      "absolute_literals": [
+        {
+          "line": 394,
+          "value": "/"
+        },
+        {
+          "line": 23,
+          "value": "/home/rodrigo/.cargo/registry/cache"
+        },
+        {
+          "line": 135,
+          "value": "/"
+        },
+        {
+          "line": 172,
+          "value": "/"
+        },
+        {
+          "line": 368,
+          "value": "/proc/meminfo"
+        }
+      ],
+      "process_calls": [
+        {
+          "line": 32,
+          "function": "command",
+          "api": "subprocess.run",
+          "argv": "args",
+          "shell": null,
+          "shell_keyword_absent": true,
+          "keyword_unpacking": false,
+          "env_cwd_executable": {
+            "cwd": "cwd",
+            "env": "env"
+          },
+          "local_callers": [
+            {
+              "line": 226,
+              "text": "command(args, env=env)",
+              "truncated": false
+            },
+            {
+              "line": 363,
+              "text": "command(['findmnt', '-T', str(BUILD), '-J', '-o', 'TARGET,SOURCE,FSTYPE,OPTIONS,AVAIL'])",
+              "truncated": false
+            },
+            {
+              "line": 366,
+              "text": "command(['uname', '-a'])",
+              "truncated": false
+            },
+            {
+              "line": 367,
+              "text": "command(['lscpu'])",
+              "truncated": false
+            }
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "line": 9,
+          "statement": "import hashlib as hashlib"
+        },
+        {
+          "line": 10,
+          "statement": "import json"
+        },
+        {
+          "line": 11,
+          "statement": "import os"
+        },
+        {
+          "line": 12,
+          "statement": "import re"
+        },
+        {
+          "line": 13,
+          "statement": "import subprocess"
+        },
+        {
+          "line": 14,
+          "statement": "import tarfile"
+        },
+        {
+          "line": 15,
+          "statement": "import tomllib"
+        },
+        {
+          "line": 16,
+          "statement": "from pathlib import Path"
+        },
+        {
+          "line": 18,
+          "statement": "from prepare import BUILD, ROOT, TASK, preserve, safe, sha"
+        }
+      ],
+      "functions": [
+        {
+          "name": "save",
+          "line": 27,
+          "end_line": 28,
+          "parameters": [
+            "name",
+            "value"
+          ]
+        },
+        {
+          "name": "command",
+          "line": 31,
+          "end_line": 39,
+          "parameters": [
+            "args",
+            "cwd",
+            "env"
+          ]
+        },
+        {
+          "name": "cfg_match",
+          "line": 42,
+          "end_line": 84,
+          "parameters": [
+            "expr",
+            "cfg"
+          ]
+        },
+        {
+          "name": "main",
+          "line": 87,
+          "end_line": 402,
+          "parameters": []
+        },
+        {
+          "name": "parse",
+          "line": 49,
+          "end_line": 79,
+          "parameters": []
+        },
+        {
+          "name": "depkey",
+          "line": 243,
+          "end_line": 248,
+          "parameters": [
+            "spec"
+          ]
+        }
+      ],
+      "file_operations": [
+        {
+          "line": 88,
+          "function": "main",
+          "method": "read_text",
+          "receiver": "TASK / 'historical/Cargo.lock'",
+          "mode": null
+        },
+        {
+          "line": 102,
+          "function": "main",
+          "method": "read_text",
+          "receiver": "TASK / 'historical/successor/licenses.json'",
+          "mode": null
+        },
+        {
+          "line": 104,
+          "function": "main",
+          "method": "read_text",
+          "receiver": "TASK / 'historical/native-source.json'",
+          "mode": null
+        },
+        {
+          "line": 129,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "path",
+          "mode": null
+        },
+        {
+          "line": 202,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "TASK / 'historical/Cargo.toml'",
+          "mode": null
+        },
+        {
+          "line": 203,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "TASK / 'historical/Cargo.lock'",
+          "mode": null
+        },
+        {
+          "line": 208,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "BUILD / 'Cargo.lock'",
+          "mode": null
+        },
+        {
+          "line": 251,
+          "function": "main",
+          "method": "read_text",
+          "receiver": "BUILD / 'Cargo.toml'",
+          "mode": null
+        },
+        {
+          "line": 134,
+          "function": "main",
+          "method": "open",
+          "receiver": "tarfile",
+          "mode": "path"
+        },
+        {
+          "line": 368,
+          "function": "main",
+          "method": "read_text",
+          "receiver": "Path('/proc/meminfo')",
+          "mode": null
+        },
+        {
+          "line": 228,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "BUILD / 'Cargo.lock'",
+          "mode": null
+        }
+      ],
+      "path_guards": [
+        {
+          "line": 107,
+          "function": "main",
+          "text": "Path(f['path']).relative_to('.local/build/persistence-experiment-preflight-20261105/dependency-source')",
+          "truncated": false
+        },
+        {
+          "line": 235,
+          "function": "main",
+          "text": "dest.relative_to(ROOT)",
+          "truncated": false
+        },
+        {
+          "line": 164,
+          "function": "main",
+          "text": "dest.relative_to(ROOT)",
+          "truncated": false
+        },
+        {
+          "line": 179,
+          "function": "main",
+          "text": "dest.relative_to(ROOT)",
+          "truncated": false
+        }
+      ]
+    },
+    "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/finish.py": {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/finish.py",
+      "sha256": "d246e8fc7e0ded449beeff9a2d016c46061024c0a924351319f947fc0282ca54",
+      "size": 4311,
+      "module_path_bindings": [],
+      "absolute_literals": [],
+      "process_calls": [],
+      "imports": [
+        {
+          "line": 4,
+          "statement": "import json"
+        },
+        {
+          "line": 5,
+          "statement": "from pathlib import Path"
+        },
+        {
+          "line": 7,
+          "statement": "from prepare import BUILD, ROOT, TASK, preserve, safe, sha"
+        }
+      ],
+      "functions": [
+        {
+          "name": "main",
+          "line": 10,
+          "end_line": 100,
+          "parameters": []
+        }
+      ],
+      "file_operations": [
+        {
+          "line": 12,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "path",
+          "mode": null
+        },
+        {
+          "line": 27,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "metadata_path",
+          "mode": null
+        },
+        {
+          "line": 25,
+          "function": "main",
+          "method": "write_text",
+          "receiver": "path",
+          "mode": null
+        },
+        {
+          "line": 40,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "TASK / 'dependency-archives.json'",
+          "mode": null
+        },
+        {
+          "line": 42,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "TASK / 'license-checks.json'",
+          "mode": null
+        },
+        {
+          "line": 23,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "path",
+          "mode": null
+        },
+        {
+          "line": 61,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "source",
+          "mode": null
+        },
+        {
+          "line": 91,
+          "function": "main",
+          "method": "read_text",
+          "receiver": "TASK / 'linux-closure.json'",
+          "mode": null
+        }
+      ],
+      "path_guards": [
+        {
+          "line": 19,
+          "function": "main",
+          "text": "(BUILD / 'metadata-3.json').relative_to(ROOT)",
+          "truncated": false
+        }
+      ]
+    },
+    "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/admission.py": {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/admission.py",
+      "sha256": "a30091d108902a44d8d7755cc709bb4d589de5f86fd775af8210907dbf7dff7c",
+      "size": 5967,
+      "module_path_bindings": [],
+      "absolute_literals": [],
+      "process_calls": [],
+      "imports": [
+        {
+          "line": 8,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 9,
+          "statement": "import json"
+        },
+        {
+          "line": 10,
+          "statement": "import os"
+        },
+        {
+          "line": 11,
+          "statement": "from pathlib import Path"
+        },
+        {
+          "line": 13,
+          "statement": "from supervisor import BUILD, FIXTURE, ROOT, safe"
+        }
+      ],
+      "functions": [
+        {
+          "name": "digest",
+          "line": 20,
+          "end_line": 25,
+          "parameters": [
+            "path"
+          ]
+        },
+        {
+          "name": "allocation",
+          "line": 28,
+          "end_line": 38,
+          "parameters": []
+        },
+        {
+          "name": "materialize",
+          "line": 41,
+          "end_line": 69,
+          "parameters": [
+            "path",
+            "length",
+            "offset"
+          ]
+        },
+        {
+          "name": "main",
+          "line": 72,
+          "end_line": 160,
+          "parameters": []
+        },
+        {
+          "name": "capture",
+          "line": 84,
+          "end_line": 94,
+          "parameters": [
+            "identity",
+            "inputs"
+          ]
+        }
+      ],
+      "file_operations": [
+        {
+          "line": 22,
+          "function": "digest",
+          "method": "open",
+          "receiver": "path",
+          "mode": "'rb'"
+        },
+        {
+          "line": 59,
+          "function": "materialize",
+          "method": "open",
+          "receiver": "path",
+          "mode": "'xb'"
+        },
+        {
+          "line": 149,
+          "function": "main",
+          "method": "open",
+          "receiver": "target",
+          "mode": "'xb'"
+        },
+        {
+          "line": 146,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "target",
+          "mode": null
+        }
+      ],
+      "path_guards": [
+        {
+          "line": 21,
+          "function": "digest",
+          "text": "hashlib.sha256()",
+          "truncated": false
+        },
+        {
+          "line": 45,
+          "function": "materialize",
+          "text": "hashlib.sha256()",
+          "truncated": false
+        },
+        {
+          "line": 78,
+          "function": "main",
+          "text": "area.mkdir(parents=True, exist_ok=True)",
+          "truncated": false
+        },
+        {
+          "line": 34,
+          "function": "allocation",
+          "text": "p.is_symlink()",
+          "truncated": false
+        }
+      ]
+    },
+    "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py": {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+      "sha256": "d974c680418f5cd60efddddfddac83d57fdcbb5496d672e0681ad2d87d603499",
+      "size": 7043,
+      "module_path_bindings": [
+        {
+          "line": 19,
+          "statement": "TASK = ROOT / 'sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201'"
+        }
+      ],
+      "absolute_literals": [],
+      "process_calls": [
+        {
+          "line": 145,
+          "function": "main",
+          "api": "subprocess.Popen",
+          "argv": "command",
+          "shell": null,
+          "shell_keyword_absent": true,
+          "keyword_unpacking": false,
+          "env_cwd_executable": {
+            "cwd": "cwd",
+            "env": "env"
+          },
+          "local_callers": [
+            {
+              "line": 202,
+              "text": "main()",
+              "truncated": false
+            }
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "line": 7,
+          "statement": "import argparse"
+        },
+        {
+          "line": 8,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 9,
+          "statement": "import json"
+        },
+        {
+          "line": 10,
+          "statement": "import os"
+        },
+        {
+          "line": 11,
+          "statement": "import subprocess"
+        },
+        {
+          "line": 12,
+          "statement": "import sys"
+        },
+        {
+          "line": 13,
+          "statement": "import time"
+        },
+        {
+          "line": 14,
+          "statement": "from pathlib import Path as Path"
+        },
+        {
+          "line": 16,
+          "statement": "from admission import CAP, allocation"
+        },
+        {
+          "line": 17,
+          "statement": "from supervisor import BUILD, FIXTURE, ROOT, identifier, safe"
+        }
+      ],
+      "functions": [
+        {
+          "name": "sha",
+          "line": 24,
+          "end_line": 29,
+          "parameters": [
+            "path"
+          ]
+        },
+        {
+          "name": "write_new",
+          "line": 32,
+          "end_line": 37,
+          "parameters": [
+            "path",
+            "data"
+          ]
+        },
+        {
+          "name": "main",
+          "line": 40,
+          "end_line": 198,
+          "parameters": []
+        }
+      ],
+      "file_operations": [
+        {
+          "line": 26,
+          "function": "sha",
+          "method": "open",
+          "receiver": "path",
+          "mode": "'rb'"
+        },
+        {
+          "line": 36,
+          "function": "write_new",
+          "method": "open",
+          "receiver": "path",
+          "mode": "'xb'"
+        },
+        {
+          "line": 75,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "p",
+          "mode": null
+        },
+        {
+          "line": 144,
+          "function": "main",
+          "method": "open",
+          "receiver": "stdout_path",
+          "mode": "'xb'"
+        },
+        {
+          "line": 144,
+          "function": "main",
+          "method": "open",
+          "receiver": "stderr_path",
+          "mode": "'xb'"
+        }
+      ],
+      "path_guards": [
+        {
+          "line": 25,
+          "function": "sha",
+          "text": "hashlib.sha256()",
+          "truncated": false
+        },
+        {
+          "line": 48,
+          "function": "main",
+          "text": "logdir.mkdir(parents=True, exist_ok=False)",
+          "truncated": false
+        },
+        {
+          "line": 34,
+          "function": "write_new",
+          "text": "p.is_symlink()",
+          "truncated": false
+        },
+        {
+          "line": 94,
+          "function": "main",
+          "text": "safe(BUILD).mkdir(parents=True, exist_ok=True)",
+          "truncated": false
+        },
+        {
+          "line": 58,
+          "function": "main",
+          "text": "p.is_symlink()",
+          "truncated": false
+        },
+        {
+          "line": 53,
+          "function": "main",
+          "text": "p.is_symlink()",
+          "truncated": false
+        },
+        {
+          "line": 78,
+          "function": "main",
+          "text": "hashlib.sha256(data)",
+          "truncated": false
+        }
+      ]
+    },
+    "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/inspect.py": {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/inspect.py",
+      "sha256": "7bd4b18a5825cd562b4c9e642cf4fc5446da3c2dd1cc03af41a55e10921ee46b",
+      "size": 6085,
+      "module_path_bindings": [
+        {
+          "line": 13,
+          "statement": "TASK = ROOT / 'sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral'"
+        }
+      ],
+      "absolute_literals": [],
+      "process_calls": [],
+      "imports": [
+        {
+          "line": 7,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 8,
+          "statement": "import json"
+        },
+        {
+          "line": 9,
+          "statement": "from pathlib import Path"
+        },
+        {
+          "line": 11,
+          "statement": "from supervisor import BUILD, CASES, ROOT, safe"
+        }
+      ],
+      "functions": [
+        {
+          "name": "digest",
+          "line": 17,
+          "end_line": 22,
+          "parameters": [
+            "path"
+          ]
+        },
+        {
+          "name": "main",
+          "line": 25,
+          "end_line": 155,
+          "parameters": []
+        },
+        {
+          "name": "observe",
+          "line": 29,
+          "end_line": 37,
+          "parameters": [
+            "ref"
+          ]
+        },
+        {
+          "name": "charge",
+          "line": 44,
+          "end_line": 52,
+          "parameters": [
+            "capture"
+          ]
+        }
+      ],
+      "file_operations": [
+        {
+          "line": 19,
+          "function": "digest",
+          "method": "open",
+          "receiver": "path",
+          "mode": "'rb'"
+        },
+        {
+          "line": 26,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "TASK / 'admission-manifest.json'",
+          "mode": null
+        },
+        {
+          "line": 79,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "run / 'results.json'",
+          "mode": null
+        },
+        {
+          "line": 120,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "p",
+          "mode": null
+        },
+        {
+          "line": 151,
+          "function": "main",
+          "method": "open",
+          "receiver": "path",
+          "mode": "'xb'"
+        },
+        {
+          "line": 148,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "path",
+          "mode": null
+        },
+        {
+          "line": 127,
+          "function": "main",
+          "method": "open",
+          "receiver": "dest",
+          "mode": "'xb'"
+        },
+        {
+          "line": 91,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "run / (name + '-events.jsonl')",
+          "mode": null
+        },
+        {
+          "line": 105,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "run / (name + '-effects.jsonl')",
+          "mode": null
+        },
+        {
+          "line": 124,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "dest",
+          "mode": null
+        }
+      ],
+      "path_guards": [
+        {
+          "line": 18,
+          "function": "digest",
+          "text": "hashlib.sha256()",
+          "truncated": false
+        },
+        {
+          "line": 122,
+          "function": "main",
+          "text": "dest.parent.mkdir(parents=True, exist_ok=True)",
+          "truncated": false
+        },
+        {
+          "line": 134,
+          "function": "main",
+          "text": "hashlib.sha256(data)",
+          "truncated": false
+        }
+      ]
+    },
+    "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/supervisor.py": {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/supervisor.py",
+      "sha256": "f4d3b591e9a6e61a77f3a818cafc8eac65b9adc62e5f547f97e0b7e5570cee52",
+      "size": 11040,
+      "module_path_bindings": [
+        {
+          "line": 18,
+          "statement": "ROOT = Path('/home/rodrigo/Projetos/ox')"
+        },
+        {
+          "line": 19,
+          "statement": "BUILD = ROOT / '.local/build/persistence-experiment-preflight-20261201/neutral'"
+        }
+      ],
+      "absolute_literals": [
+        {
+          "line": 18,
+          "value": "/home/rodrigo/Projetos/ox"
+        },
+        {
+          "line": 111,
+          "value": "/usr/bin:/bin"
+        }
+      ],
+      "process_calls": [
+        {
+          "line": 105,
+          "function": "run_case",
+          "api": "subprocess.Popen",
+          "argv": "[str(safe(FIXTURE)), str(case), operation, outcome]",
+          "shell": null,
+          "shell_keyword_absent": true,
+          "keyword_unpacking": false,
+          "env_cwd_executable": {
+            "cwd": "run",
+            "env": "{'PATH': '/usr/bin:/bin'}"
+          },
+          "local_callers": [
+            {
+              "line": 264,
+              "text": "run_case(run, spec)",
+              "truncated": false
+            }
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "line": 9,
+          "statement": "import argparse"
+        },
+        {
+          "line": 10,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 11,
+          "statement": "import json"
+        },
+        {
+          "line": 12,
+          "statement": "import os"
+        },
+        {
+          "line": 13,
+          "statement": "import selectors"
+        },
+        {
+          "line": 14,
+          "statement": "import subprocess"
+        },
+        {
+          "line": 15,
+          "statement": "import time"
+        },
+        {
+          "line": 16,
+          "statement": "from pathlib import Path"
+        }
+      ],
+      "functions": [
+        {
+          "name": "safe",
+          "line": 32,
+          "end_line": 38,
+          "parameters": [
+            "path"
+          ]
+        },
+        {
+          "name": "identifier",
+          "line": 41,
+          "end_line": 47,
+          "parameters": [
+            "value"
+          ]
+        },
+        {
+          "name": "persist",
+          "line": 50,
+          "end_line": 53,
+          "parameters": [
+            "stream",
+            "value"
+          ]
+        },
+        {
+          "name": "run_case",
+          "line": 56,
+          "end_line": 252,
+          "parameters": [
+            "run",
+            "spec"
+          ]
+        },
+        {
+          "name": "main",
+          "line": 255,
+          "end_line": 278,
+          "parameters": []
+        },
+        {
+          "name": "log",
+          "line": 75,
+          "end_line": 87,
+          "parameters": [
+            "kind"
+          ]
+        },
+        {
+          "name": "send",
+          "line": 89,
+          "end_line": 95,
+          "parameters": [
+            "verb"
+          ]
+        },
+        {
+          "name": "kill_owned",
+          "line": 97,
+          "end_line": 102,
+          "parameters": []
+        }
+      ],
+      "file_operations": [
+        {
+          "line": 62,
+          "function": "run_case",
+          "method": "open",
+          "receiver": "safe(run / (name + '-events.jsonl'))",
+          "mode": "'xb'"
+        },
+        {
+          "line": 63,
+          "function": "run_case",
+          "method": "open",
+          "receiver": "safe(run / (name + '-effects.jsonl'))",
+          "mode": "'xb'"
+        },
+        {
+          "line": 64,
+          "function": "run_case",
+          "method": "open",
+          "receiver": "safe(run / (name + '-acks.jsonl'))",
+          "mode": "'xb'"
+        },
+        {
+          "line": 66,
+          "function": "run_case",
+          "method": "open",
+          "receiver": "safe(run / (name + '-' + label + '.bin'))",
+          "mode": "'xb'"
+        },
+        {
+          "line": 276,
+          "function": "main",
+          "method": "open",
+          "receiver": "safe(run / 'results.json')",
+          "mode": "'xb'"
+        },
+        {
+          "line": 219,
+          "function": "run_case",
+          "method": "read_bytes",
+          "receiver": "run / (name + '-effects.jsonl')",
+          "mode": null
+        },
+        {
+          "line": 267,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "safe(FIXTURE)",
+          "mode": null
+        },
+        {
+          "line": 168,
+          "function": "run_case",
+          "method": "read_bytes",
+          "receiver": "safe(case / 'effect.txt')",
+          "mode": null
+        }
+      ],
+      "path_guards": [
+        {
+          "line": 262,
+          "function": "main",
+          "text": "run.parent.mkdir(parents=True, exist_ok=True)",
+          "truncated": false
+        },
+        {
+          "line": 263,
+          "function": "main",
+          "text": "run.mkdir()",
+          "truncated": false
+        },
+        {
+          "line": 36,
+          "function": "safe",
+          "text": "p.is_symlink()",
+          "truncated": false
+        },
+        {
+          "line": 33,
+          "function": "safe",
+          "text": "path.is_relative_to(BUILD)",
+          "truncated": false
+        },
+        {
+          "line": 267,
+          "function": "main",
+          "text": "hashlib.sha256(safe(FIXTURE).read_bytes())",
+          "truncated": false
+        },
+        {
+          "line": 178,
+          "function": "run_case",
+          "text": "hashlib.sha256(effect)",
+          "truncated": false
+        },
+        {
+          "line": 188,
+          "function": "run_case",
+          "text": "hashlib.sha256(effect)",
+          "truncated": false
+        }
+      ]
+    },
+    "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/prepare.py": {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/prepare.py",
+      "sha256": "41dbbcdfd7d2646396985159fe623346f16cea35d1536934c81a5fb79d8ff427",
+      "size": 12043,
+      "module_path_bindings": [
+        {
+          "line": 15,
+          "statement": "ROOT = Path('/home/rodrigo/Projetos/ox')"
+        },
+        {
+          "line": 16,
+          "statement": "TASK = ROOT / 'sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201'"
+        },
+        {
+          "line": 17,
+          "statement": "BUILD = ROOT / '.local/build/persistence-experiment-preflight-20261201'"
+        }
+      ],
+      "absolute_literals": [
+        {
+          "line": 15,
+          "value": "/home/rodrigo/Projetos/ox"
+        },
+        {
+          "line": 85,
+          "value": "/usr/bin/git"
+        },
+        {
+          "line": 105,
+          "value": "/usr/bin/true"
+        }
+      ],
+      "process_calls": [
+        {
+          "line": 84,
+          "function": "main",
+          "api": "subprocess.run",
+          "argv": "['/usr/bin/git', 'show', 'ea3cf0f:' + source]",
+          "shell": null,
+          "shell_keyword_absent": true,
+          "keyword_unpacking": false,
+          "env_cwd_executable": {
+            "cwd": "ROOT"
+          },
+          "local_callers": [
+            {
+              "line": 317,
+              "text": "main()",
+              "truncated": false
+            }
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "line": 8,
+          "statement": "import hashlib"
+        },
+        {
+          "line": 9,
+          "statement": "import json"
+        },
+        {
+          "line": 10,
+          "statement": "import os as os"
+        },
+        {
+          "line": 11,
+          "statement": "import re"
+        },
+        {
+          "line": 12,
+          "statement": "import subprocess"
+        },
+        {
+          "line": 13,
+          "statement": "from pathlib import Path"
+        }
+      ],
+      "functions": [
+        {
+          "name": "sha",
+          "line": 44,
+          "end_line": 45,
+          "parameters": [
+            "data"
+          ]
+        },
+        {
+          "name": "safe",
+          "line": 48,
+          "end_line": 55,
+          "parameters": [
+            "path"
+          ]
+        },
+        {
+          "name": "preserve",
+          "line": 58,
+          "end_line": 66,
+          "parameters": [
+            "path",
+            "data"
+          ]
+        },
+        {
+          "name": "output",
+          "line": 69,
+          "end_line": 71,
+          "parameters": [
+            "name",
+            "value"
+          ]
+        },
+        {
+          "name": "load",
+          "line": 74,
+          "end_line": 75,
+          "parameters": [
+            "name"
+          ]
+        },
+        {
+          "name": "main",
+          "line": 78,
+          "end_line": 313,
+          "parameters": []
+        },
+        {
+          "name": "ref",
+          "line": 147,
+          "end_line": 149,
+          "parameters": [
+            "table",
+            "value",
+            "by_id",
+            "corpus"
+          ]
+        }
+      ],
+      "file_operations": [
+        {
+          "line": 75,
+          "function": "load",
+          "method": "read_bytes",
+          "receiver": "TASK / 'historical' / name",
+          "mode": null
+        },
+        {
+          "line": 65,
+          "function": "preserve",
+          "method": "open",
+          "receiver": "path",
+          "mode": "'xb'"
+        },
+        {
+          "line": 105,
+          "function": "main",
+          "method": "read_bytes",
+          "receiver": "safe(Path('/usr/bin/true'))",
+          "mode": null
+        },
+        {
+          "line": 62,
+          "function": "preserve",
+          "method": "read_bytes",
+          "receiver": "path",
+          "mode": null
+        }
+      ],
+      "path_guards": [
+        {
+          "line": 60,
+          "function": "preserve",
+          "text": "path.parent.mkdir(parents=True, exist_ok=True)",
+          "truncated": false
+        },
+        {
+          "line": 53,
+          "function": "safe",
+          "text": "component.is_symlink()",
+          "truncated": false
+        },
+        {
+          "line": 45,
+          "function": "sha",
+          "text": "hashlib.sha256(data)",
+          "truncated": false
+        },
+        {
+          "line": 92,
+          "function": "main",
+          "text": "dest.relative_to(ROOT)",
+          "truncated": false
+        },
+        {
+          "line": 120,
+          "function": "main",
+          "text": "target.relative_to(ROOT)",
+          "truncated": false
+        }
+      ]
+    }
+  }
+}

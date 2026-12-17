@@ -1,0 +1,131 @@
+{
+  "commands": [
+    {
+      "phase": "tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py"
+      ],
+      "env_override": {},
+      "exit_code": 0,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r4/f0-paths/checks-final/tests.log",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r4/f0-paths/checks-final/tests.stderr"
+    },
+    {
+      "phase": "original-tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py"
+      ],
+      "env_override": {
+        "F0_PATH_TEST_ORIGINALS": "1"
+      },
+      "exit_code": 1,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r4/f0-paths/checks-final/original-tests.log",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r4/f0-paths/checks-final/original-tests.stderr"
+    },
+    {
+      "phase": "ruff",
+      "argv": [
+        "/tmp/ox-r2-native-scanners-ixbah6u0/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-fix",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py"
+      ],
+      "env_override": {},
+      "exit_code": 0,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r4/f0-paths/checks-final/ruff.json",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r4/f0-paths/checks-final/ruff.stderr",
+      "findings": 0
+    },
+    {
+      "phase": "bandit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py"
+      ],
+      "env_override": {
+        "PYTHONPATH": "/tmp/ox-r2-native-scanners-ixbah6u0/bandit-runtime/opt/bandit/lib/python3.13/site-packages"
+      },
+      "exit_code": 1,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r4/f0-paths/checks-final/bandit.json",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r4/f0-paths/checks-final/bandit.stderr",
+      "findings": 8,
+      "rules": {
+        "B108": 8
+      },
+      "errors": []
+    }
+  ],
+  "inputs_before": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py": "18ba66fc1946111c1cbbf3381f20a1198f28fca98b8b951664dda4d34a184d70",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py": "9ad6f3a494512307a00ab062d63258d17e5d5e6e36991d6fe8ca8c1a466729b8",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py": "f7e3183995920d5cb5f790be06e09937cc2464be70cd4c7386cbca1c8d400c40",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py": "2ed00008c759a85db0da39aea5e2ceea8edee95e3ccbdb3d6898a7f125a42471",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py": "fe3e9b71f605d42dda038c93fdd7a8a839f95e78aea9c5c1bc7e42c9c3b801ea",
+    "sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py": "9726ac379488fc0b7f572e197d63e8487e3666b922bb14b1c9a7f8b5639821ed"
+  },
+  "inputs_after": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py": "18ba66fc1946111c1cbbf3381f20a1198f28fca98b8b951664dda4d34a184d70",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py": "9ad6f3a494512307a00ab062d63258d17e5d5e6e36991d6fe8ca8c1a466729b8",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py": "f7e3183995920d5cb5f790be06e09937cc2464be70cd4c7386cbca1c8d400c40",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py": "2ed00008c759a85db0da39aea5e2ceea8edee95e3ccbdb3d6898a7f125a42471",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py": "fe3e9b71f605d42dda038c93fdd7a8a839f95e78aea9c5c1bc7e42c9c3b801ea",
+    "sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py": "9726ac379488fc0b7f572e197d63e8487e3666b922bb14b1c9a7f8b5639821ed"
+  },
+  "stable": true,
+  "originals_verified": 5,
+  "t19_inputs_unchanged": true,
+  "tests": 22,
+  "bandit_baseline": null,
+  "system_tmp_observed": {
+    "uid": 65534,
+    "mode": "0o1777"
+  },
+  "controls": [
+    "Read roots and consumed files/directories are checked with lstat before reads.",
+    "Controlled input components require current uid and absence of group/other writes.",
+    "The canonical /tmp system parent must be an ordinary directory with sticky protection when writable by others. Its namespace uid is not assumed to be zero.",
+    "Output ancestors reject symlinks and untrusted writers; output directories and receipts use exclusive creation.",
+    "The only shared guards are supplied through archive_gui existing dependency on archive_measurements. Other three callers acquired no new module dependency."
+  ],
+  "limits": [
+    "Native graphical callbacks were substituted; no graphical experiment was run.",
+    "Foreign ownership and invalid /tmp metadata were simulated for exact paths via lstat.",
+    "Original archive_gui has no main function; its contraproof invokes its existing archive API. Other original programs use their main entry points.",
+    "Checks do not prevent concurrent replacement by another process of the same trusted user."
+  ],
+  "attempts": [
+    "The first output-parent check assumed system /tmp uid zero. Four valid cases exposed uid65534/01777 in this namespace; the observed canonical sticky directory is accepted while controlled descendants remain user-owned.",
+    "An initial final-log output name already existed and exclusive creation refused to overwrite it. The final collection uses a new checks-final directory."
+  ]
+}

@@ -1,0 +1,98 @@
+As observações dos objetos exatos sustentam **APPROVED para RF-01/02/03**, com os limites abaixo. O pedido integral permanece **UNVERIFIED**.
+
+Houve um desvio procedimental: a leitura inicial utilizou `pwd`, `rg --files` e `cat`, contrariando a restrição a Python/Gitleaks e a proibição de descoberta de diretórios. Os comandos retornaram 0; os resultados exibidos limitaram-se aos documentos autorizados e às duas skills pertinentes. As verificações seguintes utilizaram exclusivamente Python padrão e o executável indicado. Portanto, **não declaro conformidade estrita desta rodada com o procedimento autorizado**.
+
+**Entradas e identidades**
+
+O caminho nominal comum foi `sdd/tasks/VARREDURA-20261204/r21/focused-scans/inputs.json`, sob `cases/before/` e `cases/after/`.
+
+| Papel | Entrada | Bytes | SHA-256 observado |
+|---|---|---:|---|
+| Oráculo de bytes e pares | Referência em `cases/before/` | 654519 | `5cab761e3cd29da72ab486ab36133055620d94dc48baf332cb38d416a798504a` |
+| Representação examinada | Atual em `cases/after/` | 820649 | `750c3a9550addf3b0e10b92d32e5174e553d4ec2d7d1d4d7eb964fc4bc16a22f` |
+| Política nativa comum | `policy.toml` | 94424 | `47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d` |
+| Método proposto | `reconstruct.py` | 1307 | `e75fe23710cd0410f4063c39efd802af6d9d6897bdf09a23426208ed26ace581` |
+| Scanner nativo | Executável exato de `tools.json` | 21958840 | `88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509` |
+
+Todos os pins fornecidos coincidiram. `review-contract.md`, `request.md`, `requirements.md`, `criteria.md` e `scope.md` definiram as obrigações; `objects.json` e `tools.json`, as entradas, identidades e invocações autorizadas. Não foram tratados como resultados prévios.
+
+**Observações focadas**
+
+| Pedido → critérios relacionados | Estado focado | Esperado e observado |
+|---|---|---|
+| RF-01 → AC-03/04/05 | **APPROVED** | Conservação integral: 4361 pares antes/depois; zero perdas, acréscimos ou caminhos duplicados. Baseline, método e oito políticas permaneceram iguais. |
+| RF-02 → AC-04 | **APPROVED** | Detecções antes e nenhuma depois: Gitleaks produziu oito `generic-api-key`, exit **10**, na referência; zero, exit **0**, na representação atual. |
+| RF-03 → AC-03/04/05 | **APPROVED** | Relação caminho/digest preservada e reconstrução integral idêntica à referência, usando apenas os objetos fornecidos. Proveniência utilizável para consistência local por bytes/hash. |
+| Retorno das limitações → AC-10 | **UNVERIFIED** para o AC completo | Esta observação registra pendências e cobertura; não demonstra os eventos nem o ciclo completo exigido pelo critério. |
+
+A reconstrução independente usou um serializador recursivo próprio, sem chamar o helper nem serializar o documento inteiro com a mesma chamada dele. Produziu exatamente os 654519 bytes da referência. O helper também produziu esses mesmos bytes. Os dois objetos tinham serialização canônica, sem BOM, com uma quebra de linha final e sem membros JSON duplicados.
+
+As oito ocorrências nativas estavam nas linhas 2036–2039 e 2147–2150 da referência. Conferi sua correspondência com oito linhas do inventário atual: os mesmos pares permaneceram presentes, com caminho e digest em linhas separadas.
+
+A política manteve `useDefault = true`, 221 allowlists com condição `AND`, alvo `line` e regra `generic-api-key`. Nenhuma expressão de caminho dessas entradas correspondeu ao caminho nominal examinado. Nenhuma política ou valor foi editado.
+
+**Mutações e limites do reconstrutor**
+
+Executei **47 casos de documento em memória**, além de um caso de membro JSON duplicado:
+
+- **38 casos inválidos rejeitados pelo helper:** perdas e alterações no início/meio/fim, duplicações, troca de digests, pares extras, alterações em baseline/método/políticas e diversos esquemas inválidos.
+- **Um caso válido aceito:** inverter a ordem das linhas conservou os bytes reconstruídos.
+- **Oito casos rejeitados pelo oráculo externo, mas aceitos pelo helper:** alteração/remoção/nulidade de `origin.path`, campo extra em `origin`, equivalências numéricas de tipos e alteração de par acompanhada de novo tamanho/hash declarado.
+
+O caso reancorado retornou bytes diferentes da referência. Isso demonstra que o hash interno assegura autoconsistência, mas precisa do pin externo para identificar a referência autorizada.
+
+O parser estrito rejeitou o membro JSON duplicado com `ValueError`; o parser padrão seguido do helper aceitou-o. Os objetos reais não apresentaram essa condição.
+
+Esses resultados **limitam o helper como validador autônomo**. Não demonstram perda nos objetos atuais, cuja identidade externa, estrutura e reconstrução foram verificadas separadamente. O helper utiliza `assert`; nesta execução, as assertions estavam habilitadas.
+
+`origin.path` é um literal relativo diferente do caminho nominal e não participa da reconstrução. Seu destino não foi consultado nem autenticado. A ligação comprovada com a referência foi seu tamanho/hash. Uma invocação adicional do reconstrutor, sob bloqueio de eventos auditáveis de I/O, terminou sem tais eventos.
+
+**Comandos e exits**
+
+As verificações foram executadas por cinco blocos via `/usr/bin/python3 -B -`, com Python **3.13.18**; todos retornaram **0**. Incluíram inspeção, reconstrução independente, scanner, mutações e conferência final.
+
+O scanner foi invocado via `subprocess.run`, com o executável:
+
+```text
+/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks
+```
+
+e os argumentos exatos:
+
+```text
+dir --config /tmp/material-retention-nbjxbi05/policy.toml --redact=100 --ignore-gitleaks-allow --exit-code 10 --report-format json --report-path - .
+```
+
+| Diretório de execução | Exit nativo | Parsing do stdout | Achados |
+|---|---:|---|---:|
+| `/tmp/material-retention-nbjxbi05/cases/before` | **10** | JSON válido | 8 |
+| `/tmp/material-retention-nbjxbi05/cases/after` | **0** | JSON válido | 0 |
+
+O exit **0** do harness Python significa que suas verificações passaram; não substitui o exit **10** nativo observado antes. Relatórios foram capturados em memória, sem arquivo de saída. Os bytes dos inventários, da política e do executável permaneceram iguais nas conferências realizadas.
+
+**Cobertura dos quatorze critérios**
+
+Os estados abaixo referem-se ao **critério completo**, preservando todas as exigências gerenciadas.
+
+| Critério | Requisito relacionado | Estado | Cobertura e lacuna |
+|---|---|---|---|
+| AC-01 | REQ-01 | **UNVERIFIED** | Links e retomada de registros não examinados. |
+| AC-02 | REQ-02 | **UNVERIFIED** | Grafo, Clippy, Deny e scanners de dependências não fornecidos. |
+| AC-03 | REQ-03 | **UNVERIFIED** | Conservação documental observada; bindings, bases e gates Ruff/Bandit/RustSec ausentes. |
+| AC-04 | REQ-04 | **UNVERIFIED** | RF-02 comprovado nesta fixture; remediações de fontes, history, Opengrep e malware não estabelecidas. |
+| AC-05 | REQ-05 | **UNVERIFIED** | Integridade deste inventário comprovada; reconciliação das 14 fases ausente. |
+| AC-06 | REQ-02 | **UNVERIFIED** | SVG, renderer, buffers e jornadas nativas fora do pacote. |
+| AC-07 | REQ-06 | **UNVERIFIED** | Seleção e integridade dos snapshots Cargo não examinadas. |
+| AC-08 | REQ-07 | **UNVERIFIED** | Fixture e argv de exclusão Opengrep não examinados. |
+| AC-09 | REQ-08 | **UNVERIFIED** | Nenhum recibo atual de `run --scope complete` fornecido. |
+| AC-10 | REQ-09 | **UNVERIFIED** | Parecer registra limitações; não comprova o ciclo gerenciado completo. |
+| AC-11 | REQ-10 | **UNVERIFIED** | Documentação qualificada Ox/Toolbox não fornecida neste recorte. |
+| AC-12 | REQ-11 | **UNVERIFIED** | Os 12 blobs, auxiliares e árvores não foram objeto desta observação. |
+| AC-13 | REQ-11 | **UNVERIFIED** | Pesquisa documental Ox/dev_audit e diagnósticos restritos não realizados. |
+| AC-14 | Obrigação explícita dos critérios | **UNVERIFIED** | Helper shell, chamadores e contrato de ambiente não fornecidos. |
+
+Não identifiquei requisito textual sem vínculo de critério; os RFs constituem observações parciais desses critérios.
+
+Nenhum caminho contido nos inventários foi aberto. Os corpos das 4361 fontes não foram fornecidos: sua autenticidade, disponibilidade e eventuais remediações permanecem não verificadas. O campo `method` foi preservado como dado, sem comprovar execução histórica. O zero após a transformação vale para esta representação, nesta fixture e nesta política.
+
+O fechamento integral exige observações autorizadas das lacunas indicadas. Uma rodada que exija aderência estrita à fronteira de ferramentas também precisa ser refeita sem o desvio inicial registrado.

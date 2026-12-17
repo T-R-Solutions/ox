@@ -1,0 +1,166 @@
+"""Prepare frozen normal and instrumented apps for the existing D14 oracles."""
+
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import tarfile
+import tomllib
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def replace_once(path, original, updated):
+    text = path.read_text()
+    if text.count(original) != 1:
+        raise ValueError(f"Expected exactly one instrumenting anchor in {path}")
+    path.write_text(text.replace(original, updated))
+
+
+def cargo_inputs(source):
+    inputs = [source / name for name in ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml")]
+    for directory in ("crates", "vendor"):
+        base = source / directory
+        for path in sorted(base.rglob("*")):
+            if path.is_symlink() or (not path.is_file() and not path.is_dir()):
+                raise ValueError(f"Unexpected path type in candidate: {path}")
+            if path.is_file():
+                inputs.append(path)
+    if any(path.resolve() != path or not path.is_file() for path in inputs):
+        raise ValueError("Invalid candidate inputs")
+    return inputs
+
+
+def lock_packages(lock):
+    return {
+        (package["name"], package["version"]): package
+        for package in tomllib.loads(lock.read_text())["package"]
+    }
+
+
+def freeze(app, mode_dir, target):
+    mode_dir.mkdir()
+    for name in ("ox", "local-task", "task-oracle", "held-task-oracle"):
+        shutil.copy2(target / "debug" / name, mode_dir / name)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("candidate", type=Path)
+    parser.add_argument("repo", type=Path)
+    parser.add_argument("target_root", type=Path)
+    parser.add_argument("--normal-target", type=Path)
+    args = parser.parse_args()
+    output = Path(__file__).resolve().parent
+    source = args.candidate.resolve()
+    repo = args.repo.resolve()
+    target_root = args.target_root.resolve()
+    approved_cache = repo / ".cache/ox/cargo-home"
+    prior = repo / "sdd/tasks/FECHAMENTO-F0-20261201/client"
+    archive = approved_cache / "registry/cache/index.crates.io-1949cf8c6b5b557f/iced_winit-0.14.1.crate"
+    inputs = cargo_inputs(source)
+    original = {path.relative_to(source): digest(path) for path in inputs}
+    copies = output / "copy"
+    copies.mkdir()
+    instrumental = copies / "application"
+    for rel, checksum in original.items():
+        target = instrumental / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source / rel, target)
+        if digest(target) != checksum:
+            raise ValueError(f"Candidate changed while copying: {rel}")
+    receipt = {"commands": [], "source": str(source),
+               "inputs": [{"path": str(rel), "sha256": sha} for rel, sha in original.items()]}
+    receipt_path = output / "build-receipt.json"
+
+    def run(label, command, cwd, target, extra=None):
+        env = {k: v for k, v in os.environ.items() if k not in
+               {"RUSTFLAGS", "RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_ENCODED_RUSTFLAGS"}}
+        changes = {"CARGO_HOME": str(approved_cache), "CARGO_TARGET_DIR": str(target),
+                   "CARGO_NET_OFFLINE": "true", "RUSTUP_AUTO_INSTALL": "0", **(extra or {})}
+        env.update(changes)
+        with (output / f"{label}.stdout").open("xb") as stdout, (output / f"{label}.stderr").open("xb") as stderr:
+            result = subprocess.run(command, cwd=cwd, env=env, stdout=stdout, stderr=stderr)
+        receipt["commands"].append({"name": label, "argv": command, "cwd": str(cwd),
+                                    "selected_env": changes, "exit": result.returncode})
+        receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+        print(label, result.returncode, flush=True)
+        if result.returncode:
+            raise SystemExit(result.returncode)
+
+    normal_dir = output / "normal"
+    normal_target = args.normal_target or target_root / "normal"
+    if not args.normal_target:
+        run("normal", ["cargo", "build", "--workspace", "--bins", "--locked", "--offline", "--message-format=json"],
+            source, normal_target)
+    freeze(source, normal_dir, normal_target)
+    if digest(archive) != "7589888c8e951899cc688247a69933bb7a0511f0b4b2e122ac3fcd5dacb37f72":
+        raise ValueError("Archived iced_winit checksum mismatch")
+    winit = copies / "iced_winit-0.14.1"
+    with tarfile.open(archive) as package:
+        if not all(member.name.startswith("iced_winit-0.14.1/") and
+                   ".." not in Path(member.name).parts and (member.isfile() or member.isdir())
+                   for member in package.getmembers()):
+            raise ValueError("Unexpected archive member in iced_winit")
+        package.extractall(copies, filter="data")
+    run("timer-patch", ["patch", "--batch", "--fuzz=0", str(winit / "src/lib.rs"),
+                        str(prior / "iced_winit-complete.diff")], instrumental, target_root / "instrumental")
+    with (instrumental / "Cargo.toml").open("a") as manifest:
+        manifest.write('iced_winit = { path = "../iced_winit-0.14.1" }\n')
+    replace_once(instrumental / "crates/ox-ui/src/desktop.rs", ".window_size((1280.0, 820.0))", """.window_size((
+            std::env::var("OX_F0_WIDTH").ok().and_then(|s| s.parse::<f32>().ok()).filter(|v| v.is_finite() && *v > 0.0).unwrap_or(1280.0),
+            std::env::var("OX_F0_HEIGHT").ok().and_then(|s| s.parse::<f32>().ok()).filter(|v| v.is_finite() && *v > 0.0).unwrap_or(820.0),
+        ))""")
+    inst_target = target_root / "instrumental"
+    canonical = lock_packages(source / "Cargo.lock")
+    run("instrumentation-resolve", ["cargo", "update", "-p", "iced_winit", "--precise", "0.14.1", "--offline"],
+        instrumental, inst_target)
+    instrumented = lock_packages(instrumental / "Cargo.lock")
+    key = ("iced_winit", "0.14.1")
+    if set(canonical) != set(instrumented) or any(
+            canonical[package] != instrumented[package] for package in canonical if package != key):
+        raise ValueError("Instrumentation changed dependency resolution outside iced_winit source")
+    if {k: v for k, v in canonical[key].items() if k not in {"source", "checksum"}} != instrumented[key]:
+        raise ValueError("Instrumentation changed iced_winit dependency shape")
+    run("instrumented", ["cargo", "build", "--workspace", "--bins", "--locked", "--offline", "--message-format=json"],
+        instrumental, inst_target)
+    inst_dir = output / "instrumented"
+    freeze(instrumental, inst_dir, inst_target)
+    replace_once(instrumental / "crates/ox-app/tests/desktop.rs",
+                 'launch_binary(std::path::Path::new(env!("CARGO_BIN_EXE_ox")))',
+                 'launch_binary(&std::env::var_os("OX_F0_BINARY").map(std::path::PathBuf::from).unwrap_or_else(|| std::path::PathBuf::from(env!("CARGO_BIN_EXE_ox"))))')
+    shutil.copy2(prior / "x11-sampler-collector.after.rs",
+                 instrumental / "crates/ox-app/tests/f0_collector.rs")
+    run("collectors", ["cargo", "test", "-p", "ox-app", "--test", "desktop", "--test", "f0_collector",
+                       "--no-run", "--locked", "--offline", "--message-format=json"],
+        instrumental, inst_target, {"OX_F0_BINARY": str(normal_dir / "ox")})
+    lines = (output / "collectors.stdout").read_text().splitlines()
+    artifacts = [json.loads(line) for line in lines]
+    executables = {
+        a["target"]["name"]: a["executable"] for a in artifacts if a.get("reason") == "compiler-artifact"
+        and a.get("executable") and a["profile"]["test"]
+    }
+    assert set(executables) == {"desktop", "f0_collector"}, executables
+    shutil.copy2(executables["desktop"], normal_dir / "desktop")
+    shutil.copy2(executables["f0_collector"], inst_dir / "f0_collector")
+    artifact = {}
+    for name, path in (
+        ("app_binary", inst_dir / "ox"), ("test_binary", inst_dir / "f0_collector"),
+        ("native_app_binary", normal_dir / "ox"), ("native_test_binary", normal_dir / "desktop"),
+    ):
+        artifact[name] = str(path)
+        artifact[f"{name}_sha256"] = digest(path)
+    if {path.relative_to(source): digest(path) for path in cargo_inputs(source)} != original:
+        raise ValueError("Candidate changed during preparation")
+    artifact_path = output / "artifact.json"
+    artifact_path.write_text(json.dumps(artifact, indent=2) + "\n")
+    print(artifact_path)
+
+
+if __name__ == "__main__":
+    main()

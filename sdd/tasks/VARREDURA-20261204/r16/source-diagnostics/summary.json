@@ -1,0 +1,47 @@
+{
+  "item": "T-88",
+  "modified_source": "scripts/lib/files.sh",
+  "before_sha256": "8933baca1eadf827363be5b6ac9c7deea109dcdf6c33b8ebe08efc91970003dc",
+  "after_sha256": "02667e1b18d67e2a36559aeda83ffdd8665f7a036b3dc9a191faa4d53ace7f3d",
+  "cause": "source_input_path and source_selection returned 1 without stderr when rejecting symlinks or invalid roots; source_snapshot propagated the silent rejection through the shell bridge.",
+  "change": "The detecting checks now print Unscanned source symlink or Invalid source root to stderr before returning 1.",
+  "tests_unchanged": {
+    "scripts/tests/test_defaults.py": "0dc624721d2b2f1f48cf35f7035f2556a6a537282c29319fef0053a1400575e7",
+    "tools/governance/tests/test_security_quality.py": "1acde73f28136c4bdb3bfc46b0a4871507d48ff0f199fe3d685a3b261f567add",
+    "scripts/tests/test_snapshots.py": "90a6af49c91bb460ef89c2980c310ca5eb219bfe2474288fd0743d8433e7b942"
+  },
+  "regression_before": {
+    "test_methods": 2,
+    "failed_assertions": 3,
+    "exit_code": 1,
+    "receipt": "before-command.json"
+  },
+  "regression_after": {
+    "test_methods": 13,
+    "failed_assertions": 0,
+    "exit_code": 0,
+    "receipt": "after-command.json"
+  },
+  "physical_cases": {
+    "count": 16,
+    "variants": [
+      "before",
+      "after"
+    ],
+    "regular_snapshots": 2,
+    "rejections": 14,
+    "after_diagnostic_checks": 7,
+    "exit_code": 0,
+    "receipt": "physical-cases.json"
+  },
+  "bash_syntax": {
+    "exit_code": 0,
+    "receipt": "bash-syntax-command.json"
+  },
+  "shellcheck": {
+    "exit_code": 0,
+    "findings": 0,
+    "receipt": "shellcheck-command.json"
+  },
+  "limits": "Physical checks used disposable fixtures and explicit production functions. They establish the tested path rejection, code, stderr and copy effects; they do not establish arbitrary concurrent path-race resistance or whole-repository acceptance."
+}

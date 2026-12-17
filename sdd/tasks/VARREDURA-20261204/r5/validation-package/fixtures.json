@@ -1,0 +1,211 @@
+{
+  "fixture_root": "/tmp/readonly-fixtures-0m9hy7fy",
+  "cases": [
+    {
+      "kind": "links",
+      "root": "links/valid",
+      "sources": [
+        "sdd/tasks/EXEMPLO-20261204/original.md"
+      ],
+      "expected": "no errors",
+      "purpose": "valid"
+    },
+    {
+      "kind": "links",
+      "root": "links/broken",
+      "sources": [
+        "sdd/tasks/EXEMPLO-20261204/original.md"
+      ],
+      "expected": "one rejected link",
+      "purpose": "broken"
+    },
+    {
+      "kind": "links",
+      "root": "links/changed",
+      "sources": [
+        "sdd/tasks/EXEMPLO-20261204/original.md"
+      ],
+      "expected": "ValueError: changed snapshot",
+      "purpose": "changed"
+    },
+    {
+      "kind": "links",
+      "root": "links/symlink",
+      "sources": [
+        "sdd/tasks/EXEMPLO-20261204/original.md"
+      ],
+      "expected": "one rejected link",
+      "purpose": "symlink"
+    },
+    {
+      "kind": "links",
+      "root": "links/escaping",
+      "sources": [
+        "sdd/tasks/EXEMPLO-20261204/original.md"
+      ],
+      "expected": "one rejected link",
+      "purpose": "escaping"
+    },
+    {
+      "kind": "evidence",
+      "root": "evidence/fresh",
+      "task": "sdd/tasks/FIXTURE-20261204.md",
+      "expected": "fresh",
+      "purpose": "Read-only freshness inspection; never evidence --write"
+    },
+    {
+      "kind": "evidence",
+      "root": "evidence/stale",
+      "task": "sdd/tasks/FIXTURE-20261204.md",
+      "expected": "stale",
+      "purpose": "Read-only freshness inspection; never evidence --write"
+    },
+    {
+      "kind": "evidence",
+      "root": "evidence/truncated-criterion",
+      "task": "sdd/tasks/FIXTURE-20261204.md",
+      "expected": "truncated-criterion",
+      "purpose": "Read-only freshness inspection; never evidence --write"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/private/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "accept",
+      "purpose": "private"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/shared-read/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "accept",
+      "purpose": "shared-read"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/group-write/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "group-write"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/other-write/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "other-write"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/no-exec/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "no-exec"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/setuid/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "setuid"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/changed/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "changed"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/group-write-parent/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "group-write-parent"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/other-write-parent/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "other-write-parent"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/file-link",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "file-symlink"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/parent-link/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "ancestor-symlink"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/directory",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "directory"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/fifo",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "fifo"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/missing",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "missing"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/private/../private/binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "traversal"
+    },
+    {
+      "kind": "artifact",
+      "path": "artifacts/private/./binary",
+      "recorded_sha256": "1172eb1e5453ff65524072a33d3e8220634a027898f7e93398357d354af4e02b",
+      "expected": "reject",
+      "purpose": "dot"
+    },
+    {
+      "kind": "opengrep",
+      "root": "opengrep",
+      "sources": [
+        "application/vendor/inert.rs",
+        "application/vendorized/control.rs",
+        "scripts/vendor/control.rs"
+      ],
+      "expected": {
+        "with_root_anchored_vendor_exclusion": [
+          "application/vendorized/control.rs",
+          "scripts/vendor/control.rs"
+        ],
+        "without_exclusion": [
+          "application/vendor/inert.rs",
+          "application/vendorized/control.rs",
+          "scripts/vendor/control.rs"
+        ]
+      },
+      "purpose": "Controlled inert source for checking root anchoring; never compile or execute."
+    }
+  ],
+  "limits": [
+    "Synthetic partitions for independent examination, not execution results.",
+    "Do not execute fixture binaries or read FIFO contents.",
+    "Follow no symlinks; reject through lstat.",
+    "File modes are part of the material and must remain unchanged. Native read-only tool control limits effects.",
+    "Foreign uid and mapped /tmp modes are not materialized; require explicit in-memory hypotheses."
+  ]
+}

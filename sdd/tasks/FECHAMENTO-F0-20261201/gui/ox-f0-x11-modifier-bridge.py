@@ -1,10 +1,9 @@
-from contextlib import contextmanager
 import socket
 import threading
 import time
+from contextlib import contextmanager
 
 from gi.repository import Gio, GLib
-
 
 SERVICE = "org.gnome.Mutter.RemoteDesktop"
 PATH = "/org/gnome/Mutter/RemoteDesktop"
@@ -14,13 +13,17 @@ CODES = {"shift": 42, "control": 29}
 @contextmanager
 def modifier_bridge(directory, address):
     connection = Gio.DBusConnection.new_for_address_sync(
-        address, Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
-        Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None,
+        address,
+        Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT
+        | Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION,
+        None,
+        None,
     )
 
     def call(path, interface, method, args=None):
-        return connection.call_sync(SERVICE, path, interface, method, args, None,
-                                    Gio.DBusCallFlags.NONE, 4000, None).unpack()
+        return connection.call_sync(
+            SERVICE, path, interface, method, args, None, Gio.DBusCallFlags.NONE, 4000, None
+        ).unpack()
 
     (session,) = call(PATH, SERVICE, "CreateSession")
     interface = SERVICE + ".Session"
@@ -33,10 +36,12 @@ def modifier_bridge(directory, address):
 
     def serve(listener):
         warmed = False
+        accept_timeouts = 0
         while not stop.is_set():
             try:
                 peer, _ = listener.accept()
             except TimeoutError:
+                accept_timeouts += 1
                 continue
             with peer:
                 peer.settimeout(2.0)
@@ -58,6 +63,8 @@ def modifier_bridge(directory, address):
                 except GLib.Error as exc:
                     print(f"Mutter private modifier bridge error: {exc}", flush=True)
                     peer.sendall(b"error\n")
+
+        print(f"Mutter private modifier bridge accept_timeouts={accept_timeouts}", flush=True)
 
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:

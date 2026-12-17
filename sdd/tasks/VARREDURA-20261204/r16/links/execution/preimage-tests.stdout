@@ -1,0 +1,39 @@
+test_excerpt_fragment_uses_pinned_canonical_section_and_preserves_local_anchor (link_r16_tests_final.LinkReferenceTests.test_excerpt_fragment_uses_pinned_canonical_section_and_preserves_local_anchor) ... ERROR
+test_absolute_historical_line_locator_uses_exact_counterpart (link_r16_tests_final.LinkReferenceTests.test_absolute_historical_line_locator_uses_exact_counterpart) ... ERROR
+
+======================================================================
+ERROR: test_excerpt_fragment_uses_pinned_canonical_section_and_preserves_local_anchor (link_r16_tests_final.LinkReferenceTests.test_excerpt_fragment_uses_pinned_canonical_section_and_preserves_local_anchor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/tools/governance/tests/test_check_ox.py", line 271, in test_excerpt_fragment_uses_pinned_canonical_section_and_preserves_local_anchor
+    self.assertEqual(self.check_snapshot(), [])
+                     ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rodrigo/Projetos/ox/tools/governance/tests/test_check_ox.py", line 154, in check_snapshot
+    return OX.link_errors(self.root, [self.SNAPSHOT])
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sdd/tasks/VARREDURA-20261204/r16/links/preimage/check-ox.py.txt", line 224, in link_errors
+    origins = link_origins(root, files)
+  File "sdd/tasks/VARREDURA-20261204/r16/links/preimage/check-ox.py.txt", line 185, in link_origins
+    raise ValueError("Invalid link origin binding")
+ValueError: Invalid link origin binding
+
+======================================================================
+ERROR: test_absolute_historical_line_locator_uses_exact_counterpart (link_r16_tests_final.LinkReferenceTests.test_absolute_historical_line_locator_uses_exact_counterpart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/tools/governance/tests/test_check_ox.py", line 276, in test_absolute_historical_line_locator_uses_exact_counterpart
+    self.assertEqual(self.check_snapshot(), [])
+                     ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/rodrigo/Projetos/ox/tools/governance/tests/test_check_ox.py", line 154, in check_snapshot
+    return OX.link_errors(self.root, [self.SNAPSHOT])
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sdd/tasks/VARREDURA-20261204/r16/links/preimage/check-ox.py.txt", line 224, in link_errors
+    origins = link_origins(root, files)
+  File "sdd/tasks/VARREDURA-20261204/r16/links/preimage/check-ox.py.txt", line 185, in link_origins
+    raise ValueError("Invalid link origin binding")
+ValueError: Invalid link origin binding
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (errors=2)

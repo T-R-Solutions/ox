@@ -1,0 +1,332 @@
+{
+  "purpose": "Normative physical fixtures with inert non-program bytes; never execute these files",
+  "method": "Call checked_wayland_helpers(artifact, Path(artifact['native_app_binary'])); inspect metadata and hash without executing binaries",
+  "generator_inputs": [
+    {
+      "path": "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r6/wayland-helpers/test_wayland_helpers.py",
+      "sha256": "6d7396c6861fddddc326ee3e61fa16534f4e8d129fc9ef8bb92b3ca9753e68d9"
+    }
+  ],
+  "cases": [
+    {
+      "name": "positive",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/positive/artifact.json",
+      "artifact_sha256": "90d47c6a9cdca50d6c3f0c399a8da854f4f3739e21ecd351f0044c09288476e1",
+      "expected": "accept",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/positive/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/positive/normal/local-task",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "f89af780a2bf1487f1f9e30545d88e2f3cc6bafe02edbad27fc7a150b0ef0d8b"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/positive/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/positive/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    },
+    {
+      "name": "group-write",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/group-write/artifact.json",
+      "artifact_sha256": "d5512676f181dd85f5ccaea2b16e99039d4edb70424889b6eaa393cc2eed0f01",
+      "expected": "reject before effects",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/group-write/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/group-write/normal/local-task",
+          "mode": "0o100570",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "f89af780a2bf1487f1f9e30545d88e2f3cc6bafe02edbad27fc7a150b0ef0d8b"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/group-write/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/group-write/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    },
+    {
+      "name": "no-exec",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/no-exec/artifact.json",
+      "artifact_sha256": "03f0f20655e8c31527fe955d7ed04e79cac97ffeb54eec2b560442aa9000298d",
+      "expected": "reject before effects",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/no-exec/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/no-exec/normal/local-task",
+          "mode": "0o100400",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "f89af780a2bf1487f1f9e30545d88e2f3cc6bafe02edbad27fc7a150b0ef0d8b"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/no-exec/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/no-exec/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    },
+    {
+      "name": "setuid",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/setuid/artifact.json",
+      "artifact_sha256": "f77f3f61638b8894a589a5c89d129e5e0bd8c77a6e7b3eb11628c996dcf19f0a",
+      "expected": "reject before effects",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/setuid/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/setuid/normal/local-task",
+          "mode": "0o104500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "f89af780a2bf1487f1f9e30545d88e2f3cc6bafe02edbad27fc7a150b0ef0d8b"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/setuid/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/setuid/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    },
+    {
+      "name": "setgid",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/setgid/artifact.json",
+      "artifact_sha256": "d68cd1813993679f3c9acbb4f8631671f16e7703fc60b5be455eafe58920a7a5",
+      "expected": "reject before effects",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/setgid/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/setgid/normal/local-task",
+          "mode": "0o102500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "f89af780a2bf1487f1f9e30545d88e2f3cc6bafe02edbad27fc7a150b0ef0d8b"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/setgid/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/setgid/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    },
+    {
+      "name": "symlink",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/symlink/artifact.json",
+      "artifact_sha256": "2d99ecd2685f93bb0d918e3cf4b8982d1621e957ca8dc6a8d74213d85ee69d5a",
+      "expected": "reject before effects",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/symlink/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/symlink/normal/local-task",
+          "mode": "0o120777",
+          "uid": 1000,
+          "symlink": true
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/symlink/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/symlink/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    },
+    {
+      "name": "bad-hash",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/bad-hash/artifact.json",
+      "artifact_sha256": "6fad4e4dacaa99a71fd59fa0b470af1fc90961ae9358da9ddb365f5a4f0d070c",
+      "expected": "reject before effects",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/bad-hash/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/bad-hash/normal/local-task",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "f89af780a2bf1487f1f9e30545d88e2f3cc6bafe02edbad27fc7a150b0ef0d8b"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/bad-hash/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/bad-hash/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    },
+    {
+      "name": "missing-path",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/missing-path/artifact.json",
+      "artifact_sha256": "2a0a9b43794abce5b053d96a80d5371cb92c89efe76261867ba8e3ec7a348ad4",
+      "expected": "reject before effects",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/missing-path/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/missing-path/normal/local-task",
+          "present": false
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/missing-path/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/missing-path/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    },
+    {
+      "name": "wrong-path",
+      "artifact": "/tmp/ox-r6-helper-controls-rfp343js/wrong-path/artifact.json",
+      "artifact_sha256": "30a2d33b74d7e7a28d7723aa41ba800346459f67b591930fa6422a26ebc92490",
+      "expected": "reject before effects",
+      "metadata": [
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/wrong-path/normal/ox",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "d1e115dbf5a4c0f8951c7199c0383e89546247c33b4362b8af126b1cd09c2219"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/wrong-path/normal/local-task",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "f89af780a2bf1487f1f9e30545d88e2f3cc6bafe02edbad27fc7a150b0ef0d8b"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/wrong-path/normal/task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "c1439fc8cfc483221efb7ad2c0ffaf64e56259990c5fa9cc038d9076ab999f84"
+        },
+        {
+          "path": "/tmp/ox-r6-helper-controls-rfp343js/wrong-path/normal/held-task-oracle",
+          "mode": "0o100500",
+          "uid": 1000,
+          "symlink": false,
+          "sha256": "62423bb3456c0e395252ebeb66b8a273adb227a975396546ab3604df39b45306"
+        }
+      ]
+    }
+  ]
+}

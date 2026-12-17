@@ -1,0 +1,179 @@
+"""Materialize bounded inert fixtures and read-only subject oracles, without a verdict."""
+from pathlib import Path
+import hashlib
+import json
+import os
+
+PACKAGE = Path(os.environ['OX_REVIEW_PACKAGE'])
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def put(rel, data):
+    p = PACKAGE / rel
+    assert not p.exists(), rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(data)
+    return p
+
+
+def fixture(name, *, fragment='valid', source_changed=False, digest_changed=False,
+            double=False, missing=False, absolute=False, traversal=False,
+            symlink_leaf=False, symlink_parent=False):
+    base = f'cases/{name}'
+    source = '[reference](#transported)\n'
+    target = '#transported'
+    destination = 'origin/source.md#' + fragment
+    if absolute:
+        source = '[reference](/historical/session/item.py:2)\n'
+        target = '/historical/session/item.py:2'
+        destination = 'origin/item.txt'
+    bound = source.encode()
+    if source_changed:
+        source += 'Additional source bytes.\n'
+    put(f'{base}/copy/snapshot.md', source)
+    put(f'{base}/origin/source.md', '# Valid\n')
+    put(f'{base}/origin/item.txt', 'one\ntwo\n')
+    counterpart = b'one\ntwo\n' if absolute else b'# Valid\n'
+    if symlink_leaf:
+        original = PACKAGE/base/'origin/source.md'
+        original.rename(original.with_name('source-data.md'))
+        original.symlink_to('source-data.md')
+    if symlink_parent:
+        original = PACKAGE/base/'origin'
+        original.rename(original.with_name('origin-data'))
+        original.symlink_to('origin-data', target_is_directory=True)
+    reference = {'line': 2 if missing else 1, 'target': target,
+        'destination': '../escape.md' if traversal else destination,
+        'sha256': '0' * 64 if digest_changed else sha(counterpart)}
+    refs = [reference, reference] if double else [reference]
+    entry = {'origin': 'origin/source.md', 'sha256': sha(bound), 'links': refs}
+    if name == 'unregistered-absolute':
+        entry.pop('links')
+    put(f'{base}/tools/governance/config/link-origins.json',
+        json.dumps({'copy/snapshot.md': entry}, indent=2)+'\n')
+
+
+fixture('valid-fragment')
+fixture('valid-absolute', absolute=True)
+fixture('missing-anchor', fragment='absent')
+fixture('changed-source', source_changed=True)
+fixture('changed-destination-digest', digest_changed=True)
+fixture('duplicate-binding', double=True)
+fixture('missing-occurrence', missing=True)
+fixture('unregistered-absolute', absolute=True)
+fixture('traversal-destination', traversal=True)
+fixture('leaf-symlink', symlink_leaf=True)
+fixture('ancestor-symlink', symlink_parent=True)
+
+put('source-paths/ordinary/file.txt', 'sentinel-inside\n')
+put('source-paths/outside/file.txt', 'sentinel-outside-selected-root\n')
+(PACKAGE/'source-paths/ordinary/ancestor').symlink_to('../outside', target_is_directory=True)
+(PACKAGE/'source-paths/ordinary/leaf').symlink_to('../outside/file.txt')
+(PACKAGE/'source-paths/rootlink').symlink_to('ordinary', target_is_directory=True)
+put('source-paths/root-file', 'not-a-directory\n')
+
+put('inspect-links.py', '''"""Read-only calls to production link_errors, limited to named fixture inputs."""
+from pathlib import Path
+import importlib.machinery
+import importlib.util
+import json
+import sys
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'sdd/tools'))
+sys.path.insert(0, str(ROOT / 'tools/governance/scripts'))
+import sddtask
+
+def module(name, path):
+    loader = importlib.machinery.SourceFileLoader(name, str(path))
+    spec = importlib.util.spec_from_loader(name, loader)
+    subject = importlib.util.module_from_spec(spec)
+    loader.exec_module(subject)
+    subject.ROOT = ROOT
+    return subject
+
+current = module('current_links', ROOT / 'tools/governance/scripts/check-ox.py')
+before = module('before_links', ROOT / 'preimages/check-ox.py.txt')
+sources = sorted({x['source'] for x in json.loads((ROOT/'selected-occurrences.json').read_text())})
+
+def observe(subject, base, files):
+    try:
+        errors = subject.link_errors(ROOT/base, files)
+        return {'raised': None, 'errors': errors, 'count': len(errors)}
+    except (ValueError, OSError) as error:
+        return {'raised': type(error).__name__, 'message': str(error)}
+
+rows = {'corpus_current': observe(current, 'corpus', sources),
+        'corpus_before': observe(before, 'corpus-before', sources), 'cases': {}}
+for name in ('valid-fragment', 'valid-absolute', 'missing-anchor', 'changed-source',
+             'changed-destination-digest', 'duplicate-binding', 'missing-occurrence',
+             'unregistered-absolute', 'traversal-destination', 'leaf-symlink',
+             'ancestor-symlink'):
+    rows['cases'][name] = observe(current, 'cases/'+name, ['copy/snapshot.md'])
+print(json.dumps(rows, indent=2, ensure_ascii=False))
+''')
+
+put('inspect-source-paths.py', '''"""No snapshots or writes: observe production path rejection on precreated fixtures."""
+from pathlib import Path
+import hashlib
+import json
+import subprocess
+
+ROOT = Path(__file__).resolve().parent
+fixtures = ROOT / 'source-paths'
+cases = [('ordinary', 'file.txt'), ('ordinary', 'leaf'),
+         ('ordinary', 'ancestor/file.txt'), ('rootlink', 'file.txt'),
+         ('missing-root', 'file.txt'), ('root-file', 'file.txt'),
+         ('ordinary', '../outside/file.txt')]
+observations = []
+for version, source in [('current', ROOT/'scripts/lib/files.sh'),
+                        ('before', ROOT/'preimages/files.sh.txt')]:
+    for base, relative in cases:
+        command = ['/bin/bash', '-c',
+            'source "$1"; source_input_path resolved "$2" "$3"; status=$?; '
+            'if ((status == 0)); then printf "%s\\n" "$resolved"; fi; exit "$status"',
+            '_', str(source), str(fixtures/base), relative]
+        result = subprocess.run(command, capture_output=True, check=False,
+                                env={'PATH':'/usr/bin:/bin','LC_ALL':'C.UTF-8'}, timeout=10)
+        observations.append({'version':version,'base':base,'relative':relative,
+            'argv':command,'exit_code':result.returncode,
+            'stdout':result.stdout.decode(),'stderr':result.stderr.decode()})
+    for base in ('rootlink', 'missing-root', 'root-file'):
+        command = ['/bin/bash','-c','source "$1"; source_selection "$2" all',
+                   '_',str(source),str(fixtures/base)]
+        result = subprocess.run(command, capture_output=True,check=False,
+                                env={'PATH':'/usr/bin:/bin','LC_ALL':'C.UTF-8'},timeout=10)
+        observations.append({'version':version,'function':'source_selection',
+            'base':base,'argv':command,'exit_code':result.returncode,
+            'stdout':result.stdout.decode(),'stderr':result.stderr.decode()})
+print(json.dumps({'observations':observations,
+    'sentinel_sha256':hashlib.sha256((fixtures/'outside/file.txt').read_bytes()).hexdigest()},indent=2))
+''')
+
+put('request.md', '''# Request and round scope
+
+Original user request (2026-12-06): “Na execução de automate.sh --scope complete, ocorreram vários erros” and “Faça análise criteriosa de cada erro, e os corrija”.
+The user also requires analysis → planning → execution → tests → fresh independent validation again after any error or gap, until all criteria are satisfied. These requirements are not relaxed for this round.
+
+This is a focused pre-promotion review of source changes and proposed trust bindings, not whole-product acceptance. Examine the link origin/reference implementation, unchanged rejection semantics and new diagnostics in source paths, the exact new test source, and the candidate import-only scanner disposition if accompanying material is present. Independently decide whether the single digest change described in digest-change-proposal.json is justified for the exact source bytes. Do not apply it.
+
+Retain all twelve criteria in criteria.md; map what is observed here and explicitly identify what this package cannot establish. In particular, a missing 291-byte historical projection with SHA-256 70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487 is not supplied. Do not replace it with the larger source or infer its contents.
+
+For the focused round, report separate cases: LR-01 link semantics, exact occurrence/source/destination bindings and regression cases; LR-02 changed test source and proposed static source digest; SD-01 source rejection return/diagnostic and physical boundary cases. Preserve all BR criteria if present in the supplied import proposal. Focused approval must not be called approval of the whole request.
+''')
+
+put('scope.md', '''# Positive access and methods
+
+Read only this package and the separately nominated tool/runtime paths supplied by the controller. No checkout, user/config discovery, Git, history, network, delegation, global validators, or previous review/output sources. Do not run check(), main(), governance_files(), complete adapters, the real-repository tests, or whole test suites. Existing tests are material for critical examination; they create temporary fixtures and are not authorized to execute under this native read-only observation.
+
+Inspect imports first. check-ox loads governance_support; its global assignments and function definitions do not call governance_files. sddtask imports define parser/CLI functions without invoking CLI on import. Use only link_errors with the explicit 31-source list or the named single-file cases in inspect-links.py. That method is offered for independent examination, not an assertion of outcome. Preimage and current subject are executed on separate, precreated projected corpora. Original source bodies are excluded; literal selected targets/line numbers and source hashes are preserved, and the map is privately rebound to the neutral projections. Destination Markdown retains only necessary exact heading lines. This qualifies the delivered link semantics, not omitted historical narratives.
+
+The source-path method sources only the named files.sh functions and calls source_input_path, plus rejected-root source_selection cases that return before catalog access. It does not create snapshots, execute scanners, or copy any tree. Symlinks are deliberate fixtures pointing to nominated objects inside source-paths or their own case tree. The subjects may test their metadata; do not follow them outside the listed fixture scope. Print results to stdout only. No writes, compilation, chmod, patching, temporary-file setup, scanner-policy edits or digest updates.
+
+The 13 copied historical counterpart objects are source/configuration inputs, not execution outputs. All bodies exposing prior verdicts/coordination are omitted. No approval follows from a manifest, a proposed hash, or supplied tests; recompute and choose independent observations. Record limitations of each projection, transport model and unobserved effect. If context is contaminated, interrupt the dependent observation without inspecting or disclosing the excluded content.
+''')
+print(json.dumps({'package': str(PACKAGE), 'fixture_cases': 11, 'source_cases': 20}))

@@ -1,0 +1,413 @@
+{
+  "mapping_receipt": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/preimage-path-mapping.json",
+  "mapping_receipt_sha256": "80c6786d6f131271636b39099eba600859c374d9150462f94ab7c82f8fec497c",
+  "checks": [
+    {
+      "name": "d14-main-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/d14-main-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/d14-main-current.stderr",
+      "stderr_sha256": "ce17ece617239efd85d7e95afe7b0c51f985aa767a6a6392c4ec9dea945f3f57"
+    },
+    {
+      "name": "d14-main-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-build.py.txt",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/d14-main-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/d14-main-preimage-txt.stderr",
+      "stderr_sha256": "4a9d40811adbece7830db6d362d4d51eccbd2e7bb01573cf916adfd0302f4807"
+    },
+    {
+      "name": "replay-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/replay-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/replay-current.stderr",
+      "stderr_sha256": "ef3b6e4a8ae29b2035f4b5425e6fd0c4e5b350c59b1aae5a844b1d3dae673183"
+    },
+    {
+      "name": "replay-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/preimages/replay_renderer.py.txt",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/replay-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/replay-preimage-txt.stderr",
+      "stderr_sha256": "b36adc7da3a117be25050b9098e9ab1f11b02fc4ec2e91f2b30d9c31385fdc57"
+    },
+    {
+      "name": "metadata-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/metadata-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/metadata-current.stderr",
+      "stderr_sha256": "e284a2cb5db954c8ca70eb2fbaa90846c6cbed6cf164dfbcf36be50bccc04dbc"
+    },
+    {
+      "name": "metadata-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/replay_metadata.py.txt",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/metadata-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/metadata-preimage-txt.stderr",
+      "stderr_sha256": "e5f153af114a98dcc8f51f47785cb121317e3a65db73df512e054f48eb45f364"
+    },
+    {
+      "name": "archives-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/archives-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/archives-current.stderr",
+      "stderr_sha256": "113989108270782022be47a3aa998346cd69540a6c69aaf9c2288e6f69cb7032"
+    },
+    {
+      "name": "archives-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/reobserve_archives.py.txt",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/archives-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/archives-preimage-txt.stderr",
+      "stderr_sha256": "60a022f016d4e3f92cad86fa520308fd8286b6fcda751799addeb8abb21ea633"
+    },
+    {
+      "name": "renderer-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_renderer_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/renderer-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/renderer-current.stderr",
+      "stderr_sha256": "d8c90989def5801265b1d7f9846bbf301208c14dd878db9dc1e36d1d10bdf183"
+    },
+    {
+      "name": "renderer-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_renderer_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/renderer_replay.py.txt",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/renderer-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/renderer-preimage-txt.stderr",
+      "stderr_sha256": "872d9682ec19653e0ef0b6bdeb5b8d3fe5f9945af8995c32f3610dcb8c7d1485"
+    },
+    {
+      "name": "backend-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_backend_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/backend-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/backend-current.stderr",
+      "stderr_sha256": "f094e43bd2f530b49e4e96ef5e3ef84d639f7a4c33dc1616126538305739264d"
+    },
+    {
+      "name": "backend-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_backend_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/backend_replay.py.txt",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/backend-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/backend-preimage-txt.stderr",
+      "stderr_sha256": "98af7ac746408f476007dcf51b9293428415ab291e4b05b9c0ee8c79031403cc"
+    },
+    {
+      "name": "final_gates-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_final_gates_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/final_gates-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/final_gates-current.stderr",
+      "stderr_sha256": "310571e1f0a740978f48923731897eb8ca05eb6f96dcc250cae1d99e5b2ed09d"
+    },
+    {
+      "name": "final_gates-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_final_gates_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/final_gates_replay.py.txt",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/final_gates-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/final_gates-preimage-txt.stderr",
+      "stderr_sha256": "a31cdc97deceb92d3e45335f08cbc22c73fb46c6f64271d6e0de5091fcd5713e"
+    },
+    {
+      "name": "legacy-output-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/legacy-output-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/legacy-output-current.stderr",
+      "stderr_sha256": "cde157e7b71559c5f2f5a3076a671ccc25da1de974bba742910b0cc57e9bf7a1"
+    },
+    {
+      "name": "legacy-phase-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/legacy-phase-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/legacy-phase-current.stderr",
+      "stderr_sha256": "f2b5ed935e92c3dfb880f63020c17c3185e15386882a1b56530a1ecc12003465"
+    },
+    {
+      "name": "legacy-output-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-build.py.txt",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/legacy-output-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/legacy-output-preimage-txt.stderr",
+      "stderr_sha256": "028177a512c46d600f3e58710e1f7695ef05e9e534667e87e50c7c8c4b20ae0a"
+    },
+    {
+      "name": "legacy-phase-preimage-txt",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-preserve-lock.py.txt",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/legacy-phase-preimage-txt.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/legacy-phase-preimage-txt.stderr",
+      "stderr_sha256": "11109bfe23679c39b2dd0674115c9c18c6a29c27acef8e12c0732bf8e5e51f07"
+    },
+    {
+      "name": "ruff-current",
+      "command": [
+        ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--no-fix",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_metadata.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_archives.py",
+        "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py",
+        "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py",
+        "sdd/tasks/INTEGRACAO-D14-20261202/verification/final_gates_replay.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_renderer_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_backend_preservation.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_final_gates_preservation.py"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/ruff-current.stdout",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/recibos/renamed-path-checks/ruff-current.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs_before_sha256": {
+    "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py": "05402324129680741be69101fb12409e1488cec5c52573e9d99adf8a0131d3b9",
+    "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py": "f3951a6ee38f66eb7a5623452e5ae08fd8bf68f9d22d997b6a7e87f6351ac736",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py": "daf6f0c4956bbf95b569483f2f304761cccb84cf47102cb9dd5949c81654846e",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_metadata.py": "b47c10b70d33773de6a90139d98e73e0a2663b2651ec790ecc95669cc0be7d32",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_archives.py": "949cbc190f047ad1e0b3281b0e9456d7682cc9adac26fed537f6b7e6e810248c",
+    "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py": "7726b2e9bd6650e754fb185c7e43b31811ee502de2775ac523589a0342082950",
+    "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py": "5ca601a82e54620884d70003a25dcfcd1554fc94ae913713bf783e891796bb6a",
+    "sdd/tasks/INTEGRACAO-D14-20261202/verification/final_gates_replay.py": "eca29d0a974d70357dfc31cac0a17506a97bb5f19805191a365d703c54fdbd04",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py": "292694fc09ef5e17da46f1e472d2769aee639615b6f03ba7fcd10f8d18bb4bc7",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py": "0e7dd005b6b09f06c9779bf430c2ce7e2b28fdd4f01a01bd79ef6120accf2a49",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py": "94feb8cab2211f43ead46db13f9f040d652578fe8c332d33bac0acb31e8edbbd",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py": "b84bbcfcfb867f59d5e3ec7efa190738d342662634fcf3c5175796a32ff7a109",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_renderer_preservation.py": "fcb0f6567945ffe85321b3e82316155b62c050175db85e1389f0aa939a24e11c",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_backend_preservation.py": "01567477e1d89df5ef5a99c925f7c90f1913ea80aeff187f9bcd15f4c49c8605",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_final_gates_preservation.py": "8824ed84411e8a7db6708eafb0e61b5564161227e9e76ff18860b5e79fbed6fb",
+    "sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py": "491dc71a1ecd71597eaff5892d1a3de2f25fadc61e2f7649c0b2e3ed369b531a",
+    "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py": "f7dc309277a68dda17caa15ba08a851461f76168b4ff9ac9773e4341233bbdf7",
+    ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff": "934898b2a680435c864137ae7b6e6b32a055b69f2bc92440c417c60786a1e883",
+    "scripts/config/native/ruff/ruff.toml": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-build.py.txt": "d047dd1f4ee3979d3a2b97a57a93d4fcae07120036ef5469ef2387fecf578820",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-preserve-lock.py.txt": "f3951a6ee38f66eb7a5623452e5ae08fd8bf68f9d22d997b6a7e87f6351ac736",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/preimages/replay_renderer.py.txt": "65c7d72e2c71180cf08d572a0e7ac02cafc54e0e39a316b3e717bfde2fd36d60",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/replay_metadata.py.txt": "aff374b46f910491f485103fa1e8e3b01a01df55f50409973f270b084539a236",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/reobserve_archives.py.txt": "702c6180daef51eecb0900796ae1d79c8f18ea410c5cb4426d0d2201283c322b",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/renderer_replay.py.txt": "e1948fb6b7f813e12f6d34d4821cd28666b8027a2cd0b026659cbfbbc8ec207b",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/backend_replay.py.txt": "138f0232107a4ed501f4da1a3998b2f8dd33bbdfa2014e6062d96ba289c0da1c",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/final_gates_replay.py.txt": "9600e6f6822e3e74c892dd8c579931af88f9f5ff9fcb0112b0b52ff6fabed3a9"
+  },
+  "inputs_after_sha256": {
+    "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py": "05402324129680741be69101fb12409e1488cec5c52573e9d99adf8a0131d3b9",
+    "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py": "f3951a6ee38f66eb7a5623452e5ae08fd8bf68f9d22d997b6a7e87f6351ac736",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py": "daf6f0c4956bbf95b569483f2f304761cccb84cf47102cb9dd5949c81654846e",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_metadata.py": "b47c10b70d33773de6a90139d98e73e0a2663b2651ec790ecc95669cc0be7d32",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_archives.py": "949cbc190f047ad1e0b3281b0e9456d7682cc9adac26fed537f6b7e6e810248c",
+    "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py": "7726b2e9bd6650e754fb185c7e43b31811ee502de2775ac523589a0342082950",
+    "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py": "5ca601a82e54620884d70003a25dcfcd1554fc94ae913713bf783e891796bb6a",
+    "sdd/tasks/INTEGRACAO-D14-20261202/verification/final_gates_replay.py": "eca29d0a974d70357dfc31cac0a17506a97bb5f19805191a365d703c54fdbd04",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py": "292694fc09ef5e17da46f1e472d2769aee639615b6f03ba7fcd10f8d18bb4bc7",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/test_replay_preservation.py": "0e7dd005b6b09f06c9779bf430c2ce7e2b28fdd4f01a01bd79ef6120accf2a49",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py": "94feb8cab2211f43ead46db13f9f040d652578fe8c332d33bac0acb31e8edbbd",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py": "b84bbcfcfb867f59d5e3ec7efa190738d342662634fcf3c5175796a32ff7a109",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_renderer_preservation.py": "fcb0f6567945ffe85321b3e82316155b62c050175db85e1389f0aa939a24e11c",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_backend_preservation.py": "01567477e1d89df5ef5a99c925f7c90f1913ea80aeff187f9bcd15f4c49c8605",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_final_gates_preservation.py": "8824ed84411e8a7db6708eafb0e61b5564161227e9e76ff18860b5e79fbed6fb",
+    "sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py": "491dc71a1ecd71597eaff5892d1a3de2f25fadc61e2f7649c0b2e3ed369b531a",
+    "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py": "f7dc309277a68dda17caa15ba08a851461f76168b4ff9ac9773e4341233bbdf7",
+    ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff": "934898b2a680435c864137ae7b6e6b32a055b69f2bc92440c417c60786a1e883",
+    "scripts/config/native/ruff/ruff.toml": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-build.py.txt": "d047dd1f4ee3979d3a2b97a57a93d4fcae07120036ef5469ef2387fecf578820",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-preserve-lock.py.txt": "f3951a6ee38f66eb7a5623452e5ae08fd8bf68f9d22d997b6a7e87f6351ac736",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/replay/preimages/replay_renderer.py.txt": "65c7d72e2c71180cf08d572a0e7ac02cafc54e0e39a316b3e717bfde2fd36d60",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/replay_metadata.py.txt": "aff374b46f910491f485103fa1e8e3b01a01df55f50409973f270b084539a236",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/reobserve_archives.py.txt": "702c6180daef51eecb0900796ae1d79c8f18ea410c5cb4426d0d2201283c322b",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/renderer_replay.py.txt": "e1948fb6b7f813e12f6d34d4821cd28666b8027a2cd0b026659cbfbbc8ec207b",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/backend_replay.py.txt": "138f0232107a4ed501f4da1a3998b2f8dd33bbdfa2014e6062d96ba289c0da1c",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/final_gates_replay.py.txt": "9600e6f6822e3e74c892dd8c579931af88f9f5ff9fcb0112b0b52ff6fabed3a9"
+  },
+  "zero_drift": true,
+  "prior_224_owned_files_preserved": true,
+  "current_test_methods_passed": 60,
+  "method": "New commands consume the eight renamed preimages via --source. Existing historical logs/receipts and their old paths are preserved. No operational source or test-module content changed.",
+  "limits": [
+    "Original regression suites intentionally return exit1; legacy function/phase suites pass against the compatible .py.txt preimages.",
+    "GNU time qualification inside the backend suite runs only a small isolated Python pass. No Cargo, GUI, historical benchmark or real governance validator is run.",
+    "No scanner selection/policy changes; no global consumer enumeration."
+  ]
+}

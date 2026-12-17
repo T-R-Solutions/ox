@@ -1,0 +1,68 @@
+test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) ... 
+  test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) (suffix='.stderr') ... FAIL
+  test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) (suffix='.json') ... FAIL
+test_last_receipt_reservation_race_keeps_peer_and_closes_own_streams (__main__.CaptureTests.test_last_receipt_reservation_race_keeps_peer_and_closes_own_streams) ... FAIL
+test_success_receipt_bytes_streams_and_return_record (__main__.CaptureTests.test_success_receipt_bytes_streams_and_return_record) ... ok
+test_symlink_and_nondirectory_ancestor_block_before_outputs (__main__.CaptureTests.test_symlink_and_nondirectory_ancestor_block_before_outputs) ... 
+  test_symlink_and_nondirectory_ancestor_block_before_outputs (__main__.CaptureTests.test_symlink_and_nondirectory_ancestor_block_before_outputs) (kind='symlink') ... FAIL
+  test_symlink_and_nondirectory_ancestor_block_before_outputs (__main__.CaptureTests.test_symlink_and_nondirectory_ancestor_block_before_outputs) (kind='file') ... ERROR
+
+======================================================================
+ERROR: test_symlink_and_nondirectory_ancestor_block_before_outputs (__main__.CaptureTests.test_symlink_and_nondirectory_ancestor_block_before_outputs) (kind='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_capture.py", line 53, in test_symlink_and_nondirectory_ancestor_block_before_outputs
+    state.module.capture('case', ['controlled'])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.pre-reservation.py.txt", line 17, in capture
+    with (HERE / (name + '.stdout')).open('xb') as stdout, (HERE / (name + '.stderr')).open('xb') as stderr:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NotADirectoryError: [Errno 20] Not a directory: '/tmp/ox-capture-nl0cmp4b/ancestor/out/case.stdout'
+
+======================================================================
+FAIL: test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) (suffix='.stderr')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_capture.py", line 70, in test_each_initial_destination_blocks_child_and_preserves_only_prior_file
+    self.assertEqual(set(state.root.iterdir()), {path})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+PosixPath('/tmp/ox-capture-z4f1dhek/case.stdout')
+
+======================================================================
+FAIL: test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) (suffix='.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_capture.py", line 68, in test_each_initial_destination_blocks_child_and_preserves_only_prior_file
+    state.run.assert_not_called()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 940, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'run' to not have been called. Called 1 times.
+Calls: [call(['controlled'], cwd=PosixPath('/tmp/ox-capture-ctkw4l5i'), env=None, stdout=<_io.BufferedWriter name='/tmp/ox-capture-ctkw4l5i/case.stdout'>, stderr=<_io.BufferedWriter name='/tmp/ox-capture-ctkw4l5i/case.stderr'>, check=False)].
+
+======================================================================
+FAIL: test_last_receipt_reservation_race_keeps_peer_and_closes_own_streams (__main__.CaptureTests.test_last_receipt_reservation_race_keeps_peer_and_closes_own_streams)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_capture.py", line 95, in test_last_receipt_reservation_race_keeps_peer_and_closes_own_streams
+    with mock.patch.object(Path, 'open', raced), self.assertRaises(FileExistsError):
+                                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_symlink_and_nondirectory_ancestor_block_before_outputs (__main__.CaptureTests.test_symlink_and_nondirectory_ancestor_block_before_outputs) (kind='symlink')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_capture.py", line 52, in test_symlink_and_nondirectory_ancestor_block_before_outputs
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+FAILED (failures=4, errors=1)

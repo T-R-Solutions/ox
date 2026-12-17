@@ -1,0 +1,14 @@
+{
+  "input": "JSON bytes, not a permissively parsed object",
+  "required_external_arguments": [
+    "expected_origin",
+    "expected_bytes",
+    "expected_sha256"
+  ],
+  "external_pins": "external-pins.json; supplied independently of the candidate document",
+  "reference_object": "objects.json reference; verify its bytes and use it as an independent reconstruction oracle",
+  "origin_semantics": "Compare the exact relative literal only; never open or resolve the named location.",
+  "rejection": "ValueError for invalid JSON, duplicate members, types, schema, origin/pins or reconstructed bytes; validation remains enabled with -O.",
+  "caller_limit": "Pins must come from a trusted independent reference. A caller that deliberately replaces the independent oracle changes the claim; internal self-reanchoring must never alter these pins.",
+  "test_method": "test_contract.py <method> <current-json> <reference-json> <external-pins-json>, normal and -O; all mutations remain in memory."
+}

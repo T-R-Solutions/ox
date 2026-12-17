@@ -1,11 +1,10 @@
-use super::{
-    Appearance, ButtonRole, Density, Desktop, Element, EvidenceState, HistoryAction, Message,
-    Surface,
-};
+use super::{ButtonRole, Desktop, Element, EvidenceState, Message, Surface};
 use crate::design::{self, CODE_FONT, HEADING_FONT};
 use iced::{
     Alignment, Length,
-    widget::{column, container, row, rule, scrollable, space, stack, text, text_input},
+    widget::{
+        column, container, mouse_area, row, rule, scrollable, space, stack, text, text_input,
+    },
 };
 
 // TextInput owns native focus. Observe it after pointer handling, including
@@ -140,7 +139,7 @@ impl<'a> From<TrackedInput<'a>> for Element<'a, Message> {
 }
 
 impl Desktop {
-    fn tracked_input<'a>(
+    pub(super) fn tracked_input<'a>(
         &self,
         input: iced::widget::TextInput<'a, Message>,
         id: usize,
@@ -153,7 +152,22 @@ impl Desktop {
         }
         .into()
     }
-    fn paragraph<'a>(&self, value: impl Into<std::borrow::Cow<'a, str>>) -> Element<'a, Message> {
+
+    /// Like [`Self::tracked_input`], keeping the style the caller set.
+    pub(super) fn tracked_styled_input(
+        input: iced::widget::TextInput<'_, Message>,
+        id: usize,
+    ) -> Element<'_, Message> {
+        TrackedInput {
+            input: input.into(),
+            id,
+        }
+        .into()
+    }
+    pub(super) fn paragraph<'a>(
+        &self,
+        value: impl Into<std::borrow::Cow<'a, str>>,
+    ) -> Element<'a, Message> {
         text(value.into())
             .size(15)
             .color(self.appearance.palette().text_secondary)
@@ -185,7 +199,7 @@ impl Desktop {
             })
             .into()
     }
-    fn notice<'a>(
+    pub(super) fn notice<'a>(
         &self,
         title: &'a str,
         description: impl Into<std::borrow::Cow<'a, str>>,
@@ -208,7 +222,7 @@ impl Desktop {
     }
     /// The one page-level availability banner. Dependency text appears here
     /// only; unavailable actions below state their reason without repeating it.
-    fn info_bar<'a>(
+    pub(super) fn info_bar<'a>(
         &self,
         title: &'a str,
         description: impl Into<std::borrow::Cow<'a, str>>,
@@ -379,7 +393,7 @@ impl Desktop {
             form.into(),
         )
     }
-    fn welcome_control<'a>(
+    pub(super) fn welcome_control<'a>(
         &self,
         id: usize,
         label: &'a str,
@@ -394,56 +408,7 @@ impl Desktop {
         };
         container(button).id(format!("welcome-control-{id}")).into()
     }
-    /// S01 action: icon, title and one-line consequence. A visible tag states
-    /// unavailability; the tooltip is supplementary.
-    #[expect(
-        clippy::too_many_arguments,
-        reason = "Tile identity, content and role are independent"
-    )]
-    fn action_tile<'a>(
-        &self,
-        id: usize,
-        kind: super::icons::Kind,
-        title: &'a str,
-        description: &'a str,
-        message: Option<Message>,
-        role: ButtonRole,
-        tag: Option<&'a str>,
-    ) -> Element<'a, Message> {
-        let p = self.appearance.palette();
-        let focused = self.focus == Some(id);
-        let mut label = column![text(title).font(HEADING_FONT).size(14)].spacing(2);
-        if !description.is_empty() {
-            label = label.push(
-                text(description)
-                    .size(12)
-                    .wrapping(text::Wrapping::WordOrGlyph),
-            );
-        }
-        let mut content = row![super::icons::icon(kind), label.width(Length::Fill)]
-            .spacing(10)
-            .align_y(Alignment::Center);
-        if let Some(tag) = tag {
-            content = content.push(
-                container(text(tag).size(11))
-                    .padding([2, 6])
-                    .style(move |_| {
-                        design::panel(p.surface_base, p.text_secondary, p.border_neutral)
-                    }),
-            );
-        }
-        let button = iced::widget::button(content)
-            .padding(if description.is_empty() {
-                [7, 12]
-            } else {
-                [8, 12]
-            })
-            .width(Length::Fill)
-            .on_press_maybe(message)
-            .style(move |_, status| design::button_style(p, role, focused, status));
-        container(button).id(format!("welcome-control-{id}")).into()
-    }
-    fn welcome_error(&self) -> Element<'_, Message> {
+    pub(super) fn welcome_error(&self) -> Element<'_, Message> {
         let p = self.appearance.palette();
         let mut errors = column![].spacing(10);
         if let Some(error) = &self.workspace_error {
@@ -458,272 +423,32 @@ impl Desktop {
         }
         errors.into()
     }
-    fn start_view(&self) -> Element<'_, Message> {
-        let p = self.appearance.palette();
-        let sidebar = container(column![
-            scrollable(
-                column![
-                    container(text("Projetos e arquivos").font(HEADING_FONT).size(16))
-                        .padding([8, 0]),
-                    self.start_intro_view(),
-                ]
-                .spacing(12)
-                .padding(16)
-            )
-            .id("welcome-sidebar")
-            .direction(design::thin_scrollbar())
-            .style(design::scrollable_style(p))
-            .height(Length::Fill),
-            rule::horizontal(1),
-            container(self.action_tile(
-                275,
-                super::icons::Kind::Plugin,
-                "Plugins",
-                "",
-                Some(Message::Navigate(Surface::Tools)),
-                ButtonRole::Navigation(false),
-                None
-            ))
-            .width(Length::Fill)
-            .padding([8, 16]),
-        ])
-        .width(if self.width < 900.0 { 210 } else { 280 })
-        .height(Length::Fill)
-        .style(move |_| container::Style {
-            background: Some(p.explorer_bg.into()),
-            text_color: Some(p.text_primary),
-            ..Default::default()
-        });
-        let mut projects = column![].spacing(24);
-        if self.selected {
-            projects = projects.push(self.welcome_control(
-                270,
-                "Retomar projeto aberto",
-                (!self.closing).then_some(Message::Navigate(Surface::Tasks)),
-                ButtonRole::Secondary,
-            ));
-        }
-        projects = projects.push(self.recent_projects_view());
-        let workspace = scrollable(
-            container(container(projects).max_width(880).width(Length::Fill))
-                .padding(24)
-                .width(Length::Fill),
-        )
-        .direction(design::thin_scrollbar())
-        .style(design::scrollable_style(p))
-        .id("main")
-        .width(Length::Fill)
-        .height(Length::Fill);
-        row![sidebar, rule::vertical(1), workspace]
-            .height(Length::Fill)
-            .into()
-    }
-    fn start_intro_view(&self) -> Element<'_, Message> {
-        let available = self.project_available();
-        let mut intro = column![
-            column![
-                self.action_tile(
-                    274,
-                    super::icons::Kind::Plus,
-                    "Novo projeto",
-                    "Crie uma pasta vazia e abra-a no Ox",
-                    available.then_some(Message::Navigate(Surface::NewProject)),
-                    ButtonRole::Primary,
-                    None
-                ),
-                self.action_tile(
-                    273,
-                    super::icons::Kind::Folder,
-                    "Abrir pasta…",
-                    "Abra uma pasta existente do seu computador",
-                    available.then_some(Message::ChooseFolder),
-                    ButtonRole::Secondary,
-                    None
-                ),
-                iced::widget::tooltip(
-                    self.action_tile(
-                        276,
-                        super::icons::Kind::Repository,
-                        "Clonar repositório",
-                        "Clonagem ainda não disponível nesta versão",
-                        None,
-                        ButtonRole::Secondary,
-                        Some("Em breve")
-                    ),
-                    "Clonagem de repositórios ainda indisponível",
-                    iced::widget::tooltip::Position::Bottom,
-                )
-            ]
-            .spacing(8),
-        ]
-        .spacing(8);
-        if self.manual_path {
-            let input = text_input("/caminho/do/projeto", &self.path)
-                .id("workspace")
-                .size(15)
-                .padding(10);
-            let input = if available {
-                input.on_input(Message::Path).on_submit(Message::Select)
-            } else {
-                input
-            };
-            intro = intro.push(
-                column![
-                    text("Caminho da pasta").font(HEADING_FONT).size(14),
-                    container(self.tracked_input(input, 2)).id("welcome-control-2"),
-                    self.welcome_control(
-                        3,
-                        "Abrir caminho",
-                        available.then_some(Message::Select),
-                        ButtonRole::Secondary
-                    )
-                ]
-                .spacing(8),
-            );
-        }
-        if self.picker.is_some() {
-            intro = intro.push(self.paragraph(
-                "Escolha uma pasta na janela aberta. Cancelar preserva o projeto atual.",
-            ));
-        }
-        if self.busy {
-            intro = intro.push(self.paragraph("Abrindo projeto…"));
-        }
-        intro = intro.push(self.welcome_error());
-        intro.into()
-    }
-    fn recent_projects_view(&self) -> Element<'_, Message> {
+    /// S02 in the canvas vocabulary: S01 header and band, then one white
+    /// card with the canvas field, destination and action styles.
+    #[expect(
+        clippy::too_many_lines,
+        reason = "declarative layout of one canvas artboard region"
+    )]
+    pub(super) fn new_project_view(&self) -> Element<'_, Message> {
         let p = self.appearance.palette();
         let available = self.project_available();
-        let mut recent = column![text("Projetos recentes").font(HEADING_FONT).size(20)].spacing(10);
-        if self.history_busy {
-            recent = recent.push(self.paragraph("Carregando histórico…"));
-        } else if self.recent.is_empty() && self.history_error.is_none() {
-            recent = recent.push(
-                container(
-                    row![
-                        container(super::icons::icon(super::icons::Kind::Folder)).padding([2, 0]),
-                        column![
-                            text("Nenhum projeto recente").font(HEADING_FONT).size(15),
-                            self.paragraph(
-                                "As pastas que você abrir aparecerão aqui para retomar depois."
-                            ),
-                            text("Use Novo projeto ou Abrir pasta… na barra lateral para começar.")
-                                .size(13)
-                                .color(p.text_muted)
-                        ]
-                        .spacing(6)
-                    ]
-                    .spacing(12),
-                )
-                .padding(16)
-                .width(Length::Fill)
-                .style(move |_| design::note(p)),
-            );
-        }
-        if let Some(error) = &self.history_error {
-            recent = recent
-                .push(self.notice("Histórico indisponível", error.as_str()))
-                .push(
-                    row![
-                        self.welcome_control(
-                            280,
-                            "Tentar novamente",
-                            available.then_some(Message::History(HistoryAction::Load)),
-                            ButtonRole::Secondary
-                        ),
-                        self.welcome_control(
-                            281,
-                            "Redefinir histórico…",
-                            available.then_some(Message::ResetConfirmation(true)),
-                            ButtonRole::Navigation(false)
-                        )
-                    ]
-                    .spacing(8)
-                    .wrap(),
-                );
-            if self.reset_confirmation {
-                recent = recent.push(self.notice("Redefinir a lista de projetos?", "A lista será esvaziada. Se o arquivo estiver corrompido, uma cópia será preservada. Seus projetos não serão alterados. Arquivos grandes demais ou de versões futuras serão preservados e a redefinição será recusada."))
-                    .push(row![
-                        self.welcome_control(282, "Redefinir recentes", available.then_some(Message::History(HistoryAction::Reset)), ButtonRole::Danger),
-                        self.welcome_control(283, "Cancelar", Some(Message::ResetConfirmation(false)), ButtonRole::Secondary)
-                    ].spacing(8).wrap());
+        let field_style = |id: usize| {
+            let focused = self.focus == Some(id);
+            move |_: &iced::Theme, status| {
+                let mut style = design::input_style(p, status);
+                if !focused {
+                    style.border.color = p.input_border;
+                    style.border.width = 1.0;
+                }
+                style.border.radius = 3.0.into();
+                style
             }
-        }
-        if !self.recent.is_empty() {
-            let filter = text_input("Filtrar projetos recentes", &self.recent_filter)
-                .id("recent-filter")
-                .size(14)
-                .padding(8)
-                .style(move |_, status| design::input_style(p, status))
-                .on_input(Message::RecentFilter);
-            recent =
-                recent.push(container(self.tracked_input(filter, 284)).id("welcome-control-284"));
-        }
-        let visible = self.visible_recent();
-        if !self.recent.is_empty() && visible.is_empty() {
-            recent = recent.push(self.paragraph("Nenhum projeto recente corresponde ao filtro."));
-        }
-        for (i, path) in visible {
-            recent = recent.push(self.recent_row(i, path));
-        }
-        recent.into()
-    }
-    /// One recent project: open action (name + full path) and removal.
-    fn recent_row<'a>(&self, index: usize, path: &'a std::path::Path) -> Element<'a, Message> {
-        let p = self.appearance.palette();
-        let available = self.project_available();
-        let id = 400 + index * 2;
-        let name = path
-            .file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or("Projeto local");
-        let focused = self.focus == Some(id);
-        let open = iced::widget::button(
-            column![
-                text(name)
-                    .font(HEADING_FONT)
-                    .size(15)
-                    .wrapping(text::Wrapping::WordOrGlyph),
-                text(path.to_str().expect("history is UTF-8"))
-                    .size(13)
-                    .color(p.text_secondary)
-                    .wrapping(text::Wrapping::WordOrGlyph)
-            ]
-            .spacing(5)
-            .width(Length::Fill),
-        )
-        .on_press_maybe(available.then(|| Message::OpenRecent(path.to_path_buf())))
-        .padding(12)
-        .width(Length::Fill)
-        .style(move |_, status| {
-            design::button_style(p, ButtonRole::Navigation(false), focused, status)
-        });
-        container(
-            row![
-                container(open)
-                    .id(format!("welcome-control-{id}"))
-                    .width(Length::Fill),
-                self.welcome_control(
-                    id + 1,
-                    "Remover",
-                    available.then(|| Message::History(HistoryAction::Remove(path.to_path_buf()))),
-                    ButtonRole::Navigation(false)
-                )
-            ]
-            .spacing(6)
-            .align_y(Alignment::Center),
-        )
-        .width(Length::Fill)
-        .style(move |_| design::panel(p.surface_base, p.text_primary, p.border_decorative))
-        .into()
-    }
-    fn new_project_view(&self) -> Element<'_, Message> {
-        let available = self.project_available();
+        };
         let name = text_input("meu-projeto", &self.project_name)
             .id("project-name")
-            .size(16)
-            .padding(10);
+            .size(13)
+            .padding([6, 8])
+            .style(field_style(290));
         let name = if available {
             name.on_input(Message::ProjectName)
                 .on_submit(Message::InputFocused(290))
@@ -732,8 +457,10 @@ impl Desktop {
         };
         let parent = text_input("/caminho/da/pasta", &self.project_parent)
             .id("project-parent")
-            .size(15)
-            .padding(10);
+            .size(13)
+            .font(crate::design::CODE_FONT)
+            .padding([6, 8])
+            .style(field_style(291));
         let parent = if available {
             parent
                 .on_input(Message::ProjectParent)
@@ -741,120 +468,191 @@ impl Desktop {
         } else {
             parent
         };
+        let label = |value: &'static str| {
+            text(value)
+                .size(12.5)
+                .font(HEADING_FONT)
+                .color(p.text_primary)
+        };
+        let ready = std::path::Path::new(&self.project_parent).is_absolute()
+            && !self.project_name.is_empty();
         let destination = std::path::Path::new(&self.project_parent).join(&self.project_name);
-        let mut body = column![
-            text("Novo projeto").font(HEADING_FONT).size(22),
-            self.paragraph("Crie uma pasta vazia para começar."),
-            text("Nome do projeto").font(HEADING_FONT).size(14),
-            container(self.tracked_input(name, 290)).id("welcome-control-290"),
-            text("Criar dentro de · caminho absoluto").font(HEADING_FONT).size(14),
-            container(self.tracked_input(parent, 291)).id("welcome-control-291"),
-            self.welcome_control(292, "Escolher pasta de destino…", available.then_some(Message::ChooseFolder), ButtonRole::Secondary),
-            self.notice("Destino completo", if !std::path::Path::new(&self.project_parent).is_absolute() || self.project_name.is_empty() {"Preencha o nome e o caminho absoluto da pasta de destino.".into()} else {destination.display().to_string()}),
-            self.paragraph("Criar e abrir cria somente uma pasta vazia no destino acima. Arquivos existentes são preservados; nenhuma tarefa ou comando é iniciado."),
+        let destination = container(
+            column![
+                super::kit::caps(p, "Destino completo"),
+                if ready {
+                    super::kit::mono(destination.display().to_string(), 12.0, p.text_primary)
+                        .wrapping(text::Wrapping::WordOrGlyph)
+                } else {
+                    text("Preencha o nome e o caminho absoluto da pasta de destino.")
+                        .size(12.5)
+                        .color(p.text_muted)
+                }
+            ]
+            .spacing(4),
+        )
+        .padding([10, 12])
+        .width(Length::Fill)
+        .style(move |_| super::kit::boxed(Some(p.header_bg), p.pane_border, 1.0, 6.0));
+        let mut card = column![
+            column![
+                label("Nome do projeto"),
+                container(self.tracked_input(name, 290)).id("welcome-control-290"),
+            ]
+            .spacing(6),
+            column![
+                label("Criar dentro de · caminho absoluto"),
+                row![
+                    container(self.tracked_input(parent, 291))
+                        .id("welcome-control-291")
+                        .width(Length::Fill),
+                    container(super::kit::action(
+                        p,
+                        super::kit::Kind::Secondary,
+                        self.focus == Some(292),
+                        Some("i-folder-open"),
+                        "Escolher…",
+                        available.then_some(Message::ChooseFolder),
+                        30.0
+                    ))
+                    .id("welcome-control-292"),
+                ]
+                .spacing(6)
+                .align_y(Alignment::Center),
+            ]
+            .spacing(6),
+            destination,
+            text("Criar e abrir cria somente uma pasta vazia no destino acima. Arquivos existentes são preservados; nenhuma tarefa ou comando é iniciado.")
+                .size(12.5)
+                .color(p.text_secondary),
             self.welcome_error(),
-        ].spacing(12);
+        ]
+        .spacing(14);
         if self.busy {
-            body = body.push(self.paragraph(
+            card = card.push(self.paragraph(
                 "Criando e abrindo o projeto… Aguarde o resultado antes de tentar novamente.",
             ));
         }
         if self.picker.is_some() {
-            body = body.push(self.paragraph("Selecione a pasta que receberá o novo projeto."));
+            card = card.push(self.paragraph("Selecione a pasta que receberá o novo projeto."));
         }
-        body = body.push(
+        card = card.push(
             row![
-                self.welcome_control(
-                    293,
+                container(super::kit::action(
+                    p,
+                    super::kit::Kind::Primary,
+                    self.focus == Some(293),
+                    Some("i-plus"),
                     "Criar e abrir",
                     available.then_some(Message::CreateProject),
-                    ButtonRole::Primary
-                ),
-                self.welcome_control(
-                    294,
+                    30.0
+                ))
+                .id("welcome-control-293"),
+                container(super::kit::action(
+                    p,
+                    super::kit::Kind::Secondary,
+                    self.focus == Some(294),
+                    None,
                     "Cancelar",
                     (!self.busy && !self.closing).then_some(Message::Navigate(Surface::Start)),
-                    ButtonRole::Secondary
-                )
+                    30.0
+                ))
+                .id("welcome-control-294"),
             ]
-            .spacing(10)
-            .wrap(),
+            .spacing(6),
         );
-        container(body).max_width(660).into()
-    }
-    fn welcome_view(&self) -> Element<'_, Message> {
-        let p = self.appearance.palette();
-        let header = container(
+        let band = container(
             row![
-                super::identity::signature(self.appearance == Appearance::HighContrast),
-                container(rule::vertical(1)).height(20),
-                text(if self.surface == Surface::NewProject {
-                    "Projetos / Novo projeto"
-                } else {
-                    "Central de projetos"
-                })
-                .size(14),
-                space::horizontal(),
-                self.icon_control(
-                    272,
-                    "Configurações",
-                    super::icons::Kind::Settings,
-                    Message::Navigate(Surface::Settings)
-                )
+                container(super::kit::art("i-t-plus", 36.0))
+                    .center_x(52)
+                    .center_y(52)
+                    .style(move |_| super::kit::boxed(
+                        Some(p.shell_deep),
+                        p.chrome_border,
+                        1.0,
+                        12.0
+                    )),
+                column![
+                    text("Novo projeto")
+                        .size(22)
+                        .font(HEADING_FONT)
+                        .color(p.text_shell),
+                    text("Crie uma pasta vazia e abra-a no Ox.")
+                        .size(13)
+                        .color(p.chrome_muted)
+                ]
+                .spacing(3)
             ]
-            .spacing(16)
+            .spacing(18)
             .align_y(Alignment::Center),
         )
-        .padding([6, 16])
+        .padding(iced::Padding {
+            top: 22.0,
+            right: 28.0,
+            bottom: 20.0,
+            left: 28.0,
+        })
         .width(Length::Fill)
         .style(move |_| container::Style {
             background: Some(p.shell_bg.into()),
-            text_color: Some(p.text_shell),
             ..Default::default()
         });
-        let body: Element<'_, Message> = if self.surface == Surface::NewProject {
+        let card = container(column![
+            container(
+                row![
+                    super::kit::icon("i-folder", 15.0, p.text_secondary),
+                    text("Pasta do projeto")
+                        .size(12)
+                        .font(HEADING_FONT)
+                        .color(p.text_primary)
+                ]
+                .spacing(7)
+                .align_y(Alignment::Center)
+            )
+            .padding([0, 10])
+            .center_y(30)
+            .width(Length::Fill)
+            // Rounded like the card's inner edge, so the fill stays inside
+            // the border's arc.
+            .style(move |_| container::Style {
+                background: Some(p.toolbar_bg.into()),
+                border: iced::Border {
+                    radius: iced::border::Radius {
+                        top_left: 5.0,
+                        top_right: 5.0,
+                        bottom_right: 0.0,
+                        bottom_left: 0.0,
+                    },
+                    ..iced::Border::default()
+                },
+                ..Default::default()
+            }),
+            super::kit::line(p.pane_border, false),
+            container(card).padding([16, 18])
+        ])
+        .padding(1)
+        .max_width(640)
+        .style(move |_| super::kit::boxed(Some(p.surface_base), p.pane_border, 1.0, 6.0));
+        // High contrast: a rule separates the band from the page, as in S01.
+        let rule = (self.appearance == crate::design::Appearance::HighContrast)
+            .then(|| super::kit::line(p.pane_border, false));
+        column![
+            band,
+            column(rule),
             scrollable(
-                container(self.new_project_view())
-                    .padding(if self.width < 900.0 { 24 } else { 40 })
-                    .width(Length::Fill),
+                container(card)
+                    .padding(if self.width < 900.0 { 16 } else { 28 })
+                    .center_x(Length::Fill)
             )
             .id("main")
+            .direction(design::thin_scrollbar())
+            .style(design::scrollable_style(p))
             .height(Length::Fill)
             .width(Length::Fill)
-            .into()
-        } else {
-            self.start_view()
-        };
-        let footer = container(
-            row![
-                text("OX").font(HEADING_FONT).size(12),
-                text(if self.busy {
-                    "Operação em andamento"
-                } else {
-                    self.focused_label().unwrap_or("Ambiente local")
-                })
-                .size(12),
-                space::horizontal()
-            ]
-            .spacing(12)
-            .align_y(Alignment::Center),
-        )
-        .padding([6, 16])
+        ]
+        .height(Length::Fill)
         .width(Length::Fill)
-        .style(move |_| container::Style {
-            background: Some(p.explorer_bg.into()),
-            text_color: Some(p.text_secondary),
-            ..Default::default()
-        });
-        container(column![header, body, rule::horizontal(1), footer].height(Length::Fill))
-            .height(Length::Fill)
-            .width(Length::Fill)
-            .style(move |_| container::Style {
-                background: Some(p.surface_base.into()),
-                text_color: Some(p.text_primary),
-                ..Default::default()
-            })
-            .into()
+        .into()
     }
     fn task_actions(&self) -> Element<'_, Message> {
         let available = !self.busy && !self.closing;
@@ -893,83 +691,6 @@ impl Desktop {
             container(raw).padding(12).width(Length::Fill).style(move |_|design::panel(p.unknown_bg,p.text_primary,p.border_decorative))
         ].spacing(12).into())
     }
-    fn appearance_view(&self) -> Element<'_, Message> {
-        let themes = row(Appearance::ALL.iter().enumerate().map(|(i, a)| {
-            container(self.styled_control(
-                220 + i,
-                a.label(),
-                Some(Message::Appearance(*a)),
-                ButtonRole::Navigation(self.appearance == *a),
-            ))
-            .id(format!("welcome-control-{}", 220 + i))
-            .into()
-        }))
-        .spacing(8)
-        .wrap();
-        let density = row![
-            container(self.styled_control(
-                223,
-                "Confortável",
-                Some(Message::Density(Density::Comfortable)),
-                ButtonRole::Navigation(self.density == Density::Comfortable)
-            ))
-            .id("welcome-control-223"),
-            container(self.styled_control(
-                224,
-                "Compacta",
-                Some(Message::Density(Density::Compact)),
-                ButtonRole::Navigation(self.density == Density::Compact)
-            ))
-            .id("welcome-control-224")
-        ]
-        .spacing(8)
-        .wrap();
-        let preferences = column![
-            self.paragraph("Confira a prévia e clique em Salvar para usar as alterações nesta sessão. Voltar descarta a prévia."),
-            self.section("Tema", "Escolha a aparência da área de trabalho.", themes.into()),
-            self.section("Densidade", "Ajuste o espaçamento dos controles. O tamanho do texto é preservado.", density.into())
-        ].spacing(self.density.gap());
-        preferences.into()
-    }
-
-    fn settings_view(&self) -> Element<'_, Message> {
-        let p = self.appearance.palette();
-        container(
-            column![
-                container(text("Configurações").font(HEADING_FONT).size(22)).padding([16, 24]),
-                rule::horizontal(1),
-                scrollable(
-                    container(self.appearance_view())
-                        .padding(24)
-                        .width(Length::Fill)
-                )
-                .id("main")
-                .height(Length::Fill),
-                rule::horizontal(1),
-                container(
-                    row![
-                        space::horizontal(),
-                        self.control(225, "Voltar", Some(Message::BackSettings)),
-                        self.styled_control(
-                            226,
-                            "Salvar",
-                            Some(Message::SaveSettings),
-                            ButtonRole::Primary
-                        )
-                    ]
-                    .spacing(12)
-                    .align_y(Alignment::Center)
-                )
-                .padding([16, 24]),
-            ]
-            .height(Length::Fill),
-        )
-        .width(Length::Fill)
-        .height(Length::Fill)
-        .style(move |_| design::panel(p.surface_base, p.text_primary, p.border_decorative))
-        .into()
-    }
-
     fn document_view(&self) -> Element<'_, Message> {
         let p = self.appearance.palette();
         let names = ["shell.rs", "workbench.rs", "Cargo.toml"];
@@ -1171,9 +892,15 @@ impl Desktop {
     }
     fn review_view(&self) -> Element<'_, Message> {
         let p = self.appearance.palette();
+        if !self.demo {
+            return column![
+                self.section("Alterações e verificação","Nenhuma alteração registrada por uma tarefa",self.pane_empty("i-git-commit","Nada para revisar","Revisões aparecem quando uma tarefa registra alterações no projeto; esta versão ainda não produz diffs.")),
+                self.evidence()
+            ].spacing(self.density.gap()).into();
+        }
         column![
-            self.section("Alterações e verificação","Exemplo de composição · nenhum arquivo foi alterado por esta tela",column![
-                self.notice("DEMONSTRAÇÃO DE DIFF","Dados sintéticos para avaliar legibilidade de adições e remoções; não representam mudanças do seu projeto."),
+            self.section("Alterações e verificação","Demonstração · nenhum arquivo foi alterado por esta tela",column![
+                self.notice("DEMONSTRAÇÃO DE DIFF","Dados de demonstração para avaliar legibilidade de adições e remoções; não representam mudanças do seu projeto."),
                 container(text("− demonstracao: cor=ambar").font(CODE_FONT).size(15)).padding(10).width(Length::Fill).style(move |_|design::panel(p.diff_remove_bg,p.error_fg,p.error_fg)),
                 container(text("+ demonstracao: cor=azul").font(CODE_FONT).size(15)).padding(10).width(Length::Fill).style(move |_|design::panel(p.diff_add_bg,p.success_fg,p.success_fg)),
                 self.unavailable("Aceitar alterações")
@@ -1227,14 +954,22 @@ impl Desktop {
         body
     }
     /// Content of a tool window, hosted by the bottom dock.
+    /// Content of a docked tool window, in the canvas pane language: a
+    /// compact caption for the local evidence, or an empty state with a line
+    /// glyph and its reason when the integration does not exist.
     pub(super) fn tool_content(&self, surface: Surface) -> Element<'_, Message> {
+        let p = self.appearance.palette();
         match surface {
             Surface::Tests | Surface::Trace => column![
-                self.section(if surface == Surface::Tests {"Oráculo local"} else {"Tentativa e observações"},"Informação do Controller atual; não é streaming de logs",self.notice("Verificação independente","O produtor grava o candidato e o oráculo compara identidade e conteúdo. Atualizar inputs reavalia a atualidade sem executar o oráculo.")),
+                row![
+                    text(if surface == Surface::Tests {"Oráculo local"} else {"Tentativa e observações"}).size(12.5).font(HEADING_FONT).color(p.text_primary),
+                    text("Informação do Controller atual; não é streaming de logs").size(12).color(p.text_muted)
+                ].spacing(10).align_y(Alignment::Center).wrap(),
                 self.evidence()
-            ].spacing(12).into(),
-            Surface::Problems => self.section("Diagnósticos","Origem e severidade são necessárias",column![self.notice("Sem provedor de diagnósticos","Não há análise LSP conectada. Ausência de dados não significa ausência de problemas no projeto."),self.unavailable("Inspecionar diagnóstico")].spacing(12).into()),
-            _ => self.section("Saída do processo","Captura bruta e compactação têm contratos próprios",column![self.notice("Terminal não integrado","O cenário controlado não captura stdout/stderr. Não há shell arbitrário ou saída fictícia nesta tela."),self.unavailable("Abrir terminal")].spacing(12).into()),
+            ].spacing(10).into(),
+            Surface::Problems if self.demo => self.pane_empty("i-warn","Sem diagnósticos na demonstração","A demonstração não lê diagnósticos do projeto."),
+            Surface::Problems => self.pane_empty("i-warn","Sem provedor de diagnósticos","Não há análise LSP conectada. Ausência de dados não significa ausência de problemas no projeto."),
+            _ => self.pane_empty("i-terminal","Terminal não integrado","Esta versão não captura stdout/stderr nem abre um shell; nenhuma saída é simulada."),
         }
     }
     fn group_label(surface: Surface) -> &'static str {
@@ -1257,6 +992,9 @@ impl Desktop {
         if self.surface == Surface::Start {
             return self.start_view();
         }
+        if self.surface == Surface::Tools {
+            return self.tools_view();
+        }
         if self.surface == Surface::NewProject {
             return self.new_project_view();
         }
@@ -1264,14 +1002,6 @@ impl Desktop {
             return column![
                 text(self.surface.title()).font(HEADING_FONT).size(20),
                 self.document_view()
-            ]
-            .spacing(self.density.gap())
-            .into();
-        }
-        if matches!(self.surface, Surface::Settings | Surface::Appearance) {
-            return column![
-                text(self.surface.title()).font(HEADING_FONT).size(24),
-                self.appearance_view()
             ]
             .spacing(self.density.gap())
             .into();
@@ -1325,25 +1055,47 @@ impl Desktop {
         }
         body.push(contents).into()
     }
+    #[expect(
+        clippy::too_many_lines,
+        reason = "declarative layout of one canvas artboard region"
+    )]
     fn navigation(&self) -> Element<'_, Message> {
+        const HEADING_HEIGHT: u32 = 36;
+        const ITEM_HEIGHT: u32 = 32;
+
         let p = self.appearance.palette();
+        let fade = self.sidebar_openness().mul_add(2.0, -1.0).clamp(0.0, 1.0);
+        let labels_alpha = fade * fade * 2.0f32.mul_add(-fade, 3.0);
+        let in_motion = self.navigation_transition.is_some();
+        let rail_idle = !self.navigation_open && !in_motion;
+        let wrapping = if in_motion {
+            text::Wrapping::None
+        } else {
+            text::Wrapping::WordOrGlyph
+        };
         let mut items = column![].spacing(3);
         let mut group = "";
         for surface in Self::navigation_order() {
             if surface.group() != group {
                 group = surface.group();
-                if self.navigation_open {
-                    items = items.push(
-                        container(
-                            text(Self::group_label(surface))
-                                .size(12)
-                                .color(p.text_muted),
-                        )
-                        .padding([10, 8]),
-                    );
-                } else if group != "PROJETO" {
-                    items = items.push(rule::horizontal(1));
-                }
+                let heading: Element<'_, Message> = if labels_alpha > 0.0 {
+                    container(
+                        text(Self::group_label(surface))
+                            .size(12)
+                            .color(p.text_muted.scale_alpha(labels_alpha)),
+                    )
+                    .padding([0, 8])
+                    .into()
+                } else if group == "PROJETO" {
+                    space::horizontal().into()
+                } else {
+                    rule::horizontal(1).into()
+                };
+                items = items.push(
+                    container(heading)
+                        .center_y(HEADING_HEIGHT)
+                        .width(Length::Fill),
+                );
             }
             let selected = self.surface == surface;
             let focused = self.focus == Some(surface.id());
@@ -1360,61 +1112,65 @@ impl Desktop {
             ]
             .spacing(8)
             .align_y(Alignment::Center);
-            if self.navigation_open {
+            if labels_alpha > 0.0 {
+                let color = if selected {
+                    p.text_primary
+                } else {
+                    p.text_secondary
+                };
                 content = content.push(
                     text(surface.title())
                         .size(14)
-                        .wrapping(text::Wrapping::WordOrGlyph),
+                        .color(color.scale_alpha(labels_alpha))
+                        .line_height(text::LineHeight::Absolute(iced::Pixels(16.0)))
+                        .wrapping(wrapping),
                 );
             }
-            let button = iced::widget::button(content)
-                .padding([7, 5])
+            let button = iced::widget::button(container(content).center_y(ITEM_HEIGHT))
+                .padding([0, 5])
                 .width(Length::Fill)
                 .on_press(Message::Navigate(surface))
                 .style(move |_, status| {
                     design::button_style(p, ButtonRole::Navigation(selected), focused, status)
                 });
-            let label = || {
-                container(text(surface.title()).size(13))
-                    .padding(8)
-                    .style(move |_| {
-                        design::panel(p.surface_base, p.text_primary, p.border_interactive)
-                    })
-            };
-            let hinted =
-                iced::widget::tooltip(button, label(), iced::widget::tooltip::Position::Right)
-                    .gap(6)
-                    .into();
-            items = items.push(
-                container(super::hint::focus(hinted, label().into(), focused)).id(
-                    iced::widget::Id::from(format!("navigation-control-{}", surface.id())),
-                ),
-            );
-        }
-        let mut panel = column![].spacing(0);
-        if self.navigation_open {
-            panel = panel
-                .push(
-                    container(
-                        text("EXPLORADOR")
-                            .font(HEADING_FONT)
-                            .size(12)
-                            .color(p.text_secondary),
-                    )
-                    .padding([10, 12]),
+            let control: Element<'_, Message> = if rail_idle {
+                super::hint::show(
+                    button,
+                    surface.title(),
+                    p,
+                    super::hint::Position::Right,
+                    super::hint::Activation::HoverOrFocus(focused),
                 )
-                .push(rule::horizontal(1));
+            } else {
+                button.into()
+            };
+            items = items.push(container(control).id(iced::widget::Id::from(format!(
+                "navigation-control-{}",
+                surface.id()
+            ))));
         }
-        panel = panel.push(
-            scrollable(items.padding(if self.navigation_open { 8 } else { 4 }))
+        let title: Element<'_, Message> = if labels_alpha > 0.0 {
+            text("EXPLORADOR")
+                .font(HEADING_FONT)
+                .size(12)
+                .color(p.text_secondary.scale_alpha(labels_alpha))
+                .into()
+        } else {
+            space::horizontal().into()
+        };
+        let panel = column![
+            container(title).padding([0, 12]).center_y(HEADING_HEIGHT),
+            rule::horizontal(1),
+            scrollable(items.padding([8, 4]))
                 .id("navigation")
                 .direction(design::thin_scrollbar())
                 .style(design::scrollable_style(p))
                 .height(Length::Fill),
-        );
+        ];
         container(panel)
             .width(self.sidebar_width())
             .height(Length::Fill)
+            .clip(true)
             .style(move |_| container::Style {
                 background: Some(p.explorer_bg.into()),
                 text_color: Some(p.text_primary),
@@ -1474,49 +1230,105 @@ impl Desktop {
     /// width; pages keep a controlled line length.
     pub(super) const fn reading_width(surface: Surface) -> f32 {
         match surface {
-            Surface::Editor | Surface::Focus | Surface::Architecture => f32::INFINITY,
+            Surface::Editor | Surface::Focus | Surface::Architecture | Surface::Tools => {
+                f32::INFINITY
+            }
             _ => 1200.0,
         }
     }
     fn document_area(&self) -> Element<'_, Message> {
+        if !self.dock_visible() {
+            return column![self.document_heading(), self.main_panel(None)]
+                .width(Length::Fill)
+                .height(Length::Fill)
+                .into();
+        }
+        // The tool dock takes 30% of the work area, on whole units so the
+        // rules between document and dock stay sharp.
+        column![
+            self.document_heading(),
+            iced::widget::responsive(move |size| {
+                let dock = (size.height * 0.3).round();
+                column![
+                    self.main_panel(Some((size.height - dock).floor())),
+                    self.dock_panel(dock)
+                ]
+                .into()
+            })
+        ]
+        .width(Length::Fill)
+        .height(Length::Fill)
+        .into()
+    }
+
+    fn main_panel(&self, height: Option<f32>) -> Element<'_, Message> {
         let p = self.appearance.palette();
-        let main_panel = scrollable(
+        // Docked canvas layouts (S12) own their panes and scrolling: they sit
+        // on the canvas background with the canvas 6-unit gutter.
+        let docked = self.surface == Surface::Tools;
+        let main_panel: Element<'_, Message> = if docked {
             container(
                 container(self.content())
                     .id("document-content")
                     .width(Length::Fill)
-                    .max_width(Self::reading_width(self.surface)),
+                    .height(Length::Fill),
             )
             .id("document-canvas")
             .width(Length::Fill)
-            .padding(self.density.inset()),
-        )
-        .id("main")
-        .direction(design::thin_scrollbar())
-        .style(design::scrollable_style(p))
-        .width(Length::Fill)
-        .height(Length::Fill);
-        let mut area = column![
-            self.document_heading(),
-            container(main_panel)
+            .height(Length::Fill)
+            .into()
+        } else {
+            scrollable(
+                container(
+                    container(self.content())
+                        .id("document-content")
+                        .width(Length::Fill)
+                        .max_width(Self::reading_width(self.surface)),
+                )
+                .id("document-canvas")
                 .width(Length::Fill)
-                .height(Length::FillPortion(7))
-                .style(move |_| container::Style {
-                    background: Some(p.surface_base.into()),
-                    ..Default::default()
-                })
-        ];
-        if self.dock_visible() {
-            area = area.push(self.dock_panel());
+                .padding(self.density.inset()),
+            )
+            .id("main")
+            .direction(design::thin_scrollbar())
+            .style(design::scrollable_style(p))
+            .width(Length::Fill)
+            .height(Length::Fill)
+            .into()
+        };
+        container(main_panel)
+            .width(Length::Fill)
+            .height(height.map_or(Length::Fill, Length::Fixed))
+            .style(move |_| container::Style {
+                background: Some(if docked { p.canvas_bg } else { p.surface_base }.into()),
+                ..Default::default()
+            })
+            .into()
+    }
+    /// The palette is modal like a menu: a click on the chrome around it
+    /// closes the palette instead of reaching controls outside its Tab order.
+    fn modal<'a>(&self, layer: Element<'a, Message>) -> Element<'a, Message> {
+        if !self.command_open {
+            return layer;
         }
-        area.width(Length::Fill).height(Length::Fill).into()
+        stack![
+            layer,
+            mouse_area(
+                container(space::horizontal())
+                    .width(Length::Fill)
+                    .height(Length::Fill)
+            )
+            .on_press(Message::Escape)
+            .interaction(iced::mouse::Interaction::Idle)
+        ]
+        .into()
     }
     pub(super) fn view(&self) -> Element<'_, Message> {
         if matches!(self.surface, Surface::Settings | Surface::Appearance) && !self.command_open {
             return self.settings_view();
         }
         if self.entry() && !self.command_open {
-            return self.welcome_view();
+            return self.entry_view();
         }
         let p = self.appearance.palette();
         let center: Element<'_, Message> = if self.command_open {
@@ -1526,49 +1338,46 @@ impl Desktop {
                 .height(Length::Fill)
                 .into()
         } else {
-            let divider: Element<'_, Message> = if self.navigation_open {
-                super::splitter::divider(
-                    p.border_decorative,
+            let mut body = row![self.rail()].height(Length::Fill);
+            if self.sidebar_width() > 0.5 {
+                let divider = super::splitter::divider(
+                    p.pane_border,
                     p.selection_indicator,
+                    self.sidebar_openness(),
+                    self.navigation_open && self.navigation_transition.is_none(),
                     self.navigation_drag,
-                )
-            } else {
-                container(space::horizontal())
-                    .width(1)
-                    .height(Length::Fill)
-                    .style(move |_| container::Style {
-                        background: Some(p.border_decorative.into()),
-                        ..Default::default()
-                    })
-                    .into()
-            };
-            row![self.navigation(), divider, self.document_area()]
-                .height(Length::Fill)
-                .into()
+                );
+                body = body.push(self.navigation()).push(divider);
+            }
+            body.push(self.document_area()).into()
         };
-        let header: Element<'_, Message> = if self.busy {
-            column![
-                self.chrome_bar(),
+        let mut header = column![self.chrome_bar(), self.toolbar()];
+        if self.busy {
+            header = header.push(
                 container(self.styled_control(
                     214,
                     "Cancelar operação",
                     Some(Message::Cancel),
-                    ButtonRole::Danger
+                    ButtonRole::Danger,
                 ))
-                .padding([6, 12])
+                .padding([6, 12]),
+            );
+        }
+        let base = container(
+            column![
+                self.modal(header.into()),
+                center,
+                self.modal(self.status_bar())
             ]
-            .into()
-        } else {
-            self.chrome_bar()
-        };
-        let base = container(column![header, center, self.status_bar()].height(Length::Fill))
-            .height(Length::Fill)
-            .width(Length::Fill)
-            .style(move |_| container::Style {
-                background: Some(p.workbench_bg.into()),
-                text_color: Some(p.text_primary),
-                ..Default::default()
-            });
+            .height(Length::Fill),
+        )
+        .height(Length::Fill)
+        .width(Length::Fill)
+        .style(move |_| container::Style {
+            background: Some(p.workbench_bg.into()),
+            text_color: Some(p.text_primary),
+            ..Default::default()
+        });
         match self.menu {
             Some(menu) => stack![base, self.menu_overlay(menu)]
                 .width(Length::Fill)

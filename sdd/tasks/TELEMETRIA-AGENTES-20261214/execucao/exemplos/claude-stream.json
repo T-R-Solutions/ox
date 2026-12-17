@@ -1,0 +1,245 @@
+{
+  "esquema": "ox-agent-telemetry/1",
+  "estado": "ok",
+  "identidade": {
+    "tarefa": {
+      "estado": "AVAILABLE",
+      "valor": "TELEMETRIA-AGENTES-20261214",
+      "origem": "declarado pelo operador (--task)"
+    },
+    "papel": {
+      "estado": "AVAILABLE",
+      "valor": "exemplo",
+      "origem": "declarado pelo operador (--role)"
+    },
+    "rodada": {
+      "estado": "AVAILABLE",
+      "valor": 4,
+      "origem": "declarado pelo operador (--round)"
+    },
+    "agente": "claude-code",
+    "versao_agente": {
+      "estado": "AVAILABLE",
+      "valor": [
+        "2.1.345"
+      ],
+      "origem": "claude_code_version/version"
+    },
+    "modelos": {
+      "estado": "AVAILABLE",
+      "valor": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "origem": "message.model/init.model (exclui <synthetic>)"
+    },
+    "sessoes": {
+      "estado": "AVAILABLE",
+      "valor": [
+        "5f1c2b9e-0000-4000-8000-000000000001"
+      ],
+      "origem": "session_id/sessionId"
+    }
+  },
+  "fonte": {
+    "formato": "claude-stream",
+    "sha256": "8fab1411f4ba62815105dcd7eed89af9b394c4bd2b335ff712bfb214908fc23c",
+    "bytes": 4847,
+    "linhas": 12,
+    "contrato": "claude -p --output-format stream-json --verbose (Claude Code): usage por message.id, repetido entre blocos e contado uma vez; input_tokens exclui cache; cache_creation_input_tokens (escrita) e cache_read_input_tokens (leitura) separados; thinking contido em output_tokens; evento result por turno externo. Flags conferidas em claude --help (2.1.345); campos dos eventos não conferidos com dados reais nesta onda."
+  },
+  "registros": {
+    "validos": 12,
+    "vazios": 0,
+    "json_invalido": 0,
+    "excessivos": 0,
+    "truncados": 0,
+    "duplicados": 0,
+    "conflitantes": 0,
+    "incompletos": 0,
+    "ignorados": 0,
+    "por_tipo": {
+      "assistant": 5,
+      "result": 1,
+      "system": 2,
+      "user": 4
+    }
+  },
+  "tempo": {
+    "inicio": {
+      "estado": "UNAVAILABLE",
+      "causa": "nenhum carimbo de tempo nos registros"
+    },
+    "fim": {
+      "estado": "UNAVAILABLE",
+      "causa": "nenhum carimbo de tempo nos registros"
+    },
+    "duracao_ms": {
+      "estado": "UNAVAILABLE",
+      "causa": "início ou fim indisponível"
+    },
+    "duracao_fornecedor_ms": {
+      "estado": "AVAILABLE",
+      "valor": 45000,
+      "origem": "result.duration_ms (último result)"
+    },
+    "duracao_api_fornecedor_ms": {
+      "estado": "AVAILABLE",
+      "valor": 30000,
+      "origem": "result.duration_api_ms (último result)"
+    }
+  },
+  "tokens": {
+    "nativo": {
+      "contrato": "Anthropic: input_tokens exclui cache; entrada total = input_tokens + cache_creation_input_tokens + cache_read_input_tokens; thinking contido em output_tokens",
+      "campos": {
+        "input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 20,
+          "origem": "Σ por message.id deduplicado"
+        },
+        "cache_creation_input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 6200,
+          "origem": "Σ por message.id deduplicado"
+        },
+        "cache_read_input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 63000,
+          "origem": "Σ por message.id deduplicado"
+        },
+        "output_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 330,
+          "origem": "Σ por message.id deduplicado"
+        },
+        "cache_creation/ephemeral_5m_input_tokens": {
+          "estado": "UNAVAILABLE",
+          "causa": "campo ausente em 1 de 4 registros contribuintes (Σ por message.id deduplicado)"
+        },
+        "cache_creation/ephemeral_1h_input_tokens": {
+          "estado": "UNAVAILABLE",
+          "causa": "campo ausente em 1 de 4 registros contribuintes (Σ por message.id deduplicado)"
+        },
+        "result/usage/input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 20,
+          "origem": "último result (escopo do fornecedor)"
+        },
+        "result/usage/cache_creation_input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 6200,
+          "origem": "último result (escopo do fornecedor)"
+        },
+        "result/usage/cache_read_input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 63000,
+          "origem": "último result (escopo do fornecedor)"
+        },
+        "result/usage/output_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 330,
+          "origem": "último result (escopo do fornecedor)"
+        },
+        "result/num_turns": {
+          "estado": "AVAILABLE",
+          "valor": 4,
+          "origem": "último result: turnos do laço agêntico, não turnos externos"
+        },
+        "result/total_cost_usd": {
+          "estado": "AVAILABLE",
+          "valor": 0.1234,
+          "origem": "último result: estimativa do fornecedor por tarifa de API em USD; não é cota de assinatura nem fatura"
+        }
+      }
+    },
+    "normalizado": {
+      "entrada_total": {
+        "estado": "AVAILABLE",
+        "valor": 69220,
+        "origem": "input_tokens + cache_creation_input_tokens + cache_read_input_tokens"
+      },
+      "entrada_sem_cache": {
+        "estado": "AVAILABLE",
+        "valor": 20,
+        "origem": "Σ por message.id deduplicado: input_tokens (exclui cache)"
+      },
+      "cache_leitura": {
+        "estado": "AVAILABLE",
+        "valor": 63000,
+        "origem": "Σ por message.id deduplicado: cache_read_input_tokens"
+      },
+      "cache_escrita": {
+        "estado": "AVAILABLE",
+        "valor": 6200,
+        "origem": "Σ por message.id deduplicado: cache_creation_input_tokens"
+      },
+      "saida_total": {
+        "estado": "AVAILABLE",
+        "valor": 330,
+        "origem": "Σ por message.id deduplicado: output_tokens (inclui thinking)"
+      },
+      "raciocinio": {
+        "estado": "UNAVAILABLE",
+        "causa": "thinking contabilizado em output_tokens sem subcategoria no formato"
+      },
+      "total": {
+        "estado": "AVAILABLE",
+        "valor": 69550,
+        "origem": "entrada_total + saida_total"
+      }
+    }
+  },
+  "atividade": {
+    "turnos_externos": {
+      "estado": "AVAILABLE",
+      "valor": 1,
+      "origem": "eventos result (um por turno externo)"
+    },
+    "requisicoes_internas": {
+      "estado": "AVAILABLE",
+      "valor": 4,
+      "origem": "message.id distintos de assistant (exclui <synthetic>; inclui subagentes)"
+    },
+    "chamadas_ferramentas": {
+      "estado": "AVAILABLE",
+      "valor": 4,
+      "origem": "blocos tool_use distintos por id"
+    },
+    "ferramentas_por_tipo": {
+      "Bash": 1,
+      "Grep": 1,
+      "Read": 1,
+      "Task": 1
+    },
+    "compactacoes": {
+      "estado": "AVAILABLE",
+      "valor": 1,
+      "origem": "system compact_boundary"
+    },
+    "pico_contexto_tokens": {
+      "estado": "AVAILABLE",
+      "valor": 22002,
+      "origem": "máximo por requisição da cadeia principal de input + cache_creation + cache_read (prompt; exclui saída)"
+    },
+    "janela_contexto_tokens": {
+      "estado": "UNAVAILABLE",
+      "causa": "capacidade da janela não reportada pelo formato"
+    }
+  },
+  "resultado": {
+    "estado": "AVAILABLE",
+    "valor": "success",
+    "origem": "último result (subtype, is_error)"
+  },
+  "intervencoes_humanas": {
+    "estado": "UNAVAILABLE",
+    "causa": "stream-json não registra mensagens humanas além da entrada (use --interventions)"
+  },
+  "manifesto_inputs": {
+    "estado": "UNAVAILABLE",
+    "causa": "não solicitado (--inputs ausente)"
+  },
+  "diagnosticos": [],
+  "diagnosticos_omitidos": 0
+}

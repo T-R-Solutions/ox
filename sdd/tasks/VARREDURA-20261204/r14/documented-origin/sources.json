@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "coordinate_system": "one-based inclusive lines; original UTF-8 bytes including endings",
+  "sources": [
+    {
+      "ref": "OX-RUN",
+      "repository": "Ox",
+      "path": "scripts/README.md",
+      "whole_file_sha256": "8928fbecf28420631b6c4a32178da5d590ab626ac9df238720189ad2ab8beaf8",
+      "ranges": [
+        {
+          "first": 48,
+          "last": 61,
+          "length_bytes": 516,
+          "slice_sha256": "5f5990d903106805c2bd2a100f2a8ee7959789a3045cafc0d763dbf77f700be6",
+          "utf8": "## Executar as operações escolhidas pelo Ox\n\nA interface padrão é a mesma do Ec, a partir da raiz:\n\n```bash\n./scripts/automate.sh plan --scope complete\n./scripts/automate.sh run --scope complete\n```\n\n`plan` produz JSON sem executar Cargo/scanners ou preparar recursos. `run` prepara\no ambiente temporário e executa a mesma seleção. Sem `--scope complete`, todas\nas superfícies são incluídas, exceto Grype, Bandit, Syft e YARA-X. `complete`\ninclui esses quatro e rejeita `--surface`/`--check`, como no Ec.\n\n"
+        },
+        {
+          "first": 98,
+          "last": 126,
+          "length_bytes": 2193,
+          "slice_sha256": "010e391e774efad3054675ee92c1741cc7d0164b84d325f833e892d274f68de5",
+          "utf8": "`causa não determinada` e referência ao bruto. Contagens agrupadas não descartam\nocorrências: o relatório original continua sendo a fonte completa.\n\nA apresentação não despeja saída arbitrária de ferramentas no terminal nem\ntransforma mensagens em comandos. Os streams originais continuam nos logs,\ncom a redação de segredos do Trivy já prevista no contrato. O JSON de `plan` e\nos relatórios estruturados mantêm seus formatos. Quando recebe um sinal, o registro\nde processo acrescenta `cancelled: true` e `signal`; `exit_code` e a saída pública\ndo runner usam 128 + número do sinal (INT 130, TERM 143, HUP 129), inclusive durante\na publicação. `child_exit_code` preserva o código observado do filho cancelado,\nque pode ter seu próprio tratador de sinal. A limpeza do filho termina antes da\npublicação. Contagens de avisos/skips só aparecem quando foram registradas;\nausência não significa zero. Falhas sem categoria conhecida usam `UNKNOWN`,\nprojetado como `causa não determinada`. Os arquivos auxiliares `progress.json` e\n`progress-observed.json` registram contadores de apresentação; eles não substituem\no assessment nem modificam os gates. Durante a execução, os caminhos\ntemporários são válidos até a publicação; os logs publicados seguem a codificação\nde caminhos da retenção. Se a publicação falhar, o runner informa falha e um log\nemergencial temporário, quando sua captura for possível; esse diagnóstico não\ncontém cópias de fontes/datasets e não integra a retenção automática por datas.\n\nNo check de governança Ox, falhas de links reconhecidas são resumidas a partir\ndo stream que realmente as contém; stderr vazio não oculta diagnósticos de stdout.\nQuando ambos contêm falhas, a projeção conserva a origem por stream. O resumo usa\nsomente metadados limitados e sanitizados, com indicação de omissões/truncamento;\nsaída desconhecida continua disponível no bruto e não se transforma em sucesso.\nApós publicar, cada referência confirmada deve apontar a um arquivo retido existente.\nOs caminhos publicados permanecem disponíveis durante a retenção vigente de duas\ndatas, sem promessa de armazenamento permanente.\n"
+        },
+        {
+          "first": 223,
+          "last": 230,
+          "length_bytes": 708,
+          "slice_sha256": "5b4bf1d6e29a00d4fc2c8361c6cacd887c1e5afd0d4e661657ed29a07d134854",
+          "utf8": "\n| Check | Ferramenta / comando nativo | Papel |\n| --- | --- | --- |\n| gitleaks | gitleaks dir, redact=100, ignore-gitleaks-allow, exit-code 10 | obrigatório security |\n| history | gitleaks git, log-opts=--all, mesma política | opcional; Git completo |\n| osv | osv-scanner scan source --offline --all-packages --lockfile | obrigatório security |\n| opengrep | opengrep scan, regras locais, strict, no-git-ignore, disable-nosem, exclusão ancorada de `application/vendor/` na raiz explícita do snapshot ([ADR](../docs/decisions/verification-repair-20261123.md)) | obrigatório security |\n| bandit | bandit, YAML + INI explícitos, ignore-nosec, arquivos explícitos | somente complete no runner plan/run |\n"
+        },
+        {
+          "first": 239,
+          "last": 250,
+          "length_bytes": 917,
+          "slice_sha256": "cafef8db91e717c7b3dffdecb302fb14757fa4de7cae499ccd9eec76dcfab791",
+          "utf8": "\n`config/automation.json` conserva escopos security/quality/full/complete/governance/rust, a lista\nde opcionais e os parâmetros dos scanners. `lib/registry.sh` lê o catálogo e monta argv nativo por scanner central. Comandos\nlocais ficam restritos à governança e às ferramentas Cargo do consumidor. `automate.sh` seleciona checks; `checks/run.sh` prepara entradas e\nassessment; `lib/backends.sh` constrói o mesmo argv para plano/execução e avalia diagnóstico;\n`lib/files.sh` conserva snapshots/manifests; `lib/reports.sh` valida relatórios.\n`lib/lifecycle.sh` é responsável pela publicação, limpeza e status final;\n`lib/progress.sh` apresenta os estados e diagnósticos.\nShellCheck seleciona todos os scripts .sh do manifesto efetivo, inclusive\nsecurity/prepare-datasets.sh e toolbox.sh, sem lista estática paralela.\n\nA plataforma controla versões, imagens imutáveis, runtimes, instalação, bases e\n"
+        }
+      ]
+    },
+    {
+      "ref": "OX-RET",
+      "repository": "Ox",
+      "path": "docs/development/local-artifacts.md",
+      "whole_file_sha256": "f64d8733e8d681deff742e60c07be7cc942a036348bbb18785d04f4001c3067e",
+      "ranges": [
+        {
+          "first": 5,
+          "last": 16,
+          "length_bytes": 898,
+          "slice_sha256": "7287909b4c67913ed76048bf7fc5135a36193189c3aced408c19a127d6adb4e1",
+          "utf8": "`.local/logs/AAAA-MM-DD/`: arquivos de diagnóstico por execução/ferramenta,\nincluindo stdout, stderr, resultados JSON e identidades de inputs, com extensão\n`.log`. Os bytes dos streams são preservados. Nomes incluem o identificador único\nda execução e o caminho interno escapado, evitando sobrescrever logs do mesmo dia.\n`.local/tasks/<ID>/` guarda saída bruta de task que a seção 8 do registro não cita; é\ndescartável e fica fora da rotação abaixo. Log citado é versionado em `sdd/tasks/<ID>/`\n([workflow](../../sdd/workflow.md#evidência-e-retomada)).\n\nSão mantidas no máximo duas datas, pelo calendário local no encerramento da\nexecução. Antes de criar a terceira, remove-se a mais antiga. Publicação e rotação\nsão serializadas pelo lock do diretório logs; não há backup, lixeira ou recibo\nanterior. `bash scripts/local.sh` simula a rotação; `--apply` a executa.\n"
+        }
+      ]
+    },
+    {
+      "ref": "OX-JSON",
+      "repository": "Ox",
+      "path": "scripts/automate.sh",
+      "whole_file_sha256": "112d080d22a47546bfe0da2ab0b2187d6e3af59565407624b40ed69118c22451",
+      "ranges": [
+        {
+          "first": 142,
+          "last": 185,
+          "length_bytes": 3210,
+          "slice_sha256": "378013e1eb130a611c992044c2905243f62b3c789ee9fadfd3af8a9b44885b38",
+          "utf8": "for name in \"${selected[@]}\"; do\n    d=${run}/${name}\n    progress_begin \"${name}\" \"${d}\"\n    PROCESS_CANCELLED=false\n    # shellcheck disable=SC2310 # check_properties is an explicit status predicate.\n    if [[ ${name} == rust-* && ${toolchain_code} != 0 ]]; then\n        mkdir -- \"${d}\"\n        jq -n --arg check \"${name}\" --argjson code \"${toolchain_code}\" \\\n          '{check:$check,argv_recorded:false,exit_code:$code,state:\"blocked\",reason:\"Required installed toolchain unavailable\"}' >\"${d}/process.json\"\n    elif check_properties \"${name}\"; then\n        execute \"${d}\" \"${ROOT}\" bash \"${SCRIPTS_DIR}/checks/run.sh\" --root \"${ROOT}\" --check \"${name}\" --output \"${d}\"\n        # shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.\n        if [[ -f ${d}/assessment.json ]] && strict_json \"${d}/assessment.json\" && \\\n           jq -e --argjson code \"${PROCESS_CODE}\" '.exit_code==$code' \"${d}/assessment.json\" >/dev/null; then\n            jq --slurpfile a \"${d}/assessment.json\" '. + ($a[0]|{state,tool_exit_code})' \"${d}/process.json\" >\"${d}/merged.json\"\n        else\n            jq '. + {state:\"error\",reason:\"Missing/invalid adapter assessment\"} | if .exit_code==0 then .exit_code=2 else . end' \"${d}/process.json\" >\"${d}/merged.json\"\n        fi\n        mv -- \"${d}/merged.json\" \"${d}/process.json\"\n    else\n        check_command \"${name}\" \"${d}\"\n        execute \"${d}\" \"${CWD}\" \"${CMD[@]}\"\n    fi\n    jq --arg check \"${name}\" '.+{check:$check}' \"${d}/process.json\" >\"${d}/result.json\"\n    jq --slurpfile row \"${d}/result.json\" '.+[$row[0]]' \"${run}/results.rows.json\" >\"${run}/results.next\"\n    mv -- \"${run}/results.next\" \"${run}/results.rows.json\"\n    progress_end \"${d}/result.json\" \"${d}/assessment.json\"\n    if ${PROGRESS_CANCELLED}; then break; fi\ndone\n# shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.\nbase_json=$(json_args \"${BASE[@]}\") || exit 2\n# shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.\nselected_json=$(json_args \"${selected[@]}\") || exit 2\n# shellcheck disable=SC2310 # Status predicate: failures are propagated explicitly by the called function.\nentry_sha=$(hash_file \"${BASH_SOURCE[0]}\") || exit 2\njq -n --arg scope \"${scope}\" --slurpfile results \"${run}/results.rows.json\" \\\n  --argjson base \"${base_json}\" --argjson selected \"${selected_json}\" --arg hash \"${entry_sha}\" \\\n  '{scope:$scope,results:$results[0],product_acceptance:false,entry_sha256:$hash,\n    omitted:[$base[] as $n|select($selected|index($n)|not)|{check:$n,reason:\"not selected by scope/check filter; applicability must be recorded by the task\"}],\n    not_selected:[\"Surfaces outside the chosen scope need explicit applicability review\"],not_applicable:[],\n    manual_evidence:[\"Graphical X11/Wayland acceptance: separate applicable protocol required\"],\n    limits:[\"Successful checks do not approve the product.\",\"Offline flags are not OS isolation.\"]}' >\"${run}/results.json\"\n# shellcheck disable=SC2310 # The callee returns an explicit status; this branch propagates failure.\naggregate_code=$(aggregate_results \"${run}/results.json\") || exit 2\n"
+        }
+      ]
+    },
+    {
+      "ref": "OX-PUB",
+      "repository": "Ox",
+      "path": "scripts/lib/lifecycle.sh",
+      "whole_file_sha256": "bdcaf556977d2ba577264da77c96ee5f65926dbf2b2d6d55c607fa9b13debed6",
+      "ranges": [
+        {
+          "first": 34,
+          "last": 49,
+          "length_bytes": 1296,
+          "slice_sha256": "83c56dc618e8138ded3516e7b8658e27cd685b875c2c095042b4f9de9c527a85",
+          "utf8": "    # because that path can no longer be published by the failing publisher.\n    run_complete \"${PROGRESS_RUN}\" >\"${publication_log}\" 2>&1 || publication_code=$?\n    progress_watch_stop\n    name=$(progress_name finalization) || exit 2\n    duration=$(progress_duration \"$((SECONDS-PROGRESS_STARTED))\") || exit 2\n    if ${publication_capture_failed}; then\n        progress_phase_result \"${name}\" \"${duration}\" FALHA\n        printf '    Problemas:\\n1. Captura do diagnóstico de publicação indisponível.\\n   Onde: preparação do arquivo temporário de diagnóstico.\\n   Causa: não foi possível criar o arquivo de diagnóstico; causa subjacente não determinada.\\n   Código: 2.\\n   Diagnóstico bruto: indisponível; encerramento e publicação foram tentados.\\n' >&2\n        printf 'total: %d%% | Execução incompleta.\\n' \"${PROGRESS_LAST}\" >&2\n        exit 2\n    fi\n    if ((publication_code==0)); then\n        published_result=$(find \"${ROOT}/.local/logs\" -mindepth 2 -maxdepth 2 -type f -name \"${PROGRESS_RUN##*/}--results.json.log\" -print -quit)\n        if [[ -n ${published_result} && -f ${published_result} ]]; then PROGRESS_PUBLISHED=${published_result%/*}\n        else publication_code=2; printf 'Publicação não confirmou results.json retido.\\n' >>\"${publication_log}\"; fi\n    fi\n"
+        },
+        {
+          "first": 58,
+          "last": 85,
+          "length_bytes": 1736,
+          "slice_sha256": "41768aa06f27511c57f813df4f084cf6cababc5ac50dff9e33bd40c321813789",
+          "utf8": "    # A successful publisher return alone cannot confirm every earlier locator.\n    # Verify before claiming completion or printing any \"Referência publicada\".\n    for reference in \"${PROGRESS_REFERENCES[@]}\" \"${PROGRESS_RUN}/results.json\"; do\n        published_reference=$(progress_log_reference \"${reference}\") || exit 2\n        if [[ ! -f ${published_reference} || -L ${published_reference} ]]; then\n            progress_phase_result \"${name}\" \"${duration}\" FALHA\n            progress_field 'Resultado:' 'publicação incompleta; uma referência retida não foi confirmada.'\n            printf 'Referência não confirmada: ' >&2\n            progress_safe \"${published_reference}\" >&2\n            printf 'Referência retida disponível: ' >&2\n            progress_safe \"${published_result}\" >&2\n            printf 'Captura/publicação incompleta; total: %d%% | Execução incompleta.\\n' \"${PROGRESS_LAST}\" >&2\n            rm -f -- \"${publication_log}\"\n            exit 2\n        fi\n    done\n    rm -f -- \"${publication_log}\"\n    label=SUCESSO\n    if ${PROGRESS_CANCELLED}; then label=CANCELADA; fi\n    progress_phase_result \"${name}\" \"${duration}\" \"${label}\"\n    progress_field 'Executado:' 'finalização dos resultados e publicação dos logs.'\n    quoted=$(progress_safe \"${PROGRESS_PUBLISHED}\") || exit 2\n    progress_field 'Logs publicados:' \"${quoted}\"\n    # Resolve every phase's earlier live temporary reference to a retained path.\n    for reference in \"${PROGRESS_REFERENCES[@]}\" \"${PROGRESS_RUN}/results.json\"; do\n        published_reference=$(progress_log_reference \"${reference}\") || exit 2\n        quoted=$(progress_safe \"${published_reference}\") || exit 2\n        printf 'Referência publicada: %s\\n' \"${quoted}\" >&2\n"
+        }
+      ]
+    },
+    {
+      "ref": "TOOLBOX",
+      "repository": "dev_audit",
+      "path": "shared-toolbox/docs/consumer-integration.md",
+      "whole_file_sha256": "9d72a4303416b138f0ab66d37c2150cc21030acc19ac4b058ffb717facd636e7",
+      "ranges": [
+        {
+          "first": 1,
+          "last": 23,
+          "length_bytes": 1115,
+          "slice_sha256": "31095969ce863086184559fa9860a7d183b0b9eb54119f47a0d29822f0ec829e",
+          "utf8": "# Integrar uma aplicação\n\nA aplicação fornece testes, regras, serviços, arquivos nativos e critérios de\naprovação. A Toolbox fornece as imagens e bases selecionadas centralmente.\nCopie [templates/toolbox.sh](../templates/toolbox.sh) para `scripts/toolbox.sh`\ne torne-o executável, ou invoque a CLI diretamente.\n\n```bash\nexport TOOLBOX_BIN=/caminho/shared-toolbox/bin/toolbox\nbash scripts/toolbox.sh exec --tool ruff --project-root \"$PWD\" -- \\\n  check --no-cache --output-format json .\n```\n\nO wrapper usa TOOLBOX_BIN ou um executável toolbox no PATH. TOOLBOX_BIN definido\ncom valor vazio ou inválido falha. Ele apenas despacha argumentos e preserva a\nsaída/código nativos. A configuração da Toolbox é o arquivo central\n[toolbox.json](../toolbox.json); o projeto mantém apenas suas configurações nativas.\n\n## Fontes, resultados e configuração nativa\n\n`--project-root` monta a raiz em `/project`, somente leitura. `--workdir` escolhe\num diretório absoluto no contêiner. Os argumentos depois de `--` são da ferramenta.\n`--project-write` autoriza escrita nas fontes quando a operação a exigir.\n"
+        },
+        {
+          "first": 34,
+          "last": 37,
+          "length_bytes": 325,
+          "slice_sha256": "671533404f426b3871426669ca2676b1792bf1a37f90a3f6731c6cc60ab7ea6b",
+          "utf8": "`--results` autoriza escrita no destino montado em `/out`. Mounts adicionais usam\n`--mount /host/config.toml:/config/config.toml:ro`. Use caminhos absolutos do host.\nDestinos reservados, paths com delimitadores inválidos e modos diferentes de ro/rw\nsão rejeitados. Os padrões de execução vêm da configuração central.\n"
+        },
+        {
+          "first": 73,
+          "last": 92,
+          "length_bytes": 1191,
+          "slice_sha256": "aee546c064b3355166c27f47d9286effe1c38c15c40bac929a987415e65f37d5",
+          "utf8": "## Bases e aprovação\n\nSolicite ao operador a preparação das bases e do Checks Bundle exigidos.\nOSV possui a renovação central configurada; as outras análises usam dados\npreparados e manutenção explícita. Preserve flags offline quando essa for a\npolítica do projeto. Configuração nativa pode afetar rede e cobertura.\nA plataforma preserva códigos e relatórios; a interpretação de achados, supressões,\nseveridades, bases vencidas e critérios de CI pertence à aplicação.\n\n## Streams, terminal e falhas\n\n`--stdout-file`, `--stderr-file` e `--diagnostic-file` preservam saídas e metadados.\nArquivos de streams devem ser novos. Use `--stdin` para encaminhar entrada e\n`--tty` em um terminal real; TTY mistura streams e não aceita arquivos separados.\n\nO código nativo é preservado; timeout do executor retorna 124, interrupção retorna\n130 e falha de infraestrutura retorna 125. Os diagnósticos distinguem esses casos\nde uma ferramenta que devolveu os mesmos números. `--timeout SEGUNDOS` limita a\nexecução; `test --debug` não desativa esse limite. Cancelamento e limpeza abrangem\no contêiner criado pela execução. `--state` não desloca volumes das ferramentas.\n"
+        }
+      ]
+    }
+  ],
+  "observed_projection": {
+    "ref": "OX-ORIGINAL",
+    "repository": "Ox",
+    "path": "sdd/tasks/VARREDURA-20261204/r2/validation/round3/original-diagnostics.json",
+    "whole_file_sha256": "9c04f2ca483c21ef69a63ff6f453b8be060451ad6d7706d8b6390e243f5b08bb",
+    "source_locator": ".local/logs/2026-12-03/ox-run-1hbtW7xo--results.json.log",
+    "phases": 14,
+    "gitleaks_coordinates": 195,
+    "gitleaks_fields": [
+      "file",
+      "line",
+      "rule"
+    ],
+    "stale_evidence_coordinates": 31,
+    "history_aggregate": {
+      "check": "history",
+      "state": "findings",
+      "exit_code": 1,
+      "tool_exit_code": 10
+    }
+  }
+}

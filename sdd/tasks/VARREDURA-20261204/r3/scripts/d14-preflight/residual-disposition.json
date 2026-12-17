@@ -1,0 +1,1248 @@
+{
+  "supersedes_current_counts_in": "completion-receipt.json (preserved unchanged)",
+  "previous_findings": 103,
+  "current_findings": 99,
+  "current_rules": {
+    "B108": 67,
+    "B603": 17,
+    "B404": 15
+  },
+  "four_B607_corrected": {
+    "call_sites": 4,
+    "source_files": 3,
+    "evidence": "path-command-fixes-v2.json",
+    "effect": "PATH lookup replaced by contracted /usr/bin/patch or /usr/bin/git; no command/patch/Git process executed."
+  },
+  "process_call_categories": {
+    "absolute_system_interpreter": 2,
+    "path_environment_adapter": 5,
+    "absolute_versioned_toolchain": 1,
+    "absolute_system_tool": 5,
+    "absolute_wrapper_bound_artifact": 1,
+    "bound_artifact": 3
+  },
+  "process_calls": [
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py",
+      "line": 204,
+      "rule": "B603",
+      "category": "absolute_system_interpreter",
+      "argv_contract": "Fixed /usr/bin/python3 -B; launcher is the versioned F0 r3/gui/run_native.py; artifact/mode/output/backend are separate argv tokens.",
+      "required_for_real_observation": "Frozen artifact app/test identities, named helper bindings, launcher source and X11/Wayland native environment. Helper identities recorded from current bytes alone are not independent historical approval.",
+      "concrete_limit": "Source checks artifact-relative regular executable paths and supplied app/test hashes; argv stubs do not observe native journeys, PID/geometry or helper provenance.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "line": 228,
+      "rule": "B603",
+      "category": "absolute_system_interpreter",
+      "argv_contract": "Fixed /usr/bin/python3 -B runs this versioned runner or the F0 launcher, with finite backend/mode branches.",
+      "required_for_real_observation": "Frozen artifact, native picker/collector/helper bindings and actual X11/Wayland session.",
+      "concrete_limit": "Source validates artifact paths and app/test hashes, rejects extra_env; argv tests do not execute launcher/native GUI or requalify helper identities.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 109,
+      "rule": "B603",
+      "category": "path_environment_adapter",
+      "argv_contract": "Local run(name,args) receives the fixed Cargo metadata/check/test argv lists declared in this source.",
+      "required_for_real_observation": "Qualified Cargo/rustc PATH/toolchain, original instrumental desktop source, prior frozen artifact and controlled private CARGO_HOME/TMPDIR.",
+      "concrete_limit": "Private root guards were tested; compiler identity, build and original artifacts were not executed/recovered in this task.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 88,
+      "rule": "B603",
+      "category": "absolute_versioned_toolchain",
+      "argv_contract": "Fixed /home/rodrigo/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/rustc --test; extern argv derived from nominated compiler artifacts.",
+      "required_for_real_observation": "Official toolchain identity and native-cancel before/after source, prior build-native-artifacts.json, nominated extern rlibs and frozen binaries.",
+      "concrete_limit": "Path/version spelling alone does not authenticate compiler bytes. Source checks nominated extern hashes; this observation does not rebuild or inspect absent prior build inputs.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+      "line": 56,
+      "rule": "B603",
+      "category": "path_environment_adapter",
+      "argv_contract": "Exported run(n,args,cwd,env) receives argv from the versioned local builder/consumers; local main uses rustc and Cargo offline/locked invocations.",
+      "required_for_real_observation": "Qualified toolchain/PATH and all consuming argv constructors; current application manifests/lock/vendors; historical frozen output/source bindings.",
+      "concrete_limit": "Owned private scratch/cache roots are validated. The generic argv adapter intentionally supports its reviewed local callers; stubs do not qualify external tools or compiled outputs.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py",
+      "line": 56,
+      "rule": "B603",
+      "category": "absolute_system_tool",
+      "argv_contract": "Fixed /usr/bin/patch --batch --fuzz=0 on the selected winit source and retained patch.",
+      "required_for_real_observation": "Contracted system patch tool, exact iced_winit archive hash and retained iced_winit-complete.diff/source target.",
+      "concrete_limit": "PATH ambiguity was corrected. The argv stub verifies separate file arguments; actual upstream archive/patch application was not executed.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-integrate.py",
+      "line": 57,
+      "rule": "B603",
+      "category": "absolute_system_tool",
+      "argv_contract": "Fixed /usr/bin/patch --batch --fuzz=0; first call follows the retained D12 patch plan, second applies the two fixed D14 source deltas.",
+      "required_for_real_observation": "Contracted patch tool, D12-rebuild.json entries and their patch/target hashes, D14 consolidated deltas and expected final sources.",
+      "concrete_limit": "Both PATH lookups were corrected. Source checks patch/target hashes or final byte equality; correctness of the historical plan and actual patch replay were not reobserved.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-integrate.py",
+      "line": 87,
+      "rule": "B603",
+      "category": "absolute_system_tool",
+      "argv_contract": "Fixed /usr/bin/patch --batch --fuzz=0; first call follows the retained D12 patch plan, second applies the two fixed D14 source deltas.",
+      "required_for_real_observation": "Contracted patch tool, D12-rebuild.json entries and their patch/target hashes, D14 consolidated deltas and expected final sources.",
+      "concrete_limit": "Both PATH lookups were corrected. Source checks patch/target hashes or final byte equality; correctness of the historical plan and actual patch replay were not reobserved.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/recover-renderer.py",
+      "line": 73,
+      "rule": "B603",
+      "category": "absolute_system_tool",
+      "argv_contract": "Fixed /usr/bin/patch --batch --forward --fuzz=0 --reject-file=- --output=-; patch bytes passed on stdin.",
+      "required_for_real_observation": "Contracted patch tool, exact cached prior renderer bytes, retained upstream differences/bindings and destination fixture.",
+      "concrete_limit": "Recovered result is checked against preexisting SHA-256; private destination and pure hash guards tested. Full source recovery/patch execution was not performed.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py",
+      "line": 48,
+      "rule": "B603",
+      "category": "absolute_wrapper_bound_artifact",
+      "argv_contract": "Fixed /usr/bin/time -v -o wraps the nominated f0_measure/history_measure binaries and frozen helpers.",
+      "required_for_real_observation": "backend-current-binding.json binary hashes, exact frozen examples/helpers and actual finite measurement workload.",
+      "concrete_limit": "Source validates nominated binary hashes and writes into a private exclusive root; no backend/history benchmark or memory measurement was rerun.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls_replay.py",
+      "line": 83,
+      "rule": "B603",
+      "category": "bound_artifact",
+      "argv_contract": "Nominated manifest test binary with fixed --nocapture --test-threads=1; helper/test paths constrained to the expected frozen layout and hashes.",
+      "required_for_real_observation": "checks-frozen-tests-examples.json and exact helpers/test binaries with their recorded SHA-256.",
+      "concrete_limit": "Argv is shell-free; identities are checked in source. Fixtures and the four real functional suites were not reexecuted.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/final_gates_replay.py",
+      "line": 105,
+      "rule": "B603",
+      "category": "path_environment_adapter",
+      "argv_contract": "Three fixed python3 -B commands: nominal D14 matrix, nominal f0 spec check and nominal D14 evidence check.",
+      "required_for_real_observation": "Qualified Python interpreter/PATH and a permitted complete package of the effective D14 task inputs, source/configuration and current SDD oracles.",
+      "concrete_limit": "The source preflights a nominal input allowlist, but the actual gate reads consumers and task inputs. No canonical historical gate was executed in this source-only review.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py",
+      "line": 45,
+      "rule": "B603",
+      "category": "bound_artifact",
+      "argv_contract": "Nominated renderer-test binary with fixed f0_ --nocapture --test-threads=1 arguments.",
+      "required_for_real_observation": "raster-final-test-artifact.json, exact frozen renderer-test digest, required env, golden buffers and its authorized output window.",
+      "concrete_limit": "Source checks executable equality/digest and a private exclusive output root; no renderer execution or raster comparison was rerun.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/dependencies.py",
+      "line": 32,
+      "rule": "B603",
+      "category": "path_environment_adapter",
+      "argv_contract": "Local command(args,cwd,env) is used with fixed rustc/Cargo metadata argv and environment inventory findmnt/uname/lscpu argv.",
+      "required_for_real_observation": "Qualified PATH/toolchain/system inventory tools, exact offline Cargo cache, fixed empty package/manifests and reviewed Cargo configuration ancestry.",
+      "concrete_limit": "Source sanitizes build environment and checks configuration ancestry/lock stability. These process effects and system measurements were not rerun by argv stubs.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+      "line": 145,
+      "rule": "B603",
+      "category": "path_environment_adapter",
+      "argv_contract": "Finite neutral/deps command lists: rustc version/fixture build, sys.executable for supervisor/admission, or Cargo version/offline locked check.",
+      "required_for_real_observation": "Qualified rustc/Cargo/Python identities, neutral source fixture, private build/output space and explicit phase/observation coordination.",
+      "concrete_limit": "Only the owned child is supervised and capped. Source records identities, but fresh recording alone is not independent provenance; no neutral process trials or build executed.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/supervisor.py",
+      "line": 105,
+      "rule": "B603",
+      "category": "bound_artifact",
+      "argv_contract": "Fixed local neutral fixture returned by safe(FIXTURE), followed by case directory, validated operation and finite expected outcome.",
+      "required_for_real_observation": "Exact compiled neutral fixture identity tied to the qualified source/build record and its six finite effect/cancellation cases.",
+      "concrete_limit": "Source constrains fixture/run paths and only kills its owned child. Argv stub used a safe() stub, so it does not prove path policy, fixture identity or real effects/ack/cancel behavior.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/prepare.py",
+      "line": 84,
+      "rule": "B603",
+      "category": "absolute_system_tool",
+      "argv_contract": "Fixed /usr/bin/git show with commit ea3cf0f and the finite FILES/PROTOCOL source constants.",
+      "required_for_real_observation": "Explicit authorization for each historical Git object/path and a permitted source package, or equivalent already retained exact payloads.",
+      "concrete_limit": "PATH lookup corrected; Git/history was not executed. POL-11/access restrictions remain an independent blocker even when argv has no shell expansion.",
+      "tests_executed": "Two source-call AST cases with recording subprocess stubs: normal and metacharacter-containing argv; no shell and no process execution.",
+      "state": "UNVERIFIED"
+    }
+  ],
+  "imports": [
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py",
+      "line": 7,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 204,
+          "category": "absolute_system_interpreter"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "line": 8,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 228,
+          "category": "absolute_system_interpreter"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 7,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 109,
+          "category": "path_environment_adapter"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 6,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 88,
+          "category": "absolute_versioned_toolchain"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+      "line": 7,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 56,
+          "category": "path_environment_adapter"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-integrate.py",
+      "line": 5,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 57,
+          "category": "absolute_system_tool"
+        },
+        {
+          "line": 87,
+          "category": "absolute_system_tool"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/recover-renderer.py",
+      "line": 4,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 73,
+          "category": "absolute_system_tool"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py",
+      "line": 9,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 48,
+          "category": "absolute_wrapper_bound_artifact"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls_replay.py",
+      "line": 7,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 83,
+          "category": "bound_artifact"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/final_gates_replay.py",
+      "line": 7,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 105,
+          "category": "path_environment_adapter"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py",
+      "line": 7,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 45,
+          "category": "bound_artifact"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/dependencies.py",
+      "line": 13,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 32,
+          "category": "path_environment_adapter"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py",
+      "line": 11,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 145,
+          "category": "path_environment_adapter"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/supervisor.py",
+      "line": 14,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 105,
+          "category": "bound_artifact"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/prepare.py",
+      "line": 12,
+      "rule": "B404",
+      "category": "required_process_api_import",
+      "linked_process_calls": [
+        {
+          "line": 84,
+          "category": "absolute_system_tool"
+        }
+      ],
+      "reason": "Import is needed for the actual bounded process operations listed at the linked calls. Importing subprocess is not itself a process invocation; hiding/replacing the module would not remediate call risks. Contextual acceptance requires the linked executable/input/environment evidence, not a fresh blanket exclusion.",
+      "state": "UNVERIFIED"
+    }
+  ],
+  "temporary_occurrences": [
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py",
+      "line": 207,
+      "rule": "B108",
+      "category": "delegated_temporary_base",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "TMPDIR=/tmp is the system temporary base passed to the bound child. No predictable file is opened by this literal; child temporary-file behavior requires its bound harness contract.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py",
+      "line": 266,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py",
+      "line": 267,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "line": 231,
+      "rule": "B108",
+      "category": "delegated_temporary_base",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "TMPDIR=/tmp is the system temporary base passed to the bound child. No predictable file is opened by this literal; child temporary-file behavior requires its bound harness contract.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "line": 289,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "line": 290,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "line": 295,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "line": 318,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py",
+      "line": 319,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 25,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-instrumental/application/crates/ox-app/tests/desktop.rs"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 26,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-native-cancel"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 28,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-native-cancel-frozen"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 36,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen/artifact.json"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 91,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-cargo-home"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 94,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-build"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 182,
+      "rule": "B108",
+      "category": "relative_path_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen"
+      ],
+      "reason": "String computes a relative name for a copy into an independently protected destination; it is not a destination opened directly.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 188,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py",
+      "line": 196,
+      "rule": "B108",
+      "category": "relative_path_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen"
+      ],
+      "reason": "String computes a relative name for a copy into an independently protected destination; it is not a destination opened directly.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 24,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-native-cancel"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 25,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-native-cancel-frozen"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 28,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-instrumental/application/crates/ox-app/tests/desktop.rs"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 38,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen/artifact.json"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 56,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-build"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 117,
+      "rule": "B108",
+      "category": "relative_path_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen"
+      ],
+      "reason": "String computes a relative name for a copy into an independently protected destination; it is not a destination opened directly.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 123,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py",
+      "line": 131,
+      "rule": "B108",
+      "category": "relative_path_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen"
+      ],
+      "reason": "String computes a relative name for a copy into an independently protected destination; it is not a destination opened directly.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-backend.py",
+      "line": 15,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-check-frozen/debug"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-backend.py",
+      "line": 16,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-corpus"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+      "line": 27,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-build"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+      "line": 30,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-frozen"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+      "line": 35,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-cargo-home"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-cache.py",
+      "line": 9,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-cargo-home"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-check-freeze.py",
+      "line": 18,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-check-frozen"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-analyze.py",
+      "line": 15,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-retained-large/coverage-own.json"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-dependencies.py",
+      "line": 92,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-impact.py",
+      "line": 19,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-pristine"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py",
+      "line": 26,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-instrumental"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-instrument.py",
+      "line": 39,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f/iced_winit-0.14.1.crate"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-integrate.py",
+      "line": 31,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-pristine"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/recover-renderer.py",
+      "line": 162,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py",
+      "line": 15,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-check-frozen/debug"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py",
+      "line": 16,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-v-benchmark"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/bridge_replay.py",
+      "line": 15,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-instrumental"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/bridge_replay.py",
+      "line": 16,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/bridge_replay.py",
+      "line": 155,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f/iced_winit-0.14.1.crate"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls_replay.py",
+      "line": 13,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-check-frozen/debug"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls_replay.py",
+      "line": 14,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-v-controls"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/coverage_replay.py",
+      "line": 134,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-v-pristine/src"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/coverage_replay.py",
+      "line": 232,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-retained-large/coverage-own.json"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/journeys_replay.py",
+      "line": 113,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/journeys_replay.py",
+      "line": 116,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/matrix_replay.py",
+      "line": 30,
+      "rule": "B108",
+      "category": "path_boundary_metadata",
+      "temporary_values": [
+        "/tmp"
+      ],
+      "reason": "Literal constrains a permitted temporary root or validates artifact/raw-input paths, without creating a predictable output. recover-renderer creates only a new exclusive private destination.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/matrix_replay.py",
+      "line": 71,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen/artifact.json"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/native_rebound_replay.py",
+      "line": 84,
+      "rule": "B108",
+      "category": "expected_command_or_binding_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-native-cancel/desktop.rs"
+      ],
+      "reason": "Literal participates in the expected archived command/environment/path binding. The replay reads and hashes nominated bytes; output is the canonical verification report.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/native_rebound_replay.py",
+      "line": 88,
+      "rule": "B108",
+      "category": "expected_command_or_binding_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-native-cancel/desktop-built"
+      ],
+      "reason": "Literal participates in the expected archived command/environment/path binding. The replay reads and hashes nominated bytes; output is the canonical verification report.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/native_rebound_replay.py",
+      "line": 92,
+      "rule": "B108",
+      "category": "expected_command_or_binding_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen/normal/ox"
+      ],
+      "reason": "Literal participates in the expected archived command/environment/path binding. The replay reads and hashes nominated bytes; output is the canonical verification report.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/native_rebound_replay.py",
+      "line": 102,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-native-cancel-frozen"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/native_rebound_replay.py",
+      "line": 104,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen/artifact.json"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/native_rebound_replay.py",
+      "line": 108,
+      "rule": "B108",
+      "category": "expected_command_or_binding_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen/artifact.json"
+      ],
+      "reason": "Literal participates in the expected archived command/environment/path binding. The replay reads and hashes nominated bytes; output is the canonical verification report.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/native_rebound_replay.py",
+      "line": 121,
+      "rule": "B108",
+      "category": "expected_command_or_binding_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen"
+      ],
+      "reason": "Literal participates in the expected archived command/environment/path binding. The replay reads and hashes nominated bytes; output is the canonical verification report.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/native_rebound_replay.py",
+      "line": 124,
+      "rule": "B108",
+      "category": "expected_command_or_binding_metadata",
+      "temporary_values": [
+        "/tmp/oxd14-native-cancel/desktop-built"
+      ],
+      "reason": "Literal participates in the expected archived command/environment/path binding. The replay reads and hashes nominated bytes; output is the canonical verification report.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/notices_replay.py",
+      "line": 11,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-cargo-home/registry"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/origin_replay.py",
+      "line": 10,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-v-pristine"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/patches_replay.py",
+      "line": 108,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-v-pristine"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py",
+      "line": 14,
+      "rule": "B108",
+      "category": "guarded_output_or_reused_private_root",
+      "temporary_values": [
+        "/tmp/oxd14-v-raster"
+      ],
+      "reason": "Fixed path retained for replay compatibility; new roots use mode0700 with exclusive creation, and reused roots require current owner, directory type, nonsymlink and private permissions before writes. Tested with private/shared/foreign/symlink fixtures.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py",
+      "line": 26,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-final-frozen/renderer-test"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/verification/zune_replay.py",
+      "line": 32,
+      "rule": "B108",
+      "category": "historical_input_reference",
+      "temporary_values": [
+        "/tmp/oxd14-cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f"
+      ],
+      "reason": "Named frozen/source/archive/retained-log input used by the replay. Historical material must be supplied with documented hash/origin bindings; absent or changed material prevents replay acceptance. This source-only check does not execute or regenerate those artifacts.",
+      "state": "UNVERIFIED",
+      "scanner_finding_retained": true
+    }
+  ],
+  "tests": {
+    "source_call_sites": 17,
+    "argv_stub_cases": 34,
+    "ruff47_exit": 0,
+    "compile47": "pass without execution",
+    "diff47_exit": 0,
+    "bandit47_exit": 1,
+    "bandit_scanner_errors": 0,
+    "baseline_unchanged": true
+  },
+  "additional_causal_defects_demonstrated": [],
+  "remaining_decision": "The five PATH/environment adapters require toolchain/interpreter/system identity and input-package qualification before real execution; the other twelve calls already use absolute or bound executables but require their named artifacts and permitted runtime. The current syntactic scanner findings remain visible pending independent contextual review. Historical inputs have not been declared physically absent without inspection; they are not supplied or reobserved by this focused source review.",
+  "limits": "No historical script, GUI, Git/history object, download, build, benchmark or real subprocess was run. No new baseline, exclusion, rule or risk acceptance was created. B404 entries link to their concrete process calls; B108 entries retain per-occurrence source roles and tested controls."
+}

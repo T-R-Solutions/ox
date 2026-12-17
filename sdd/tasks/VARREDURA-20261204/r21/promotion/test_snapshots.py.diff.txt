@@ -1,0 +1,20 @@
+--- test_snapshots.py.before
++++ test_snapshots.py
+@@ -10,6 +10,8 @@
+ import tempfile
+ import unittest
+ from pathlib import Path
++
++import support as S
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ COPIED = (
+@@ -59,7 +61,7 @@
+ 
+ 
+ def shell(root, code, *args, extra_env=None):
+-    environment = dict(os.environ, PATH="/usr/bin:/bin", LC_ALL="C.UTF-8", PYTHONDONTWRITEBYTECODE="1")
++    environment = S.environment(PYTHONDONTWRITEBYTECODE="1")
+     environment.update(extra_env or {})
+     return subprocess.run(["/bin/bash", "-c", code, "_", str(root), *map(str, args)],
+                           env=environment, capture_output=True, timeout=30, check=False)

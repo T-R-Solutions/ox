@@ -104,6 +104,36 @@ de texto qualificado antes de integrar o consumidor. O resultado anterior do
 build com texto habilitado fica preservado como controle. O build final recebe
 novo grafo, checks, freeze e matriz nativa.
 
+### Manutenção das dependências — VARREDURA r2 (2026-12-04)
+
+A varredura estrita também julga o superset do lockfile. A disposição anterior
+sobre uma aresta opcional inativa não resolve o aviso de manutenção de rustybuzz
+nessa cobertura. Adotar o fork local `usvg 0.45.1` com troca real do shaping para
+`harfrust 0.3.2`, já usado por cosmic-text, preservando a API geométrica, o recurso
+`text` funcional e `ttf-parser 0.25.1` para métricas e outlines. A exceção vigente
+de ttf-parser não muda. O perfil do produto continua sem texto SVG.
+
+Este é um sucessor técnico da escolha de manter rustybuzz apenas como dependência
+inativa: não se apaga a entrada do lock nem se adiciona um fork só para alterar
+metadados. O código de shaping é substituído e a resolução Cargo remove o pacote
+que deixa de ser necessário. Atualizar toda a pilha para resvg/usvg 0.48 exigiria
+novas gerações de tiny-skia e kurbo e uma migração maior dos patches D14; desabilitar
+uma regra ou uma feature apenas para esconder o pacote não é alternativa aceita.
+
+O renderer usa kurbo 0.11.3 com as mesmas chamadas geométricas. O fork tiny-skia
+usa PNG 0.18.1 com adaptação explícita de Cursor e buffer de saída verificado;
+isso elimina miniz_oxide 0.8 sem alterar o pipeline de rasterização. Não há novo
+unsafe próprio, novo backend, mudança do Iced, dos guards, perfis ou budgets.
+O mínimo do fork usvg passa a Rust 1.82 por HarfRust; o produto mantém 1.99.1.
+
+O aceite desta manutenção exige os gates Clippy/Deny e scanners vigentes, testes
+funcionais de PNG e do shaping opcional, os oráculos F0 atuais, comparação RGBA
+integral das duas assinaturas em 100/150/200% com e sem filtro e requalificação
+nativa proporcional no mesmo corpus e limites. Logs, origem, deltas e limites
+ficam na [revisão r2](../../sdd/tasks/VARREDURA-20261204/r2/dependencies/README.md).
+Os gatilhos de manutenção e recuperação acima continuam aplicáveis; esta decisão
+não amplia o suporte a consumidores SVG do usuário nem renova evidência histórica.
+
 ### Condições operacionais
 
 O build dev normal é congelado antes de compilar testes nativos. A variante de

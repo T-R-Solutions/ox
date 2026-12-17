@@ -120,6 +120,34 @@ class AnalysisRegressionTests(unittest.TestCase):
                 'source_snapshot "$1" all', output, source)
         self.assertEqual(set(json.loads((output / "inputs.json").read_text())), {"keep.md"})
 
+    def test_cargo_snapshots_bind_only_application_inputs(self):
+        app = self.root / "application"
+        vendor = app / "vendor" / "dep" / "Cargo.toml"
+        artifact = app / "target" / "build.log"
+        docs = self.root / "docs" / "readme.md"
+        for path in (vendor, artifact, docs):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("fixture\n", encoding="utf-8")
+        for check in ("machete", "geiger", "coverage"):
+            output = self.root / check
+            output.mkdir()
+            with self.subTest(check=check):
+                S.shell(
+                    'ROOT=$OX_TEST_ROOT; check_properties "$2"; source_snapshot "$1" "$SNAPSHOT"',
+                    output, check, root=self.root,
+                )
+                inputs = json.loads((output / "inputs.json").read_text())
+                self.assertEqual(set(inputs), {"application/vendor/dep/Cargo.toml"})
+                docs.write_text(f"updated for {check}\n", encoding="utf-8")
+                S.shell('ROOT=$OX_TEST_ROOT; verify_inputs "$1"', output, root=self.root)
+                vendor.write_text(f"updated for {check}\n", encoding="utf-8")
+                with S.rejected(self):
+                    S.shell('ROOT=$OX_TEST_ROOT; verify_inputs "$1"', output, root=self.root)
+        output = self.root / "full"
+        output.mkdir()
+        S.shell('ROOT=$OX_TEST_ROOT; source_snapshot "$1" all', output, root=self.root)
+        self.assertIn("docs/readme.md", json.loads((output / "inputs.json").read_text()))
+
     def test_catalog_rejects_unsafe_selectors_and_review_bindings(self):
         scripts = self.root / "scripts"
         shutil.copytree(S.ROOT / "scripts/lib", scripts / "lib")
@@ -228,6 +256,16 @@ class AnalysisRegressionTests(unittest.TestCase):
                          "--project-root", "/source dir", "--results", "/result dir",
                          "--timeout", "42", "--diagnostic-file", "/result dir/backend_record.json",
                          "--", "scan", "argument with spaces"])
+
+    def test_opengrep_plan_anchors_vendor_exclusion_in_snapshot(self):
+        result = self.invoke("checks/run.sh", "--check", "opengrep", "--plan")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        argv = json.loads(result.stdout)["argv"]
+        native = argv[argv.index("--") + 1:]
+        self.assertEqual(native[0], "scan")
+        self.assertEqual(
+            native[-5:], ["--project-root", "/project", "--exclude", "/application/vendor", "/project"]
+        )
 
 
 if __name__ == "__main__":

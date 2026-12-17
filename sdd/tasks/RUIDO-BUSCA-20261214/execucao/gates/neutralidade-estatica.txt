@@ -1,0 +1,14 @@
+git check-ignore sdd/tasks/VALIDADOR-PACOTE-20261214/baseline/when.txt -> exit=1 (1 = não ignorado pelo Git)
+git check-ignore sdd/tasks/TELEMETRIA-AGENTES-20261214/execucao/toolchain.txt -> exit=1 (1 = não ignorado pelo Git)
+--- uso de rg/fd/crate ignore nos gates (scripts, sdd/tools, tools/governance, tools/verifier-package, tools/agent-telemetry):
+grep exit=1 (1 = nenhuma ocorrência)
+--- seleção de arquivos dos gates:
+tools/governance/scripts/governance_support.py:51:        ["git", "--no-optional-locks", "-C", str(root), "ls-files", "-co", "--exclude-standard", "-z"],
+scripts/lib/profiles.sh:134:    capture_nul files git -C "${ROOT}" ls-files -z --cached --others --exclude-standard -- "${literal[@]}" || return 1
+--- ruff:
+3:respect-gitignore = false
+196:                    shellcheck:scripts/*.sh|ruff:*.py|bandit:*.py) targets+=("/project/${rel}");;
+--- machete/opengrep/trivy:
+167:        machete) CMD=(cargo-machete machete --skip-target-dir --no-ignore .); CWD=${source}/application;;
+216:                --disable-version-check --strict --no-git-ignore --experimental --x-ignore-semgrepignore-files
+219:        trivy) NATIVE=(--config "${policy}" fs --quiet --ignorefile "/project/$(policy_path trivyignore)" --offline-scan --skip-db-update --skip-java-db-update --skip-check-update --format json --

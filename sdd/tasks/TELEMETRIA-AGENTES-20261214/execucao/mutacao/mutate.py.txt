@@ -1,0 +1,35 @@
+"""Mutação manual: aplica um defeito por cópia descartável e roda a suíte."""
+import os, shutil, subprocess, sys
+SRC, WORK, TARGET = sys.argv[1], sys.argv[2], sys.argv[3]
+MUTANTS = {
+ "a-sem-dedup-message-id": ("src/claude.rs",
+   "            Some(prev) => merge(ctx, line, prev, &request),",
+   "            Some(prev) => { let _ = merge; prev.input = prev.input.and_then(|a| request.input.map(|b| a + b)); prev.output = prev.output.and_then(|a| request.output.map(|b| a + b)); }"),
+ "b-soma-snapshots-cumulativos": ("src/codex.rs",
+   "        self.last = Some(usage);",
+   "        self.last = Some(self.last.map_or(usage, |p| Usage { input: p.input + usage.input, cached: p.cached + usage.cached, output: p.output + usage.output, ..usage }));"),
+ "c-ausente-vira-zero": ("src/codex.rs",
+   '            None => Metric::unavailable("reasoning_output_tokens ausente nesta fonte"),',
+   '            None => Metric::available(0, "zero"),'),
+ "d-sem-veto-do-kit": ("src/lib.rs",
+   "    if inputs::names_auditor_kit(path) {\n        return Err((\"entrada-vedada\", \"caminho vedado (POL-11)\".to_owned()));\n    }",
+   ""),
+ "e-raciocinio-somado-ao-total": ("src/codex.rs",
+   "        let total = u.input.checked_add(u.output).map_or_else(",
+   "        let total = u.input.checked_add(u.output + u.reasoning.unwrap_or(0)).map_or_else("),
+}
+names = sys.argv[4:] or sorted(MUTANTS)
+for name in names:
+    rel, old, new = MUTANTS[name]
+    dest = os.path.join(WORK, name)
+    shutil.rmtree(dest, ignore_errors=True)
+    shutil.copytree(SRC, dest)
+    path = os.path.join(dest, rel)
+    text = open(path, encoding="utf-8").read()
+    assert text.count(old) == 1, (name, "ocorrência única esperada")
+    open(path, "w", encoding="utf-8").write(text.replace(old, new))
+    env = dict(os.environ, CARGO_TARGET_DIR=TARGET)
+    proc = subprocess.run(["cargo", "test", "--offline", "--locked", "--no-fail-fast"], cwd=dest, env=env, capture_output=True, text=True)
+    failed = sorted({l.split()[1] for l in proc.stdout.splitlines() if l.startswith("test ") and l.endswith("FAILED")})
+    print(f"{name}: exit={proc.returncode} falhas={failed}")
+    shutil.rmtree(dest)

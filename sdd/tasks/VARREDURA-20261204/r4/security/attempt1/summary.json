@@ -1,0 +1,255 @@
+{
+  "run_directory": "/tmp/ox-r4-final-focused-bl45bi_t",
+  "kind": "Execution-side observation of current copied inputs. No historical replay, complete-repository verification or independent acceptance.",
+  "input_count": 689,
+  "python_count": 232,
+  "baseline_native_objects": 97,
+  "baseline_change": "Filename prefix only; all other native object fields preserved.",
+  "drift": {
+    "canonical_sources": [],
+    "policies": [],
+    "snapshot": []
+  },
+  "phases": [
+    {
+      "phase": "ruff",
+      "exit": 1,
+      "seconds": 0.01973607501713559,
+      "report": "/tmp/ox-r4-final-focused-bl45bi_t/ruff.json",
+      "stderr": "/tmp/ox-r4-final-focused-bl45bi_t/ruff.stderr",
+      "report_sha256": "2580e0b4a6cfa17bc6863c258c349472cd4975eda5d3fb5d99f0783048f7095d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "json_type": "list",
+      "findings": 3
+    },
+    {
+      "phase": "bandit",
+      "exit": 1,
+      "seconds": 2.676140979019692,
+      "report": "/tmp/ox-r4-final-focused-bl45bi_t/bandit.json",
+      "stderr": "/tmp/ox-r4-final-focused-bl45bi_t/bandit.stderr",
+      "report_sha256": "fc011ea43361a2784d26e2495311ee89c5166d3ae23675b89cd5a8eb9462faf3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "json_type": "dict",
+      "findings": 501,
+      "errors": 0
+    },
+    {
+      "phase": "opengrep",
+      "exit": 0,
+      "seconds": 0.5657648679916747,
+      "report": "/tmp/ox-r4-final-focused-bl45bi_t/opengrep.json",
+      "stderr": "/tmp/ox-r4-final-focused-bl45bi_t/opengrep.stderr",
+      "report_sha256": "8bbff4a048e8bc0f9738c31c6fb128e9b5282c531304f6cfe668f1dac0e39048",
+      "stderr_sha256": "f153d55c95dcff76a2f90991e0d9b7912ebe7febeea566c5f28ff05c9b151fbc",
+      "json_type": "dict",
+      "findings": 0,
+      "errors": 0
+    },
+    {
+      "phase": "gitleaks",
+      "exit": 10,
+      "seconds": 0.8550660729815718,
+      "report": "/tmp/ox-r4-final-focused-bl45bi_t/gitleaks.json",
+      "stderr": "/tmp/ox-r4-final-focused-bl45bi_t/gitleaks.stderr",
+      "report_sha256": "340acfbe45014dfd591703386f0f406118ff476f7c68f2e1fec27dec2f7f2c4c",
+      "stderr_sha256": "98fe7accfc6e268efd24fab9b304d406c9f53b60fe39cd958aeb57b1cd13785c",
+      "json_type": "list",
+      "findings": 2
+    },
+    {
+      "phase": "yara",
+      "exit": 0,
+      "seconds": 0.02565890600089915,
+      "report": "/tmp/ox-r4-final-focused-bl45bi_t/yara.json",
+      "stderr": "/tmp/ox-r4-final-focused-bl45bi_t/yara.stderr",
+      "report_sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "json_type": "dict",
+      "top_level_keys": [
+        "version",
+        "matches"
+      ]
+    }
+  ],
+  "bandit": {
+    "occurrences": 501,
+    "errors": 0,
+    "by_rule": {
+      "B404": 67,
+      "B108": 293,
+      "B607": 33,
+      "B603": 108
+    },
+    "by_severity": {
+      "LOW": 208,
+      "MEDIUM": 293
+    },
+    "by_cohort": {
+      "original_residual_sources": 496,
+      "new_r4_sources": 5
+    },
+    "new_r4_sources": {
+      "sdd/tasks/VARREDURA-20261204/r4/candidate-paths/test_candidate_paths.py": 4,
+      "sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py": 1
+    },
+    "multiplicity": "All native result array elements counted, retaining columns/end columns and array order. No deduplication."
+  },
+  "pending_corrections": [
+    "Canonical Ruff config detects I001 in both D14 regression tests and B023 for an unbound competing closure variable. Previous focused checks used Ruff defaults and missed these3 diagnostics.",
+    "Gitleaks detects2generic-api-key patterns in the Rust input-hash mapping. Their SHA256 origin must be independently qualified before disposition.",
+    "Bandit occurrences remain visible and await contextual review."
+  ],
+  "retained_artifacts": [
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/manifest-before.json",
+      "sha256": "60193f064162936ee33536b77f38458fbf8fdd8af4f86a0dba4a8ac0159be0a1",
+      "bytes": 267428,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/manifest-before.json",
+      "raw_sha256": "60193f064162936ee33536b77f38458fbf8fdd8af4f86a0dba4a8ac0159be0a1",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/results.json",
+      "sha256": "f54d74b99470fdde655490163235b48ec37e8fac87eedfca3b69c52938805678",
+      "bytes": 213261,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/results.json",
+      "raw_sha256": "f54d74b99470fdde655490163235b48ec37e8fac87eedfca3b69c52938805678",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/bandit-baseline.json",
+      "sha256": "3753e23317a90bea4aa3bf8e5750a18db2659ad93b4c183161ecf11a129e3818",
+      "bytes": 157473,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/bandit-baseline.json",
+      "raw_sha256": "3753e23317a90bea4aa3bf8e5750a18db2659ad93b4c183161ecf11a129e3818",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/ruff.command.json",
+      "sha256": "c3bf1ba568f9417bda09f816456ca493ad29093061f15184f575ac3598969795",
+      "bytes": 25094,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/ruff.command.json",
+      "raw_sha256": "c3bf1ba568f9417bda09f816456ca493ad29093061f15184f575ac3598969795",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/ruff.json",
+      "sha256": "2580e0b4a6cfa17bc6863c258c349472cd4975eda5d3fb5d99f0783048f7095d",
+      "bytes": 2488,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/ruff.json",
+      "raw_sha256": "2580e0b4a6cfa17bc6863c258c349472cd4975eda5d3fb5d99f0783048f7095d",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/ruff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/ruff.stderr",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/bandit.command.json",
+      "sha256": "5dbbe77c864957b86edf96cb9454816c1e00c43f6edc09bb690114dfb4be5981",
+      "bytes": 25348,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/bandit.command.json",
+      "raw_sha256": "5dbbe77c864957b86edf96cb9454816c1e00c43f6edc09bb690114dfb4be5981",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/bandit.json.gz",
+      "sha256": "be5dd86292490e5be501407f0d0912db041b2aa2f005306de99458b0bf9f6ce5",
+      "bytes": 52579,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/bandit.json",
+      "raw_sha256": "fc011ea43361a2784d26e2495311ee89c5166d3ae23675b89cd5a8eb9462faf3",
+      "compression": {
+        "format": "gzip",
+        "original_bytes": 1832291,
+        "original_sha256": "fc011ea43361a2784d26e2495311ee89c5166d3ae23675b89cd5a8eb9462faf3",
+        "round_trip_byte_identical": true,
+        "reason": "Native raw report exceeds the1MiB per-file evidence limit. Raw remains untouched at the recorded /tmp path."
+      }
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/bandit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/bandit.stderr",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/opengrep.command.json",
+      "sha256": "4fd8845343d2d15c7f0c0de9d2c390c4f7c246e79d63abaaf28413169130c400",
+      "bytes": 898,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/opengrep.command.json",
+      "raw_sha256": "4fd8845343d2d15c7f0c0de9d2c390c4f7c246e79d63abaaf28413169130c400",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/opengrep.json",
+      "sha256": "8bbff4a048e8bc0f9738c31c6fb128e9b5282c531304f6cfe668f1dac0e39048",
+      "bytes": 23744,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/opengrep.json",
+      "raw_sha256": "8bbff4a048e8bc0f9738c31c6fb128e9b5282c531304f6cfe668f1dac0e39048",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/opengrep.stderr",
+      "sha256": "f153d55c95dcff76a2f90991e0d9b7912ebe7febeea566c5f28ff05c9b151fbc",
+      "bytes": 1017,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/opengrep.stderr",
+      "raw_sha256": "f153d55c95dcff76a2f90991e0d9b7912ebe7febeea566c5f28ff05c9b151fbc",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/gitleaks.command.json",
+      "sha256": "55e7fc7ffdc0e99cf47f609639c52a3cc59693c78e28af133697e24b4ba6f0ec",
+      "bytes": 396,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/gitleaks.command.json",
+      "raw_sha256": "55e7fc7ffdc0e99cf47f609639c52a3cc59693c78e28af133697e24b4ba6f0ec",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/gitleaks.json",
+      "sha256": "340acfbe45014dfd591703386f0f406118ff476f7c68f2e1fec27dec2f7f2c4c",
+      "bytes": 1187,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/gitleaks.json",
+      "raw_sha256": "340acfbe45014dfd591703386f0f406118ff476f7c68f2e1fec27dec2f7f2c4c",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/gitleaks.stderr",
+      "sha256": "98fe7accfc6e268efd24fab9b304d406c9f53b60fe39cd958aeb57b1cd13785c",
+      "bytes": 146,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/gitleaks.stderr",
+      "raw_sha256": "98fe7accfc6e268efd24fab9b304d406c9f53b60fe39cd958aeb57b1cd13785c",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/yara.command.json",
+      "sha256": "19d663374a5e9b6df67cc2290d22e6af693395627fe3d53dbb4b771ca98e2a1e",
+      "bytes": 291,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/yara.command.json",
+      "raw_sha256": "19d663374a5e9b6df67cc2290d22e6af693395627fe3d53dbb4b771ca98e2a1e",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/yara.json",
+      "sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "bytes": 42,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/yara.json",
+      "raw_sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt1/yara.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "raw_path": "/tmp/ox-r4-final-focused-bl45bi_t/yara.stderr",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compression": null
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+$ cargo fmt -- --check
+exit=0
+$ cargo clippy (flags do perfil quick)
+    Checking ox-verifier-package v0.1.0 (<raiz>/tools/verifier-package)
+    Finished `dev` profile [unoptimized] target(s) in 0.36s
+exit=0
+$ cargo test --offline --locked
+   Compiling ox-verifier-package v0.1.0 (<raiz>/tools/verifier-package)
+    Finished `test` profile [unoptimized] target(s) in 0.45s
+     Running unittests src/lib.rs (<scratch>/vp-real/debug/deps/ox_verifier_package-c794697c09ba8106)
+
+running 26 tests
+test json::tests::escapa_aspas_barras_e_controles ... ok
+test manifest::tests::aceita_manifesto_minimo_com_comentarios ... ok
+test manifest::tests::excecoes_exigem_material_unicidade_e_uso ... ok
+test manifest::tests::recusa_formato_ausente_desconhecido_ou_fora_de_ordem ... ok
+test manifest::tests::recusa_duplicata_colisao_de_caixa_e_conflito_de_diretorio ... ok
+test manifest::tests::recusa_excecao_malformada ... ok
+test markers::tests::detecta_itens_com_fronteira ... ok
+test manifest::tests::recusa_linhas_e_campos_malformados ... ok
+test markers::tests::detecta_perfis_operacionais ... ok
+test markers::tests::detecta_secoes_de_execucao_dos_dois_formatos ... ok
+test markers::tests::ignora_formas_que_nao_sao_itens ... ok
+test markers::tests::numera_linhas_a_partir_de_um ... ok
+test origin::tests::perfis_sao_restritos ... ok
+test origin::tests::exclui_historico_parecer_e_registro_integral ... ok
+test manifest::tests::recusa_task_e_rodada_invalidas_ou_duplicadas ... ok
+test origin::tests::veda_kit_em_qualquer_caixa ... ok
+test paths::tests::aceita_relativos_normalizados ... ok
+test paths::tests::dobra_caixa_por_componente ... ok
+test paths::tests::recusa_formas_ambiguas ... ok
+test roles::tests::aceita_papeis_completos ... ok
+test roles::tests::exige_cada_papel_obrigatorio ... ok
+test roles::tests::exige_software_testing_copiada_do_catalogo ... ok
+test sha256::tests::digest_hexadecimal_estrito ... ok
+test sha256::tests::comprimentos_em_torno_do_bloco ... ok
+test sha256::tests::incremental_igual_ao_inteiro_em_todas_as_fronteiras ... ok
+test sha256::tests::vetores_fips_180_4 ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/main.rs (<scratch>/vp-real/debug/deps/verifier_package-6b64129e4f2f3fa1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (<scratch>/vp-real/debug/deps/cli-fc64fae1dafd0e3a)
+
+running 41 tests
+test aceita_perfil_como_material_com_excecao ... ok
+test aceita_pacote_conforme ... ok
+test aceita_material_binario ... ok
+test regressao_parecer_anterior ... ok
+test rejeita_arquivo_ausente ... ok
+test regressao_saida_bruta_da_execucao ... ok
+test rejeita_excecao_fora_de_material ... ok
+test rejeita_caminho_com_componente_pai ... ok
+test rejeita_arquivo_inesperado ... ok
+test rejeita_configuracao_de_agente_nao_classificada ... ok
+test regressao_kit_vedado_sem_acesso_ao_sistema_de_arquivos ... ok
+test aceita_material_com_excecao_declarada ... ok
+test rejeita_diretorio_inesperado ... ok
+test rejeita_hash_divergente ... ok
+test regressao_registro_integral_de_task ... ok
+test erro_pacote_ausente_e_manifesto_ilegivel ... ok
+test envio_liberado_somente_com_valid_e_digest ... ok
+test rejeita_kit_em_caixa_variante ... ok
+test rejeita_kit_como_caminho_do_pacote_sem_enumerar ... ok
+test rejeita_marcador_em_material_sem_excecao ... ok
+test rejeita_manifesto_sem_formato ... ok
+test rejeita_link_simbolico_no_pacote ... ok
+test rejeita_pacote_que_e_link_simbolico ... ok
+test rejeita_origem_com_link ... ok
+test rejeita_origem_ausente ... ok
+test rejeita_papel_obrigatorio_ausente ... ok
+test rejeita_sem_skill_software_testing ... ok
+test rejeita_perfil_nos_criterios ... ok
+test rejeita_origem_nao_regular ... ok
+test rejeita_secao_de_execucao_no_pedido ... ok
+test erro_de_uso_e_json_com_exit_2 ... ok
+test rejeita_perfil_sem_excecao ... ok
+test rejeita_pacote_dentro_do_checkout_e_nao_caminha_checkout ... ok
+test rejeita_tipo_especial ... ok
+test rejeita_copia_divergente ... ok
+test rejeita_controle_nao_utf8 ... ok
+test rejeita_excecao_sem_uso ... ok
+test rejeita_item_de_trabalho_no_pedido ... ok
+test rejeita_historico_de_verificacao ... ok
+test saida_deterministica_independe_da_ordem_de_criacao ... ok
+test entrada_arbitraria_nao_causa_panico ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/mutantes.rs (<scratch>/vp-real/debug/deps/mutantes-8e66f3f840b99069)
+
+running 3 tests
+test mutante_exige_ocorrencia_unica ... ok
+test copia_sem_defeito_passa ... ok
+test cada_defeito_e_detectado_pelos_testes_esperados ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
+
+   Doc-tests ox_verifier_package
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0

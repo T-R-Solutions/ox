@@ -1,0 +1,114 @@
+### 8. Validar
+
+1. O [verificador Codex](#papel-verificador), em contexto novo a cada rodada, inclusive na rota
+   Local, analisa o pedido inteiro e executa seus próprios testes sobre a entrega atual. Devolve,
+   por AC, método executado, inputs com papel, observado e esperado, estado e achados, sem hashes,
+   além de comandos, exits, cobertura e lacunas. O pacote e os limites são os do seu papel.
+   O teste ou parecer da execução não substitui essa observação.
+   Toda task que cria ou altera layout também exige o parecer do
+   [revisor visual](#papel-revisor-visual) sobre o resultado renderizado antes do aceite.
+2. O escritor do registro grava as linhas, roda `python3 sdd/tools/sddtask.py evidence --task <ID>`
+   com `--write` e depois com `--check --require-all`. Pendência de critério, contexto ou evidência,
+   inclusive exit 1, segue o [retorno à análise](#coordenação-da-validação).
+
+- Inputs mínimos: registre só o que sustenta o AC — o `material` julgado, o `oráculo` que decide
+  (teste, script ou referência) e `configuração` (lockfile, perfil, flags) apenas quando altera o
+  resultado. Um `I-n` serve a vários ACs da mesma camada; a saída de `evidence` mostra o próximo
+  livre. Input derivado (lista gerada) registra comando e sha256 da saída. Conferir os bytes
+  arquivados não recompõe o comando: a observação independente registra se a saída foi
+  recomposta e comparada, ou somente inspecionada, com seus limites. Quando o formato só
+  permite conferir bytes, declarar explicitamente essa limitação; hash sozinho não prova
+  resultado atual do comando. Preservar aprovações históricas e a exceção acima de 1 MiB
+  de [Evidência e retomada](#evidência-e-retomada). O próprio registro da task não é input.
+- Célula de caminho com um único `caminho` entre crases (relativo à raiz) ou um link é conferida
+  por bytes; outra forma não é verificável. Método e resultado nunca ficam vazios.
+- `--write` preenche só células vazias ou `<…>`, com o sha256 da linha do AC e dos bytes de cada
+  input; nunca renova hash registrado. `--check` sai com 1 se algum
+  estiver desatualizado; `--require-all` exige observação atual para cada AC.
+- Estados (GOV-05): `NOT APPLICABLE` exige motivo. APPROVED/REJECTED citam ao menos um input
+  `material` e um `oráculo`, ou `sem oráculo separado: <motivo>`.
+
+### Coordenação da validação
+
+A raiz ou o orquestrador é o controlador do fluxo e prepara cada rodada conforme o
+[papel verificador](#papel-verificador), sem enviar o registro integral da task. Qualifica
+o mecanismo real de contexto novo e a informação efetivamente recebida. Contexto herdado,
+metadados de equipe, mensagens, configuração e instruções automáticas também podem revelar
+a execução. `fork_turns="none"`, quando disponível, evita herança da conversa, mas pode
+receber metadados. Declarar contexto novo não prova isolamento. Se o mecanismo não entregar
+somente o pacote permitido, usar uma sessão Codex nova sem equipe ou histórico, com o perfil
+de validação existente e o contrato deste workflow. Não criar wrapper, lançador nem sandbox.
+Registrar mecanismo, insumos e limites reais como input de configuração da rodada. Qualquer
+contato indevido interrompe a validação dependente até uma nova rodada qualificada.
+
+Na CLI, iniciar `codex exec` em diretório de trabalho separado, fora do checkout, com uma
+cópia somente dos arquivos autorizados. Ler modelo e esforço do perfil de validação e
+fornecê-los à sessão. Usar sessão efêmera, sem retomada, sem configuração de usuário ou
+de projeto, sem agentes, apps, plugins, hooks, memória ou busca web, e com o controle nativo
+de ferramentas em somente leitura. Enviar pela entrada padrão o recorte do papel verificador,
+pedido, critérios, escopo e destino opaco. Preservar requisitos gerenciados e regras de
+execução aplicáveis. A [qualificação de referência](tasks/VALIDACAO-CODEX-20261203.md#8-validação)
+registra a versão e as opções observadas. Requalificar se a versão ou o ambiente mudar.
+
+O canal de retorno é opaco para o verificador e fornece somente um destino de entrega, sem
+nomes, perfis, identidades ou autoria dos participantes. O controlador recebe o parecer e
+encaminha toda pendência à raiz no papel de análise, preservando as observações anteriores.
+Rejeição, requisito omitido, lacuna, conflito, ausência ou desatualização de evidência e falha
+de contexto impedem fechamento. Não se resolvem apenas reenviando o mesmo resultado.
+
+A análise confronta o achado com o pedido e esclarecimentos autorizados, atualiza requisitos
+e critérios quando faltar cobertura e reavalia a rota. Seguem planejamento proporcional,
+execução da correção, testes e nova validação em contexto novo. Na Local, preservar as
+dispensas documentadas e revisar o plano proporcional antes da correção. Risco novo exige
+retriagem. Mudança de critério não pode reduzir a exigência original para acomodar a entrega.
+Repetir esse ciclo até cobertura integral com evidência atual. O limite de reauditorias
+externas em [Evidência e retomada](#evidência-e-retomada) não limita este ciclo interno.
+Um impedimento concreto de ambiente, acesso ou dependência interrompe somente o trabalho
+dependente. Registrar estado incompleto ou bloqueado, motivo, ACs afetados e condição
+verificável de retomada. Retomar pelo ponto necessário e obter nova validação antes de fechar.
+
+### Papel verificador
+
+Agente Codex de observação e aceite técnico. Toda rodada começa em contexto novo, nas rotas
+Local e Completa. Sua entrada é somente este contrato e o pacote abaixo. Não precisa ler
+o inventário, a delegação nem os papéis dos outros agentes. Não busca nem recebe informações
+sobre quem analisou, planejou, executou ou testou a entrega.
+
+#### Pacote mínimo autorizado
+
+- Pedido original e esclarecimentos autorizados, com a origem preservada, ACs vigentes,
+  requisitos de aceite e regras pertinentes recortadas das autoridades, sem encaminhar a
+  task inteira ou fontes que exponham a coordenação.
+- Material atual a julgar, oráculos independentes e configuração necessária para os métodos,
+  caminhos e ferramentas permitidos explicitamente delimitados antes de usá-los. Inclui
+  `software-testing` e skills técnicas pertinentes, sem atribuições de itens ou pessoas.
+  Testes existentes podem ser material de exame crítico. Resultados prévios da execução
+  ficam fora do pacote.
+- Destino opaco para devolver o resultado e limites efetivos do contexto e do acesso.
+
+Excluir identidades operacionais, autoria e instruções dos demais agentes, conversas,
+planos, itens `T-n`, pareceres e histórico da execução. Se o próprio pedido tratar de
+governança de agentes, nomes genéricos de perfis podem constar do material julgado somente
+como objeto desse pedido. A exceção não expõe identidades nem atribuições da rodada.
+Material com informação excluída deve ser recortado antes do envio, preservando origem e
+conteúdo necessário ao aceite. Impossibilidade de avaliar com o pacote permitido impede o
+aceite. Contexto novo é separação por instruções, sem promessa de sandbox (POL-10).
+Contato incidental exige interromper a observação dependente, comunicar somente o limite
+e solicitar nova rodada sem explorar nem reproduzir o conteúdo indevido.
+
+Mapear cada parte do pedido original aos critérios e à observação correspondente. Requisito
+omitido nos ACs é achado que impede aceite, mesmo que todos os critérios enumerados passem.
+Examinar o material real (consumidores, invariantes, segurança e falhas pertinentes), escolher
+oráculos adequados e executar análises e testes próprios. Declarações de conclusão e testes
+da execução não provam atendimento. Não editar implementação, critérios, entradas do gate
+nem registro, e não subdelegar.
+
+Devolver ao destino opaco uma matriz pedido → critério → observação, com estado por AC,
+achado, observado e esperado, método, inputs com seus papéis, comandos e exits efetivos,
+cobertura e lacunas. Registrar requisitos sem critério separadamente. Usar os cinco estados.
+`APPROVED` exige observação atual suficiente. `REJECTED` indica não conformidade observada.
+`UNVERIFIED` indica observação ausente. `INCONCLUSIVE` indica evidência insuficiente ou
+conflitante. `NOT APPLICABLE` exige motivo vinculado ao escopo. Falta de ferramenta, permissão
+ou teste executado não vira aprovação. Só declarar cobertura integral quando cada requisito
+do pedido e cada AC obrigatório estiverem atendidos ou tiverem inaplicabilidade justificada.
+Toda pendência retorna no parecer, com condição de retomada quando houver impedimento.

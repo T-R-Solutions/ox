@@ -1,0 +1,30 @@
+test_candidate_is_the_exact_conditional_summary_change (__main__.GovernanceProgressContract.test_candidate_is_the_exact_conditional_summary_change) ... ok
+test_candidate_retains_all_ten_existing_stream_boundary_cases (__main__.GovernanceProgressContract.test_candidate_retains_all_ten_existing_stream_boundary_cases) ... ok
+test_nonzero_governance_exit_identifies_execution_failure (__main__.GovernanceProgressContract.test_nonzero_governance_exit_identifies_execution_failure) ... 
+  test_nonzero_governance_exit_identifies_execution_failure (__main__.GovernanceProgressContract.test_nonzero_governance_exit_identifies_execution_failure) (code=1) ... FAIL
+  test_nonzero_governance_exit_identifies_execution_failure (__main__.GovernanceProgressContract.test_nonzero_governance_exit_identifies_execution_failure) (code=2) ... FAIL
+test_other_governance_states_retain_success_and_blocked_causes (__main__.GovernanceProgressContract.test_other_governance_states_retain_success_and_blocked_causes) ... ok
+test_real_parser_rejection_keeps_report_invalid_diagnostic (__main__.GovernanceProgressContract.test_real_parser_rejection_keeps_report_invalid_diagnostic) ... ok
+
+======================================================================
+FAIL: test_nonzero_governance_exit_identifies_execution_failure (__main__.GovernanceProgressContract.test_nonzero_governance_exit_identifies_execution_failure) (code=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_governance_progress_candidate.py", line 94, in test_nonzero_governance_exit_identifies_execution_failure
+    self.assertIn("falha de execução dos testes de governança", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'falha de execução dos testes de governança' not found in 'synthetic stderr\n\n[1/3] Testes de governança (governance-tests)  [FALHA]  | duração: 00:00\n    Executado:        testes dos contratos de governança.\n    Resultado:        falha de execução ou relatório inválido.\n    Log/relatorio:    "/tmp/ox-governance-message-i0jvly_9/process/stderr.log"\n\nProblemas:\n1. falha de execução ou relatório inválido\n   Onde: fase governance-tests.\n   Causa: causa não determinada.\n   Código: 1.\n   Diagnóstico: "/tmp/ox-governance-message-i0jvly_9/process/stderr.log".\n    Limites: saída bruta não reproduzida no terminal; avisos e detalhes permanecem nos logs. A aceitação funcional do produto é avaliada separadamente.\n'
+
+======================================================================
+FAIL: test_nonzero_governance_exit_identifies_execution_failure (__main__.GovernanceProgressContract.test_nonzero_governance_exit_identifies_execution_failure) (code=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic/test_governance_progress_candidate.py", line 94, in test_nonzero_governance_exit_identifies_execution_failure
+    self.assertIn("falha de execução dos testes de governança", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'falha de execução dos testes de governança' not found in 'synthetic stderr\n\n[1/3] Testes de governança (governance-tests)  [FALHA]  | duração: 00:00\n    Executado:        testes dos contratos de governança.\n    Resultado:        falha de execução ou relatório inválido.\n    Log/relatorio:    "/tmp/ox-governance-message-m8h42nlb/process/stderr.log"\n\nProblemas:\n1. falha de execução ou relatório inválido\n   Onde: fase governance-tests.\n   Causa: causa não determinada.\n   Código: 2.\n   Diagnóstico: "/tmp/ox-governance-message-m8h42nlb/process/stderr.log".\n    Limites: saída bruta não reproduzida no terminal; avisos e detalhes permanecem nos logs. A aceitação funcional do produto é avaliada separadamente.\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.472s
+
+FAILED (failures=2)

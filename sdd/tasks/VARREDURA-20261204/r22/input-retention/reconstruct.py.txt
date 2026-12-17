@@ -1,0 +1,33 @@
+"""Reconstruct the original input inventory bytes without reading their sources."""
+import hashlib
+import json
+import re
+
+
+def reconstruct(document):
+    assert set(document) == {
+        "schema", "origin", "serialization", "baseline_projection_sha256",
+        "files", "method", "policies",
+    }
+    assert document["schema"] == "ox-focused-inputs-path-digest-rows-v1"
+    assert document["serialization"] == {
+        "encoding": "utf-8", "indent": 2, "sort_keys": True,
+        "ensure_ascii": True, "trailing_newline": True,
+    }
+    pairs = {}
+    assert isinstance(document["files"], list)
+    for row in document["files"]:
+        assert set(row) == {"path", "sha256"}
+        assert isinstance(row["path"], str) and row["path"] not in pairs
+        assert re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+        pairs[row["path"]] = row["sha256"]
+    original = {
+        "baseline_projection_sha256": document["baseline_projection_sha256"],
+        "files": pairs,
+        "method": document["method"],
+        "policies": document["policies"],
+    }
+    data = (json.dumps(original, indent=2, sort_keys=True, ensure_ascii=True) + "\n").encode("utf-8")
+    assert len(data) == document["origin"]["bytes"]
+    assert hashlib.sha256(data).hexdigest() == document["origin"]["sha256"]
+    return data

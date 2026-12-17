@@ -1,0 +1,120 @@
+$ CLIPPY_CONF_DIR=../scripts/config/native/clippy cargo clippy -p ox-ui --all-targets --locked --offline -- -W clippy::all -W clippy::pedantic -W clippy::nursery -W clippy::cargo
+    Checking ox-agent v0.1.0 (/home/rodrigo/Projetos/ox/application/crates/ox-agent)
+    Checking ox-verification v0.1.0 (/home/rodrigo/Projetos/ox/application/crates/ox-verification)
+    Checking ox-ui v0.1.0 (/home/rodrigo/Projetos/ox/application/crates/ox-ui)
+warning: multiply and add expressions may be calculated more efficiently and accurately
+  --> crates/ox-ui/src/desktop/chrome.rs:76:21
+   |
+76 |           let width = Menu::ALL
+   |  _____________________^
+77 | |             .map(|menu| {
+78 | |                 Paragraph::with_text(advanced_text::Text {
+79 | |                     content: menu.label(),
+...  |
+93 | |             .ceil()
+94 | |             + 2.0 * f32::from(MENU_PADDING_X);
+   | |_____________________________________________^
+   |
+   = note: the performance gain from `mul_add` may vary depending on the target architecture
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#suboptimal_flops
+   = note: `-W clippy::suboptimal-flops` implied by `-W clippy::nursery`
+   = help: to override `-W clippy::nursery` add `#[allow(clippy::suboptimal_flops)]`
+help: consider using
+   |
+76 ~         let width = 2.0f32.mul_add(f32::from(MENU_PADDING_X), Menu::ALL
+77 +             .map(|menu| {
+78 +                 Paragraph::with_text(advanced_text::Text {
+79 +                     content: menu.label(),
+80 +                     bounds: Size::INFINITE,
+81 +                     size: MENU_LABEL_SIZE.into(),
+82 +                     line_height: advanced_text::LineHeight::default(),
+83 +                     font: UI_FONT,
+84 +                     align_x: advanced_text::Alignment::Center,
+85 +                     align_y: iced::alignment::Vertical::Top,
+86 +                     shaping: advanced_text::Shaping::Auto,
+87 +                     wrapping: advanced_text::Wrapping::None,
+88 +                 })
+89 +                 .min_width()
+90 +             })
+91 +             .into_iter()
+92 +             .fold(0.0, f32::max)
+93 ~             .ceil());
+   |
+
+warning: multiply and add expressions may be calculated more efficiently and accurately
+   --> crates/ox-ui/src/desktop/chrome.rs:105:27
+    |
+105 |                 Size::new(MENU_X + f32::from(menu.index()) * (width + MENU_GAP), 0.0)
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using: `f32::mul_add(f32::from(menu.index()), width + MENU_GAP, MENU_X)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#suboptimal_flops
+
+warning: this function has too many lines (101/100)
+   --> crates/ox-ui/src/desktop/chrome.rs:148:5
+    |
+148 |     pub(super) fn menu_items(&self, menu: Menu) -> Vec<MenuItem> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#too_many_lines
+    = note: `-W clippy::too-many-lines` implied by `-W clippy::pedantic`
+    = help: to override `-W clippy::pedantic` add `#[allow(clippy::too_many_lines)]`
+
+warning: this argument is passed by value, but not consumed in the function body
+  --> crates/ox-ui/src/desktop/hint.rs:47:17
+   |
+47 |     activation: Activation,
+   |                 ^^^^^^^^^^
+   |
+help: or consider marking this type as `Copy`
+  --> crates/ox-ui/src/desktop/hint.rs:17:1
+   |
+17 | pub(super) enum Activation {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_pass_by_value
+   = note: `-W clippy::needless-pass-by-value` implied by `-W clippy::pedantic`
+   = help: to override `-W clippy::pedantic` add `#[allow(clippy::needless_pass_by_value)]`
+help: consider taking a reference instead
+   |
+47 |     activation: &Activation,
+   |                 +
+
+warning: this argument (1008 byte) is passed by value, but might be more efficient if passed by reference (limit: 256 byte)
+  --> crates/ox-ui/src/desktop/hint.rs:45:14
+   |
+45 |     palette: Palette,
+   |              ^^^^^^^ help: consider passing by reference instead: `&Palette`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#large_types_passed_by_value
+   = note: `-W clippy::large-types-passed-by-value` implied by `-W clippy::pedantic`
+   = help: to override `-W clippy::pedantic` add `#[allow(clippy::large_types_passed_by_value)]`
+
+warning: this function has too many lines (116/100)
+   --> crates/ox-ui/src/desktop/views.rs:986:5
+    |
+986 |     fn navigation(&self) -> Element<'_, Message> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#too_many_lines
+
+warning: multiply and add expressions may be calculated more efficiently and accurately
+   --> crates/ox-ui/src/desktop/views.rs:992:42
+    |
+992 |         let labels_alpha = fade * fade * (3.0 - 2.0 * fade);
+    |                                          ^^^^^^^^^^^^^^^^^^ help: consider using: `2.0f32.mul_add(-fade, 3.0)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#suboptimal_flops
+
+warning: strict comparison of `f32` or `f64`
+   --> crates/ox-ui/src/desktop.rs:766:38
+    |
+766 |             (!self.reduced_motion && from != to).then(|| SidebarTransition {
+    |                                      ^^^^^^^^^^ help: consider comparing them within some margin of error: `(from - to).abs() > error_margin`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#float_cmp
+    = note: `-W clippy::float-cmp` implied by `-W clippy::pedantic`
+    = help: to override `-W clippy::pedantic` add `#[allow(clippy::float_cmp)]`
+
+warning: `ox-ui` (lib) generated 8 warnings (run `cargo clippy --fix --lib -p ox-ui -- -W clippy::all -W clippy::pedantic -W clippy::nursery -W clippy::cargo` to apply 3 suggestions)
+warning: `ox-ui` (lib test) generated 8 warnings (8 duplicates)
+    Finished `dev` profile [unoptimized] target(s) in 1.15s
+exit=0

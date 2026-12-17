@@ -1,0 +1,146 @@
+{
+  "tests": 36,
+  "test_failures": 0,
+  "test_errors": 0,
+  "preimage_counterproof_cases": 2,
+  "preimage_counterproof_rejections": 2,
+  "preimage_root_remap": "isolated module ROOT set to canonical repository for the original import context",
+  "native": [
+    {
+      "name": "ruff",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "scripts/config/native/ruff/ruff.toml",
+        "--no-fix",
+        "--no-cache",
+        "/home/rodrigo/Projetos/ox/tools/governance/scripts/check-ox.py",
+        "/home/rodrigo/Projetos/ox/tools/governance/tests/test_check_ox.py"
+      ],
+      "cwd": "/home/rodrigo/Projetos/ox",
+      "exit_code": 0
+    },
+    {
+      "name": "current-bandit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "/tmp/ox-link-r16-bandit-v2-2l3jvg7p/current/check-ox.py",
+        "/tmp/ox-link-r16-bandit-v2-2l3jvg7p/current/test_check_ox.py"
+      ],
+      "cwd": "/home/rodrigo/Projetos/ox",
+      "environment_overrides": {
+        "PYTHONPATH": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/bandit"
+      },
+      "exit_code": 1,
+      "errors": 0,
+      "findings": 3
+    },
+    {
+      "name": "preimage-bandit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "/tmp/ox-link-r16-bandit-v2-2l3jvg7p/prior/check-ox.py",
+        "/tmp/ox-link-r16-bandit-v2-2l3jvg7p/prior/test_check_ox.py"
+      ],
+      "cwd": "/home/rodrigo/Projetos/ox",
+      "environment_overrides": {
+        "PYTHONPATH": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/bandit"
+      },
+      "exit_code": 1,
+      "errors": 0,
+      "findings": 3
+    }
+  ],
+  "bandit_before_after_equal_by_file_rule_severity_text": true,
+  "bandit_coordinates": {
+    "current": [
+      {
+        "file": "test_check_ox.py",
+        "rule": "B404",
+        "line": 8,
+        "column": 0
+      },
+      {
+        "file": "test_check_ox.py",
+        "rule": "B603",
+        "line": 419,
+        "column": 15
+      },
+      {
+        "file": "test_check_ox.py",
+        "rule": "B603",
+        "line": 432,
+        "column": 14
+      }
+    ],
+    "preimage": [
+      {
+        "file": "test_check_ox.py",
+        "rule": "B404",
+        "line": 8,
+        "column": 0
+      },
+      {
+        "file": "test_check_ox.py",
+        "rule": "B603",
+        "line": 296,
+        "column": 15
+      },
+      {
+        "file": "test_check_ox.py",
+        "rule": "B603",
+        "line": 309,
+        "column": 14
+      }
+    ]
+  },
+  "baseline": "No baseline supplied in either before/after scan; all three native findings retained.",
+  "first_attempt": {
+    "wrapper_exit": 1,
+    "cause": "three new fixture literals under /tmp triggered B108 while the tests exercise absolute locator syntax only",
+    "native_results": "execution/*-bandit.json",
+    "resolution": "three explicit absolute fixture locators made independent of temporary directory names; same assertions and code branches"
+  },
+  "inputs": [
+    {
+      "path": "/home/rodrigo/Projetos/ox/tools/governance/scripts/check-ox.py",
+      "sha256": "0ceb57a4c7a32b5236e1d65e1c0e868b49518c1b3d15bd22bdb869894a0668be"
+    },
+    {
+      "path": "/home/rodrigo/Projetos/ox/tools/governance/tests/test_check_ox.py",
+      "sha256": "71e97927993b2fca85d75ac43060c4ea568e96196722957861dbb63e5827d717"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r16/links/preimage/check-ox.py.txt",
+      "sha256": "e9e07bb669577d8b893d5ac19b8a0e4e6e4eca2dab7154332d3eead7e5b1dd0f"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r16/links/preimage/test_check_ox.py.txt",
+      "sha256": "cc51c7c635bce86dde812c8df446025d5f4982991273cdf2d7dfd5b95c1b13b0"
+    }
+  ],
+  "input_schema": "Named path/sha256 records preserve the four identities and digests."
+}

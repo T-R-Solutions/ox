@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Offline variant builds; shared Cargo target only, immutable frozen outputs."""
+import difflib
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+OUT = Path(__file__).resolve().parent
+TASK = OUT.parents[1]
+REPO = TASK.parents[2]
+ROOT = Path(json.loads((OUT/'location.json').read_text())['root'])
+TARGET = Path('/tmp/ox-f0-union-20261201-0ghmbk1h/application/target')
+ENV = dict(os.environ, CARGO_HOME=str(REPO/'.cache/ox/cargo-home'), CARGO_TARGET_DIR=str(TARGET))
+for key in ['RUSTFLAGS', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER']:
+    assert not ENV.get(key), key
+
+def digest(path):
+    assert not path.is_symlink() and path.is_file(), path
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def save(path, value):
+    path.write_text(json.dumps(value, indent=2)+'\n')
+
+def run(variant, label, args, required=True):
+    app=ROOT/variant/'application'
+    start=time.monotonic()
+    with (OUT/f'{variant}-{label}.log').open('xb') as log:
+        p=subprocess.run(args, cwd=app, env=ENV, stdout=log, stderr=subprocess.STDOUT)
+    record=dict(command=args,cwd=str(app),env={k:ENV.get(k) for k in ['CARGO_HOME','CARGO_TARGET_DIR','RUSTFLAGS','RUSTC_WRAPPER']},exit=p.returncode,elapsed_seconds=time.monotonic()-start)
+    save(OUT/f'{variant}-{label}.json',record)
+    print(json.dumps(record),flush=True)
+    if required and p.returncode:
+        raise RuntimeError(label+' failed')
+    return p.returncode
+
+def instrument_native(variant):
+    path=ROOT/variant/'application/crates/ox-app/tests/desktop.rs'
+    before=path.read_text()
+    anchor='fn launch() -> Result<(App, RustConnection, Window)> {'
+    helper='fn f0_native_binary() -> std::path::PathBuf {\n    std::env::var_os("OX_F0_BINARY")\n        .map(std::path::PathBuf::from)\n        .unwrap_or_else(|| std::path::PathBuf::from(env!("CARGO_BIN_EXE_ox")))\n}\n'
+    assert before.count(anchor)==1
+    after=before.replace(anchor,helper+anchor).replace('launch_binary(std::path::Path::new(env!("CARGO_BIN_EXE_ox")))','launch_binary(&f0_native_binary())')
+    old='let built = std::path::Path::new(env!("CARGO_BIN_EXE_ox"))\n        .parent()'
+    new='let native_binary = f0_native_binary();\n    let built = native_binary\n        .parent()'
+    assert after.count(old)==1
+    after=after.replace(old,new)
+    path.write_text(after)
+    run(variant,'native-format',['rustfmt','--edition','2024',str(path)])
+    (OUT/f'{variant}-native.diff').write_text(''.join(difflib.unified_diff(before.splitlines(True),path.read_text().splitlines(True),fromfile='canonical/desktop.rs',tofile='clone/desktop.rs')))
+
+def patch_union():
+    path=ROOT/'C/iced_tiny_skia-0.14.0/src/window/compositor.rs'
+    before=path.read_text()
+    anchor='''        let damage = damage::group(
+            damage,
+            Rectangle::with_size(viewport.logical_size()),
+        );'''
+    assert before.count(anchor)==1
+    after=before.replace(anchor,anchor.replace('damage::group(','f0_union_grouped_damage(damage::group(').replace('        );','        ));'))
+    after+='''
+// group() has already clipped each region; repaint the gaps in one draw.
+fn f0_union_grouped_damage(damage: Vec<Rectangle>) -> Vec<Rectangle> {
+    if damage.len() > 1 {
+        let bounds = damage.iter().skip(1).fold(damage[0], |bounds, region| bounds.union(region));
+        vec![bounds]
+    } else {
+        damage
+    }
+}
+
+#[cfg(test)]
+mod f0_union_tests {
+    use super::*;
+    fn rect(x:f32,y:f32,width:f32,height:f32)->Rectangle { Rectangle{x,y,width,height} }
+    #[test]
+    fn f0_union_damage_geometry() {
+        assert!(f0_union_grouped_damage(Vec::new()).is_empty());
+        let one=rect(10.0,20.0,30.0,40.0);
+        assert_eq!(f0_union_grouped_damage(vec![one]),vec![one]);
+        for (regions,expected) in [
+            (vec![rect(0.0,0.0,10.0,10.0),rect(800.0,600.0,10.0,10.0)],rect(0.0,0.0,810.0,610.0)),
+            (vec![rect(10.0,10.0,20.0,20.0),rect(20.0,20.0,20.0,20.0)],rect(10.0,10.0,30.0,30.0)),
+            (vec![rect(0.25,0.5,10.5,12.25),rect(70.75,60.25,29.25,39.75)],rect(0.25,0.5,99.75,99.5)),
+        ] {
+            let result=f0_union_grouped_damage(regions.clone());
+            assert_eq!(result,vec![expected]);
+            for region in regions { assert_eq!(result[0].intersection(&region),Some(region)); }
+        }
+        for viewport in [rect(0.0,0.0,900.0,700.0),rect(0.0,0.0,100.25,80.5)] {
+            let grouped=damage::group(vec![rect(-10.0,-20.0,30.0,40.0),
+                rect(viewport.width-10.25,viewport.height-10.5,40.0,40.0),
+                rect(1000.0,1000.0,5.0,5.0)],viewport);
+            assert_eq!(grouped.len(),2);
+            let result=f0_union_grouped_damage(grouped.clone());
+            assert_eq!(result,vec![viewport]);
+            for region in grouped { assert_eq!(result[0].intersection(&region),Some(region)); }
+        }
+        assert!(f0_union_grouped_damage(damage::group(vec![rect(200.0,200.0,5.0,5.0)],rect(0.0,0.0,100.0,100.0))).is_empty());
+    }
+}
+'''
+    path.write_text(after)
+    run('C','union-format',['rustfmt','--edition','2024',str(path)])
+    (OUT/'union-compositor.diff').write_text(''.join(difflib.unified_diff(before.splitlines(True),path.read_text().splitlines(True),fromfile='upstream-0.14.0/compositor.rs',tofile='candidate/compositor.rs')))
+
+def build(variant):
+    app=ROOT/variant/'application'
+    lock_before=(app/'Cargo.lock').read_text()
+    run(variant,'resolve',['cargo','update','-p','iced_tiny_skia','--offline'])
+    (OUT/f'{variant}-lock.diff').write_text(''.join(difflib.unified_diff(lock_before.splitlines(True),(app/'Cargo.lock').read_text().splitlines(True))))
+    run(variant,'metadata',['cargo','metadata','--format-version','1','--filter-platform','x86_64-unknown-linux-gnu','--locked','--offline'])
+    run(variant,'build',['cargo','build','--workspace','--bins','--locked','--offline'])
+    frozen=ROOT/variant/'frozen'
+    frozen.mkdir(exist_ok=False)
+    names=['ox','local-task','task-oracle','held-task-oracle','local-agent','local-oracle','local-plugin']
+    hashes={}
+    for name in names:
+        source=TARGET/'debug'/name
+        original=digest(source)
+        shutil.copy2(source,frozen/name)
+        assert original==digest(frozen/name)==digest(source)
+        hashes[name]=original
+    instrument_native(variant)
+    run(variant,'native-compile',['cargo','test','-p','ox-app','--test','desktop','--locked','--offline','--no-run','--message-format=json'])
+    rows=[json.loads(x) for x in (OUT/f'{variant}-native-compile.log').read_text().splitlines() if x.startswith('{')]
+    binary=next(Path(x['executable']) for x in rows if x.get('reason')=='compiler-artifact' and x.get('executable') and x['target']['name']=='desktop')
+    shutil.copy2(binary,frozen/'native-desktop')
+    collector=TASK/'client/x11-union-artifact.json'
+    old=json.loads(collector.read_text())
+    assert digest(Path(old['test_binary']))==old['test_binary_sha256']
+    artifact=dict(variant=variant,application=str(app),app_binary=str(frozen/'ox'),app_binary_sha256=hashes['ox'],
+        native_app_binary=str(frozen/'ox'),native_app_binary_sha256=hashes['ox'],native_test_binary=str(frozen/'native-desktop'),
+        native_test_binary_sha256=digest(frozen/'native-desktop'),native_env={'OX_F0_BINARY':str(frozen/'ox')},
+        test_binary=old['test_binary'],test_binary_sha256=old['test_binary_sha256'],binary_sha256=hashes,
+        clone_lock_sha256=digest(app/'Cargo.lock'),native_source_sha256=digest(app/'crates/ox-app/tests/desktop.rs'),
+        profile='unchanged baseline dev; tiny-skia opt-level=3; no optimized dependency profile',
+        instrument='same iced_winit total timer, app geometry; baseline collector reused; native binary selection only')
+    save(OUT/f'{variant}-artifact.json',artifact)
+    print('FROZEN '+str(OUT/f'{variant}-artifact.json'),flush=True)
+
+if __name__=='__main__':
+    if sys.argv[1:] == ['patch']:
+        patch_union()
+    else:
+        for variant in sys.argv[1:]:
+            build(variant)

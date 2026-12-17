@@ -1,0 +1,32 @@
+sdd/tasks/VARREDURA-20261204/r11/summarize-preservation/test_summary.py:42:9: F841 Local variable `filename` is assigned to but never used
+   |
+40 |         out = root / "evidence"
+41 |         out.mkdir(parents=True)
+42 |         filename = str(app / CHANGED)
+   |         ^^^^^^^^ F841
+43 |         events = []
+   |
+   = help: Remove assignment to unused variable `filename`
+
+sdd/tasks/VARREDURA-20261204/r11/summarize-preservation/test_summary.py:149:30: B023 Function definition does not bind loop variable `original_open`
+    |
+147 |                 def race(path, mode="r", *args, target=target, handles=handles, **kwargs):
+148 |                     if path==target and mode=="xb":
+149 |                         with original_open(path,"xb") as other:
+    |                              ^^^^^^^^^^^^^ B023
+150 |                             other.write(SENTINEL)
+151 |                     handle=original_open(path,mode,*args,**kwargs)
+    |
+
+sdd/tasks/VARREDURA-20261204/r11/summarize-preservation/test_summary.py:151:28: B023 Function definition does not bind loop variable `original_open`
+    |
+149 |                         with original_open(path,"xb") as other:
+150 |                             other.write(SENTINEL)
+151 |                     handle=original_open(path,mode,*args,**kwargs)
+    |                            ^^^^^^^^^^^^^ B023
+152 |                     if mode=="xb":
+153 |                         handles.append(handle)
+    |
+
+Found 3 errors.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

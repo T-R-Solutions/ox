@@ -1,0 +1,34 @@
+{
+  "run": "ox-run-WUmzx48z",
+  "phase": "ruff",
+  "user_confirmation": {
+    "origin": "Transcrição do terminal fornecida pelo usuário em resposta ao pedido de identificação da execução.",
+    "phase_result": "Resultado:        achados reportados: 1481.",
+    "last_group": "1175. Achado B023; ocorrências relacionadas: 2"
+  },
+  "raw_input": {
+    "path_at_observation": "/tmp/ox-run-WUmzx48z/ruff/tool/stdout.log",
+    "sha256": "d7a153132d5370592805b329f44b04376df245ca9ede8c882d295109d9c35217",
+    "bytes": 777904
+  },
+  "method": "Recompõe as chaves efetivas de scripts/lib/progress.sh e compara a última linha do agrupamento com o terminal.",
+  "jq": "{ocorrencias:length,grupos:(group_by([.filename,.location.row,.code])|length),arquivos:(map(.filename)|unique|length)}",
+  "group_key": [
+    ".filename",
+    ".location.row",
+    ".code"
+  ],
+  "counts": {
+    "occurrences": 1481,
+    "groups": 1175,
+    "files": 176
+  },
+  "last_group": {
+    "index": 1175,
+    "file": "/project/sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/prepare.py",
+    "line": 97,
+    "rule": "B023",
+    "occurrences": 2
+  },
+  "limit": "A contagem descreve a saída bruta da fase Ruff dessa execução. A linha numerada indica um grupo de diagnósticos, que pode conter várias ocorrências."
+}

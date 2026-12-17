@@ -1,0 +1,9 @@
+
+#[cfg(test)]
+pub(crate) fn f0_union_for_test(damage: Vec<Rectangle>) -> Vec<Rectangle> {
+    if damage.len() > 1 {
+        vec![damage.iter().skip(1).fold(damage[0], |b, r| b.union(r))]
+    } else {
+        damage
+    }
+}

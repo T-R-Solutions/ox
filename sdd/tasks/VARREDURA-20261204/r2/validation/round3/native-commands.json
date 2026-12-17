@@ -1,0 +1,327 @@
+{
+  "gitleaks": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/gitleaks",
+      "dir",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/gitleaks/gitleaks.toml",
+      "--redact=100",
+      "--ignore-gitleaks-allow",
+      "--exit-code",
+      "10",
+      "--report-format",
+      "json",
+      "--report-path",
+      "-",
+      "."
+    ],
+    "cwd": "/tmp/ox-varredura-r2-validation-links-zrep0i98/security/project",
+    "env": {}
+  },
+  "yara": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/yr",
+      "scan",
+      "--output-format",
+      "json",
+      "--recursive",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/rules/yara-x/ox.yar",
+      "/tmp/ox-varredura-r2-validation-links-zrep0i98/security/project"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/material",
+    "env": {}
+  },
+  "ruff": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/ruff",
+      "check",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/ruff/ruff.toml",
+      "--ignore-noqa",
+      "--no-fix",
+      "--no-cache",
+      "--output-format",
+      "json",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/application/tools/build_design.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/application/tools/check_contrast.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/application/tools/test_vendor_layout.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/docs/assets/check.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/support.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_automation.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_backends.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_capture_status.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_catalog.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_claude_regressions.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_database_age.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_defaults.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_geiger_selection.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_governance_diagnostics.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_json_guard.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_local_lifecycle.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_native_reports.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_optional_datasets.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_preparation.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_process_lifecycle.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_progress_failure_status.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_real_security_backends.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_selinux_transport.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_terminal_progress.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_terminal_publication.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_terminal_style.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/sdd/tools/sddtask.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/sdd/tools/tests/test_sddtask.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/sdd/tools/tests/test_validate.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/sdd/tools/validate.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/check-new-skills.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/check-ox.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/governance_support.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/run-tests.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/skill-quick-validate.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/tests/test_check_ox.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/tests/test_instruction_routes.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/tests/test_security_quality.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/tests/test_task_closure.py"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/material",
+    "env": {}
+  },
+  "bandit": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "bandit",
+      "--quiet",
+      "--configfile",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/bandit/bandit.yaml",
+      "--ini",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/bandit/bandit.ini",
+      "--ignore-nosec",
+      "--baseline",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/bandit-baseline-native.json",
+      "-f",
+      "json",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/application/tools/build_design.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/application/tools/check_contrast.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/application/tools/test_vendor_layout.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/docs/assets/check.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/support.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_automation.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_backends.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_capture_status.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_catalog.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_claude_regressions.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_database_age.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_defaults.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_geiger_selection.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_governance_diagnostics.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_json_guard.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_local_lifecycle.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_native_reports.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_optional_datasets.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_preparation.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_process_lifecycle.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_progress_failure_status.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_real_security_backends.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_selinux_transport.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_terminal_progress.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_terminal_publication.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/tests/test_terminal_style.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/sdd/tools/sddtask.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/sdd/tools/tests/test_sddtask.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/sdd/tools/tests/test_validate.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/sdd/tools/validate.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/check-new-skills.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/check-ox.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/governance_support.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/run-tests.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/scripts/skill-quick-validate.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/tests/test_check_ox.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/tests/test_instruction_routes.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/tests/test_security_quality.py",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/tools/governance/tests/test_task_closure.py"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/material",
+    "env": {
+      "PYTHONPATH": "/tmp/ox-r2-native-scanners-ixbah6u0/bandit-runtime/opt/bandit/lib/python3.13/site-packages"
+    }
+  },
+  "opengrep": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/opengrep-cache/opengrep/v1.33.1/opengrep.bin",
+      "scan",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/rules/opengrep/ox.yml",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/rules/opengrep/rust.yml",
+      "--disable-version-check",
+      "--strict",
+      "--no-git-ignore",
+      "--experimental",
+      "--x-ignore-semgrepignore-files",
+      "--disable-nosem",
+      "--max-target-bytes",
+      "0",
+      "--taint-intrafile",
+      "--timeout",
+      "0",
+      "--timeout-threshold",
+      "0",
+      "--error",
+      "--json",
+      "/tmp/ox-varredura-r2-validation-links-zrep0i98/controls/opengrep"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/material",
+    "env": {}
+  },
+  "osv": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/osv-scanner",
+      "scan",
+      "source",
+      "--offline",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/osv-scanner/osv-scanner.toml",
+      "--format",
+      "json",
+      "--all-packages",
+      "--lockfile",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/lock-scan/application/Cargo.lock"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/lock-scan",
+    "env": {
+      "OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY": "/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/osv-scanner/volume/databases/2.7.1/7eb26428616e95324ff26e4bd69bca58d2f01939295bb93853af6e0d4383af46",
+      "OSV_SCALIBR_LOCAL_DB_CACHE_DIRECTORY": "/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/osv-scanner/volume/databases/2.7.1/7eb26428616e95324ff26e4bd69bca58d2f01939295bb93853af6e0d4383af46"
+    }
+  },
+  "trivy": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/trivy",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/trivy/trivy.yaml",
+      "fs",
+      "--quiet",
+      "--scanners",
+      "vuln",
+      "--cache-backend",
+      "memory",
+      "--ignorefile",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/trivy/trivyignore",
+      "--offline-scan",
+      "--skip-db-update",
+      "--skip-java-db-update",
+      "--skip-check-update",
+      "--format",
+      "json",
+      "--list-all-pkgs",
+      "--include-dev-deps",
+      "--include-non-failures",
+      "--exit-code",
+      "1",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/application-after"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/application-after",
+    "env": {
+      "TRIVY_CACHE_DIR": "/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/trivy/volume/databases/0.76.2/288cb5f94a00f6d79b81be3163c2bcdc4beb6d0164f97171343aa415f038c381"
+    }
+  },
+  "grype": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/grype",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/grype/grype.yaml",
+      "dir:/tmp/ox-acceptance-r2-final-zuzr3hlh/application-after",
+      "-o",
+      "json"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/application-after",
+    "env": {
+      "GRYPE_DB_CACHE_DIR": "/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/grype/volume/databases/0.121.3/eb5454c6fcf56cb3b73d2c32b96df3186193850d6b8dc0d978127f17c72500f5"
+    }
+  },
+  "audit": {
+    "argv": [
+      "/home/rodrigo/.cargo/bin/cargo-audit",
+      "audit",
+      "--no-fetch",
+      "--no-yanked",
+      "--db",
+      "/home/rodrigo/Projetos/ox/.cache/ox/security/generations/prepared-aXuj9a7k/rustsec",
+      "--file",
+      "Cargo.lock",
+      "--json",
+      "--deny",
+      "warnings"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/audit-cwd"
+  },
+  "deny": {
+    "argv": [
+      "/home/rodrigo/.cargo/bin/cargo-deny",
+      "deny",
+      "--metadata-path",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/metadata.json",
+      "--format",
+      "json",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/cargo-deny/deny.toml",
+      "--workspace",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "check",
+      "licenses",
+      "bans",
+      "sources"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/application",
+    "env": {
+      "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home"
+    }
+  },
+  "trivy-before": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/trivy",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/trivy/trivy.yaml",
+      "fs",
+      "--quiet",
+      "--scanners",
+      "vuln",
+      "--cache-backend",
+      "memory",
+      "--ignorefile",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/trivy/trivyignore",
+      "--offline-scan",
+      "--skip-db-update",
+      "--skip-java-db-update",
+      "--skip-check-update",
+      "--format",
+      "json",
+      "--list-all-pkgs",
+      "--include-dev-deps",
+      "--include-non-failures",
+      "--exit-code",
+      "1",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/application-before"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/application-before",
+    "env": {
+      "TRIVY_CACHE_DIR": "/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/trivy/volume/databases/0.76.2/288cb5f94a00f6d79b81be3163c2bcdc4beb6d0164f97171343aa415f038c381"
+    }
+  },
+  "grype-before": {
+    "argv": [
+      "/tmp/ox-r2-native-scanners-ixbah6u0/grype",
+      "--config",
+      "/tmp/ox-acceptance-r2-final-zuzr3hlh/material/scripts/config/native/grype/grype.yaml",
+      "dir:/tmp/ox-acceptance-r2-final-zuzr3hlh/application-before",
+      "-o",
+      "json"
+    ],
+    "cwd": "/tmp/ox-acceptance-r2-final-zuzr3hlh/application-before",
+    "env": {
+      "GRYPE_DB_CACHE_DIR": "/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/grype/volume/databases/0.121.3/eb5454c6fcf56cb3b73d2c32b96df3186193850d6b8dc0d978127f17c72500f5"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "command": [
+    ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks",
+    "dir",
+    "--config",
+    "sdd/tasks/VARREDURA-20261204/r5/gitleaks/originals/gitleaks.toml",
+    "--no-banner",
+    "--no-color",
+    "--redact",
+    "--ignore-gitleaks-allow",
+    "--gitleaks-ignore-path",
+    "sdd/tasks/VARREDURA-20261204/r5/gitleaks/absent-ignore-file",
+    "--report-format",
+    "json",
+    "--report-path",
+    "-",
+    "sdd/tasks/VARREDURA-20261204/r4/rust/inputs.json"
+  ],
+  "exit": 1,
+  "findings": 2,
+  "rules": [
+    "generic-api-key"
+  ],
+  "inputs_sha256": {
+    ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+    "sdd/tasks/VARREDURA-20261204/r4/rust/inputs.json": "0cdc4473158c483bb7978946df6be4aadea983b571a3aec9a92b547e072553ed",
+    "sdd/tasks/VARREDURA-20261204/r5/gitleaks/originals/gitleaks.toml": "d9cc6caed5f1f7665e3eb4afed9403dd8a4441ef81aa6bfc85a6915300c875e1"
+  },
+  "stdout_sha256": "340acfbe45014dfd591703386f0f406118ff476f7c68f2e1fec27dec2f7f2c4c",
+  "stderr_sha256": "b571e4d925fb59f278300dda2af036648e20d1b1cadbc52e3156d5f0b20da8f7"
+}

@@ -1,0 +1,62 @@
+--- canonical/application/vendor/iced_tiny_skia-0.14.0/src/f0_offscreen.rs
++++ readonly/application/vendor/iced_tiny_skia-0.14.0/src/f0_offscreen.rs
+@@ -138,10 +138,9 @@
+ 
+ #[test]
+ fn f0_offscreen_equivalence() {
+-    let out = std::path::PathBuf::from(
+-        std::env::var_os("OX_F0_OFFSCREEN_OUT").expect("explicit output directory"),
+-    );
+-    std::fs::create_dir_all(&out).unwrap();
++    let reference_directory = std::path::PathBuf::from(
++        std::env::var_os("OX_F0_OFFSCREEN_REFERENCE").expect("explicit byte reference"),
++    );
+     let font =
+         std::fs::read(std::env::var_os("OX_F0_OFFSCREEN_FONT").expect("explicit fixture font"))
+             .unwrap();
+@@ -236,7 +235,11 @@
+             ("union", combined),
+             ("flattened", flattened),
+         ] {
+-            std::fs::write(out.join(format!("{scale}-{kind}.rgba")), pixels.data()).unwrap();
++            let name = format!("{scale}-{kind}.rgba");
++            let expected = std::fs::read(reference_directory.join(&name))
++                .unwrap_or_else(|error| panic!("reference unreadable: {name}: {error}"));
++            assert!(expected.as_slice() == pixels.data(), "reference bytes differ: {name}");
++            eprintln!("F0_REFERENCE_COMPARE {name} {}", expected.len());
+         }
+         let strategy = std::env::var("OX_F0_OFFSCREEN_STRATEGY").expect("explicit actual strategy");
+         assert!(strategy == "grouped" || strategy == "union");
+--- canonical/application/vendor/iced_tiny_skia-0.14.0/src/f0_svg.rs
++++ readonly/application/vendor/iced_tiny_skia-0.14.0/src/f0_svg.rs
+@@ -4,8 +4,9 @@
+ #[test]
+ fn f0_svg_embedded_branding_integral_rgba() {
+     let assets = PathBuf::from(std::env::var_os("OX_F0_SVG_ASSETS").unwrap());
+-    let out = PathBuf::from(std::env::var_os("OX_F0_SVG_OUT").unwrap());
+-    std::fs::create_dir_all(&out).unwrap();
++    let reference_directory = PathBuf::from(
++        std::env::var_os("OX_F0_SVG_CONTROL").expect("explicit byte reference"),
++    );
+     for asset in ["logo-branco", "logo-escuro"] {
+         let handle = Handle::from_memory(std::fs::read(assets.join(format!("{asset}.svg"))).unwrap());
+         for scale in [1.0, 1.5, 2.0] {
+@@ -23,12 +24,12 @@
+                 }
+                 let name = format!("{asset}-{}-{}", (scale * 100.0) as u32, filtered);
+                 let metadata = format!("{} {} {} {} {}\n", size.width, size.height, viewport.width, viewport.height, rgba.len());
+-                std::fs::write(out.join(format!("{name}.rgba")), &rgba).unwrap();
+-                std::fs::write(out.join(format!("{name}.meta")), &metadata).unwrap();
+-                if let Some(control) = std::env::var_os("OX_F0_SVG_CONTROL") {
+-                    let control = PathBuf::from(control);
+-                    assert_eq!(rgba, std::fs::read(control.join(format!("{name}.rgba"))).unwrap(), "{name}");
+-                    assert_eq!(metadata, std::fs::read_to_string(control.join(format!("{name}.meta"))).unwrap(), "{name}");
++                for (extension, actual) in [("rgba", rgba.as_slice()), ("meta", metadata.as_bytes())] {
++                    let file = format!("{name}.{extension}");
++                    let expected = std::fs::read(reference_directory.join(&file))
++                        .unwrap_or_else(|error| panic!("reference unreadable: {file}: {error}"));
++                    assert!(expected.as_slice() == actual, "reference bytes differ: {file}");
++                    eprintln!("F0_REFERENCE_COMPARE {file} {}", expected.len());
+                 }
+             }
+         }

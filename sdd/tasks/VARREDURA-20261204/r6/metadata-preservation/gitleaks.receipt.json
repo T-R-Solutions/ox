@@ -1,0 +1,33 @@
+{
+  "command": [
+    ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks",
+    "dir",
+    "--config",
+    "scripts/config/native/gitleaks/gitleaks.toml",
+    "--no-banner",
+    "--no-color",
+    "--redact",
+    "--ignore-gitleaks-allow",
+    "--gitleaks-ignore-path",
+    "sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/absent-ignore-file",
+    "--report-format",
+    "json",
+    "--report-path",
+    "-",
+    "sdd/tasks/VARREDURA-20261204/r6/metadata-preservation"
+  ],
+  "exit": 0,
+  "scope": "Only the explicitly owned metadata-preservation task directory; no repository/global scan",
+  "inputs": [
+    {
+      "path": ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks",
+      "sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509"
+    },
+    {
+      "path": "scripts/config/native/gitleaks/gitleaks.toml",
+      "sha256": "18b01dc84c1a621eb9cc5b9d468e5acb87e26ff97aefa9a6e26369bd7fd2bc3b"
+    }
+  ],
+  "stdout_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "stderr_sha256": "353bf005fd28e4a466e458eab92c22575d5e4b92d02902bc0a274ed2bd93a800"
+}

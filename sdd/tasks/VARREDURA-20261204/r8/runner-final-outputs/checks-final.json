@@ -1,0 +1,90 @@
+{
+  "commands": [
+    {
+      "name": "current-final",
+      "command": [
+        "python3",
+        "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py",
+        "-q"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "original-final",
+      "command": [
+        "python3",
+        "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py",
+        "--preimage",
+        "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/runner_backend.py.txt",
+        "-q",
+        "FinalOutputTests.test_init_existing_environment_all_kinds_blocks_snapshot_and_children",
+        "FinalOutputTests.test_report_every_destination_and_kind_blocks_child"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "source-regression",
+      "command": [
+        "python3",
+        "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py",
+        "-q"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "preservation-regression",
+      "command": [
+        "python3",
+        "sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py",
+        "-q"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "ruff-final",
+      "command": [
+        ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--no-fix",
+        "sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+        "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py",
+        "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py"
+      ],
+      "exit": 0
+    }
+  ],
+  "inputs": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py",
+      "sha256": "0902521c58245bf43696a7eabf866328c138c6a2c8505880d7ba5a93d2b51d9b"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+      "sha256": "1dcf6e3c6421a59e9c80640c4fc99027e012f95c043ae67e4069843d75d32fd2"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py",
+      "sha256": "aac9e1220790b6fcc4fb50927ddb04d4073fe996eff5df0cbaa0627684f5f1d2"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py",
+      "sha256": "07029bb1de80a5aeed31c41ffb783d88eb3ca265ee203c52ff68ed774da77c30"
+    }
+  ],
+  "coverage_stdout_control": {
+    "path": ".local/tasks/VARREDURA-20261204/recovery-r4/llvm-cov-stdout-r8-cev_qbw_",
+    "json_sha256": "265740e7a3bc44528e2181ae06678b18435b18dc9b3766b687db478ab207356d",
+    "observed_by": "external native control supplied before change",
+    "stderr_difference": "Path mode emits 142 informational bytes; stdout mode emits none. No stderr equality claim."
+  },
+  "limits": [
+    "Init/report exact AST projections, not legacy main; synthetic filesystem and stubbed subprocess only.",
+    "Invalid JSON remains raw and the unchanged data[0] consumer rejects it. No added parser or fabricated success.",
+    "No whole-action transaction, durability or arbitrary same-uid writer guarantee. Other modes out of scope."
+  ]
+}

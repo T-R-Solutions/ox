@@ -1,0 +1,132 @@
+   Compiling ox-verifier-package v0.1.0 (<scratch>/mut/b-ignora-hash)
+    Finished `test` profile [unoptimized] target(s) in 0.41s
+     Running unittests src/lib.rs (<scratch>/mut/target-b-ignora-hash/debug/deps/ox_verifier_package-c794697c09ba8106)
+
+running 26 tests
+test json::tests::escapa_aspas_barras_e_controles ... ok
+test manifest::tests::aceita_manifesto_minimo_com_comentarios ... ok
+test manifest::tests::recusa_formato_ausente_desconhecido_ou_fora_de_ordem ... ok
+test manifest::tests::recusa_duplicata_colisao_de_caixa_e_conflito_de_diretorio ... ok
+test manifest::tests::excecoes_exigem_material_unicidade_e_uso ... ok
+test manifest::tests::recusa_excecao_malformada ... ok
+test markers::tests::detecta_itens_com_fronteira ... ok
+test manifest::tests::recusa_linhas_e_campos_malformados ... ok
+test markers::tests::detecta_perfis_operacionais ... ok
+test manifest::tests::recusa_task_e_rodada_invalidas_ou_duplicadas ... ok
+test markers::tests::detecta_secoes_de_execucao_dos_dois_formatos ... ok
+test markers::tests::ignora_formas_que_nao_sao_itens ... ok
+test markers::tests::numera_linhas_a_partir_de_um ... ok
+test origin::tests::exclui_historico_parecer_e_registro_integral ... ok
+test origin::tests::perfis_sao_restritos ... ok
+test origin::tests::veda_kit_em_qualquer_caixa ... ok
+test paths::tests::aceita_relativos_normalizados ... ok
+test paths::tests::dobra_caixa_por_componente ... ok
+test paths::tests::recusa_formas_ambiguas ... ok
+test roles::tests::aceita_papeis_completos ... ok
+test roles::tests::exige_software_testing_copiada_do_catalogo ... ok
+test roles::tests::exige_cada_papel_obrigatorio ... ok
+test sha256::tests::digest_hexadecimal_estrito ... ok
+test sha256::tests::comprimentos_em_torno_do_bloco ... ok
+test sha256::tests::incremental_igual_ao_inteiro_em_todas_as_fronteiras ... ok
+test sha256::tests::vetores_fips_180_4 ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/main.rs (<scratch>/mut/target-b-ignora-hash/debug/deps/verifier_package-6b64129e4f2f3fa1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (<scratch>/mut/target-b-ignora-hash/debug/deps/cli-fc64fae1dafd0e3a)
+
+running 41 tests
+test aceita_perfil_como_material_com_excecao ... ok
+test rejeita_arquivo_inesperado ... ok
+test aceita_material_binario ... ok
+test rejeita_arquivo_ausente ... ok
+test regressao_saida_bruta_da_execucao ... ok
+test aceita_material_com_excecao_declarada ... ok
+test aceita_pacote_conforme ... ok
+test regressao_registro_integral_de_task ... ok
+test regressao_parecer_anterior ... ok
+test rejeita_configuracao_de_agente_nao_classificada ... ok
+test erro_pacote_ausente_e_manifesto_ilegivel ... ok
+test envio_liberado_somente_com_valid_e_digest ... ok
+test rejeita_kit_em_caixa_variante ... ok
+test rejeita_origem_ausente ... ok
+test rejeita_origem_com_link ... ok
+test rejeita_manifesto_sem_formato ... ok
+test rejeita_link_simbolico_no_pacote ... ok
+test rejeita_pacote_que_e_link_simbolico ... ok
+test rejeita_papel_obrigatorio_ausente ... ok
+test rejeita_kit_como_caminho_do_pacote_sem_enumerar ... ok
+test rejeita_marcador_em_material_sem_excecao ... ok
+test erro_de_uso_e_json_com_exit_2 ... ok
+test rejeita_origem_nao_regular ... ok
+test rejeita_pacote_dentro_do_checkout_e_nao_caminha_checkout ... ok
+test rejeita_perfil_nos_criterios ... ok
+test rejeita_perfil_sem_excecao ... ok
+test rejeita_secao_de_execucao_no_pedido ... ok
+test rejeita_sem_skill_software_testing ... ok
+test rejeita_tipo_especial ... ok
+test regressao_kit_vedado_sem_acesso_ao_sistema_de_arquivos ... ok
+test rejeita_caminho_com_componente_pai ... ok
+test saida_deterministica_independe_da_ordem_de_criacao ... ok
+test rejeita_diretorio_inesperado ... ok
+test rejeita_excecao_fora_de_material ... ok
+test rejeita_controle_nao_utf8 ... ok
+test rejeita_historico_de_verificacao ... ok
+test rejeita_item_de_trabalho_no_pedido ... ok
+test rejeita_copia_divergente ... ok
+test rejeita_excecao_sem_uso ... ok
+test rejeita_hash_divergente ... FAILED
+test entrada_arbitraria_nao_causa_panico ... ok
+
+failures:
+
+---- rejeita_hash_divergente stdout ----
+
+thread 'rejeita_hash_divergente' (894635) panicked at tests/cli.rs:250:5:
+assertion `left == right` failed: {
+  "ferramenta": "ox-verifier-package",
+  "versao": "0.1.0",
+  "formato": "ox-verifier-package/1",
+  "status": "valid",
+  "task": "FIXTURE-20990101",
+  "rodada": 1,
+  "digest_manifesto": "e2a86dd850fd73551e9786d5663ac6f811214cdd44a45418fd4a634bc3f72322",
+  "digest_pacote": "7080ef8daf0bac68a586e2cfa40008b9017ea37ba08d9ab323c56fb2d0c4cb9b",
+  "entradas": [
+    {"caminho": "contrato/papel-verificador.md", "papel": "contrato", "origem": "recorte:sdd/workflow.md", "sha256": "e96265d19aa3274c097d18d1f3bdc782d51a19a213b1d4d6373071cd0b4023a4", "bytes": 42, "textual": true},
+    {"caminho": "criterios/criterios.md", "papel": "criterios", "origem": "recorte:sdd/tasks/FIXTURE-20990101.md", "sha256": "0c5b178bb88925dab14ced44f9183bfeb8fb605148cf2d98c95744c92f1a4876", "bytes": 60, "textual": true},
+    {"caminho": "limites/destino.md", "papel": "limites", "origem": "gerado", "sha256": "741d9a7b61381c8ea48a0ebde380969bb67359cde9864c610ce72fc67fad4173", "bytes": 53, "textual": true},
+    {"caminho": "material/src/alvo.rs", "papel": "material", "origem": "copia:src/alvo.rs", "sha256": "270e1db4685505b6c1af4fae5dae71cac462190c528fc7d3d3a0c153c5565b56", "bytes": 26, "textual": true},
+    {"caminho": "oraculo/tests/alvo.rs", "papel": "oraculo", "origem": "copia:tests/alvo.rs", "sha256": "7939b71b81e570d72e86a0012bb83bdee89ed34b075057bcc9c005a84e36c083", "bytes": 19, "textual": true},
+    {"caminho": "pedido/pedido.md", "papel": "pedido", "origem": "recorte:sdd/tasks/FIXTURE-20990101.md", "sha256": "cd8157b5e44a8e6248fd9efc53374b4a53e3ab35b551c68d82f2eeb36de7f9e3", "bytes": 17, "textual": true},
+    {"caminho": "regras/regras.md", "papel": "regras", "origem": "recorte:sdd/constitution.md", "sha256": "6193e7af8593b7e1c8fb295943cd8459e9e520e8ba1a15eb28505df867cb80dd", "bytes": 19, "textual": true},
+    {"caminho": "skills/software-testing/SKILL.md", "papel": "skill", "origem": "copia:.codex/skills/software-testing/SKILL.md", "sha256": "7b8448f5238d925c0215b0a65ae1023d3f524734b38cec97badc731fa63beb84", "bytes": 40, "textual": true}
+  ],
+  "violacoes": [],
+  "erro": null
+}
+
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rejeita_hash_divergente
+
+test result: FAILED. 40 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `--test cli`
+   Doc-tests ox_verifier_package
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `--test cli`

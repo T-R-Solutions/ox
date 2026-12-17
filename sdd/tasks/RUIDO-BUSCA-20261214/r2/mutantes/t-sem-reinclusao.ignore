@@ -1,0 +1,22 @@
+# Ox — .ignore de sdd/tasks/: retira das buscas ordinárias de agentes (ripgrep e
+# ferramentas da crate `ignore`) os diretórios de evidência das tasks: logs, JSONL, saídas
+# de scanners, capturas, rasters e artefatos gerados de rodadas. Os registros <ID>.md
+# continuam pesquisáveis e citam a evidência por caminho. Fica aqui, e não no .ignore da
+# raiz, porque o ripgrep só aplica padrões com barra de um .ignore pai aos filhos diretos
+# da raiz da busca: buscas iniciadas em sdd/ ou sdd/tasks/ expunham evidências e ocultavam
+# as pré-imagens. Medição: sdd/tasks/RUIDO-BUSCA-20261214.md (revisão r2).
+#
+# NÃO é mecanismo de segurança, autorização ou isolamento (POL-10, POL-11): leitura por
+# caminho explícito, Git e os gates não são afetados, e nada aqui libera ou veda acesso.
+# Busca explícita no conteúdo excluído: rg --no-ignore-dot <padrão> <caminho>.
+
+/*/
+
+# Exceção: pré-imagens do contrato vigente enquanto a ativação estiver pendente (GOV-11)
+# e linha de base da moratória citada em sdd/project.md (preimages/ e baseline.json). Os
+# demais filhos são excluídos por nome, e não por `*` seguido de reinclusão: em buscas
+# iniciadas dentro deste diretório, o ripgrep compara netos como <dir>/<nome-base> e um
+# `/SDD-PROPORCIONAL-20261210/*` ocultaria as pré-imagens. Filho novo aqui aparece nas
+# buscas até ser acrescentado abaixo.
+/SDD-PROPORCIONAL-20261210/metrics.json
+/SDD-PROPORCIONAL-20261210/verificacao/

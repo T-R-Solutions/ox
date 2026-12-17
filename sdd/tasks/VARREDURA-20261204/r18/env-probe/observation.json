@@ -1,0 +1,19 @@
+{
+  "source": "scripts/tests/test_snapshots.py",
+  "source_sha256": "90a6af49c91bb460ef89c2980c310ca5eb219bfe2474288fd0743d8433e7b942",
+  "method": "Actual shell helper, controlled private startup file and one inert function in a clean isolated Python-process environment; no source edits and no external effects.",
+  "observations": [
+    {
+      "case": "ambient_BASH_ENV",
+      "exit_code": 0,
+      "body_marker": true,
+      "startup_marker": true
+    },
+    {
+      "case": "ambient_exported_function",
+      "exit_code": 0,
+      "function_present": true
+    }
+  ],
+  "limit": "Shows ambient shell-startup behavior in this harness; does not attribute any earlier diagnostic or establish an attacker-controlled production boundary."
+}

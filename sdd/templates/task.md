@@ -92,7 +92,9 @@ Falhas e tentativas abandonadas: <… | nenhuma>
 | AC | Critério (SHA-256) | Método executado | Inputs | Resultado observado | Estado |
 |---|---|---|---|---|---|
 
-Contexto do validador: <independente | mesmo contexto — motivo>
+Contexto do validador: <referência da rodada e protocolo conforme sdd/workflow.md#papel-verificador>
+
+Cobertura do pedido e pendências: <matriz e parecer da rodada | observação ausente>
 
 ## 9. Fechamento
 

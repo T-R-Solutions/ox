@@ -1,0 +1,141 @@
+"""Retain the explicitly named inputs and observed native F0 results."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import platform
+import runpy
+import shutil
+from PIL import Image, ImageChops
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_json(path, data):
+    with path.open("x") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("repo", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("six_journeys", type=Path)
+    parser.add_argument("x11_exit", type=int)
+    parser.add_argument("wayland_exit", type=int)
+    parser.add_argument("six_journeys_exit", type=int)
+    args = parser.parse_args()
+    base = Path(__file__).resolve().parent
+    roots = {
+        "x11-matrix": base / "candidate-x11-matrix",
+        "wayland-matrix": base / "candidate-wayland-matrix",
+        "wayland-journey": base / "candidate-wayland-journey",
+        "x11-journey": args.six_journeys.resolve(),
+    }
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    retained = []
+
+    def record(source, relative):
+        if source.resolve() != source or not source.is_file():
+            raise ValueError(f"Missing/unsafe evidence: {source}")
+        row = {"source": str(source), "sha256": sha(source), "bytes": source.stat().st_size}
+        if row["bytes"] <= 1024 * 1024:
+            target = output / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            if sha(target) != row["sha256"]:
+                raise ValueError(f"Evidence changed while retaining: {source}")
+            row["retained_as"] = str(relative)
+        else:
+            row["retention_limit"] = "1 MiB por arquivo"
+        retained.append(row)
+
+    for file in ("artifact.json", "build-receipt.json", "prepare.py"):
+        record(base / file, "build/" + (file + ".txt" if file.endswith(".py") else file))
+    for bucket, root in roots.items():
+        for name in ("launch.json", "mutter.log"):
+            record(root / name, f"{bucket}/{name}")
+        if bucket.startswith("x11"):
+            record(root/"xwayland.log",f"{bucket}/xwayland.log")
+    x_matrix = roots["x11-matrix"] / "x11-matrix"
+    for name in ("summary.json", "inputs.json"):
+        record(x_matrix / name, f"x11-matrix/{name}")
+    x_cells = json.loads((x_matrix / "summary.json").read_text())["cells"]
+    for row in x_cells:
+        for name in ("raw.log", "app-stderr.log", "summary.json"):
+            record(x_matrix / row["cell"] / name, f"x11-matrix/{row['cell']}/{name}")
+
+    w_matrix = roots["wayland-matrix"] / "wayland-matrix"
+    record(w_matrix / "pipewire.log", "wayland-matrix/pipewire.log")
+    summarizer = args.repo / "sdd/tasks/FECHAMENTO-F0-20261201/gui/summarize-wayland.py"
+    summary = runpy.run_path(str(summarizer))["summarize_cell"]
+    w_cells = []
+    for scale in (100, 150, 200):
+        for viewport in ("640x480", "900x700"):
+            cell = f"wayland-{scale}-{viewport}"
+            for name in ("samples.json", "client.log"):
+                record(w_matrix / cell / name, f"wayland-matrix/{cell}/{name}")
+            w_cells.append(summary(w_matrix / cell))
+    write_json(output / "wayland-matrix/summary.json", w_cells)
+
+    official = args.repo / "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py"
+    names = runpy.run_path(str(official))["JOURNEYS"]
+    for name in names:
+        record(roots["x11-journey"] / (name + ".log"), f"x11-journey/{name}.log")
+    for name in ("pipewire.log", "gstreamer.log", "wayland-app.log"):
+        record(roots["wayland-journey"] / name, f"wayland-journey/{name}")
+    for path in sorted(roots["wayland-journey"].glob("wayland-*.png")):
+        record(path, f"wayland-journey/{path.name}")
+
+    focus = roots["x11-journey"] / "ppm"
+    stems = ("before-focus", "file-focus-backward")
+    images = []
+    for name in stems:
+        source = focus / f"keyboard_focus_activation_and_exit--keyboard-{name}.ppm"
+        record(source, f"x11-journey/keyboard-{name}.ppm")
+        with Image.open(source) as original:
+            image = original.convert("RGB")
+        target = output / f"x11-journey/keyboard-{name}.png"
+        image.save(target)
+        with Image.open(target) as saved:
+            assert image.tobytes() == saved.convert("RGB").tobytes()
+        images.append(image)
+    assert images[0].size == images[1].size
+    difference = ImageChops.difference(*images)
+    identical = images[0].tobytes() == images[1].tobytes()
+    result = {
+        "system": {"os": platform.system(), "release": platform.release(),
+                   "architecture": platform.machine()},
+        "x11": {
+            "exit": args.x11_exit,
+            "matrix_passed": len(x_cells) == 6 and all(c["passed"] for c in x_cells),
+            "max_response_ms": max(c["maximum_response_ms"] for c in x_cells),
+            "max_frame_ms": max(c["maximum_client_frame_ms"] for c in x_cells),
+            "max_rss_kib": max(c["peak_rss_kib"] for c in x_cells),
+            "max_idle_cpu_percent": max(float(w["cpu_percent_one_core"])
+                for c in x_cells for w in c["cpu_windows"]),
+        },
+        "wayland": {
+            "exit": args.wayland_exit,
+            "matrix_passed": len(w_cells) == 6 and all(c["meets_numeric_limits"] for c in w_cells),
+            "max_response_ms": max(c["max_response_ms"] for c in w_cells),
+            "max_frame_ms": max(c["max_frame_ms"] for c in w_cells),
+            "max_rss_kib": max(c["max_rss_kib"] for c in w_cells),
+            "max_idle_cpu_percent": max(cpu for c in w_cells for cpu in c["idle_percent"]),
+        },
+        "focus": {"size": images[0].size, "identical_RGB": identical,
+                  "max_channel_delta": max(value[1] for value in difference.getextrema())},
+        "x11_journeys": {"exit": args.six_journeys_exit, "names": names},
+        "wayland_journey": {"exit": 0, "retained": "wayland-journey/"},
+    }
+    write_json(output / "result.json", result)
+    write_json(output / "retained.json", retained)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

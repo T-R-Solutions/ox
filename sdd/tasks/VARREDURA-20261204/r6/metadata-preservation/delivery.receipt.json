@@ -1,0 +1,117 @@
+{
+  "task_item": "T-42",
+  "current": {
+    "command": [
+      "python3",
+      "-B",
+      "sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/test_metadata_preservation.py"
+    ],
+    "exit": 0,
+    "cases": 240
+  },
+  "preimage_counterproof": {
+    "environment_override": {
+      "OX_METADATA_ORIGINAL": "1"
+    },
+    "exit": 1,
+    "failed_assertions": 234,
+    "remaining_passes": "Six structural compatibility comparisons"
+  },
+  "coverage": {
+    "prior_collision_cases": 72,
+    "reservation_race_cases": 72,
+    "legitimate_cases": 6,
+    "repetition_cases": 6,
+    "descriptor_replacement_cases": 6,
+    "contract_ast_cases": 6,
+    "child_and_validation_failure_cases": 72
+  },
+  "checks": {
+    "ruff": {
+      "exit": 0,
+      "sources": 7
+    },
+    "opengrep_current": {
+      "exit": 0,
+      "findings": 0,
+      "errors": 0
+    },
+    "opengrep_original": {
+      "exit": 0,
+      "findings": 0,
+      "errors": 0
+    },
+    "bandit_current_and_original": {
+      "exit": 1,
+      "findings_each": 38,
+      "errors_each": 0,
+      "breakdown_current": {
+        "six_replays": {
+          "B404": 6,
+          "B108": 21,
+          "B603": 6
+        },
+        "new_test": {
+          "B404": 1,
+          "B108": 4
+        }
+      },
+      "judgment": "Contextual findings remain unaccepted. The original comparison includes the same new test to isolate source changes; no baseline applied."
+    },
+    "gitleaks": {
+      "exit": 0,
+      "findings": 0,
+      "scope": "Only owned metadata-preservation directory before delivery receipts; see gitleaks-inputs.receipt.json"
+    }
+  },
+  "skills_read": [
+    ".codex/skills/workspace-integrity-engineering/SKILL.md",
+    ".codex/skills/workspace-integrity-engineering/references/file-operations.md",
+    ".codex/skills/software-testing/SKILL.md"
+  ],
+  "inputs": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d5.py",
+      "sha256": "58fe10b0910eec43d7485dae829e151c63f31d85180d246de0527cd721e36c83"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d6.py",
+      "sha256": "42b8814c4153e107eb4701208745f3469fec3fbe1822b56c5cc6a03cd5105f92"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d8.py",
+      "sha256": "c02c9c4638772d01a15d311bc733c3982d877a611146c5195a1cb2a47291707f"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d10.py",
+      "sha256": "56940a8c40f31af9a5e06cc967fe4e5f6a481667c06a29cd59d4601cd3ed2de0"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d11.py",
+      "sha256": "c7bb96782960bfcf688ec6bc064991c00963646bb98b190b58a456f12b42d6f4"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d12.py",
+      "sha256": "b4b63939dbbf1feded084683e06422085a297083124c1d3737d1c3b1328a5ecd"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/test_metadata_preservation.py",
+      "sha256": "d3402f3d29c99b9b3c889c72beadf0c3fbadd4d473b6ea5e59aa8b895dadb7a7"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/contract.json",
+      "sha256": "a0c6761c7054b56f3ba23d021d89f0a189a200a9a50113e73a7d2a778feeab73"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/preservation.receipt.json",
+      "sha256": "ccab33e94f18f09114cc62fc051aefa214277c5fc65d6b1344895e9d78465b1b"
+    }
+  ],
+  "limits": [
+    "No real Cargo/d2 or historical candidate/cache/target access occurred in tests",
+    "This is neither multi-file transaction nor crash durability",
+    "Post-reservation path replacement by same uid is outside any confinement guarantee; descriptor test shows a replacement peer is preserved and our receipt follows its already-reserved inode",
+    "No historical execution of D5/D6 or new 213-package claim is established",
+    "D12 raw/independent results, final_bindings.py and F0 I-130/I-131 records were not edited or regenerated"
+  ]
+}

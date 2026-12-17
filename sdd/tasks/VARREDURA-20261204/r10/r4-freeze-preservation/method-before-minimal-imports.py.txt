@@ -1,0 +1,43 @@
+"""Project fixed helpers and the diagnostic body, excluding historical startup."""
+
+import ast
+import copy
+import importlib.machinery
+import importlib.util
+import sys
+from unittest import mock
+
+FUNCTIONS = {"sha", "save", "run", "freeze"}
+
+
+def diagnostic_branch(tree):
+    branches = [node for node in ast.walk(tree) if isinstance(node, ast.If)
+                and ast.unparse(node.test) == "mode == 'diag'"]
+    if len(branches) > 1:
+        raise ValueError("ambiguous diagnostic branch")
+    return branches[0] if branches else None
+
+
+def projection_text(source):
+    tree = ast.parse(source.read_bytes())
+    selected = [copy.deepcopy(node) for node in tree.body if isinstance(node, ast.FunctionDef)
+                and node.name in FUNCTIONS]
+    if {node.name for node in selected} != FUNCTIONS:
+        raise ValueError("qualified function set changed")
+    branch = diagnostic_branch(tree)
+    if branch:
+        selected.append(ast.FunctionDef(name="diagnostic", args=ast.arguments(posonlyargs=[], args=[],
+                        kwonlyargs=[], kw_defaults=[], defaults=[]), body=copy.deepcopy(branch.body)
+                        + [ast.Return(value=ast.Name(id="code", ctx=ast.Load()))], decorator_list=[]))
+    imports = "import hashlib\nimport json\nimport os\nimport shutil\nimport subprocess\nimport time\nfrom pathlib import Path\n\n"
+    globals_text = "OUT = ROOT = TARGET = TASK = None\nENV = {}\n\n\n"
+    return imports + globals_text + "\n\n\n".join(ast.unparse(ast.fix_missing_locations(node)) for node in selected) + "\n"
+
+
+def load_projection(source, destination):
+    destination.write_text(projection_text(source), encoding="utf-8")
+    loader = importlib.machinery.SourceFileLoader("fixed_helpers", str(destination))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    with mock.patch.object(sys, "dont_write_bytecode", True):
+        loader.exec_module(module)
+    return module

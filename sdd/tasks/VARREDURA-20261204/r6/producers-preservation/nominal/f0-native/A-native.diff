@@ -1,0 +1,16 @@
+--- canonical/desktop.rs
++++ clone/desktop.rs
+@@ -1,5 +1,11 @@
++fn f0_native_binary() -> std::path::PathBuf {
++    std::env::var_os("OX_F0_BINARY")
++        .map(std::path::PathBuf::from)
++        .unwrap_or_else(|| std::path::PathBuf::from(env!("CARGO_BIN_EXE_ox")))
++}
+ fn launch() -> Result<(App, RustConnection, Window)> {
+-launch_binary(std::path::Path::new(env!("CARGO_BIN_EXE_ox")))
+-let built = std::path::Path::new(env!("CARGO_BIN_EXE_ox"))
++launch_binary(&f0_native_binary())
++let native_binary = f0_native_binary();
++    let built = native_binary
+         .parent()
+ }

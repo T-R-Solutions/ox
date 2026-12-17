@@ -1,0 +1,70 @@
+"""Combine only positively nominated proposal/source inputs, never old decisions."""
+from pathlib import Path
+import hashlib
+import json
+import os
+
+OLD = Path('/tmp/material-bandit-12ytpom_')
+NEW = Path(os.environ['OX_REVIEW_PACKAGE'])
+ROOT = Path('/home/rodrigo/Projetos/ox')
+manifest_bytes = (OLD/'manifest.json').read_bytes()
+assert hashlib.sha256(manifest_bytes).hexdigest() == '7ae888d50a6e48963047d1a5348202673b655a41740fab2f6811ef298d4fd6d9'
+manifest = {r['path']: r for r in json.loads(manifest_bytes)['entries']}
+sources = json.loads((OLD/'sources.json').read_text())
+names = ['sources.json', 'proposed-imports.json', 'baseline-contract.md',
+         'policies/prior.json', 'policies/candidate.json',
+         'policies/bandit.yaml', 'policies/bandit.ini',
+         'guards/common.sh', 'guards/backends.sh',
+         'controls/changed/scripts/tests/test_snapshots.py']
+names += ['corpus/' + row['path'] for row in sources]
+for kind in ('stable', 'source-drift', 'policy-drift'):
+    for rel in ('scripts/config/automation.json',
+                'scripts/config/native/bandit/bandit-baseline.json',
+                'scripts/config/native/ruff/ruff.toml',
+                'scripts/tests/test_snapshots.py'):
+        names.append(f'controls/guard-{kind}/{rel}')
+
+copied = []
+for rel in names:
+    path = OLD
+    for part in Path(rel).parts:
+        path /= part
+        assert not path.is_symlink(), rel
+    data = path.read_bytes()
+    item = manifest[rel]
+    assert len(data) == item['bytes'] and hashlib.sha256(data).hexdigest() == item['sha256'], rel
+    dst = NEW/rel
+    if dst.exists():
+        assert dst.read_bytes() == data, ('collision', rel)
+    else:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(data)
+    copied.append({'path': rel, 'sha256': item['sha256'], 'bytes': len(data)})
+
+transforms = []
+for name in ('prior', 'candidate'):
+    original = json.loads((NEW/f'policies/{name}.json').read_text())
+    for suffix, base in (('local', NEW/'corpus'), ('mutated-local', NEW/'controls/changed')):
+        data = json.loads(json.dumps(original))
+        for row in data['results']:
+            assert row['filename'].startswith('/project/')
+            row['filename'] = str(base / row['filename'][len('/project/'):])
+        rel = f'policies/{name}-{suffix}.json'
+        dst = NEW/rel
+        assert not dst.exists()
+        dst.write_text(json.dumps(data, indent=2)+'\n')
+        transforms.append({'path': rel, 'source': f'policies/{name}.json',
+            'transformation': 'Replace only each result filename /project/ prefix with the nominated material root.',
+            'sha256': hashlib.sha256(dst.read_bytes()).hexdigest()})
+
+method = ROOT/'sdd/tasks/VARREDURA-20261204/r17/gate-transport/guard-transport.sh.txt'
+data = method.read_bytes()
+assert hashlib.sha256(data).hexdigest() == 'a00f68146811944b50a283b2caeea88d1ff445f1f7d7415ce9a9987be2a82757'
+(NEW/'guard-transport.sh').write_bytes(data)
+tool = json.loads((OLD/'tools.json').read_text())['python']
+(NEW/'tools.json').write_text(json.dumps({'python':tool,
+    'bash':{'argv_prefix':['/bin/bash','--noprofile','--norc'],
+        'allowed_method':'guard-transport.sh transport OR guard-transport.sh guard <absolute guards/common.sh> <absolute guards/backends.sh> <absolute controls/guard-{stable,source-drift,policy-drift}>',
+        'transport_limit':'Only capture_nul is modeled by a file-descriptor transport preserving producer exit and NUL tokens; actual gate code and SHA checks run on precreated fixtures.'}},indent=2)+'\n')
+(NEW/'import-material-bindings.json').write_text(json.dumps({'files':copied,'transforms':transforms},indent=2)+'\n')
+print(json.dumps({'copied':len(copied), 'sources':len(sources), 'package':str(NEW)}))

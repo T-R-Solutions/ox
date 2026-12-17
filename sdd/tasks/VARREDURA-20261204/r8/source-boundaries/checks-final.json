@@ -1,0 +1,46 @@
+{
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py",
+        "-q"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--no-fix",
+        "sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py",
+        "sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+        "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py"
+      ],
+      "exit": 0
+    }
+  ],
+  "inputs": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py",
+      "sha256": "b27a9e56d5d935a1c5b9481c9372c4c89b698689aa07e57e6e0b1006899c4d5b"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+      "sha256": "1dcf6e3c6421a59e9c80640c4fc99027e012f95c043ae67e4069843d75d32fd2"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py",
+      "sha256": "07029bb1de80a5aeed31c41ffb783d88eb3ca265ee203c52ff68ed774da77c30"
+    }
+  ],
+  "limits": [
+    "Synthetic source fixtures; stubbed child only. No Cargo or legacy main.",
+    "Initial collisions create no outputs; races may leave own empty reservations. No transaction or protection against arbitrary same-uid writers.",
+    "Original counterproof limited to nonblocking inventory omission and output preservation cases."
+  ]
+}

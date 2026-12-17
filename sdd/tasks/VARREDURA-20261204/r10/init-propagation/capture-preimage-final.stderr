@@ -1,0 +1,31 @@
+test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) ... 
+  test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) (suffix='.stderr') ... FAIL
+  test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) (suffix='.json') ... FAIL
+test_success_receipt_bytes_streams_and_return_record (__main__.CaptureTests.test_success_receipt_bytes_streams_and_return_record) ... ok
+
+======================================================================
+FAIL: test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) (suffix='.stderr')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_capture.py", line 49, in test_each_initial_destination_blocks_child_and_preserves_only_prior_file
+    self.assertEqual(set(state.root.iterdir()), {path})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the first set but not the second:
+PosixPath('/tmp/ox-capture-atljz_ok/case.stdout')
+
+======================================================================
+FAIL: test_each_initial_destination_blocks_child_and_preserves_only_prior_file (__main__.CaptureTests.test_each_initial_destination_blocks_child_and_preserves_only_prior_file) (suffix='.json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_capture.py", line 47, in test_each_initial_destination_blocks_child_and_preserves_only_prior_file
+    state.run.assert_not_called()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/mock.py", line 940, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'run' to not have been called. Called 1 times.
+Calls: [call(['controlled'], cwd=PosixPath('/tmp/ox-capture-z36qrup6'), env=None, stdout=<_io.BufferedWriter name='/tmp/ox-capture-z36qrup6/case.stdout'>, stderr=<_io.BufferedWriter name='/tmp/ox-capture-z36qrup6/case.stderr'>, check=False)].
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=2)

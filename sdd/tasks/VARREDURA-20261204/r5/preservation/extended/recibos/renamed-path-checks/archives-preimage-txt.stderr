@@ -1,0 +1,132 @@
+test_bad_pair_hash_or_path_keeps_empty_reservation (__main__.ArchivesTests.test_bad_pair_hash_or_path_keeps_empty_reservation) ... 
+  test_bad_pair_hash_or_path_keeps_empty_reservation (__main__.ArchivesTests.test_bad_pair_hash_or_path_keeps_empty_reservation) (corruption='path') ... ERROR
+  test_bad_pair_hash_or_path_keeps_empty_reservation (__main__.ArchivesTests.test_bad_pair_hash_or_path_keeps_empty_reservation) (corruption='hash') ... ERROR
+  test_bad_pair_hash_or_path_keeps_empty_reservation (__main__.ArchivesTests.test_bad_pair_hash_or_path_keeps_empty_reservation) (corruption='bytes') ... ERROR
+test_concurrent_reservation_prevents_reads (__main__.ArchivesTests.test_concurrent_reservation_prevents_reads) ... 
+  test_concurrent_reservation_prevents_reads (__main__.ArchivesTests.test_concurrent_reservation_prevents_reads) (destination='archives-independent.json', kind='concurrent') ... FAIL
+test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) ... 
+  test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) (destination='archives-independent.json', kind='file') ... FAIL
+  test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) (destination='archives-independent.json', kind='directory') ... ERROR
+  test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) (destination='archives-independent.json', kind='live-link') ... FAIL
+  test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) (destination='archives-independent.json', kind='dangling-link') ... FAIL
+test_nominal_pairs_and_counts (__main__.ArchivesTests.test_nominal_pairs_and_counts) ... ok
+test_repeat (__main__.ArchivesTests.test_repeat) ... FAIL
+
+======================================================================
+ERROR: test_bad_pair_hash_or_path_keeps_empty_reservation (__main__.ArchivesTests.test_bad_pair_hash_or_path_keeps_empty_reservation) (corruption='path')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py", line 95, in test_bad_pair_hash_or_path_keeps_empty_reservation
+    self.assertEqual(state.outputs[0].read_bytes(), b"")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ox-archive-preserve-szxleql1/verification/archives-independent.json'
+
+======================================================================
+ERROR: test_bad_pair_hash_or_path_keeps_empty_reservation (__main__.ArchivesTests.test_bad_pair_hash_or_path_keeps_empty_reservation) (corruption='hash')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py", line 95, in test_bad_pair_hash_or_path_keeps_empty_reservation
+    self.assertEqual(state.outputs[0].read_bytes(), b"")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ox-archive-preserve-d7e33beq/verification/archives-independent.json'
+
+======================================================================
+ERROR: test_bad_pair_hash_or_path_keeps_empty_reservation (__main__.ArchivesTests.test_bad_pair_hash_or_path_keeps_empty_reservation) (corruption='bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py", line 95, in test_bad_pair_hash_or_path_keeps_empty_reservation
+    self.assertEqual(state.outputs[0].read_bytes(), b"")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ox-archive-preserve-4995a21m/verification/archives-independent.json'
+
+======================================================================
+ERROR: test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) (destination='archives-independent.json', kind='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py", line 54, in collision_cases
+    state.main()
+    ~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/preimages/reobserve_archives.py.txt", line 72, in main
+    (HERE / "archives-independent.json").write_text(json.dumps(result, indent=2) + "\n")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-archive-preserve-bbsqae1j/verification/archives-independent.json'
+
+======================================================================
+FAIL: test_concurrent_reservation_prevents_reads (__main__.ArchivesTests.test_concurrent_reservation_prevents_reads) (destination='archives-independent.json', kind='concurrent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py", line 53, in collision_cases
+    with patch, test.assertRaises(FileExistsError):
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) (destination='archives-independent.json', kind='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py", line 53, in collision_cases
+    with patch, test.assertRaises(FileExistsError):
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) (destination='archives-independent.json', kind='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py", line 53, in collision_cases
+    with patch, test.assertRaises(FileExistsError):
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_existing_destinations_prevent_even_manifest_reads (__main__.ArchivesTests.test_existing_destinations_prevent_even_manifest_reads) (destination='archives-independent.json', kind='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py", line 53, in collision_cases
+    with patch, test.assertRaises(FileExistsError):
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_repeat (__main__.ArchivesTests.test_repeat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_archives_preservation.py", line 76, in test_repeat
+    repeat_case(self, fixture)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_metadata_preservation.py", line 82, in repeat_case
+    with test.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+FAILED (failures=5, errors=4)

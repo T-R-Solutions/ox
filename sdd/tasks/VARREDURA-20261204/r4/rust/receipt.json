@@ -1,0 +1,66 @@
+{
+  "cwd": "/home/rodrigo/Projetos/ox/application",
+  "environment_overrides": {
+    "CARGO_HOME": "/home/rodrigo/Projetos/ox/.cache/ox/cargo-home",
+    "CARGO_TARGET_DIR": "/tmp/ox-varredura-r4-rust-oe5F0AAH/target",
+    "CARGO_NET_OFFLINE": "true",
+    "CLIPPY_CONF_DIR": "/home/rodrigo/Projetos/ox/scripts/config/native/clippy"
+  },
+  "inputs": 416,
+  "manifest_sha256": "0cdc4473158c483bb7978946df6be4aadea983b571a3aec9a92b547e072553ed",
+  "changed_inputs": [],
+  "results": [
+    {
+      "name": "fmt",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.95
+    },
+    {
+      "name": "test",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 24.67
+    },
+    {
+      "name": "clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--keep-going",
+        "--",
+        "-W",
+        "clippy::all",
+        "-W",
+        "clippy::pedantic",
+        "-W",
+        "clippy::nursery",
+        "-W",
+        "clippy::cargo",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 8.83
+    }
+  ]
+}

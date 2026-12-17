@@ -1,0 +1,75 @@
+"""Run the exact frozen D5 renderer executable in the coordinated CPU window."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+HERE = Path(__file__).resolve().parent
+OPT = HERE.parent / "optimization"
+OUT = Path("/tmp/ox-f0-r4-verify-D5/rendered")
+
+
+def read(path):
+    assert all(not p.is_symlink() for p in [path, *path.parents])
+    return path.read_bytes()
+
+
+def main():
+    artifact = json.loads(read(OPT / "D5-artifact.json"))
+    assert artifact["variant"] == "D5"
+    binary = Path(artifact["renderer_test_binary"])
+    assert binary == Path("/tmp/ox-f0-r4-candidate-D5/frozen/renderer-test")
+    before = hashlib.sha256(read(binary)).hexdigest()
+    assert before == artifact["renderer_test_binary_sha256"]
+    env = dict(artifact["renderer_test_env"])
+    assert env["OX_F0_OFFSCREEN_STRATEGY"] == "grouped"
+    font = Path(env["OX_F0_OFFSCREEN_FONT"])
+    font_before = hashlib.sha256(read(font)).hexdigest()
+    env["OX_F0_OFFSCREEN_OUT"] = str(OUT)
+    OUT.mkdir(parents=True, exist_ok=False)
+    command = [str(binary), "f0_", "--nocapture", "--test-threads=1"]
+    started = time.monotonic()
+    with (HERE / "D5-renderer-replay.log").open("xb") as stream:
+        result = subprocess.run(command, cwd=OUT.parent, env={**os.environ, **env},
+                                stdout=stream, stderr=subprocess.STDOUT, timeout=150)
+    elapsed = time.monotonic() - started
+    after = hashlib.sha256(read(binary)).hexdigest()
+    assert before == after and font_before == hashlib.sha256(read(font)).hexdigest()
+    log = (HERE / "D5-renderer-replay.log").read_text()
+    exported = []
+    for scale in (1, 1.25, 1.5, 2):
+        buffers = {}
+        for kind in ("previous", "full", "grouped", "union", "flattened"):
+            name = f"{scale}-{kind}.rgba"
+            actual = read(OUT / name)
+            assert len(actual) == int(300 * scale) * int(200 * scale) * 4
+            prior = read(OPT / "D5-offscreen" / name)
+            assert actual == prior
+            exported.append(name)
+            buffers[kind] = actual
+        assert buffers["full"] == buffers["grouped"] == buffers["flattened"] == buffers["union"]
+    text_cases = re.findall(r"F0_TEXT_DAMAGE cached=(true|false) clip_only=(true|false) scale=([\d.]+) groups=(\d+) diff_pixels=(\d+)", log)
+    assert len(text_cases) == 16 and all(int(g) > 0 and int(p) == 0 for _, _, _, g, p in text_cases)
+    assert "F0_QUAD_EXACT cases=3840 draws_per_case=3 total_draws=11520" in log
+    assert "F0_FILL_CLIP_PIPELINE cases=5120 plus_tiler=1 exact=true" in log
+    assert "test result: ok. 11 passed; 0 failed; 0 ignored" in log
+    manifest = {"status": "D5_RENDERER_REPLAYED", "command": command, "cwd": str(OUT.parent),
+                "environment_overrides": env, "exit": result.returncode, "elapsed_seconds": elapsed,
+                "binary_input": {"path": str(binary), "bytes": binary.stat().st_size,
+                                 "pre_sha256": before, "post_sha256": after, "pre_post_equal": True},
+                "font_input": str(font), "exported_buffers": str(OUT), "exported_buffers_equal_archived": len(exported),
+                "tests_passed": 11, "metadata_text_cases_exact": 16,
+                "quad_cases_exact": 3840, "pipeline_cases_exact": 5120, "tiler_cases_exact": 1,
+                "method": "Direct independent execution of frozen test binary, explicit font/strategy/output; whole exported RGBA compared with archive and internal repaint/oracle relationships.",
+                "retention": "Binary above 1 MiB remains at exact external path; twenty replay RGBA files retained externally, manifest/log stored in verification.",
+                "limits": "No independent rebuild and no GUI or performance-matrix claim. Metadata and quad/pipeline tests assert buffers internally rather than exporting every case."}
+    (HERE / "D5-renderer-replay.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in manifest.items() if k not in ("binary_input", "environment_overrides")}, indent=2))
+    assert result.returncode == 0
+
+
+if __name__ == "__main__":
+    main()

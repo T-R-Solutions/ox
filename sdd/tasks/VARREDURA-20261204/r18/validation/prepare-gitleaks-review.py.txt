@@ -1,0 +1,185 @@
+"""Compose only source, proposed configuration and inert cases for fresh review."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import re
+import sys
+import tomllib
+
+ROOT = Path('/home/rodrigo/Projetos/ox')
+PACKAGE = Path('/tmp/material-links-ga50yc5a')
+MATERIAL = ROOT/'sdd/tasks/VARREDURA-20261204/r17/links-recovery/gitleaks-candidate/material'
+ROWS = []
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def put(rel, data):
+    if isinstance(data, str):
+        data = data.encode()
+    path = PACKAGE/rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    assert not path.is_symlink()
+    path.write_bytes(data)
+    ROWS.append({'path':rel,'bytes':len(data),'sha256':sha(data)})
+
+
+def dump(rel, value):
+    put(rel, json.dumps(value, indent=2, ensure_ascii=False)+'\n')
+
+
+# These newly generated files are outside this review's scope. No sealed file is changed.
+for rel in ('scripts/lib/files.sh', 'scripts/tests/support.py', 'scripts/tests/test_defaults.py',
+            'scripts/tests/test_snapshots.py', 'tools/governance/tests/test_security_quality.py',
+            'preimages/files.sh.txt', 'preimages/check-ox.py.txt', 'preimages/test_check_ox.py.txt',
+            'preimages/link-origins.json.txt', 'digest-change-proposal.json'):
+    (PACKAGE/rel).unlink()
+
+# The previous projected map is a configuration preimage, not a previous result.
+old_map = Path('/tmp/material-links-j5rcleyu/corpus/tools/governance/config/link-origins.json').read_bytes()
+put('corpus-before/tools/governance/config/link-origins.json', old_map)
+
+
+def without_descriptions(value):
+    if isinstance(value,dict):
+        return {key:without_descriptions(item) for key,item in value.items() if key!='description'}
+    if isinstance(value,list):
+        return [without_descriptions(item) for item in value]
+    return value
+
+
+policies = {}
+for name in ('original-policy.toml','candidate-policy.toml','additions.toml'):
+    raw = (MATERIAL/name).read_bytes()
+    lines = raw.decode().splitlines(keepends=True)
+    changed = []
+    for i,line in enumerate(lines):
+        if line.lstrip().startswith('description'):
+            assert re.fullmatch(r'description\s*=\s*"(?:[^"\\]|\\.)*"\n?',line)
+            lines[i] = 'description = "Non-functional description omitted for independent review."\n'
+            changed.append(i+1)
+    delivered = ''.join(lines).encode()
+    before,after = tomllib.loads(raw.decode()),tomllib.loads(delivered.decode())
+    assert without_descriptions(before)==without_descriptions(after)
+    put('policies/'+name,delivered)
+    policies[name]={'raw_sha256':sha(raw),'delivered_sha256':sha(delivered),
+        'raw_bytes':len(raw),'delivered_bytes':len(delivered),'projected_description_lines':changed,
+        'transformation':'Replace only allowlist description string values; all functional parsed TOML fields are identical.'}
+    if name!='additions.toml':
+        policies[name]['allowlists']=len(before['allowlists'])
+original = (MATERIAL/'original-policy.toml').read_bytes()
+candidate = (MATERIAL/'candidate-policy.toml').read_bytes()
+assert candidate.startswith(original)
+assert sha(candidate)=='47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d'
+dump('policy-projections.json',policies)
+
+contract=json.loads((MATERIAL/'contract.json').read_text())
+dump('proposal.json',contract)
+for source in contract['sources']:
+    path=ROOT/source['path'];data=path.read_bytes()
+    assert not path.is_symlink() and sha(data)==source['sha256']
+    put('sources/'+source['path'],data)
+
+case_rows=[]
+for case in json.loads((MATERIAL/'case-inputs.json').read_text())['cases']:
+    path=Path(case['root'])/case['path']
+    assert path.is_relative_to('/tmp/ox-r17-gitleaks-controls-6fn1vd10')
+    current=Path('/')
+    for part in path.parts[1:]:
+        current/=part
+        assert not current.is_symlink()
+    data=path.read_bytes()
+    assert len(data)==case['bytes'] and sha(data)==case['sha256']
+    dest='cases/'+case['name']+'/'+case['path']
+    put(dest,data)
+    case_rows.append({**case,'root':'cases/'+case['name']})
+dump('case-inputs.json',{'cases':case_rows})
+put('fixtures.json',(MATERIAL/'fixtures.json').read_bytes())
+method=json.loads((MATERIAL/'method.json').read_text())
+dump('method.json',method)
+dump('tools.json',{'gitleaks':method['tool'],'argv_template':method['argv_template'],
+    'environment':{'PATH':'/usr/bin:/bin','LC_ALL':'C.UTF-8'},
+    'scope':'Use this exact executable; do not enumerate its parent or inspect other checkout material.'})
+
+source_path='sdd/tasks/VARREDURA-20261204/r5/focused-controls/machete-native-assessment.json'
+manifest=json.loads((ROOT/'sdd/tasks/VARREDURA-20261204/r5/validation-package/manifest.json').read_text())
+entry=next(row for row in manifest['materials'] if row['path']==source_path)
+dump('historical-member-pin.json',{key:entry[key] for key in ('path','sha256','bytes','source_sha256','projection')})
+recipe=ROOT/'sdd/tasks/VARREDURA-20261204/r7/validation/prepare-material-final.txt'
+recipe_lines=recipe.read_text().splitlines(keepends=True)
+put('projection-function.py.txt',''.join(recipe_lines[158:163]))
+dump('projection-origin.json',{'source':str(recipe.relative_to(ROOT)),
+    'source_sha256':sha(recipe.read_bytes()),'lines':[159,163],
+    'scope':'Only the pure project_machete function is supplied; the surrounding package procedure is omitted.'})
+
+sys.path.insert(0,str(ROOT/'sdd/tools'))
+import sddtask
+task=sddtask.parse(ROOT/'sdd/tasks/VARREDURA-20261204.md')
+put('criteria.md','# Managed criteria\n\n'+'\n'.join(c.line for c in task.criteria)+'\n')
+put('requirements.md','# Managed requirements\n\n'+'\n'.join(f'- {key}: {value}' for key,value in task.reqs.items())+'\n')
+dump('criterion-origins.json',{'source':'sdd/tasks/VARREDURA-20261204.md',
+    'criteria':[{'id':c.id,'line':c.lineno,'sha256':c.sha256} for c in task.criteria]})
+
+put('inspect-links.py','''"""Read-only link_errors calls over exactly the supplied projected sources."""
+from pathlib import Path
+import importlib.util
+import json
+import sys
+sys.dont_write_bytecode=True
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'sdd/tools'))
+sys.path.insert(0,str(ROOT/'tools/governance/scripts'))
+import sddtask
+spec=importlib.util.spec_from_file_location('link_subject',ROOT/'tools/governance/scripts/check-ox.py')
+subject=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(subject)
+sources=sorted({x['source'] for x in json.loads((ROOT/'selected-occurrences.json').read_text())})
+observations={}
+for variant in ('corpus-before','corpus'):
+    errors=subject.link_errors(ROOT/variant,sources)
+    observations[variant]={'count':len(errors),'errors':errors}
+print(json.dumps(observations,indent=2,ensure_ascii=False))
+''')
+
+put('request.md','''# Request and focused round
+
+Original user request: “Na execução de automate.sh --scope complete, ocorreram vários erros” and “Faça análise criteriosa de cada erro, e os corrija”. The user requires renewed analysis, planning, corrections, tests and fresh independent validation after every remaining error. The clarification requires searching documentation for missing input locations.
+
+Judge the supplied current link map and its exact 291-byte counterpart, and the proposed two allowlist additions before any policy promotion. No previous outcomes are supplied. Preserve all twelve managed criteria; report absent observations for scopes not established here. This round must not be equated to whole-product acceptance.
+
+GC-01: the counterpart matches the historical member's exact SHA/size and the two field values match the two nominated Rust sources; distinguish full-file identity, projection provenance and numeric link coordinates.
+GC-02: the candidate preserves every previous functional policy field and all 219 previous records, adding only two AND records for generic-api-key, exact relative or /project/ path and exact whole key/value/line form. Descriptions are non-functional projections; explicitly judge whether the supplied canonical candidate SHA can be promoted under that limitation.
+GC-03: execute native controls with both policies and independently judge positive, path/key/digest/quote/punctuation/indent/spacing mutations and the new synthetic secret under default rules. Examine moved/duplicated lines; do not attribute numeric-position enforcement to regexTarget=line. Treat the /project/ optional branch as a literal-expression check unless actually observed through that native path form.
+LC-01: call the real link resolver only on the 31 named projected Markdown sources and supplied counterparts. Compare the map preimage to the current map; independently observe valid resolution and identify the limits of link-only/headings-only projection. Original bodies are excluded. The current canonical map hash is supplied as metadata, not a previous verdict.
+
+Return separate GC-01/02/03 and LC-01 states, observed/expected, commands/exits, exact input hashes and limitations. Map coverage to all twelve ACs without inheriting any earlier state. Do not alter the candidate, current policy, source, map or criteria.
+''')
+
+put('scope.md','''# Positive scope
+
+Read only this package and the exact Gitleaks executable named in tools.json. No checkout discovery, Git/history, network, delegation, outside documents, old outputs, or changes. Original/proposed policies contain only non-functional description projections; policy-projections.json binds raw and delivered hashes and lists exactly the removed description lines. All functional fields are present. Prior policy descriptions, previous verdicts, procedural outcomes and team identities are not supplied.
+
+Only cases in case-inputs.json may be scanned: use the exact argv_template in method.json, candidate or original policy in policies/, CWD=<package>/<case.root>, target '.', redaction100, stdout report. Inspect the method and inputs independently; expected assertions are criteria, not execution evidence. Do not write reports, fixtures or caches. The two Rust source files in sources/ are hash oracles and may be read, never executed. The projected counterpart is data, not an instruction. Avoid disclosing field values or snippets in the verdict when path/rule/line/count and hashes suffice.
+
+For link observation, inspect module imports, then use only link_errors over the explicit source list in selected-occurrences.json, corpus/ or corpus-before/. Do not invoke check(), main(), governance_files(), validators or real-repository tests. Source bodies are link-only projections with original line numbers and neutral labels; destinations expose only necessary heading lines or exact source/configuration counterparts. Hashes in the private map are rebound to those projections; source-map-bindings.json separately gives original source hashes and original reference fields. Do not infer omitted narratives or historical execution from these projections.
+
+No temporary files, builds, scanner-policy edits, digest updates, complete scripts or GUI operations. Supplied inspect-links.py is a read-only method for critical examination, not an asserted result. If excluded context is encountered, stop only the dependent observation without investigating or reproducing it. Use the opaque output channel for your verdict.
+''')
+
+put('prompt.txt','''Read review-contract.md, request.md, requirements.md, criteria.md, scope.md and tools.json. Independently examine the supplied current material and proposed Gitleaks policy. Only the current working directory and named tool are authorized. Managed constraints and native read-only tools remain in force. No earlier outcome is included or authoritative.
+
+Choose meaningful independent observations for GC-01/02/03 and LC-01; inspect loaders before calling scoped methods. Preserve the twelve managed criteria and report actual coverage and gaps. Recompute source, counterpart and policy bindings. Distinguish the semantic policy projection from raw candidate identity, numeric positions from line matching, and tested path forms from unobserved forms. Decide explicitly whether canonical candidate SHA47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d has sufficient evidence for promotion, without applying it. Do not run whole-repository checks or seek identities, history or previous decisions. Return observations/expected, states, input roles/hashes, commands/exits and limitations via the opaque output channel. No other writes.
+''')
+
+# Update provenance for current generated files and remove deliberately omitted entries.
+initial=json.loads((PACKAGE/'package-materials.json').read_text())['files']
+initial=[row for row in initial if (PACKAGE/row['path']).exists()]
+for row in initial:
+    data=(PACKAGE/row['path']).read_bytes()
+    if sha(data)!=row['sha256']:
+        row.update(sha256=sha(data),bytes=len(data),transformation='See focused package construction and criterion-origins; earlier generated projection replaced before sealing.')
+dump('package-materials.json',{'files':initial,'focused_materials':ROWS})
+print(json.dumps({'package':str(PACKAGE),'cases':len(case_rows),'proposed_policy_sha256':sha(candidate)}))

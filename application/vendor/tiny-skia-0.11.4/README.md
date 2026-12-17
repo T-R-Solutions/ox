@@ -64,7 +64,7 @@ with `RUSTFLAGS="-Ctarget-cpu=haswell"` environment variable to enable AVX instr
 
 We support ARM AArch64 NEON as well and there is no need to pass any additional flags.
 
-You can find more information in [benches/README.md](./benches/README.md).
+You can find more information in [benches/README.md](https://github.com/linebender/tiny-skia/blob/ce3fe9bab0659fb928d6c22c03b74e009a8a2b77/benches/README.md).
 
 ## Rendering quality
 
@@ -126,7 +126,7 @@ Therefore we have to compromise or even rewrite some parts from scratch.
 Right now, the only pure Rust alternative is [raqote].
 
 - It doesn't support high-quality antialiasing (hairline stroking in particular).
-- It's very slow (see [benchmarks](./benches/README.md)).
+- It's very slow (see [benchmarks](https://github.com/linebender/tiny-skia/blob/ce3fe9bab0659fb928d6c22c03b74e009a8a2b77/benches/README.md)).
 - There are some rendering issues (like gradient transparency).
 - Raqote has a very rudimentary text rendering support, while tiny-skia has none.
 

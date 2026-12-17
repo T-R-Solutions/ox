@@ -38,31 +38,61 @@ tree_identity() {
     digest=$(printf '%s' "${canonical}" | sha256sum) || return 1
     printf '%s' "${digest:0:64}"
 }
-source_snapshot() {
-    local output=$1 mode=$2 item rel name dest expected file_mode dest_sha current_sha
-    mkdir -- "${output}/source" || return 1
-    local listing=${output}/source-paths.nul
-    catalog_load
-    local value matched
-    local -a prune=() roots=() patterns=() stream_fields=()
-    # shellcheck disable=SC2016 # jq variables belong to the quoted program.
-    capture_lines stream_fields jq -r '.inputs.exclude_names[]' <<<"${AUTOMATION_JSON}" || return 1
-    for value in "${stream_fields[@]}"; do prune+=(-name "${value}" -o); done
-    # shellcheck disable=SC2016 # jq variables belong to the quoted program.
-    capture_lines stream_fields jq -r '.inputs.exclude_paths[]' <<<"${AUTOMATION_JSON}" || return 1
-    for value in "${stream_fields[@]}"; do prune+=(-path "./${value}" -o); done
+# Assign paths into the caller's variable: command substitution would strip a filename's
+# trailing newline. Unlike operator configuration, source names may contain it.
+source_input_path() {
+    local destination=$1 base=$2 relative=$3 part remaining=$3 current=$2
+    [[ -n ${relative} && ${relative} != /* ]] || return 1
+    if [[ -L ${base} ]]; then
+        printf 'Unscanned source symlink: %s\n' "${base}" >&2
+        return 1
+    fi
+    [[ -d ${base} ]] || { printf 'Invalid source root: %s\n' "${base}" >&2; return 1; }
+    while [[ ${remaining} == */* ]]; do
+        part=${remaining%%/*}; remaining=${remaining#*/}
+        [[ -n ${part} && ${part} != . && ${part} != .. ]] || return 1
+        current+=/${part}
+        if [[ -L ${current} ]]; then
+            printf 'Unscanned source symlink: %s\n' "${current}" >&2
+            return 1
+        fi
+    done
+    [[ -n ${remaining} && ${remaining} != . && ${remaining} != .. ]] || return 1
+    current+=/${remaining}
+    if [[ -L ${current} ]]; then
+        printf 'Unscanned source symlink: %s\n' "${current}" >&2
+        return 1
+    fi
+    printf -v "${destination}" '%s' "${current}"
+}
+# One selector for the initial copy and all subsequent inventories. A failed find
+# is captured before its partial NUL stream can become a successful selection.
+source_selection() (
+    local base=$1 mode=$2 item rel name value matched start=. minimum_depth=1
+    local -a prune=() roots=() patterns=() selection_fields=() entries=()
+    if [[ -L ${base} ]]; then
+        printf 'Unscanned source symlink: %s\n' "${base}" >&2
+        return 1
+    fi
+    [[ -d ${base} ]] || { printf 'Invalid source root: %s\n' "${base}" >&2; return 1; }
+    catalog_load || return 1
+    capture_lines selection_fields jq -r '.inputs.exclude_names[]' <<<"${AUTOMATION_JSON}" || return 1
+    for value in "${selection_fields[@]}"; do prune+=(-name "${value}" -o); done
+    capture_lines selection_fields jq -r '.inputs.exclude_paths[]' <<<"${AUTOMATION_JSON}" || return 1
+    for value in "${selection_fields[@]}"; do prune+=(-path "./${value}" -o); done
     if ((${#prune[@]})); then
         unset 'prune[-1]'
         prune=(\( "${prune[@]}" \) -prune -o)
     fi
-    # shellcheck disable=SC2016 # jq variables belong to the quoted program.
-    capture_lines roots jq -r '.inputs.roots[]' <<<"${AUTOMATION_JSON}" || return 1
-    # shellcheck disable=SC2016 # jq variables belong to the quoted program.
-    capture_lines patterns jq -r '.inputs.root_patterns[]' <<<"${AUTOMATION_JSON}" || return 1
-    (cd -- "${ROOT}" && find . -mindepth 1 "${prune[@]}" -print0) >"${listing}" || return 1
-    : >"${output}/input-rows.jsonl" || return 1
-    : >"${output}/mode-rows.jsonl" || return 1
-    while IFS= read -r -d '' item; do
+    if [[ ${mode} == application ]]; then
+        start=./application; minimum_depth=0; roots=(application)
+    else
+        capture_lines roots jq -r '.inputs.roots[]' <<<"${AUTOMATION_JSON}" || return 1
+        capture_lines patterns jq -r '.inputs.root_patterns[]' <<<"${AUTOMATION_JSON}" || return 1
+    fi
+    cd -- "${base}" || return 1
+    capture_nul entries find "${start}" -mindepth "${minimum_depth}" "${prune[@]}" -print0 || return 1
+    for item in "${entries[@]}"; do
         rel=${item#./}; name=${rel##*/}; matched=false
         for value in "${roots[@]}"; do
             if [[ ${rel} == "${value}" || ${rel} == "${value}/"* ]]; then matched=true; break; fi
@@ -74,33 +104,68 @@ source_snapshot() {
             done
         fi
         ${matched} || continue
-        if [[ -L ${ROOT}/${rel} ]]; then printf 'Unscanned source symlink: %s\n' "${rel}" >&2; return 1; fi
-        [[ -d ${ROOT}/${rel} || -f ${ROOT}/${rel} ]] || return 1
-        if [[ -d ${ROOT}/${rel} ]]; then
-            file_mode=$(stat -c %a -- "${ROOT}/${rel}") || return 1
-            jq -cn --arg path "${rel}" --arg mode "${file_mode}" '{key:$path,value:$mode}' >>"${output}/mode-rows.jsonl" || return 1
-            mkdir -p -- "${output}/source/${rel}" || return 1
-            chmod --reference="${ROOT}/${rel}" -- "${output}/source/${rel}" || return 1
-            continue
-        fi
-        case ${name} in .gitleaksignore|.semgrepignore) printf 'Source ignore requires review: %s\n' "${rel}" >&2; return 1;; *) :;; esac
-        if [[ ${mode} == code && ${rel} != *.rs && ${rel} != *.py ]]; then continue; fi
-        [[ -f ${ROOT}/${rel} ]] || return 1
-        current_sha=$(hash_file "${ROOT}/${rel}") || return 1
-        expected=${current_sha}
+        printf '%s\0' "${rel}" || return 1
+    done
+)
+# No copying here: compare path/type/mode/hash, including empty directories.
+source_inventory() (
+    local base=$1 mode=$2 output=$3 rel file file_mode kind sha rows
+    local -a entries=()
+    rows=$(mktemp) || return 1
+    trap 'rm -f -- "${rows}"' EXIT
+    capture_nul entries source_selection "${base}" "${mode}" || return 1
+    for rel in "${entries[@]}"; do
+        source_input_path file "${base}" "${rel}" || return 1
+        sha=''
+        if [[ -d ${file} ]]; then kind='directory'
+        elif [[ -f ${file} ]]; then
+            case ${rel##*/} in .gitleaksignore|.semgrepignore) printf 'Source ignore requires review: %s\n' "${rel}" >&2; return 1;; *) :;; esac
+            if [[ ${mode} == code && ${rel} != *.rs && ${rel} != *.py ]]; then continue; fi
+            kind='file'
+            sha=$(hash_file "${file}") || return 1
+            [[ ${sha} =~ ^[a-f0-9]{64}$ ]] || return 1
+        else printf 'Nonregular source: %s\n' "${rel}" >&2; return 1; fi
+        file_mode=$(stat -c %a -- "${file}") || return 1
+        [[ ${file_mode} =~ ^[0-7]+$ ]] || return 1
+        jq -cn --arg path "${rel}" --arg type "${kind}" --arg mode "${file_mode}" --arg sha "${sha}" \
+            '{path:$path,type:$type,mode:$mode,sha256:$sha}' >>"${rows}" || return 1
+    done
+    jq -s 'sort_by(.path)' "${rows}" >"${output}" || return 1
+)
+source_snapshot() {
+    local output=$1 mode=$2 rel kind file_mode expected file dest dest_sha current_sha observed_mode
+    mkdir -- "${output}/source" || return 1
+    source_inventory "${ROOT}" "${mode}" "${output}/selected-inputs.json" || return 1
+    jq -j '.[] | .path,"\u0000",.type,"\u0000",.mode,"\u0000",.sha256,"\u0000"' \
+        "${output}/selected-inputs.json" >"${output}/source-paths.nul" || return 1
+    while IFS= read -r -d '' rel && IFS= read -r -d '' kind && IFS= read -r -d '' file_mode && IFS= read -r -d '' expected; do
+        source_input_path file "${ROOT}" "${rel}" || return 1
         dest=${output}/source/${rel}
-        mkdir -p -- "${dest%/*}" || return 1
-        cp -p -- "${ROOT}/${rel}" "${dest}" || return 1
-        dest_sha=$(hash_file "${dest}") || return 1
-        current_sha=$(hash_file "${ROOT}/${rel}") || return 1
-        [[ ${dest_sha} == "${expected}" && ${current_sha} == "${expected}" ]] || return 1
-        file_mode=$(stat -c %a -- "${ROOT}/${rel}") || return 1
-        jq -cn --arg path "${rel}" --arg mode "${file_mode}" '{key:$path,value:$mode}' >>"${output}/mode-rows.jsonl" || return 1
-        jq -cn --arg path "${rel}" --arg sha "${expected}" '{key:$path,value:$sha}' >>"${output}/input-rows.jsonl" || return 1
-    done <"${listing}"
-    jq -s 'from_entries' "${output}/mode-rows.jsonl" >"${output}/input_modes.json" || return 1
-    jq -s 'from_entries' "${output}/input-rows.jsonl" >"${output}/inputs.json" || return 1
+        if [[ ${kind} == directory ]]; then
+            [[ -d ${file} ]] || return 1
+            mkdir -p -- "${dest}" || return 1
+            chmod --reference="${file}" -- "${dest}" || return 1
+        else
+            [[ -f ${file} ]] || return 1
+            mkdir -p -- "${dest%/*}" || return 1
+            cp -p -- "${file}" "${dest}" || return 1
+            dest_sha=$(hash_file "${dest}") || return 1
+            current_sha=$(hash_file "${file}") || return 1
+            [[ ${dest_sha} == "${expected}" && ${current_sha} == "${expected}" ]] || return 1
+        fi
+        observed_mode=$(stat -c %a -- "${file}") || return 1
+        [[ ${observed_mode} == "${file_mode}" ]] || return 1
+    done <"${output}/source-paths.nul"
+    jq 'map({key:.path,value:.mode})|from_entries' "${output}/selected-inputs.json" >"${output}/input_modes.json" || return 1
+    jq 'map(select(.type=="file")|{key:.path,value:.sha256})|from_entries' "${output}/selected-inputs.json" >"${output}/inputs.json" || return 1
     jq -e 'length>0' "${output}/inputs.json" >/dev/null
+}
+verify_source_inventory() {
+    local output=$1 mode=$2 origin
+    for origin in "${ROOT}" "${output}/source"; do
+        source_inventory "${origin}" "${mode}" "${output}/inventory-current.json" || return 1
+        cmp -s -- "${output}/selected-inputs.json" "${output}/inventory-current.json" || return 1
+    done
 }
 input_add() {
     local output=$1 rel=$2 path path_sha
@@ -116,7 +181,7 @@ verify_inputs() {
         jq -j 'to_entries[] | .key,"\u0000",.value,"\u0000"' "${output}/input_modes.json" >"${output}/.modes.nul" || return 1
         while IFS= read -r -d '' rel && IFS= read -r -d '' expected; do
             input_modes["${rel}"]=${expected}
-            file=$(contained "${rel}") || return 1
+            source_input_path file "${ROOT}" "${rel}" || return 1
             observed=$(stat -c %a -- "${file}") || return 1
             snapshot_mode=$(stat -c %a -- "${output}/source/${rel}") || return 1
             [[ ${observed} == "${expected}" && ! -L ${output}/source/${rel} && ${snapshot_mode} == "${expected}" ]] || return 1
@@ -124,7 +189,7 @@ verify_inputs() {
     fi
     jq -j 'to_entries[] | .key,"\u0000",.value,"\u0000"' "${output}/inputs.json" >"${output}/.inputs.nul" || return 1
     while IFS= read -r -d '' rel && IFS= read -r -d '' expected; do
-        file=$(contained "${rel}") || return 1
+        source_input_path file "${ROOT}" "${rel}" || return 1
         [[ -f ${file} ]] || return 1
         observed=$(hash_file "${file}") || return 1
         [[ ${observed} == "${expected}" ]] || return 1

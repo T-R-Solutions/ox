@@ -1,0 +1,44 @@
+test_current_policy_accepts_all_22_exact_lines (__main__.ReceiptExceptionsTests.test_current_policy_accepts_all_22_exact_lines) ... FAIL
+test_each_digest_matches_the_named_source_bytes (__main__.ReceiptExceptionsTests.test_each_digest_matches_the_named_source_bytes) ... ok
+test_each_independent_mutation_is_detected_at_each_occurrence (__main__.ReceiptExceptionsTests.test_each_independent_mutation_is_detected_at_each_occurrence) ... 
+  test_each_independent_mutation_is_detected_at_each_occurrence (__main__.ReceiptExceptionsTests.test_each_independent_mutation_is_detected_at_each_occurrence) (mutation='new-secret') ... FAIL
+test_exact_22_prefix_preservation_and_individual_conjunctions (__main__.ReceiptExceptionsTests.test_exact_22_prefix_preservation_and_individual_conjunctions) ... FAIL
+test_original_policy_detects_all_22_exact_lines (__main__.ReceiptExceptionsTests.test_original_policy_detects_all_22_exact_lines) ... ok
+
+======================================================================
+FAIL: test_current_policy_accepts_all_22_exact_lines (__main__.ReceiptExceptionsTests.test_current_policy_accepts_all_22_exact_lines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r6/gitleaks/test_receipt_exceptions.py", line 148, in test_current_policy_accepts_all_22_exact_lines
+    self.assertEqual(scan(files), (0, []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, [{'RuleID': 'generic-api-key', 'Descri[13057 chars]8'}]) != (0, [])
+
+First differing element 0:
+1
+0
+
+Diff is 15580 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_each_independent_mutation_is_detected_at_each_occurrence (__main__.ReceiptExceptionsTests.test_each_independent_mutation_is_detected_at_each_occurrence) (mutation='new-secret')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r6/gitleaks/test_receipt_exceptions.py", line 164, in test_each_independent_mutation_is_detected_at_each_occurrence
+    self.assertEqual(len(findings), 22)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 44 != 22
+
+======================================================================
+FAIL: test_exact_22_prefix_preservation_and_individual_conjunctions (__main__.ReceiptExceptionsTests.test_exact_22_prefix_preservation_and_individual_conjunctions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r6/gitleaks/test_receipt_exceptions.py", line 122, in test_exact_22_prefix_preservation_and_individual_conjunctions
+    self.assertEqual(len(current["allowlists"]), 219)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 197 != 219
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.937s
+
+FAILED (failures=3)

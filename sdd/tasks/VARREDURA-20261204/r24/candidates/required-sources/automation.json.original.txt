@@ -1,0 +1,576 @@
+{
+  "schema": 1,
+  "components": {
+    "application": {
+      "root": "application",
+      "lockfile": "application/Cargo.lock",
+      "language": "rust"
+    }
+  },
+  "scopes": {
+    "governance": [
+      "sdd-structure",
+      "ox",
+      "governance-tests"
+    ],
+    "rust": [
+      "rust-fmt",
+      "rust-check",
+      "rust-build",
+      "rust-test",
+      "rust-clippy"
+    ],
+    "security": [
+      "gitleaks",
+      "osv",
+      "opengrep",
+      "audit",
+      "bandit"
+    ],
+    "quality": [
+      "machete",
+      "ruff",
+      "deny"
+    ],
+    "full": [
+      "sdd-structure",
+      "ox",
+      "governance-tests",
+      "rust-fmt",
+      "rust-check",
+      "rust-build",
+      "rust-test",
+      "rust-clippy",
+      "gitleaks",
+      "osv",
+      "opengrep",
+      "audit",
+      "bandit",
+      "machete",
+      "ruff",
+      "deny"
+    ],
+    "complete": [
+      "sdd-structure",
+      "ox",
+      "governance-tests",
+      "rust-fmt",
+      "rust-check",
+      "rust-build",
+      "rust-test",
+      "rust-clippy",
+      "gitleaks",
+      "osv",
+      "opengrep",
+      "audit",
+      "bandit",
+      "machete",
+      "ruff",
+      "deny",
+      "history",
+      "coverage",
+      "geiger",
+      "trivy",
+      "sbom",
+      "grype",
+      "malware",
+      "shellcheck"
+    ]
+  },
+  "optional": [
+    "history",
+    "coverage",
+    "geiger",
+    "trivy",
+    "sbom",
+    "grype",
+    "malware",
+    "shellcheck"
+  ],
+  "checks": {
+    "gitleaks": {
+      "tool": "gitleaks",
+      "executor": "toolbox",
+      "snapshot": "all",
+      "dataset": "",
+      "policy": "gitleaks.toml"
+    },
+    "history": {
+      "tool": "gitleaks",
+      "executor": "toolbox",
+      "snapshot": "none",
+      "dataset": "",
+      "policy": "gitleaks.toml"
+    },
+    "osv": {
+      "tool": "osv-scanner",
+      "executor": "toolbox",
+      "snapshot": "none",
+      "dataset": "",
+      "policy": "osv-scanner.toml"
+    },
+    "opengrep": {
+      "tool": "opengrep",
+      "executor": "toolbox",
+      "snapshot": "code",
+      "dataset": "",
+      "policy": "ox.yml",
+      "native_timeout": 3600
+    },
+    "audit": {
+      "tool": "cargo-audit",
+      "executor": "native",
+      "snapshot": "none",
+      "dataset": "rustsec",
+      "policy": "audit.toml"
+    },
+    "deny": {
+      "tool": "cargo-deny",
+      "executor": "native",
+      "snapshot": "none",
+      "dataset": "",
+      "policy": "deny.toml"
+    },
+    "machete": {
+      "tool": "cargo-machete",
+      "executor": "native",
+      "snapshot": "application",
+      "dataset": ""
+    },
+    "coverage": {
+      "tool": "cargo-llvm-cov",
+      "executor": "native",
+      "snapshot": "application",
+      "dataset": ""
+    },
+    "geiger": {
+      "tool": "cargo-geiger",
+      "executor": "native",
+      "executable": {
+        "path": ".cache/ox/cargo-home/bin/cargo-geiger",
+        "sha256": "d887bca9bb7187dcee2ecb152b735cb3193c5d9644f035afdee982196c3fc440"
+      },
+      "snapshot": "application",
+      "dataset": ""
+    },
+    "trivy": {
+      "tool": "trivy",
+      "executor": "toolbox",
+      "snapshot": "all",
+      "dataset": "",
+      "policy": "trivy.yaml",
+      "native_timeout": 1800
+    },
+    "sbom": {
+      "tool": "syft",
+      "executor": "toolbox",
+      "snapshot": "all",
+      "dataset": "",
+      "policy": "syft.yaml",
+      "native_timeout": 1800
+    },
+    "grype": {
+      "tool": "grype",
+      "executor": "toolbox",
+      "snapshot": "all",
+      "dataset": "",
+      "policy": "grype.yaml"
+    },
+    "malware": {
+      "tool": "yr",
+      "executor": "toolbox",
+      "snapshot": "all",
+      "dataset": "",
+      "policy": "suspicious.yar",
+      "native_timeout": 1800
+    },
+    "ruff": {
+      "tool": "ruff",
+      "executor": "toolbox",
+      "snapshot": "code",
+      "dataset": "",
+      "policy": "ruff.toml"
+    },
+    "bandit": {
+      "tool": "bandit",
+      "executor": "toolbox",
+      "snapshot": "code",
+      "dataset": "",
+      "policy": "bandit.yaml"
+    },
+    "shellcheck": {
+      "tool": "shellcheck",
+      "executor": "toolbox",
+      "snapshot": "all",
+      "dataset": "",
+      "policy": "shellcheckrc"
+    }
+  },
+  "policies": {
+    "audit.toml": "scripts/config/native/cargo-audit/audit.toml",
+    "deny.toml": "scripts/config/native/cargo-deny/deny.toml",
+    "bandit.yaml": "scripts/config/native/bandit/bandit.yaml",
+    "bandit.ini": "scripts/config/native/bandit/bandit.ini",
+    "bandit-baseline.json": "scripts/config/native/bandit/bandit-baseline.json",
+    "gitleaks-history.ignore": "scripts/config/native/gitleaks/gitleaks-history.ignore",
+    "ruff.toml": "scripts/config/native/ruff/ruff.toml",
+    "grype.yaml": "scripts/config/native/grype/grype.yaml",
+    "osv-scanner.toml": "scripts/config/native/osv-scanner/osv-scanner.toml",
+    "shellcheckrc": "scripts/config/native/shellcheck/shellcheckrc",
+    "syft.yaml": "scripts/config/native/syft/syft.yaml",
+    "trivy.yaml": "scripts/config/native/trivy/trivy.yaml",
+    "trivyignore": "scripts/config/native/trivy/trivyignore",
+    "gitleaks.toml": "scripts/config/native/gitleaks/gitleaks.toml",
+    "ox.yml": "scripts/rules/opengrep/ox.yml",
+    "suspicious.yar": "scripts/rules/yara-x/ox.yar",
+    "clippy.toml": "scripts/config/native/clippy/clippy.toml",
+    "rust.yml": "scripts/rules/opengrep/rust.yml"
+  },
+  "runtime": {
+    "native_timeout": 600,
+    "geiger_stack_bytes": 16777216,
+    "clippy_flags": [
+      "-W",
+      "clippy::all",
+      "-W",
+      "clippy::pedantic",
+      "-W",
+      "clippy::nursery",
+      "-W",
+      "clippy::cargo",
+      "-D",
+      "warnings"
+    ]
+  },
+  "databases": {
+    "trivy": {
+      "maximum_age_seconds": 432000
+    }
+  },
+  "reviews": {
+    "static": {
+      "sources": {
+        "docs/assets/check.py": "492c55f947af9bc21cf22eeb1fe9d2d3086b11c0fb87c5b7d88ba941153a5d95",
+        "scripts/tests/support.py": "4da516cedc3c116eb84b18eb18ff84804e9b1b2d06523892074c7b86f96c114b",
+        "scripts/tests/test_automation.py": "cbd5f5c6880540346f2248ee48f2e3087c08e8f0dc6399dd952c12f6400a60ef",
+        "scripts/tests/test_backends.py": "0c94d5f81574f02084903372c251988dd6241a89b5e1beb4104977a5babff7af",
+        "scripts/tests/test_database_age.py": "8369cb90e0e6e49c7a7bfd05ae5fcb72c915e52e9e29bc7ce18d968938f93f08",
+        "scripts/tests/test_native_reports.py": "8a87f5bc0444cea9683ddd1e4607741eb85956ff6082101a93ba1f9071db6a05",
+        "scripts/tests/test_optional_datasets.py": "3b47e2c7071f58fb87c4c39ef5298bc5f9795c6cf47db3a6de4d7c28997f1449",
+        "scripts/tests/test_preparation.py": "63585425cbd9b23057832fce940856e456e3079f225c14c7deb331aa011ff552",
+        "scripts/tests/test_process_lifecycle.py": "6c7251b5ddf50c26052c55abe70cadfe9b001e3f0e707573ebd2a919ac874168",
+        "scripts/tests/test_real_security_backends.py": "56d0a3c9f87b9723ceba64b57ba12e2f6f1bc8260314aca98414107a0706aad4",
+        "scripts/tests/test_selinux_transport.py": "a1602b8637fee513693cbf9e20b02f61f05bcdadad9b6a04ce67841824373f60",
+        "tools/governance/tests/test_security_quality.py": "1acde73f28136c4bdb3bfc46b0a4871507d48ff0f199fe3d685a3b261f567add",
+        "tools/governance/tests/test_task_closure.py": "32b79665304648f14e6d16f01e10c8eee98ccc627b9c4618e21238568e6dc918",
+        "scripts/tests/test_local_lifecycle.py": "6cc14ea5da0119d394b1aa80445dc244b527a6f976219f9a53c2c36f0defe7e7",
+        "scripts/tests/test_catalog.py": "0a2df3741d04467e4495167fd9d6e10ff91b595b173598b1f1d176760b5e1470",
+        "sdd/tools/validate.py": "1b84cb367e705f711dd485f9f36e29f6d97369f0f4303d7388095e107a7757e2",
+        "tools/governance/tests/test_instruction_routes.py": "636f3d3818268fdc73d3600e4c4bc65e548a7879a6a4a5bafac5d0536612abe4",
+        "scripts/tests/test_terminal_progress.py": "40616574d2d38d0cb4af8d0cacc0b9646cda77d20256bfefc8c499e84dbe1bae",
+        "scripts/tests/test_governance_diagnostics.py": "29b4f557c1aa0f97dea8a748d1f88fcf083fc32e1e5524bddb8c6c747bc4dab3",
+        "application/tools/test_vendor_layout.py": "fb2470ed186781afa73f1840697c6fe6996d51f27945cefba980dffd27b9136a",
+        "tools/governance/scripts/governance_support.py": "3b104bff72c0a367b0893b512d42d8ff7027f292b131b401b208fe88812fd058",
+        "sdd/tools/tests/test_validate.py": "9cd348f4b4b9e523d24b239fd75177ce71bdcdfe320e157cbd5ccc0fa6dffcce",
+        "tools/governance/tests/test_check_ox.py": "71e97927993b2fca85d75ac43060c4ea568e96196722957861dbb63e5827d717",
+        "scripts/tests/test_gitleaks_manifest_exceptions.py": "8fad8dee02980c4b6e807e8ca269dcf5cd75b265f619c1cc201086ed1348abd2",
+        "scripts/tests/test_snapshots.py": "2964f7a59474c84468b55f7dd76c5d67e8be37c1beeb3e7ba5565499eed43768",
+        "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py": "86b92896033729ed85f1b48f1f5b79ec42405ad6a619d64a457eac5e06d1c535",
+        "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py": "5ca6a3b19b6c03371547b8d251766f625c3eaf718909391ae22eb993622dd1e5",
+        "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py": "0198340008dac3c118fb6a7994aa61c4e993bf1e72df9b6bf0729cfdd16751d9",
+        "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py": "5c7f8e15a7e6c2545824a3e90993239a3c097ad6fc6c03c9c30c0f2707ff52e9",
+        "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py": "85eaf23b7f96cc746bb32b8af11a7749f4d77c271e69b9c0a248c4a641a95530",
+        "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py": "f21a84bbc043a84158fe4bc70c9cd3708bf8da68b1060742ab43ee428a9735f1",
+        "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py": "48c56730b9b325ee7c5f99cf46762283198892b04b8a060cec3c9e3b34f38abe",
+        "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py": "64eadfd6742e860a8f5ee3ed44b53d74813b2844a3e214ece1f1a81370e68865",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/build.py": "ad4dedc9ead4b8f0f0a25deeee0c348612e9476fd6ba7b17c84bc5b0225c843c",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/runtime_bindings.py": "2eaa9a684a8a3d5d148723fa6e54f9e16eabd86dad5b5befd0e4ffdf349cb378",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/equivalence/replay.py": "0c893650f3fbea49e53203552019b5e34d7f49978f80725c503b0cbac7297b66",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py": "e7521687d86d087e505b680d61385215e0600bbe64800bcc1820e71cc96d796e",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_candidate.py": "598090655baeb144707d6b51eab62a487ecf5671b4be765f9c294c2a822feb12",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_metadata.py": "b47c10b70d33773de6a90139d98e73e0a2663b2651ec790ecc95669cc0be7d32",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py": "daf6f0c4956bbf95b569483f2f304761cccb84cf47102cb9dd5949c81654846e",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/run.py": "429483153780019b7df49a6690ecf7732ea50aad0f671c20bc15b2f2eb20af20",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/run_d2.py": "52ffde8dd5a66026863607f76d630d71a3caef3d77c9da1280fec3f543fc981a",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d10.py": "fdcd3b3c81fafa73d76da7efabbead40552c6bba7dac7182e3db59d8d8bcc06b",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d11.py": "fe545747cd71f8a6d77224d4fe3bc3e7cbc63eaefaaa8d1be2434cb69440f81c",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d12.py": "b86044215b536637c206a5b088dcd97da56be81b9057c12c7dad49bd87c5559a",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d3.py": "93a856d923c7edaf5ad0426fdecacf4af8463a809a6286f2af8609fb01495959",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d4.py": "af52186228091804b6b538c69c073c528325527554ee8c2f34620de9706b7c08",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d5.py": "ec345a9412e02859d117260d752a360fb0f657c507f6049fe18a6bd3dceba3c9",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d6.py": "2d8bece28fb64341eb5b449bf609f22df0fb12d2d167b79be96d3555ab8679d2",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d7.py": "28e3c3430b194786a0c5975e8ecdd1ecf1be815b33bcae200e6760d0bda18739",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d8.py": "c751b1d4e7d208b5df2673943adc09a584b6ecda957eb6552ac89dbfd80a3fd7",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d9.py": "aba388db3d34bca196c9864cf6664e8c392ec5b817f0ac1e1e73155ef91db6b3",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d10.py": "56940a8c40f31af9a5e06cc967fe4e5f6a481667c06a29cd59d4601cd3ed2de0",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d11.py": "c7bb96782960bfcf688ec6bc064991c00963646bb98b190b58a456f12b42d6f4",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d12.py": "b4b63939dbbf1feded084683e06422085a297083124c1d3737d1c3b1328a5ecd",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d5.py": "58fe10b0910eec43d7485dae829e151c63f31d85180d246de0527cd721e36c83",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d6.py": "42b8814c4153e107eb4701208745f3469fec3fbe1822b56c5cc6a03cd5105f92",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d8.py": "c02c9c4638772d01a15d311bc733c3982d877a611146c5195a1cb2a47291707f",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d10.py": "732a9b67373329025df153832389ba6fd43d660e91c32256f0053c980dc3063e",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d11.py": "79a95e6422baf7bcd7d0c9b55762004925881f569cb5278e8f0fe0e1be603813",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d12.py": "b75d7f881a6fbfa12472d95988298d4a33aa14f30704d759816b670d4b43f74f",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d5.py": "842dc9e2157effa231b75a37b1fcb44648134103e24b0b15b5c20878d69184eb",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d6.py": "fc94a313a9096ef0e7026044507257a7239e436b5c120bfeed3f9250e604abb4",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d8.py": "80ed9c98648e7edf47e2fd2f9ad9aff6491a9ad929f126fe5d87a809c7101721",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay.py": "21f3fac7d4a5438c7772ede33bb6c7ae2b443008e590009a941acac66529f300",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_d13.py": "c760a42d47016178cec6c2a8801014ac08cb1526ddd71632f718d583b7d7f953",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_d14.py": "9c2eea2769743f0fa998733abb81e1b43bef9d532993be9af89acdf38f2ac6b8",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_diagnostic.py": "c74626781a4f03cf66ff1471bd326e9fb863392b18a1d8c73d3a22de8b74db72",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py": "63f279373cda1afb97cf017d289e6956d41ee074ad1fd038c66565eb3378661e",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py": "09178df26bf2191146a33223277470eff6da0107f445a6203723786e6c3b9487",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py": "4356026c194d4e167e9fb173d2080174155e060ac335797d41aec6a52ec44c79",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py": "24e6b62dc57ed1bba562d4c8180efe7e516201a9e204b246a98a997ae0914559",
+        "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/replay_renderer.py": "925e7854b264254baa8887e2c127e8f43706681636f7442920da98723af087ce",
+        "sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py": "84523ccbbf9a95154531d94bf5f84d176fce3de6b78f1eb028ef70b691d2cb78",
+        "sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py": "1dcf6e3c6421a59e9c80640c4fc99027e012f95c043ae67e4069843d75d32fd2",
+        "sdd/tasks/FECHAMENTO-F0-20261201/runner_x11.py": "3a1e229793a1793ce4f9a7aabb2584d00091e219daa330bd22ae4b552c3ce832",
+        "sdd/tasks/INTEGRACAO-D14-20261202/gui/matrix-runner.py": "ad931dfae30a677e7c81f617f4e04edac627fec9e781b564b21b8886e7cbe63f",
+        "sdd/tasks/INTEGRACAO-D14-20261202/gui/native-round.py": "f68daeaf6d8179d4756a86375dc5bd0ef2299bfa174bbe3b979d79c7accc50c3",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-build.py": "66a5c55c7b982e5fdb2e70b871b8904166c5762d54e235962983a08ef8590ec0",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/native-cancel-oxd14-native-cancel-resume.py": "ec878a237a420930ac0c13bfb391bf919bb861045c83e01cfb98c474d195ee1b",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py": "8c8b62563756a0de431f03181fc5ce154616aefbd4c0a2484142c34f757b33b9",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-integrate.py": "4a713ba2f02cc9e5504fe1f0e9ebecff0ba8a100651cca60797bad3b317c5c08",
+        "sdd/tasks/INTEGRACAO-D14-20261202/preflight/recover-renderer.py": "716493a7efb7b317d5d256c36e3c711f92c4f5766b56975c33080eea654d09ee",
+        "sdd/tasks/INTEGRACAO-D14-20261202/verification/backend_replay.py": "5ca601a82e54620884d70003a25dcfcd1554fc94ae913713bf783e891796bb6a",
+        "sdd/tasks/INTEGRACAO-D14-20261202/verification/controls_replay.py": "c2f728458d1eb4b9aebee9763d908e500eabf685cc064cf7d2c8b1582a10bf01",
+        "sdd/tasks/INTEGRACAO-D14-20261202/verification/final_gates_replay.py": "eca29d0a974d70357dfc31cac0a17506a97bb5f19805191a365d703c54fdbd04",
+        "sdd/tasks/INTEGRACAO-D14-20261202/verification/renderer_replay.py": "7726b2e9bd6650e754fb185c7e43b31811ee502de2775ac523589a0342082950",
+        "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/dependencies.py": "cfc9706787380785a303d15263d08a3c76f6cbc284fc5c616c094e96a201f263",
+        "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/execute.py": "d974c680418f5cd60efddddfddac83d57fdcbb5496d672e0681ad2d87d603499",
+        "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/neutral/supervisor.py": "f4d3b591e9a6e61a77f3a818cafc8eac65b9adc62e5f547f97e0b7e5570cee52",
+        "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201/prepare.py": "41dbbcdfd7d2646396985159fe623346f16cea35d1536934c81a5fb79d8ff427",
+        "sdd/tasks/VARREDURA-20261204/r10/init-propagation/run_checks.py": "4c927faec5a2e84de2fe4b1a70c4b22a6029d68d4aff0738f0638804d18496cf",
+        "sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_init.py": "29072a551a193e2ec7de5253e3832adac7c798958194602f6d687c714912e2f3",
+        "sdd/tasks/VARREDURA-20261204/r10/r4-freeze-preservation/test_preservation.py": "f772226f9af770fa4a0d9103d70f6caecff9e62918aa24c5f4c38c8fc43446bd",
+        "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py": "4f9f49868c7530031c9c2bcf9feb4927d8c57d716b7132854ee1cc35d02d7125",
+        "sdd/tasks/VARREDURA-20261204/r11/coverage-contract/checks.py": "5033702acadf86e3ad7aea2e66cbd183ef5b4ed68a4f0e7918916acb2778e9c0",
+        "sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py": "870ec00551bc01814ff56ea0471c372686772d4119b10a2030f7a3f94539d090",
+        "sdd/tasks/VARREDURA-20261204/r4/candidate-paths/test_candidate_paths.py": "89785d15588b969fff1b7f039065dd2fedc7e9889617be7b8164f2407bfd3ddd",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py": "292694fc09ef5e17da46f1e472d2769aee639615b6f03ba7fcd10f8d18bb4bc7",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_backend_preservation.py": "01567477e1d89df5ef5a99c925f7c90f1913ea80aeff187f9bcd15f4c49c8605",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/extended/test_renderer_preservation.py": "fcb0f6567945ffe85321b3e82316155b62c050175db85e1389f0aa939a24e11c",
+        "sdd/tasks/VARREDURA-20261204/r6/gitleaks/test_receipt_exceptions.py": "e18e8a2616f33ce0e9a007cbe5914f0b85414975c5f854c5a048be63bf7681fa",
+        "sdd/tasks/VARREDURA-20261204/r6/metadata-preservation/test_metadata_preservation.py": "d3402f3d29c99b9b3c889c72beadf0c3fbadd4d473b6ea5e59aa8b895dadb7a7",
+        "sdd/tasks/VARREDURA-20261204/r6/producers-preservation/test_preservation.py": "5b59a5618fd97258c43b9199d024ae507b452f202f23d66ea6f500302bf44700",
+        "sdd/tasks/VARREDURA-20261204/r6/test-loader/check_loader_scanners.py": "edfa926892f6508a09b7c9f0feab61b1c8c9c6e8626932339917b6ed29d0ebcc",
+        "sdd/tasks/VARREDURA-20261204/r7/desktop-commands/test_desktop_commands.py": "5f28482817830a46dfc594e3b9fe3cdab8baf20f198e0bf6677e3f42248ff7c2",
+        "sdd/tasks/VARREDURA-20261204/r7/runner-preservation/test_preservation.py": "774ace67c77df621f218634a02e5b936ed56991d1f20e21184002fc9e73be7c2",
+        "sdd/tasks/VARREDURA-20261204/r7/toolchain-commands/test_toolchain.py": "77f11929d6040294fefb643873ec1a4e6787c736db7377c3c9212dc878aebd1a",
+        "sdd/tasks/VARREDURA-20261204/r8/run-preservation/test_runs.py": "52ca43daf5c49af8b66c8bbde9c8ce56133953e427b26834163610807c09940b",
+        "sdd/tasks/VARREDURA-20261204/r8/runner-final-outputs/test_final_outputs.py": "e836d49b8e1d3a1878532bf1e7fb7a6ea11a65af7dca70495cd5a182d5645f39",
+        "sdd/tasks/VARREDURA-20261204/r8/rustfmt/test_rustfmt.py": "e539a8a4fc7e8b084d7e8b37c52d0f20e6b80892f47b2285f457eec17300a5f0",
+        "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/readonly_oracle.py": "b885b4e92adb73add9a6bfb5d1912df62af028fd8bb012f91991fde815cdd4c4",
+        "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py": "07029bb1de80a5aeed31c41ffb783d88eb3ca265ee203c52ff68ed774da77c30"
+      },
+      "policy_files": {
+        "scripts/config/native/ruff/ruff.toml": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb",
+        "scripts/config/native/bandit/bandit-baseline.json": "aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a"
+      },
+      "reason": "Reviewed false positives: shell-free argv to explicit test or governance commands; subprocess import alone is not command injection; /tmp literals are adversarial aliases or cwd/tmpfs, never insecure temporary file creation; XML parser handles only the repository SVG corpus. No scanner severity or rule globally disabled. Changed reviewed source or policy fails before scanning. 2026-11-11: reviewed fixture path migration to dated logs and .cache/ox; shell-only production contract remains unchanged. Existing suppression rules unchanged. Complete-run repair: reviewed only retained-log/cache fixture paths, a deterministic historical resource selection and missing-diagnostic assertions; executable subprocess boundaries and suppression policies unchanged. Reviewed six new native-helper/lifecycle subprocess occurrences: user-selected local binary passed as one argv element without a shell; fixed Bash test program with positional fixture paths. Fixed absolute Bash executable; only exact source hashes and native occurrences/per-file S603 accepted. 2026-11-13: maintainer requested Ec analyzer defaults. Ruff adopts Ec groups (security remains integral Bandit); old Ruff per-file exceptions removed. test_automation.py changes only the shell-layout assertion to permit unittest -m while still rejecting inline Python; subprocess boundaries and Bandit baseline unchanged. 2026-11-13 complete repair: preserve authenticated SDD validator/runner bytes; bounded Ruff I001/UP017 style dispositions and one baseline B110 validator path handler. trace_errors already reports rejected paths; no security error is accepted. Source and policy hashes enforce these reviewed inputs. Legacy CLI regression now checks manifest rejection during execution and planning without Cargo; local fixed argv to the explicit fixture wrapper, no shell=True or new trust boundary. 2026-11-15: independent review of five new B404/B603 test occurrences in instruction routes/validator: fixed sys.executable plus repository entry and disposable fixture arguments, shell=False. Baseline records only these five native occurrences and exact reviewed source hashes. Package source import/receipt bytes and validator path checks reviewed against retained preimages; no severity/rule exclusion or changed acceptance expectation. New observations pending; historical scanner hashes are not renewed. 2026-11-15 terminal progress: independent occurrence review approved exactly eight native Bandit candidates (B404 import and seven B603 calls) in the new controlled runner tests: absolute /bin/bash with fixed argv, shell=False, disposable fixture paths and internal data. Source and baseline hashes bind this disposition; all rules/severities remain enabled. Review and observed native reports: (evidência removida em 2026-11-23; histórico Git). This does not renew historical observations or approve the product. 2026-11-15 complete-run follow-up: independent review found eight benign native Bandit results across test_governance_diagnostics.py and test_historical_link_resolution.py: subprocess imports, fixed /bin/bash programs with positional disposable paths, fixed sys.executable governance/probe argv without shell=True, and /tmp/origin used only as rejected-path data. Exact post-Ruff native result objects from ox-security-bandit-yvDa5lcI were appended; the prior 109 entries remain unchanged. Native Bandit matching does not bind line/code; the pre-execution full-source and baseline SHA-256 guards enforce these reviewed inputs and reject drift. Both tests remain selected; all rules/severities remain enabled. Review and native inputs: (evidência removida em 2026-11-23; histórico Git). New observations do not renew historical acceptance. 2026-11-16 OSV single acquisition clock: independent source review approved changes in test_database_age.py, test_backends.py and test_security_quality.py limited to helper/test names, timestamp cases and fake OSV report scenarios. No new subprocess or suppression; only these source hashes updated. Historical evidence is not renewed. See (evidência removida em 2026-11-23; histórico Git). 2026-11-23 VERIFY-FIX-20261123 independent security review (SDD centralization): changed sources sdd/tools/validate.py, test_security_quality.py, test_task_closure.py and test_instruction_routes.py reviewed against HEAD bytes; changes remove succession/revision helpers and their tests, the validator stays read-only with no subprocess, and no suppression is added. Exactly eight new native Bandit results approved and appended (prior 117 entries unchanged): B404/B603 in sdd/tools/tests/test_validate.py and tools/governance/tests/test_check_ox.py (fixed sys.executable plus repository script and disposable tempfile root, shell=False) and B404/B603/B607 in tools/governance/scripts/governance_support.py (fixed git ls-files argv, -C resolved root as one element, shell=False, GIT_OPTIONAL_LOCKS=0; PATH git and --root are operator trust, as for prior git/bash test dispositions). Those three files are now hash-bound. All rules/severities remain enabled; Ruff findings are not dispositioned here. History: 424 generic-api-key fingerprints at ea3cf0f appended (prior 1,753 unchanged); every match was checked mechanically as a 64-hex JSON path/digest value equal to the SHA-256 of a repository Git blob. The VERIFY-FIX review record was removed with the legacy on 2026-11-23 (Git history). New observations do not renew historical acceptance. 2026-11-23 Ruff style re-review: validate.py and test_validate.py re-pinned after a behavior-preserving fix (importlib.import_module for the same sys.path module, en dash literal replaced by its Unicode escape, l renamed to text, unquoted annotation); no new subprocess or import trust boundary, Bandit occurrences unchanged; old and new validator output identical on the repository. 2026-11-23 stage-9 fix re-review: validate.py and test_validate.py re-pinned; the closure check now reads the last Estado final line (latest revision decides) instead of the first, plus one regression test; no subprocess, import or suppression change, Bandit occurrences unchanged. 2026-11-23 SDD-ENXUTO-20261123 independent re-review: docs/assets/check.py, sdd/tools/validate.py, sdd/tools/tests/test_validate.py, tools/governance/scripts/governance_support.py, tools/governance/tests/test_check_ox.py and tools/governance/tests/test_instruction_routes.py re-pinned; no new subprocess, shell, network or XML source (git argv and sys.executable/bash plan-only calls unchanged in kind). Pins and bandit-baseline entries of the 11 removed sources were dropped together, so a recreated file gets no suppression; ruff.toml lost only the ignore of the removed run-checks.py. Known stale: bandit B110 entry for validate.py (code gone, harmless). 2026-11-24 SDD-AJUSTES-20261124 independent review (fresh context, three rounds): sdd/tools/validate.py, sdd/tools/tests/test_validate.py and tools/governance/tests/test_instruction_routes.py re-pinned after diffs against the exact previously pinned bytes; changes add read-only regex/Path.is_file/is_symlink checks (item skill column, post-closure input drift) and unittest cases writing only inside TemporaryDirectory; no subprocess, shell, network, eval/exec, XML or import change, Bandit occurrences unchanged. A Ruff E731 lambda assignment found in review was replaced by a def before pinning. Ruff and Bandit were not executed locally (not installed); the full verification remains pending. 2026-11-24 SDD-ENXUTO-20261123 r2 independent review (fresh context, three rounds, answering an external review): sdd/tools/validate.py and sdd/tools/tests/test_validate.py re-pinned after diffs against the exact previously pinned bytes; changes add read-only checks (inputs under .local/, duplicate or missing stage 4-5 IDs, unrecognized stage tables) and unittest cases writing only inside TemporaryDirectory (one symlink inside it); no subprocess, shell, network, eval/exec, XML or import change, Bandit occurrences unchanged. Three U+2013 characters (RUF002/RUF003) found in review were replaced by hyphens before pinning. Ruff and Bandit were not executed locally (not installed); the full verification remains pending. 2026-11-24 SDD-FLUXO-20261124 independent review (fresh context, two rounds): tools/governance/tests/test_instruction_routes.py re-pinned to the exact reviewed bytes after an AST diff against the previously pinned HEAD bytes; phrase assertions became structural checks (TOML fields, existing anchors, command and model values only in their source, shared 8-word text) plus importlib of the same sdd/tools/sddtask.py module validate.py already imports; the two existing subprocess.run calls (fixed /bin/bash argv, shell=False) are unchanged, no new subprocess, shell, network, eval/exec, XML or file write, Bandit occurrences unchanged. Ruff and Bandit were not executed locally (not installed); the full verification remains pending. Fourth round: the profile test also checks description anchors and commands (3 lines in the same function, AST otherwise identical to the bytes approved in round 2); re-pinned to the exact reviewed bytes, no subprocess, import or suppression change. 2026-12-01 COESAO-SDD-20261201: independent review of validator and focused test deltas against the previous pinned bytes. Updated the three reviewed source hashes. Native Ruff/Bandit execution remains pending. 2026-12-01 FLUXO-SDD-20261130 r3: independent review of the four exact source deltas for .codex/skills restoration; path identities and literal evidence preserved, focused tests passed. No policy or suppression changes. Native Ruff/Bandit execution remains pending. 2026-12-04 VARREDURA-20261204: fresh Codex static review compared test_check_ox.py and test_instruction_routes.py to exact prior pinned bases; current source bytes approved for repin, with unchanged subprocess/dynamic import calls and suppressions. Updated only those two source bindings. Native Ruff/Bandit focal runs passed under existing policies. Filesystem tests in the independent read-only environment were unavailable; 13 independent in-memory cases passed. The task remains incomplete; no whole-product or historical acceptance renewed. 2026-12-06 VARREDURA-20261204: independent review approved 90 exact subprocess imports without calls and the updated link-reference test source. Source and baseline digests bind these dispositions. The comparison preserved all 329 B108 and 116 B603 findings."
+    },
+    "history_sha256": "77e3c696e7162884c7aadffb4b5b8ea71b901d41605e75715713078c0b355c6f"
+  },
+  "inputs": {
+    "roots": [
+      "application",
+      "tools",
+      "scripts",
+      "sdd",
+      "config",
+      "docs",
+      ".github",
+      ".codex"
+    ],
+    "root_patterns": [
+      "*.md",
+      "*.toml",
+      "*.json",
+      "*.yml",
+      "*.yaml",
+      "*.py",
+      "*.sh",
+      "*.txt",
+      "*.lock",
+      ".env*",
+      "LICENSE",
+      "NOTICE",
+      ".gitleaksignore",
+      ".semgrepignore"
+    ],
+    "exclude_names": [
+      ".git",
+      ".local",
+      ".cache",
+      "target",
+      "dist",
+      "__pycache__",
+      ".venv",
+      "venv",
+      ".agents",
+      ".aws",
+      "node_modules",
+      ".pytest_cache",
+      ".mypy_cache",
+      ".ruff_cache",
+      ".coverage",
+      ".coverage.*",
+      "coverage",
+      "htmlcov",
+      ".vitest",
+      ".nyc_output",
+      "playwright-report",
+      "test-results",
+      "blob-report",
+      ".pnpm-store",
+      ".npm",
+      ".vite",
+      ".vite-temp",
+      ".vite-inspect",
+      ".idea",
+      ".history",
+      "*.py[cod]",
+      "*.rs.bk",
+      "*.pdb",
+      "*.tsbuildinfo",
+      "vite.config.*.timestamp-*",
+      "*.profraw",
+      "*.profdata",
+      "*.gcda",
+      "*.gcno",
+      "*.tmp",
+      "*.temp",
+      "*.swp",
+      "*.swo",
+      "*~",
+      "*.bak",
+      "*.orig",
+      "*.rej",
+      ".DS_Store",
+      "Thumbs.db",
+      "Desktop.ini",
+      "npm-debug.log*",
+      "yarn-debug.log*",
+      "yarn-error.log*",
+      "pnpm-debug.log*",
+      "lerna-debug.log*"
+    ],
+    "exclude_paths": [
+      "tools/auditor"
+    ]
+  },
+  "paths": {
+    "root": ".local",
+    "runs": ".local/logs",
+    "datasets": ".cache/ox/security",
+    "cargo": ".cache/ox/cargo-home"
+  },
+  "selection": {
+    "surfaces": {
+      "docs": [
+        "sdd-structure",
+        "ox",
+        "governance-tests"
+      ],
+      "scripts": [
+        "scripts-syntax",
+        "shellcheck",
+        "ruff",
+        "scripts-tests"
+      ],
+      "application": [
+        "rust-fmt",
+        "rust-check",
+        "rust-build",
+        "rust-test",
+        "rust-clippy",
+        "machete",
+        "deny",
+        "audit",
+        "geiger",
+        "coverage"
+      ],
+      "security": [
+        "gitleaks",
+        "history",
+        "opengrep",
+        "osv",
+        "trivy",
+        "grype",
+        "bandit",
+        "sbom",
+        "malware"
+      ]
+    },
+    "mandatory": [
+      "docs"
+    ],
+    "complete_only": [
+      "grype",
+      "bandit",
+      "sbom",
+      "malware"
+    ],
+    "explicit_surface": [
+      "coverage"
+    ],
+    "aliases": {
+      "fmt": [
+        "rust-fmt"
+      ],
+      "check": [
+        "rust-check"
+      ],
+      "build": [
+        "rust-build"
+      ],
+      "test": [
+        "rust-test"
+      ],
+      "clippy": [
+        "rust-clippy"
+      ],
+      "syntax": [
+        "scripts-syntax"
+      ],
+      "tests": [
+        "scripts-tests"
+      ],
+      "secrets": [
+        "gitleaks",
+        "history"
+      ],
+      "sast": [
+        "opengrep"
+      ],
+      "dependencies": [
+        "osv"
+      ],
+      "syft": [
+        "sbom"
+      ],
+      "yara-x": [
+        "malware"
+      ]
+    }
+  },
+  "environment": {
+    "defaults": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "NO_COLOR": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "RUSTUP_AUTO_INSTALL": "0",
+      "CARGO_NET_OFFLINE": "true",
+      "TOOLBOX_SELINUX_LABEL": "shared"
+    }
+  },
+  "discovery": {
+    "toolbox": [
+      "{parent}/shared-toolbox/bin/toolbox",
+      "{parent}/dev_audit/shared-toolbox/bin/toolbox",
+      "{home}/.local/bin/toolbox"
+    ]
+  }
+}

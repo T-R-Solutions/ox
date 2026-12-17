@@ -12,7 +12,10 @@ def luminance(value):
 def check():
     pairs = [(fg,bg,4.5) for fg in ('text_primary','text_secondary','text_muted') for bg in ('surface_base','surface_recessed','explorer_bg','workbench_bg','surface_selected')]
     pairs += [('text_shell',bg,4.5) for bg in ('shell_bg','shell_deep')]
+    pairs += [('text_strong',bg,4.5) for bg in ('surface_base','toolbar_bg','row_selected','header_bg')]
     pairs += [('action_text',bg,4.5) for bg in ('action_bg','action_hover')]
+    pairs += [('link',bg,4.5) for bg in ('surface_base','toolbar_bg','header_bg')]
+    pairs += [(fg,'row_selected',4.5) for fg in ('text_primary','text_secondary','text_muted')]
     pairs += [(f'{role}_fg',f'{role}_bg',4.5) for role in ('success','warning','error','unknown','domain_execution','domain_architecture')]
     pairs += [('success_fg','diff_add_bg',4.5),('error_fg','diff_remove_bg',4.5),('error_fg','surface_recessed',4.5)]
     pairs += [(fg,bg,3) for fg in ('border_interactive','focus') for bg in ('surface_base','surface_recessed','surface_selected','explorer_bg','workbench_bg')]

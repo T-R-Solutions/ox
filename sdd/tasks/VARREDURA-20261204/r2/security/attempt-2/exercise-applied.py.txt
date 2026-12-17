@@ -1,0 +1,194 @@
+"""Focused native security checks; never executes historical source or reads Git."""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path('/home/rodrigo/Projetos/ox')
+DEST = ROOT / 'sdd/tasks/VARREDURA-20261204/r2/security'
+RECEIPT = json.loads((DEST / 'gitleaks-classification.json').read_text())
+CONFIG = 'scripts/config/native/gitleaks/gitleaks.toml'
+RULES = ['scripts/rules/opengrep/ox.yml', 'scripts/rules/opengrep/rust.yml']
+SCRIPTS = ['sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-resume.py',
+           'sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-final-build.py']
+IMAGES = {'gitleaks': 'sha256:45aeb5e533bff96ba43d08f615ba90ca3cf5f430afdb9fc883bf1e9fc5583f80',
+          'opengrep': 'sha256:e12eaec681626e1f82b5a08dbb4227a28d0e39e26a7804d6f8afa49da0f9fc4e'}
+WORK = Path(tempfile.mkdtemp(prefix='ox-r2-security-'))
+EVENTS = []
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def write(rel, data, tree):
+    p = tree / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(data if isinstance(data, bytes) else data.encode())
+
+
+def quote_regex(text):
+    return re.sub(r'([\\.+*?()|\[\]{}^$])', r'\\\1', text)
+
+
+def scanner(name, label, tree):
+    out = WORK / (label + '-out')
+    out.mkdir()
+    argv = ['docker', 'run', '--rm', '--pull=never', '--network=none', '--read-only',
+            '--cap-drop=ALL', '--security-opt=no-new-privileges:true', '--user',
+            f'{os.getuid()}:{os.getgid()}', '--tmpfs', '/tmp:rw,nosuid,nodev,mode=1777',
+            '--volume', f'{tree}:/project:ro,z', '--volume', f'{out}:/out:rw,z',
+            '--workdir', '/project']
+    if name == 'gitleaks':
+        argv += [IMAGES[name], 'dir', '--config', '/project/' + CONFIG, '--redact=100',
+                 '--ignore-gitleaks-allow', '--exit-code', '10', '--report-format', 'json',
+                 '--report-path', '/out/report.json', '/project']
+    else:
+        argv += ['--env', 'HOME=/tmp', IMAGES[name], 'scan']
+        for rel in RULES:
+            argv += ['--config', '/project/' + rel]
+        argv += ['--disable-version-check', '--strict', '--no-git-ignore', '--experimental',
+                 '--x-ignore-semgrepignore-files', '--disable-nosem', '--max-target-bytes', '0',
+                 '--taint-intrafile', '--timeout', '0', '--timeout-threshold', '0',
+                 '--error', '--json', '/project']
+    proc = subprocess.run(argv, capture_output=True, check=False)
+    (DEST / (label + '.stderr')).write_bytes(proc.stderr)
+    if name == 'gitleaks':
+        raw = (out / 'report.json').read_bytes()
+        parsed = json.loads(raw)
+        observed = {'findings': len(parsed), 'rules': sorted({r['RuleID'] for r in parsed})}
+    else:
+        raw = proc.stdout
+        parsed = json.loads(raw)
+        observed = {'findings': len(parsed['results']), 'errors': len(parsed['errors']),
+                    'scanned': parsed.get('paths', {}).get('scanned', []),
+                    'rules': sorted({r['check_id'] for r in parsed['results']})}
+    (DEST / (label + '.json')).write_bytes(raw)
+    scope = [{'path': p.relative_to(tree).as_posix(), 'digest': digest(p.read_bytes())}
+             for p in sorted(tree.rglob('*')) if p.is_file()]
+    event = {'name': name, 'case': label, 'image': IMAGES[name], 'argv': argv,
+             'native_exit': proc.returncode, 'report_digest': digest(raw),
+             'scope': scope, 'observed': observed}
+    EVENTS.append(event)
+    (DEST / 'native-results.json').write_text(json.dumps(EVENTS, indent=2) + '\n')
+    print(json.dumps({'case': label, 'exit': proc.returncode, 'findings': observed['findings']}), flush=True)
+    return event
+
+
+def verify(event, expected_exit, expected_count):
+    assert event['native_exit'] == expected_exit, event['case']
+    assert event['observed']['findings'] == expected_count, event['case']
+    assert not event['observed'].get('errors', 0), event['case']
+
+
+def main():
+    before = WORK / 'gitleaks-before'
+    files = sorted({row['manifest'] for row in RECEIPT['records']})
+    for rel in files:
+        data = (ROOT / rel).read_bytes()
+        assert digest(data) == next(row['manifest_digest'] for row in RECEIPT['records'] if row['manifest'] == rel)
+        write(rel, data, before)
+    old_config = (ROOT / CONFIG).read_bytes()
+    assert '[[allowlists]]' not in old_config.decode()
+    write(CONFIG, old_config, before)
+    verify(scanner('gitleaks', 'gitleaks-before', before), 10, 195)
+    candidate = ['title = "Ox — built-in rules with exact reviewed evidence occurrences"',
+                 '[extend]', 'useDefault = true', '',
+                 '# Each AND entry binds one reviewed JSON line to its exact repository file.',
+                 '# No path, digest family, rule, commit, or directory is excluded.',
+                 '# Review: sdd/tasks/VARREDURA-20261204/r2/security/gitleaks-classification.json',
+                 '# Gitleaks v8.30.1 README documents targetRules, condition AND, regexTarget line.', '']
+    for row in RECEIPT['records']:
+        line = (ROOT / row['manifest']).read_text().splitlines()[row['line'] - 1]
+        assert digest(line.encode()) == row['line_digest']
+        candidate += ['[[allowlists]]',
+                      f'description = "Verified SHA-256 field, occurrence {row["record"]} of 195"',
+                      'targetRules = ["generic-api-key"]', 'condition = "AND"',
+                      'regexTarget = "line"',
+                      "paths = ['''^(?:/project/)?" + quote_regex(row['manifest']) + "$''']",
+                      "regexes = ['''(?m)^" + quote_regex(line) + "$''']", '']
+    new_config = '\n'.join(candidate).encode()
+    after = WORK / 'gitleaks-after'
+    shutil.copytree(before, after)
+    write(CONFIG, new_config, after)
+    verify(scanner('gitleaks', 'gitleaks-after', after), 0, 0)
+    first = RECEIPT['records'][0]
+    rel = first['manifest']
+    original = (after / rel).read_text()
+    line = original.splitlines()[first['line'] - 1]
+    replacement = hashlib.sha256(b'synthetic counterexample digest, never a credential').hexdigest()
+    for case in ('changed-digest', 'changed-path', 'changed-key', 'new-credential'):
+        tree = WORK / case
+        shutil.copytree(after, tree)
+        if case == 'changed-digest':
+            write(rel, original.replace(first['digest'], replacement), tree)
+        elif case == 'changed-path':
+            write('counterexample.json', line + '\n', tree)
+        elif case == 'changed-key':
+            altered = re.sub(r'"[^\"]+":', '"api_key":', line, count=1)
+            write(rel, original.replace(line, altered), tree)
+        else:
+            write(rel, original + '\n"api_key": "' + replacement + '"\n', tree)
+        verify(scanner('gitleaks', 'gitleaks-' + case, tree), 10, 1)
+    # Canonical policy changes only after native controls verify its exact boundaries.
+    assert (ROOT / CONFIG).read_bytes() == old_config
+    (ROOT / CONFIG).write_bytes(new_config)
+    op_before = WORK / 'opengrep-before'
+    for rel in RULES + SCRIPTS:
+        write(rel, (ROOT / rel).read_bytes(), op_before)
+    write('ordinary.py', 'value = 1\n', op_before)
+    verify(scanner('opengrep', 'opengrep-before', op_before), 1, 2)
+    relocated = []
+    for rel in SCRIPTS:
+        p = ROOT / rel
+        raw = p.read_bytes()
+        new = Path(str(p) + '.txt')
+        assert not new.exists()
+        p.rename(new)
+        assert new.read_bytes() == raw
+        relocated.append({'historical_path': rel, 'current_path': rel + '.txt',
+                          'digest_before': digest(raw), 'digest_after': digest(new.read_bytes()),
+                          'bytes_identical': True})
+    report = ROOT / 'sdd/tasks/INTEGRACAO-D14-20261202/implementation/implementation-report.md'
+    report_before = report.read_bytes()
+    note = ('\n\n## Historical transcript relocation — 2026-12-04\n\n'
+            'The one-off source transcripts `oxd14-coverage-resume.py` and '
+            '`oxd14-final-build.py` are preserved byte-for-byte as `.py.txt`. '
+            'Their original paths in `delivery-manifest.json` denote the historical capture; '
+            'that manifest and its recorded digests remain unchanged. These transcripts depended '
+            'on discarded `/tmp` inputs and have no operational caller in the current scoped '
+            'product/automation/docs contracts. They are retained for inspection, not execution. '
+            'The relocation receipt is '
+            '`sdd/tasks/VARREDURA-20261204/r2/security/opengrep-relocation.json`.\n')
+    report.write_bytes(report_before + note.encode())
+    delivery = ROOT / 'sdd/tasks/INTEGRACAO-D14-20261202/implementation/delivery-manifest.json'
+    receipt = {'schema': 1, 'reason': 'Preserve historical one-off source bytes as inert text evidence; no active operational consumer found in the explicitly searched scope.',
+               'records': relocated, 'delivery_manifest': str(delivery.relative_to(ROOT)),
+               'delivery_manifest_digest': digest(delivery.read_bytes()),
+               'report_append': {'path': str(report.relative_to(ROOT)),
+                                 'digest_before': digest(report_before), 'digest_after': digest(report.read_bytes())},
+               'consumer_search_scope': ['scripts/', 'application/crates/', 'docs/', 'sdd/specs/',
+                   'sdd/tasks/INTEGRACAO-D14-20261202.md', 'sdd/tasks/INTEGRACAO-D14-20261202/implementation/'],
+               'consumer_search_method': 'Fixed-string rg for both exact original filenames; only historical delivery-manifest/report and transcript filename string found. No historical source executed.'}
+    (DEST / 'opengrep-relocation.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    op_after = WORK / 'opengrep-after'
+    for rel in RULES:
+        write(rel, (ROOT / rel).read_bytes(), op_after)
+    for rel in SCRIPTS:
+        write(rel + '.txt', (ROOT / (rel + '.txt')).read_bytes(), op_after)
+    write('ordinary.py', 'value = 1\n', op_after)
+    verify(scanner('opengrep', 'opengrep-after', op_after), 0, 0)
+    op_control = WORK / 'opengrep-control'
+    shutil.copytree(op_after, op_control)
+    write('active.py', 'exec("synthetic_not_executed_fixture")\n', op_control)
+    verify(scanner('opengrep', 'opengrep-active-exec-control', op_control), 1, 1)
+    print(json.dumps({'work': str(WORK), 'gitleaks_records': len(RECEIPT['records']),
+                      'relocated': len(relocated), 'historical_source_executed': False}), flush=True)
+
+
+if __name__ == '__main__':
+    main()

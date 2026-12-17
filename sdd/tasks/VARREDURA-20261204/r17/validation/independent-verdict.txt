@@ -1,0 +1,118 @@
+**Verdict: limited promotion evidence is sufficient for the exact test-source digest and the candidate import-only baseline. Whole-request acceptance remains INCONCLUSIVE. No promotion or file write was performed.**
+
+The digest decision covers `tools/governance/tests/test_check_ox.py` only:
+
+`71e97927993b2fca85d75ac43060c4ea568e96196722957861dbb63e5827d717`
+
+The import-baseline decision covers the examined 90 imports and the delivered 317-file corpus only:
+
+`aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a`
+
+Neither decision approves the complete scanner, the seven omitted files, or the original repair request.
+
+| Case | State | Observed / expected | Method and actual exits | Limits |
+|---|---|---|---|---|
+| **LR-01** | **INCONCLUSIVE** overall; examined semantics APPROVED | Current projection: **1 error across 107 occurrences / 31 sources**; preimage: **107 errors**. All 36 explicit reference bindings retain matching occurrence coordinates, origins and destinations. Projected source and destination digests recompute correctly. Expected: verified historical counterparts and rejection of invalid links. | Inspected imports, consumers and source diff; invoked `link_errors` through the inspected method and independently with in-memory metadata negatives. Python wrappers exited **0**; function results and exceptions are recorded below. | The remaining historical counterpart is absent. Projected bodies establish delivered link semantics, not omitted narratives or original full-document hashes. Closed-record evidence resumption was not dynamically exercised. |
+| **LR-02** | **APPROVED**, exact source-digest replacement only | Current test source: **21,363 bytes**, digest above. Preimage: **14,540 bytes**, `cc51c7c635bce86dde812c8df446025d5f4982991273cdf2d7dfd5b95c1b13b0`. Diff adds reference-binding tests without changing existing test bodies. Independent observations support the added assertions. | `diff -u preimages/test_check_ox.py.txt tools/governance/tests/test_check_ox.py`: **1**, indicating differences. Digest/AST observations: **0** after the input-path correction noted below. Native Bandit without baseline on before/current checker pairs: **1 / 1**, each with three corresponding findings. | Test classes and repository tests were inspected, not executed. No Ruff observation. The canonical automation configuration is absent, so the proposed configuration before/after hashes and single-string replacement cannot be independently recomputed. |
+| **SD-01** | **APPROVED**, named function boundaries | Current and preimage return the same statuses. Ordinary file succeeds; symlink, invalid-root and malformed-relative-path cases reject. Current source adds the expected diagnostics. Rejections preserve the destination variable. Rejected-root selection returns before catalog access. | Independent clean Bash calls to `source_input_path` and rejected-root `source_selection`; individual exits **0/1**, detailed below. Python wrapper **0**. | No snapshot creation, copying, scanner dispatch or real selection inventory. A lexical path assignment does not prove file existence. |
+| **BR-01** | **APPROVED**, import-only disposition | All **90 distinct proposed members** match exact `ast.Import` nodes containing only unaliased `subprocess`, at the proposed line/column. Proposal/source sets agree. Delivered source digests match. No call or temporary-path finding enters the added set. | Independent AST, digest and set comparison: **0**. | Canonical hashes for redacted source bytes remain supplied identity declarations; omitted bodies were not reconstructed or reviewed for effects. |
+| **BR-02** | **APPROVED**, partial corpus subgate | Candidate retains all **97** prior records and adds exactly **90**, yielding **187**. Native results change **535 → 445**: exactly 90 B404 occurrences removed, no additions, identical metrics for all **317 files**. Remaining findings: **116 B603 + 329 B108**. | Native Bandit with prior/candidate local policies: **1 / 1**, no scanner errors. Multiset comparison by path, line, column and rule: exact proposed difference. | These are finding exits, not clean scanner results. The seven files outside the delivered 317 remain unverified. Remaining findings have not received individual dispositions here. |
+| **BR-03** | **APPROVED**, exercised guard boundary | Stable fixture reaches `NATIVE_BOUNDARY`; changed source and changed policy both stop with `INPUT_INVALID` before that boundary. New call at line **326**, column **0**, remains B603 under both policies. | Transport **0**; stable guard **0**; source-drift/policy-drift guards **97 / 97**. Changed-text Bandit: prior/candidate/no-baseline **1 / 1 / 1**. | Only `capture_nul` transport was modeled. Production transport, installation, snapshot/scanner execution and complete canonical registry integration were not exercised. |
+
+The unresolved LR-01 occurrence is the selected source at line **35** whose target ends in `machete-native-assessment.json:3`. Its missing counterpart is the specified **291-byte** projection with SHA-256:
+
+`70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487`
+
+It was not replaced with a larger source or inferred. That occurrence remains **UNVERIFIED**; the current checker correctly continues to reject it.
+
+The link observations produced these results:
+
+| Exact fixture/input | Observation |
+|---|---|
+| `cases/valid-fragment`, `cases/valid-absolute`; each with `["copy/snapshot.md"]` | No errors |
+| `missing-anchor`, `unregistered-absolute` | One broken-link error each |
+| `changed-source` | `ValueError`: snapshot changed |
+| `changed-destination-digest` | `ValueError`: counterpart changed |
+| `duplicate-binding`, `missing-occurrence` | Corresponding duplicate/missing occurrence exceptions |
+| `traversal-destination` | Prohibited-path exception |
+| `leaf-symlink`, `ancestor-symlink` | Symbolic-link exception |
+
+Independent in-memory changes to the `valid-fragment` metadata also rejected boolean/zero/string line values, absent coordinates, empty or mismatched targets, malformed/wrong digests, extra fields, out-of-range locators, encoded traversal, prohibited destinations, absolute paths, URL schemes and queries. A non-Markdown fragment was separately checked with the **correct counterpart digest** and rejected with `Link reference fragments require Markdown`. These observations changed Python objects only.
+
+For SD-01, both source versions returned:
+
+- **0:** `ordinary/file.txt`; lexical `ordinary/not-present`.
+- **1:** leaf and ancestor symlinks; symlink, missing and file roots; relative inputs `../outside/file.txt`, empty string, `/file.txt`, `./file.txt`, `x/../file.txt`, `x//file.txt`, and `file.txt/`.
+- **1 before catalog access:** `source_selection` with roots `rootlink`, `missing-root`, and `root-file`.
+
+Only current source emitted `Unscanned source symlink` or `Invalid source root` for the corresponding physical failures. The nominated outside-fixture sentinel recomputed to `60cf080cccb5ab657a35477e459438c7ddc304a998a97a15181bf5271453abcc`.
+
+The five proposed imports in sources containing redacted lines retained these positions:
+
+| Corpus path suffix | Import line:column | Redacted lines |
+|---|---:|---|
+| `implementation/native-cancel-oxd14-native-cancel-build.py` | 7:0 | 229 |
+| `implementation/native-cancel-oxd14-native-cancel-resume.py` | 6:0 | 164 |
+| `verification/backend_replay.py` | 9:0 | 135 |
+| `neutral/execute.py` | 11:0 | 88 |
+| `r6/gitleaks/test_receipt_exceptions.py` | 7:0 | 143, 144 |
+
+Native baseline matching does not enforce occurrence coordinates: byte-identical before-checker material reports B603 at lines **296/309** without a baseline, while the retained baseline records use **224/243** and suppress those findings. This observed coordinate insensitivity makes the source-hash guard material to the approval. It does not establish review of command effects.
+
+The command/input record is:
+
+| Observation | Actual invocation and exact input selection | Exit |
+|---|---|---:|
+| Required documents, methods, source and configuration inspection | `cat`, `sed`, `tail`, `rg`-free explicit reads, and `/usr/bin/python3 -B -` scripts against nominated paths | **0**, except expected diff **1** |
+| Delivered integrity | Python SHA-256/size checks over `manifest.json` entries: **535 files, 5 symlinks**; package bindings: **129 files**; import bindings: **339 files** | **0 mismatches** |
+| Initial combined identity/AST audit | `/usr/bin/python3 -B -`; first import-source lookup omitted `corpus/`, failed before reading that nonexistent source; corrected audit used `corpus/<sources.json path>` | **1**, corrected **0** |
+| Links | Python `runpy.run_path("inspect-links.py")`; exact source list derived from all `selected-occurrences.json` members; separate current/preimage projected roots | **0** |
+| Independent link negatives | Python loader of current `check-ox.py`; `link_errors(cases/valid-fragment, ["copy/snapshot.md"])` with the stated in-memory metadata changes | **0** wrapper |
+| Clean source paths | `/bin/bash --noprofile --norc -p -c 'source "$1"; … source_input_path …'` or rejected-root `source_selection`, with current/preimage source and the inputs above | **0/1** per case |
+| Transport | `/bin/bash --noprofile --norc guard-transport.sh transport` | **0** |
+| Guards | `/bin/bash --noprofile --norc <root>/guard-transport.sh guard <root>/guards/common.sh <root>/guards/backends.sh <root>/controls/guard-{stable,source-drift,policy-drift}` | **0/97/97** |
+| Bandit corpus | Prefix below, `--baseline policies/{prior,candidate}-local.json`, followed by **every absolute `corpus/<path>` from `sources.json`, in listed order** | **1/1** |
+| Changed-call counterexample | Same prefix, `controls/changed/scripts/tests/test_snapshots.py`, with prior-mutated, candidate-mutated and no baseline | **1/1/1** |
+| Checker source comparison | Same prefix, no baseline; each exact before/current pair from `checker-source-files.json` | **1/1** |
+| Matcher follow-up | Candidate policy over the complete same 317-file list; confirmed zero remaining checker findings | **1** |
+| Runtime identity | `/usr/bin/python3 -B -m bandit --version` | **0** |
+
+The Bandit prefix was exactly:
+
+```text
+/usr/bin/python3 -B -m bandit --quiet
+--configfile policies/bandit.yaml --ini policies/bandit.ini
+--ignore-nosec --format json
+```
+
+Its environment used the exact `tools.json` values: `LC_ALL=C.UTF-8`, `PATH=/usr/bin:/bin`, `PYTHONDONTWRITEBYTECODE=1`, and the nominated Bandit `PYTHONPATH`. Observed versions were **Bandit 1.9.4 / Python 3.13.18**. Scanner stdout was parsed in memory; no report files were written.
+
+Exact input identities include:
+
+- `sources.json`: `5d978b25ebae3484635e49f28f3a0829300d4f6874849c990bb1da48eabb0f66`
+- `proposed-imports.json`: `25ceefff16aa08e2c3490684274e324499d88d3f800f48142abb2c2b60971522`
+- `selected-occurrences.json`: `569d0f62f17e31246a82f8e9171c9386faf17f6000edf709fd8620d2be02515c`
+- Prior canonical baseline: `08024674462c7df5e0f1be46eb15bfd8d70f44994d99d26e526220406caaa6a2`
+
+All four local-policy transformations were independently compared with their canonical policies: only the prescribed filename-prefix substitutions differed. Local consistency does not authenticate external acquisition or omitted canonical bytes.
+
+The entire original request remains mapped as follows. No mandatory AC is treated as inapplicable.
+
+| Managed AC | Original-request coverage | State | Current observation and condition for completion |
+|---|---|---|---|
+| **AC-01** | REQ-01: links and stale evidence resumption | **INCONCLUSIVE** | LR-01 supports examined binding semantics. Supply the exact missing historical projection; independently exercise evidence resumption and incomplete-task rejection. |
+| **AC-02** | REQ-02: dependency/scanner errors | **UNVERIFIED** | No effective graph, strict Clippy/Deny or Trivy/Grype/OSV observations. Supply authorized current inputs and qualified observations or concrete dependency blockers. |
+| **AC-03** | REQ-03: reviewed static inputs and RustSec | **INCONCLUSIVE** | LR-02 and BR support narrow static bindings. Ruff, RustSec receipt/checks and canonical integration are absent; Bandit retains 445 findings. Complete those observations and dispositions. |
+| **AC-04** | REQ-04: historical-source classification and security findings | **UNVERIFIED** | Import AST review does not classify all historical consumers or resolve Gitleaks/history/Opengrep/malware. Supply permitted provenance and occurrence-specific evidence. |
+| **AC-05** | REQ-05: reconcile all 14 phases and errors | **UNVERIFIED** | No authorized phase-by-phase reconciliation. Supply factual recuts linking every occurrence to correction or pending condition and current observation. |
+| **AC-06** | REQ-02: preserve SVG, renderer and native envelope | **UNVERIFIED** | No graph, PNG/SVG, complete raster-buffer or X11/Wayland observations. |
+| **AC-07** | REQ-06: application inputs for Cargo checks | **UNVERIFIED** | SD-01 covers rejection helpers only. Vendor/output selection, relevant/irrelevant mutation and focal Machete remain unobserved. |
+| **AC-08** | REQ-07: exact Opengrep vendor exclusion | **UNVERIFIED** | No native unsafe fixtures or argv observation for the anchored exclusion. |
+| **AC-09** | REQ-08: stabilized complete run | **UNVERIFIED** | No maintainer-channel `run --scope complete` receipt with input integrity and per-check results. |
+| **AC-10** | REQ-09 and the required analysis → planning → execution → tests → fresh validation cycle | **INCONCLUSIVE** | This fresh review records remaining gaps. It cannot establish the complete factual lifecycle or qualified closure of all pending work. |
+| **AC-11** | REQ-10: qualified Ox/Toolbox report explanation | **UNVERIFIED** | No qualified documentary claim/source/locator/hash comparison establishing selection, execution, streams, gates and composition. |
+| **AC-12** | Documentary provenance supporting REQ-04/REQ-10 | **UNVERIFIED** | Package hashing is not the required nominal 12-blob revalidation. Supply the authorized offline records and distinguish two auxiliaries and 211 tree objects. |
+
+The request to analyze and correct **every error** spans all twelve rows. The package does not establish an exhaustive original-error inventory, completed repairs or whole-product success. No additional requirement can be declared satisfied merely because it lacks an observation here.
+
+An initial supplied source-path-helper run encountered an unexpected startup diagnostic outside the nominated material. That dependent observation was stopped and excluded; the outside source was not inspected. SD-01 above relies on a separate clean invocation. Any claim depending on the excluded startup context requires a fresh permitted observation.

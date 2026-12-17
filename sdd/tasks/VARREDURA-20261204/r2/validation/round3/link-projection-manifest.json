@@ -1,0 +1,824 @@
+{
+  "schema": 1,
+  "kind": "independent_local_link_material",
+  "checker_root": "project",
+  "selected_documents": [
+    "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+    "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+    "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/design-review/SKILL.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/design-review/references/review-method.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/target-reference.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/design-review/SKILL.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/design-review/references/review-method.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/target-reference.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+    "sdd/tasks/FECHAMENTO-F0-20261201/contract-quality-proposal.md",
+    "application/vendor/tiny-skia-0.11.4/README.md",
+    "docs/validation/foundation-current-20261101/f0.md"
+  ],
+  "fixtures": [
+    {
+      "root": "fixtures/changed-snapshot",
+      "selected_documents": [
+        "snapshots/input.md"
+      ],
+      "case": "changed-snapshot",
+      "input_files": [
+        {
+          "path": "docs/original.md",
+          "kind": "fixture_file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/target.md",
+          "kind": "fixture_file",
+          "sha256": "a400399bd5f0dd9da434e5d4be7d428d79c3c46c634503bcfa3f114931bb6cb5"
+        },
+        {
+          "path": "sdd/tools/sddtask.py",
+          "kind": "fixture_file",
+          "sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565"
+        },
+        {
+          "path": "snapshots/input.md",
+          "kind": "fixture_file",
+          "sha256": "2f466de12b6ecb0d7272d384ebfe5ac68acf44eea65cbe62bb1c63265d66b68b"
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "kind": "fixture_file",
+          "sha256": "f01260849e32569aa577be8f6dce06440c08db501604145fcb43d4152b6e6655"
+        }
+      ],
+      "method": "Predetermined invalid material. Invoke link_errors with this root and the explicit selected list. No writable temporary directory required."
+    },
+    {
+      "root": "fixtures/missing-destination",
+      "selected_documents": [
+        "snapshots/input.md"
+      ],
+      "case": "missing-destination",
+      "input_files": [
+        {
+          "path": "docs/original.md",
+          "kind": "fixture_file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "sdd/tools/sddtask.py",
+          "kind": "fixture_file",
+          "sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565"
+        },
+        {
+          "path": "snapshots/input.md",
+          "kind": "fixture_file",
+          "sha256": "3726dbdd5750d827536866b0c5711e48227eb32c48de104e86a859d0c155e329"
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "kind": "fixture_file",
+          "sha256": "f01260849e32569aa577be8f6dce06440c08db501604145fcb43d4152b6e6655"
+        }
+      ],
+      "method": "Predetermined invalid material. Invoke link_errors with this root and the explicit selected list. No writable temporary directory required."
+    },
+    {
+      "root": "fixtures/invalid-metadata",
+      "selected_documents": [
+        "snapshots/input.md"
+      ],
+      "case": "invalid-metadata",
+      "input_files": [
+        {
+          "path": "docs/original.md",
+          "kind": "fixture_file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/target.md",
+          "kind": "fixture_file",
+          "sha256": "a400399bd5f0dd9da434e5d4be7d428d79c3c46c634503bcfa3f114931bb6cb5"
+        },
+        {
+          "path": "sdd/tools/sddtask.py",
+          "kind": "fixture_file",
+          "sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565"
+        },
+        {
+          "path": "snapshots/input.md",
+          "kind": "fixture_file",
+          "sha256": "3726dbdd5750d827536866b0c5711e48227eb32c48de104e86a859d0c155e329"
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "kind": "fixture_file",
+          "sha256": "243cedda7d09cc3882c11fdaf7681ddd7e092100ca8966e81c62a812dbed13b0"
+        }
+      ],
+      "method": "Predetermined invalid material. Invoke link_errors with this root and the explicit selected list. No writable temporary directory required."
+    },
+    {
+      "root": "fixtures/internal-symlink",
+      "selected_documents": [
+        "snapshots/input.md"
+      ],
+      "case": "internal-symlink",
+      "input_files": [
+        {
+          "path": "docs/original.md",
+          "kind": "fixture_file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/target.md",
+          "kind": "fixture_file",
+          "sha256": "a400399bd5f0dd9da434e5d4be7d428d79c3c46c634503bcfa3f114931bb6cb5"
+        },
+        {
+          "path": "sdd/tools/sddtask.py",
+          "kind": "fixture_file",
+          "sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565"
+        },
+        {
+          "path": "snapshots/input.md",
+          "kind": "controlled_internal_symlink",
+          "target": "../docs/target.md",
+          "method": "Relative symlink wholly inside this fixture root; not followed while collecting fixture metadata."
+        },
+        {
+          "path": "tools/governance/config/link-origins.json",
+          "kind": "fixture_file",
+          "sha256": "35a349d0db99fec525df3de605e3e8047ed3b5d17486c2d0abd68fcc98c7d753"
+        }
+      ],
+      "method": "Predetermined invalid material. Invoke link_errors with this root and the explicit selected list. No writable temporary directory required."
+    }
+  ],
+  "limits": "No historical narrative in this corpus. Projection tests navigation and hash rejection on projected bodies; cannot recompute canonical original snapshot bytes. Canonical map remains independent material, original evidence untouched.",
+  "entries": [
+    {
+      "path": "tools/governance/scripts/check-ox.py",
+      "source_path": "tools/governance/scripts/check-ox.py",
+      "kind": "checker_source",
+      "original_sha256": "e9e07bb669577d8b893d5ac19b8a0e4e6e4eca2dab7154332d3eead7e5b1dd0f",
+      "projected_sha256": "e9e07bb669577d8b893d5ac19b8a0e4e6e4eca2dab7154332d3eead7e5b1dd0f",
+      "method": "Exact current canonical bytes; no projection."
+    },
+    {
+      "path": "tools/governance/scripts/governance_support.py",
+      "source_path": "tools/governance/scripts/governance_support.py",
+      "kind": "checker_source",
+      "original_sha256": "3b104bff72c0a367b0893b512d42d8ff7027f292b131b401b208fe88812fd058",
+      "projected_sha256": "3b104bff72c0a367b0893b512d42d8ff7027f292b131b401b208fe88812fd058",
+      "method": "Exact current canonical bytes; no projection."
+    },
+    {
+      "path": "sdd/tools/sddtask.py",
+      "source_path": "sdd/tools/sddtask.py",
+      "kind": "checker_source",
+      "original_sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565",
+      "projected_sha256": "f520759afc04624e3e0a144966663e19ff250cb28a90e2eebc55747cf4394565",
+      "method": "Exact current canonical bytes; no projection."
+    },
+    {
+      "path": "tools/governance/config/link-origins.json",
+      "source_path": "tools/governance/config/link-origins.json",
+      "kind": "configuration",
+      "original_sha256": "d3b52edd91c721aa52e5e6183d6bb3a0d905b1729c68cb86b418ec3b3737110f",
+      "projected_sha256": "0272f303c7d08f10a5e3eda2509ea06f53c5550d5dfb4f25e087119ebf91dd00",
+      "method": "Separate test map binds projected snapshots. Canonical map unchanged and supplied separately."
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+      "source_path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "c8ab0b11613caefc3e4e10352ad6497f58bd84695e4ced6802900369b97661b5",
+      "projected_sha256": "9542a7590f683dcd7f2fd4f01ac8834211f702046da958d75408d30fa9c3c31e",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+      "source_path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "ba5a27ab7572f94836a4557074576593459a9a080ce9b002fff72d53c0702072",
+      "projected_sha256": "ed5136113a5369e0721c0693086a73903ae7f02b0cc621db62acab5a8f6b2c35",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+      "source_path": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "fed3bc5b55c6ca5dfe5e6ae5b2f6dcfc38ddea1ea12f02d7144cfeb1d1460424",
+      "projected_sha256": "a6eefbd24c44eb1e549be35348b6cf9d6ff8c184176441e2e2ce1c0ba0782275",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/design-review/SKILL.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/design-review/SKILL.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "048fe288565eb434f3f8f866c08c11ceed6aacc4a908a2661bfa205b0fcd37e4",
+      "projected_sha256": "9dc64e02b36db4e17099b1bfc3ef2a1eafaa32f439095b2a37d520f127c31650",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/design-review/references/review-method.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/design-review/references/review-method.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "b7a4c4eb9ab146065153c7893865d573f351517ee1c7dff9284697fa28284bdf",
+      "projected_sha256": "8914046d42fa789783c32816fd4da64c1af6326822521be15730ba5440fcf71d",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/target-reference.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/target-reference.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "67e2eef06782bec49924a39ab3e51a8e91cbcddbb40803c9e2b3b5a51e614daf",
+      "projected_sha256": "0a55b1d59f547f6f297b8eec4f4ad51774282cf6a74e97d23290cefc85614620",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/design-review/SKILL.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/design-review/SKILL.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "048fe288565eb434f3f8f866c08c11ceed6aacc4a908a2661bfa205b0fcd37e4",
+      "projected_sha256": "9dc64e02b36db4e17099b1bfc3ef2a1eafaa32f439095b2a37d520f127c31650",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/design-review/references/review-method.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/design-review/references/review-method.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "b7a4c4eb9ab146065153c7893865d573f351517ee1c7dff9284697fa28284bdf",
+      "projected_sha256": "8914046d42fa789783c32816fd4da64c1af6326822521be15730ba5440fcf71d",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/target-reference.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/target-reference.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "67e2eef06782bec49924a39ab3e51a8e91cbcddbb40803c9e2b3b5a51e614daf",
+      "projected_sha256": "0a55b1d59f547f6f297b8eec4f4ad51774282cf6a74e97d23290cefc85614620",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "81bd47e15bad063b2ce8a987633508f960b78f616e89e8b80f1dff697a5b8702",
+      "projected_sha256": "4ae54423e2e910dbb0e2a97816bacbf716015d09f93db3edd0a835433411fc9e",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e152c1b42f7ca87e01dc7d2db6e7f02a34c7c9fcbb0a2653b3ee4f3791ee735c",
+      "projected_sha256": "051f187c9bdb049d6454d3697705823a32cf3750fb36af5a71a904972cb2ba2b",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/contract-quality-proposal.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/contract-quality-proposal.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "37109bc2aa9c935eac7df2b3e1b1e94e3f6a2eeb77a72f3393850123849cc39b",
+      "projected_sha256": "1b74cf1b82c3c389606bfcab9462b0a3e027362e85c978ee4dd7ea6189d855f9",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "application/vendor/tiny-skia-0.11.4/README.md",
+      "source_path": "application/vendor/tiny-skia-0.11.4/README.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "1eba4af03e7cade29a64eb124b48f33370a8e6ad01cb718b0e38d16775e680a9",
+      "projected_sha256": "d6255a189b7117840743f27c64def060fb583db485e8765b543ba3e4f66ef9b4",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": "docs/validation/foundation-current-20261101/f0.md",
+      "source_path": "docs/validation/foundation-current-20261101/f0.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "f4faee58687db0670120e52a202b65dd43002cfdcf8cf3315bca68736acbfee3",
+      "projected_sha256": "084ea7d96fe6b085c3d259dd86eb924dc708c04c3f5aa975f78845af06043989",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted"
+    },
+    {
+      "path": ".codex/skills/design-review/SKILL.md",
+      "source_path": ".codex/skills/design-review/SKILL.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": ".codex/skills/design-review/references/decision-communication.md",
+      "source_path": ".codex/skills/design-review/references/decision-communication.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": ".codex/skills/design-review/references/review-method.md",
+      "source_path": ".codex/skills/design-review/references/review-method.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": ".codex/skills/design-review/references/visual-quality.md",
+      "source_path": ".codex/skills/design-review/references/visual-quality.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "4059344710baccaddd5f734fe0ead469e236939af1de51090cadbd03e2eb316a",
+      "projected_sha256": "76e6f8532fc813d19678ff27b06e64dfc67659a9e80bce50ded700a2dbad2fe6",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": [
+        "review-windows-or-ide-reference-fidelity"
+      ]
+    },
+    {
+      "path": "DESIGN.md",
+      "source_path": "DESIGN.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/Cargo.lock",
+      "source_path": "application/Cargo.lock",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "64977ca2abcc18087303a582e8b5d035e08d86398e865484313ea4ea393c71d9",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/Cargo.toml",
+      "source_path": "application/Cargo.toml",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "f41642ae09554fe80d90f03f66ae0e2cdd8d247790e09a987ca9574a849779c2",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/README.md",
+      "source_path": "application/README.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/crates/ox-agent/src/runtime.rs",
+      "source_path": "application/crates/ox-agent/src/runtime.rs",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "aa276e43e5137220fa00ea34fd7d85ea505a8ead3d90c3a16a736f000cf0023c",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/crates/ox-plugin/src/host.rs",
+      "source_path": "application/crates/ox-plugin/src/host.rs",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "d9090041b0d0012788fb95d1fb94848e51ab792715304e73300ce70ade5cf54b",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/crates/ox-ui/src/desktop.rs",
+      "source_path": "application/crates/ox-ui/src/desktop.rs",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "119bc0745d9015b20463d786fcc271dee2e384326c37f2fba68eb042275cc31a",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/crates/ox-ui/src/local_task.rs",
+      "source_path": "application/crates/ox-ui/src/local_task.rs",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "a0622dbdf0caf3c8a30ea10ee1075231386d39fff1e21d7c6528dd94a2d5c7f3",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/crates/ox-verification/src/engine.rs",
+      "source_path": "application/crates/ox-verification/src/engine.rs",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "6a214c1925034db9497f6b3ccc47cf2573503219d28604e524ce1686db0b6c1e",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "application/vendor/tiny-skia-0.11.4/LICENSE",
+      "source_path": "application/vendor/tiny-skia-0.11.4/LICENSE",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "6d41e05f1d54fe726997cb0334ec539f1dff50600b1d5d90462ec2b392770ced",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/architecture/application.md",
+      "source_path": "docs/architecture/application.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/architecture/context.md",
+      "source_path": "docs/architecture/context.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/architecture/contracts.md",
+      "source_path": "docs/architecture/contracts.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "82f8e19e0fa8539b27a0a1414761a72cd9cad92160503633516b3a43c1a85b9c",
+      "projected_sha256": "4b65021885a8cca0b6bc8a105110d4eb20c32c605cdafa8a2f473237f31f4d8a",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": [
+        "verification-engine"
+      ]
+    },
+    {
+      "path": "docs/assets/architecture.svg",
+      "source_path": "docs/assets/architecture.svg",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "10b4b5d8a10155ac7de3f035214cbac10f170def5ba6adc8b266afc581e59fe8",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/assets/diagrams/architecture.mmd",
+      "source_path": "docs/assets/diagrams/architecture.mmd",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "84a3d10c7e91d27068581f57929e1d2ca8e0cefae9519a905d5fece8e28f8049",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/assets/execution.svg",
+      "source_path": "docs/assets/execution.svg",
+      "kind": "file_existence_placeholder",
+      "original_sha256": "4064c057d8dbde334c51e094e41b416c9f288b919dafecc3079038b5704e4c50",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Empty regular-file placeholder. Current whole-file digest records provenance; body is not delivered or tested.",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/decisions/f0-boundary-20261102.md",
+      "source_path": "docs/decisions/f0-boundary-20261102.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/decisions/licensing.md",
+      "source_path": "docs/decisions/licensing.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/decisions/local-persistence-proposal.md",
+      "source_path": "docs/decisions/local-persistence-proposal.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/decisions/open-questions.md",
+      "source_path": "docs/decisions/open-questions.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/decisions/product-bootstrap.md",
+      "source_path": "docs/decisions/product-bootstrap.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/decisions/skills-agents-discovery.md",
+      "source_path": "docs/decisions/skills-agents-discovery.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/decisions/version-update-policy.md",
+      "source_path": "docs/decisions/version-update-policy.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/design/components.md",
+      "source_path": "docs/design/components.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/design/reference-coverage.md",
+      "source_path": "docs/design/reference-coverage.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/design/surfaces.md",
+      "source_path": "docs/design/surfaces.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/design/windows-apps-analysis.md",
+      "source_path": "docs/design/windows-apps-analysis.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "docs/validation/f0-reconciliation-20261101/quality-proposal.md",
+      "source_path": "docs/validation/f0-reconciliation-20261101/quality-proposal.md",
+      "kind": "absent_origin_or_destination",
+      "original_sha256": null,
+      "projected_sha256": null,
+      "method": "Current absence preserved; no file materialized.",
+      "requested_fragments": []
+    },
+    {
+      "path": "scripts/README.md",
+      "source_path": "scripts/README.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/constitution.md",
+      "source_path": "sdd/constitution.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e88c9590766ab3f7abe8c87019268eda3326b5b7dac79501aa3d34615652259f",
+      "projected_sha256": "3f067c30b28d0198cee35b9a21240749592ea4d8e80a8f428b6c452c064d1eb4",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": [
+        "integridade-evid\u00eancia-e-autoriza\u00e7\u00e3o"
+      ]
+    },
+    {
+      "path": "sdd/decisions/coesao-governanca-separacao-instrucoes.md",
+      "source_path": "sdd/decisions/coesao-governanca-separacao-instrucoes.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/project.md",
+      "source_path": "sdd/project.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/specs/README.md",
+      "source_path": "sdd/specs/README.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/specs/agent-runtime.md",
+      "source_path": "sdd/specs/agent-runtime.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/specs/bootstrap.md",
+      "source_path": "sdd/specs/bootstrap.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/specs/f0-gate.md",
+      "source_path": "sdd/specs/f0-gate.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/specs/fluxo-sdd.md",
+      "source_path": "sdd/specs/fluxo-sdd.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/specs/local-task-ui.md",
+      "source_path": "sdd/specs/local-task-ui.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/specs/plugin-host.md",
+      "source_path": "sdd/specs/plugin-host.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/specs/verification-engine.md",
+      "source_path": "sdd/specs/verification-engine.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/COESAO-SDD-20261201.md",
+      "source_path": "sdd/tasks/COESAO-SDD-20261201.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "6e1473c04c5128ea8fc0a39d71331aa0cbac03ccde469527e1ad97742e8736d3",
+      "projected_sha256": "33336a2ad42a4ca32b68a9b18d6bd147d2e2d2206b3bc834eee810ac6e60aa0f",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": [
+        "revis\u00e3o-r3--2026-12-01",
+        "revis\u00e3o-r4--2026-12-01",
+        "revis\u00e3o-r5--2026-12-01"
+      ]
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/f0-spec-before.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/f0-spec-before.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/report.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/report.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/origin/report.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/origin/report.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/origin/report.md",
+      "source_path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/origin/report.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/FLUXO-SDD-20261130.md",
+      "source_path": "sdd/tasks/FLUXO-SDD-20261130.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/NAVEGACAO-MARCA-20261201.md",
+      "source_path": "sdd/tasks/NAVEGACAO-MARCA-20261201.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201.md",
+      "source_path": "sdd/tasks/PREFLIGHT-PERSISTENCIA-20261201.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204.md",
+      "source_path": "sdd/tasks/VARREDURA-20261204.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": []
+    },
+    {
+      "path": "sdd/workflow.md",
+      "source_path": "sdd/workflow.md",
+      "kind": "headings_links_projection",
+      "original_sha256": "a8021d5a777000b79eab927c1652f5b11dac6d00264c4a53073bef54c018df16",
+      "projected_sha256": "53538f29c5b35d6ce977898c78e27bcb220bfbd41b17728818f819d79b9df7fb",
+      "method": "Only unfenced headings and link targets, labels normalized to target; all narrative and code omitted",
+      "requested_fragments": [
+        "evid\u00eancia-e-retomada",
+        "opera\u00e7\u00f5es-git-e-permiss\u00f5es",
+        "papel-revisor-visual",
+        "verifica\u00e7\u00e3o-completa"
+      ]
+    }
+  ],
+  "materialized_at_utc": "2026-12-04T16:45:00.679350+00:00",
+  "storage": {
+    "kind": "ephemeral_materialization",
+    "delivery_root": "/tmp/ox-acceptance-r2-final-zuzr3hlh/link-corpus",
+    "canonical_repository": "/home/rodrigo/Projetos/ox",
+    "method": "Fresh current-byte material projection. Hashes describe the present canonical source and present projected bytes, not renewal of any previous acceptance. Historical snapshots and their canonical bindings remain unchanged.",
+    "limits": "The actual project/fixtures material exists only in /tmp. Repository manifests and fixture definitions are not a promise that the materialization persists. Original whole-file hashes cannot be recomputed from existence/headings projections alone."
+  }
+}

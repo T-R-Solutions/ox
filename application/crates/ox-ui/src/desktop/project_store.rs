@@ -10,12 +10,18 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 const MAGIC: &[u8; 8] = b"OXRECENT";
-const VERSION: u32 = 1;
+/// Format 1 stores paths only; format 2 adds the last opening time and the pin.
+/// Format 1 is read without loss and rewritten as format 2 on the next change.
+const LEGACY_VERSION: u32 = 1;
+const VERSION: u32 = 2;
 const MAX_ENTRIES: usize = 20;
+/// Pins are bounded below the entry cap so a new opening can always evict.
+pub(super) const MAX_PINNED: usize = 10;
 const MAX_PATH_BYTES: usize = 16 * 1024;
-const MAX_SNAPSHOT_BYTES: usize = 16 + MAX_ENTRIES * (4 + MAX_PATH_BYTES);
+const MAX_SNAPSHOT_BYTES: usize = 16 + MAX_ENTRIES * (4 + MAX_PATH_BYTES + 9);
 static NEXT_FILE: AtomicU64 = AtomicU64::new(0);
 
 pub(super) fn history_path() -> Result<PathBuf, String> {
@@ -34,6 +40,32 @@ fn state_path(xdg: Option<OsString>, home: Option<OsString>) -> Result<PathBuf, 
     Ok(root.join("ox/recent-projects.v1"))
 }
 
+/// One remembered project. `opened` is seconds since the Unix epoch and is
+/// unknown (`None`) for entries migrated from format 1.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) struct RecentEntry {
+    pub(super) path: PathBuf,
+    pub(super) opened: Option<u64>,
+    pub(super) pinned: bool,
+}
+
+impl RecentEntry {
+    #[cfg(test)]
+    pub(super) fn new(path: impl Into<PathBuf>, opened: Option<u64>, pinned: bool) -> Self {
+        Self {
+            path: path.into(),
+            opened,
+            pinned,
+        }
+    }
+}
+
+pub(super) fn now_seconds() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |elapsed| elapsed.as_secs())
+}
+
 pub(super) struct RecentStore {
     path: PathBuf,
 }
@@ -43,12 +75,16 @@ impl RecentStore {
         Self { path }
     }
 
-    pub(super) fn load(&self) -> Result<Vec<PathBuf>, String> {
+    pub(super) fn load(&self) -> Result<Vec<RecentEntry>, String> {
         let _lock = self.lock()?;
         self.read().map_err(ReadError::message)
     }
 
-    pub(super) fn record(&self, path: &Path) -> Result<Vec<PathBuf>, String> {
+    pub(super) fn record(&self, path: &Path) -> Result<Vec<RecentEntry>, String> {
+        self.record_at(path, now_seconds())
+    }
+
+    fn record_at(&self, path: &Path, now: u64) -> Result<Vec<RecentEntry>, String> {
         let canonical = fs::canonicalize(path)
             .map_err(|error| format!("Não foi possível localizar o projeto: {error}"))?;
         if !canonical.is_dir() {
@@ -57,24 +93,63 @@ impl RecentStore {
         validate_path(&canonical).map_err(|reason| format!("Projeto inválido: {reason}"))?;
         let _lock = self.lock()?;
         let mut entries = self.read().map_err(ReadError::message)?;
-        entries.retain(|entry| entry != &canonical);
-        entries.insert(0, canonical);
-        entries.truncate(MAX_ENTRIES);
+        let pinned = entries
+            .iter()
+            .any(|entry| entry.path == canonical && entry.pinned);
+        entries.retain(|entry| entry.path != canonical);
+        entries.insert(
+            0,
+            RecentEntry {
+                path: canonical,
+                opened: Some(now),
+                pinned,
+            },
+        );
+        // Evict the least recently opened unpinned reference. MAX_PINNED keeps
+        // at least one candidate besides the entry just opened.
+        while entries.len() > MAX_ENTRIES {
+            let index = entries
+                .iter()
+                .rposition(|entry| !entry.pinned)
+                .filter(|index| *index > 0)
+                .unwrap_or(entries.len() - 1);
+            entries.remove(index);
+        }
         self.publish(&entries)?;
         Ok(entries)
     }
 
-    pub(super) fn remove(&self, path: &Path) -> Result<Vec<PathBuf>, String> {
+    /// Pins or unpins a stored reference without changing its opening time.
+    pub(super) fn pin(&self, path: &Path, pinned: bool) -> Result<Vec<RecentEntry>, String> {
+        validate_path(path).map_err(|reason| format!("Caminho inválido: {reason}"))?;
+        let _lock = self.lock()?;
+        let mut entries = self.read().map_err(ReadError::message)?;
+        let count = entries.iter().filter(|entry| entry.pinned).count();
+        let entry = entries
+            .iter_mut()
+            .find(|entry| entry.path == path)
+            .ok_or("O projeto não está mais nos recentes.")?;
+        if pinned && !entry.pinned && count >= MAX_PINNED {
+            return Err(format!(
+                "Limite de {MAX_PINNED} projetos fixados atingido. Desafixe um projeto antes."
+            ));
+        }
+        entry.pinned = pinned;
+        self.publish(&entries)?;
+        Ok(entries)
+    }
+
+    pub(super) fn remove(&self, path: &Path) -> Result<Vec<RecentEntry>, String> {
         // Missing projects remain removable. UI passes the stored canonical identity.
         validate_path(path).map_err(|reason| format!("Caminho inválido: {reason}"))?;
         let _lock = self.lock()?;
         let mut entries = self.read().map_err(ReadError::message)?;
-        entries.retain(|entry| entry != path);
+        entries.retain(|entry| entry.path != path);
         self.publish(&entries)?;
         Ok(entries)
     }
 
-    pub(super) fn reset(&self) -> Result<Vec<PathBuf>, String> {
+    pub(super) fn reset(&self) -> Result<Vec<RecentEntry>, String> {
         let _lock = self.lock()?;
         match self.read() {
             Ok(_) => {}
@@ -121,7 +196,7 @@ impl RecentStore {
         Ok(LockedFile(lock))
     }
 
-    fn read(&self) -> Result<Vec<PathBuf>, ReadError> {
+    fn read(&self) -> Result<Vec<RecentEntry>, ReadError> {
         let Some(file) =
             open_regular(&self.path, false).map_err(|error| ReadError::Io(error.to_string()))?
         else {
@@ -134,7 +209,7 @@ impl RecentStore {
         decode(&bytes)
     }
 
-    fn publish(&self, entries: &[PathBuf]) -> Result<(), String> {
+    fn publish(&self, entries: &[RecentEntry]) -> Result<(), String> {
         let bytes = encode(entries);
         // Staging is unique; abandoned stages from interrupted processes are never
         // promoted on startup or mistaken for the committed snapshot.
@@ -359,7 +434,7 @@ fn validate_path(path: &Path) -> Result<(), &'static str> {
     Ok(())
 }
 
-fn encode(entries: &[PathBuf]) -> Vec<u8> {
+fn encode(entries: &[RecentEntry]) -> Vec<u8> {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(MAGIC);
     bytes.extend_from_slice(&VERSION.to_le_bytes());
@@ -368,19 +443,23 @@ fn encode(entries: &[PathBuf]) -> Vec<u8> {
             .expect("bounded snapshot entry count")
             .to_le_bytes(),
     );
-    for path in entries {
-        let text = path.to_str().expect("validated UTF-8 snapshot");
+    for entry in entries {
+        let text = entry.path.to_str().expect("validated UTF-8 snapshot");
         bytes.extend_from_slice(
             &u32::try_from(text.len())
                 .expect("validated bounded path length")
                 .to_le_bytes(),
         );
         bytes.extend_from_slice(text.as_bytes());
+        // Zero is reserved for "unknown"; a real opening at the epoch is not
+        // distinguishable and is displayed as unknown.
+        bytes.extend_from_slice(&entry.opened.unwrap_or(0).to_le_bytes());
+        bytes.push(u8::from(entry.pinned));
     }
     bytes
 }
 
-fn decode(bytes: &[u8]) -> Result<Vec<PathBuf>, ReadError> {
+fn decode(bytes: &[u8]) -> Result<Vec<RecentEntry>, ReadError> {
     let invalid = |reason: &str| ReadError::Corrupt(reason.into());
     if bytes.get(..8) != Some(MAGIC) {
         return Err(invalid("assinatura inválida ou truncada"));
@@ -392,14 +471,14 @@ fn decode(bytes: &[u8]) -> Result<Vec<PathBuf>, ReadError> {
         Some(u32::from_le_bytes(slice.try_into().ok()?))
     };
     let version = number().ok_or_else(|| invalid("versão truncada"))?;
-    if version != VERSION {
+    if version != VERSION && version != LEGACY_VERSION {
         return Err(ReadError::Unsupported(version));
     }
     let count = number().ok_or_else(|| invalid("contagem truncada"))? as usize;
     if count > MAX_ENTRIES || bytes.len() > MAX_SNAPSHOT_BYTES {
         return Err(invalid("limite de tamanho excedido"));
     }
-    let mut entries = Vec::with_capacity(count);
+    let mut entries: Vec<RecentEntry> = Vec::with_capacity(count);
     for _ in 0..count {
         let length = bytes
             .get(cursor..cursor + 4)
@@ -416,13 +495,37 @@ fn decode(bytes: &[u8]) -> Result<Vec<PathBuf>, ReadError> {
         let text = std::str::from_utf8(text).map_err(|_| invalid("UTF-8 inválido"))?;
         let path = PathBuf::from(text);
         validate_path(&path).map_err(invalid)?;
-        if entries.contains(&path) {
+        if entries.iter().any(|entry| entry.path == path) {
             return Err(invalid("caminho duplicado"));
         }
-        entries.push(path);
+        let (opened, pinned) = if version == LEGACY_VERSION {
+            (None, false)
+        } else {
+            let opened = bytes
+                .get(cursor..cursor + 8)
+                .ok_or_else(|| invalid("data truncada"))?;
+            cursor += 8;
+            let opened = u64::from_le_bytes(opened.try_into().expect("eight-byte slice"));
+            let flags = *bytes
+                .get(cursor)
+                .ok_or_else(|| invalid("marcação truncada"))?;
+            cursor += 1;
+            if flags > 1 {
+                return Err(invalid("marcação desconhecida"));
+            }
+            ((opened != 0).then_some(opened), flags == 1)
+        };
+        entries.push(RecentEntry {
+            path,
+            opened,
+            pinned,
+        });
     }
     if cursor != bytes.len() {
         return Err(invalid("bytes excedentes"));
+    }
+    if entries.iter().filter(|entry| entry.pinned).count() > MAX_PINNED {
+        return Err(invalid("fixados acima do limite"));
     }
     Ok(entries)
 }
@@ -457,6 +560,28 @@ mod tests {
     use std::sync::{Arc, Barrier};
 
     struct Fixture(PathBuf);
+
+    fn paths(entries: Vec<RecentEntry>) -> Vec<PathBuf> {
+        entries.into_iter().map(|entry| entry.path).collect()
+    }
+
+    fn plain(paths: &[PathBuf]) -> Vec<RecentEntry> {
+        paths
+            .iter()
+            .map(|path| RecentEntry::new(path.clone(), None, false))
+            .collect()
+    }
+
+    fn encode_v1(paths: &[&str]) -> Vec<u8> {
+        let mut bytes = MAGIC.to_vec();
+        bytes.extend_from_slice(&LEGACY_VERSION.to_le_bytes());
+        bytes.extend_from_slice(&u32::try_from(paths.len()).unwrap().to_le_bytes());
+        for path in paths {
+            bytes.extend_from_slice(&u32::try_from(path.len()).unwrap().to_le_bytes());
+            bytes.extend_from_slice(path.as_bytes());
+        }
+        bytes
+    }
 
     impl Fixture {
         fn new() -> Self {
@@ -522,25 +647,31 @@ mod tests {
         let second = fixture.project("second");
         fs::write(first.join("sentinel"), b"keep").unwrap();
         let store = fixture.store();
-        assert_eq!(store.load().unwrap(), Vec::<PathBuf>::new());
-        store.record(&first).unwrap();
-        store.record(&second).unwrap();
+        assert_eq!(store.load().map(paths).unwrap(), Vec::<PathBuf>::new());
+        store.record(&first).map(paths).unwrap();
+        store.record(&second).map(paths).unwrap();
         assert_eq!(
-            store.record(&first).unwrap(),
+            store.record(&first).map(paths).unwrap(),
             vec![first.clone(), second.clone()]
         );
         assert_eq!(
-            fixture.store().load().unwrap(),
+            fixture.store().load().map(paths).unwrap(),
             vec![first.clone(), second.clone()]
         );
         fs::remove_dir(&second).unwrap();
         assert_eq!(
-            fixture.store().remove(&second).unwrap(),
+            fixture.store().remove(&second).map(paths).unwrap(),
             vec![first.clone()]
         );
         assert_eq!(fs::read(first.join("sentinel")).unwrap(), b"keep");
-        assert_eq!(fixture.store().remove(&second).unwrap(), vec![first]);
-        assert_eq!(fixture.store().reset().unwrap(), Vec::<PathBuf>::new());
+        assert_eq!(
+            fixture.store().remove(&second).map(paths).unwrap(),
+            vec![first]
+        );
+        assert_eq!(
+            fixture.store().reset().map(paths).unwrap(),
+            Vec::<PathBuf>::new()
+        );
     }
 
     #[test]
@@ -549,11 +680,11 @@ mod tests {
         let mut projects = Vec::new();
         for index in 0..23 {
             let path = fixture.project(&format!("project-{index}"));
-            fixture.store().record(&path).unwrap();
+            fixture.store().record(&path).map(paths).unwrap();
             projects.push(path);
         }
         let expected: Vec<_> = projects.iter().rev().take(20).cloned().collect();
-        assert_eq!(fixture.store().load().unwrap(), expected);
+        assert_eq!(fixture.store().load().map(paths).unwrap(), expected);
         assert!(projects.iter().all(|path| path.is_dir()));
     }
 
@@ -566,8 +697,11 @@ mod tests {
         let real = fixture.project("real");
         let alias = fixture.0.join("alias");
         symlink(&real, &alias).unwrap();
-        fixture.store().record(&real).unwrap();
-        assert_eq!(fixture.store().record(&alias).unwrap(), vec![real]);
+        fixture.store().record(&real).map(paths).unwrap();
+        assert_eq!(
+            fixture.store().record(&alias).map(paths).unwrap(),
+            vec![real]
+        );
         let invalid = fixture.0.join(OsString::from_vec(vec![255]));
         fs::create_dir(&invalid).unwrap();
         let before = fs::read(fixture.store().path).unwrap();
@@ -590,7 +724,7 @@ mod tests {
     fn corrupt_history_requires_explicit_reset_with_exact_retained_backups() {
         let fixture = Fixture::new();
         let store = fixture.store();
-        store.load().unwrap();
+        store.load().map(paths).unwrap();
         let project = fixture.project("project");
         let corrupt = b"damaged\0history";
         fs::write(&store.path, corrupt).unwrap();
@@ -598,8 +732,8 @@ mod tests {
         assert!(store.record(&project).is_err());
         assert!(store.remove(&project).is_err());
         assert_eq!(fs::read(&store.path).unwrap(), corrupt);
-        store.reset().unwrap();
-        assert_eq!(store.load().unwrap(), Vec::<PathBuf>::new());
+        store.reset().map(paths).unwrap();
+        assert_eq!(store.load().map(paths).unwrap(), Vec::<PathBuf>::new());
         let backups = || {
             fs::read_dir(store.parent().unwrap())
                 .unwrap()
@@ -610,10 +744,10 @@ mod tests {
         let original_backup = backups().pop().unwrap();
         assert_eq!(fs::read(&original_backup).unwrap(), corrupt);
         fs::write(&store.path, b"second corruption").unwrap();
-        store.reset().unwrap();
+        store.reset().map(paths).unwrap();
         assert_eq!(backups().len(), 2);
         assert_eq!(fs::read(original_backup).unwrap(), corrupt);
-        store.reset().unwrap();
+        store.reset().map(paths).unwrap();
         assert_eq!(backups().len(), 2);
     }
 
@@ -621,9 +755,9 @@ mod tests {
     fn unknown_version_is_never_overwritten_even_by_reset() {
         let fixture = Fixture::new();
         let store = fixture.store();
-        store.load().unwrap();
+        store.load().map(paths).unwrap();
         let project = fixture.project("project");
-        for version in [0u32, 2, u32::MAX] {
+        for version in [0u32, 3, u32::MAX] {
             let mut bytes = MAGIC.to_vec();
             bytes.extend_from_slice(&version.to_le_bytes());
             // An incomplete future format must still be recognized as unsupported.
@@ -639,7 +773,7 @@ mod tests {
 
     #[test]
     fn every_truncation_and_malformed_bound_is_rejected() {
-        let snapshot = encode(&[PathBuf::from("/one"), PathBuf::from("/two")]);
+        let snapshot = encode(&plain(&[PathBuf::from("/one"), PathBuf::from("/two")]));
         for length in 0..snapshot.len() {
             assert!(
                 decode(&snapshot[..length]).is_err(),
@@ -660,26 +794,156 @@ mod tests {
             bytes[16..20].copy_from_slice(&length.to_le_bytes());
             assert!(decode(&bytes).is_err());
         }
-        assert!(decode(&encode(&["/same".into(), "/same".into()])).is_err());
-        assert!(decode(&encode(&["relative".into()])).is_err());
-        assert!(decode(&encode(&["/path/../escape".into()])).is_err());
-        assert!(decode(&encode(&["/path/./child".into()])).is_err());
-        assert!(decode(&encode(&["/path//child".into()])).is_err());
-        assert!(decode(&encode(&["/null\0value".into()])).is_err());
+        assert!(decode(&encode(&plain(&["/same".into(), "/same".into()]))).is_err());
+        assert!(decode(&encode(&plain(&["relative".into()]))).is_err());
+        assert!(decode(&encode(&plain(&["/path/../escape".into()]))).is_err());
+        assert!(decode(&encode(&plain(&["/path/./child".into()]))).is_err());
+        assert!(decode(&encode(&plain(&["/path//child".into()]))).is_err());
+        assert!(decode(&encode(&plain(&["/null\0value".into()]))).is_err());
         let longest = PathBuf::from(format!("/{}", "a".repeat(MAX_PATH_BYTES - 1)));
-        assert!(decode(&encode(&[longest])).is_ok());
+        assert!(decode(&encode(&plain(&[longest]))).is_ok());
         let excessive = PathBuf::from(format!("/{}", "a".repeat(MAX_PATH_BYTES)));
-        assert!(decode(&encode(&[excessive])).is_err());
-        let mut invalid_utf8 = encode(&["/a".into()]);
-        *invalid_utf8.last_mut().unwrap() = 255;
+        assert!(decode(&encode(&plain(&[excessive]))).is_err());
+        let mut invalid_utf8 = encode(&plain(&["/a".into()]));
+        // The last path byte precedes the eight-byte date and the flag byte.
+        let at = invalid_utf8.len() - 10;
+        invalid_utf8[at] = 255;
         assert!(decode(&invalid_utf8).is_err());
+    }
+
+    #[test]
+    fn legacy_format_is_read_without_loss_and_rewritten_as_format_two() {
+        let fixture = Fixture::new();
+        let store = fixture.store();
+        store.load().unwrap();
+        let old = fixture.project("old");
+        let missing = fixture.0.join("gone");
+        let legacy = encode_v1(&[old.to_str().unwrap(), missing.to_str().unwrap()]);
+        fs::write(&store.path, &legacy).unwrap();
+        assert_eq!(
+            store.load().unwrap(),
+            vec![
+                RecentEntry::new(old.clone(), None, false),
+                RecentEntry::new(missing.clone(), None, false)
+            ]
+        );
+        assert_eq!(
+            fs::read(&store.path).unwrap(),
+            legacy,
+            "reading never rewrites"
+        );
+        let new = fixture.project("new");
+        let entries = store.record_at(&new, 1_765_000_000).unwrap();
+        assert_eq!(
+            entries,
+            vec![
+                RecentEntry::new(new, Some(1_765_000_000), false),
+                RecentEntry::new(old, None, false),
+                RecentEntry::new(missing, None, false)
+            ]
+        );
+        let bytes = fs::read(&store.path).unwrap();
+        assert_eq!(bytes[8..12], VERSION.to_le_bytes());
+        assert_eq!(store.load().unwrap(), entries);
+    }
+
+    #[test]
+    fn opening_time_and_pin_persist_and_reopening_keeps_the_pin() {
+        let fixture = Fixture::new();
+        let store = fixture.store();
+        let first = fixture.project("first");
+        let second = fixture.project("second");
+        store.record_at(&first, 100).unwrap();
+        store.record_at(&second, 200).unwrap();
+        let pinned = store.pin(&first, true).unwrap();
+        assert_eq!(
+            pinned,
+            vec![
+                RecentEntry::new(second.clone(), Some(200), false),
+                RecentEntry::new(first.clone(), Some(100), true)
+            ]
+        );
+        assert_eq!(fixture.store().load().unwrap(), pinned);
+        let reopened = store.record_at(&first, 300).unwrap();
+        assert_eq!(
+            reopened[0],
+            RecentEntry::new(first.clone(), Some(300), true)
+        );
+        assert_eq!(
+            store.pin(&first, false).unwrap()[0],
+            RecentEntry::new(first, Some(300), false)
+        );
+        let before = fs::read(&store.path).unwrap();
+        assert!(store.pin(&fixture.0.join("absent"), true).is_err());
+        assert!(store.pin(Path::new("relative"), true).is_err());
+        assert_eq!(fs::read(&store.path).unwrap(), before);
+        let now = now_seconds();
+        let recorded = store.record(&second).unwrap();
+        assert!(recorded[0].opened.is_some_and(|opened| opened >= now));
+    }
+
+    #[test]
+    fn pin_cap_is_enforced_and_eviction_never_drops_a_pin() {
+        let fixture = Fixture::new();
+        let store = fixture.store();
+        let mut projects = Vec::new();
+        for index in 0..=MAX_PINNED {
+            let path = fixture.project(&format!("pinned-{index}"));
+            store.record_at(&path, 10 + index as u64).unwrap();
+            projects.push(path);
+        }
+        for path in &projects[..MAX_PINNED] {
+            store.pin(path, true).unwrap();
+        }
+        let before = fs::read(&store.path).unwrap();
+        assert!(
+            store
+                .pin(&projects[MAX_PINNED], true)
+                .unwrap_err()
+                .contains("Limite")
+        );
+        assert_eq!(fs::read(&store.path).unwrap(), before);
+        for index in 0..30u64 {
+            let path = fixture.project(&format!("later-{index}"));
+            store.record_at(&path, 1_000 + index).unwrap();
+        }
+        let entries = store.load().unwrap();
+        assert_eq!(entries.len(), MAX_ENTRIES);
+        for path in &projects[..MAX_PINNED] {
+            assert!(
+                entries
+                    .iter()
+                    .any(|entry| &entry.path == path && entry.pinned)
+            );
+        }
+        // The unpinned oldest reference is evicted first; the newest stays first.
+        assert!(
+            !entries
+                .iter()
+                .any(|entry| entry.path == projects[MAX_PINNED])
+        );
+        assert_eq!(entries[0].opened, Some(1_029));
+    }
+
+    #[test]
+    fn format_two_rejects_unknown_flags_and_excess_pins() {
+        let mut flags = encode(&[RecentEntry::new("/one", Some(5), true)]);
+        assert_eq!(decode(&flags).ok().unwrap()[0].opened, Some(5));
+        *flags.last_mut().unwrap() = 2;
+        assert!(decode(&flags).is_err());
+        let excessive: Vec<_> = (0..=MAX_PINNED)
+            .map(|index| RecentEntry::new(format!("/p{index}"), Some(1), true))
+            .collect();
+        assert!(decode(&encode(&excessive)).is_err());
+        let zero = encode(&[RecentEntry::new("/z", Some(0), false)]);
+        assert_eq!(decode(&zero).ok().unwrap()[0].opened, None);
     }
 
     #[test]
     fn oversized_corruption_is_bounded_and_reset_preserves_original_without_copy() {
         let fixture = Fixture::new();
         let store = fixture.store();
-        store.load().unwrap();
+        store.load().map(paths).unwrap();
         let mut oversized = encode(&[]);
         oversized.resize(MAX_SNAPSHOT_BYTES + 4096, 42);
         fs::write(&store.path, &oversized).unwrap();
@@ -696,11 +960,11 @@ mod tests {
         let second = fixture.project("second");
         let a = fixture.store();
         let b = fixture.store();
-        a.load().unwrap();
-        b.load().unwrap();
-        a.record(&first).unwrap();
+        a.load().map(paths).unwrap();
+        b.load().map(paths).unwrap();
+        a.record(&first).map(paths).unwrap();
         assert_eq!(
-            b.record(&second).unwrap(),
+            b.record(&second).map(paths).unwrap(),
             vec![second.clone(), first.clone()]
         );
         let third = fixture.project("third");
@@ -721,7 +985,7 @@ mod tests {
             .filter_map(|(path, result)| result.ok().map(|_| path))
             .collect();
         assert_ne!(successful, Vec::<PathBuf>::new());
-        let loaded = fixture.store().load().unwrap();
+        let loaded = fixture.store().load().map(paths).unwrap();
         assert_eq!(loaded.len(), 2 + successful.len());
         assert!(loaded.contains(&first) && loaded.contains(&second));
         assert!(successful.iter().all(|path| loaded.contains(path)));
@@ -740,7 +1004,7 @@ mod tests {
         fixture.child("busy");
         drop(lock);
         fixture.child("record");
-        assert_eq!(store.load().unwrap(), vec![project]);
+        assert_eq!(store.load().map(paths).unwrap(), vec![project]);
     }
 
     #[test]
@@ -748,11 +1012,11 @@ mod tests {
         let fixture = Fixture::new();
         let first = fixture.project("first");
         let second = fixture.project("second");
-        fixture.store().record(&first).unwrap();
+        fixture.store().record(&first).map(paths).unwrap();
         fixture.child("exit-before-rename");
-        assert_eq!(fixture.store().load().unwrap(), vec![first]);
+        assert_eq!(fixture.store().load().map(paths).unwrap(), vec![first]);
         fixture.child("exit-after-rename");
-        assert_eq!(fixture.store().load().unwrap(), vec![second]);
+        assert_eq!(fixture.store().load().map(paths).unwrap(), vec![second]);
         // The abandoned stage is retained and never automatically promoted/deleted.
         assert!(
             fs::read_dir(fixture.store().parent().unwrap())
@@ -775,7 +1039,8 @@ mod tests {
             "exit-before-rename" | "exit-after-rename" => {
                 let _lock = store.lock().unwrap();
                 let (stage, mut file) = store.exclusive_file("stage").unwrap();
-                file.write_all(&encode(&[root.join("second")])).unwrap();
+                file.write_all(&encode(&plain(&[root.join("second")])))
+                    .unwrap();
                 file.sync_all().unwrap();
                 if kind == "exit-after-rename" {
                     fs::rename(stage, &store.path).unwrap();
@@ -795,7 +1060,7 @@ mod tests {
         use std::os::unix::net::UnixListener;
         let fixture = Fixture::new();
         let store = fixture.store();
-        store.load().unwrap();
+        store.load().map(paths).unwrap();
         let sentinel = fixture.0.join("sentinel");
         fs::write(&sentinel, b"keep").unwrap();
         symlink(&sentinel, &store.path).unwrap();

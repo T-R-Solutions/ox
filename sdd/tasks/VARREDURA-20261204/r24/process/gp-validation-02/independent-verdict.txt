@@ -1,0 +1,67 @@
+**GP-01: APPROVED para promover exclusivamente a alteração proposta de diagnóstico. Aceite integral do pedido: INCONCLUSIVE.** A aprovação focal não autentica a falha original nem demonstra sua correção funcional.
+
+Não recebi histórico, identidades, atribuições ou instruções de outros integrantes desta execução fora do pacote. Não houve contato incidental que exigisse interromper a observação.
+
+Os **17 arquivos** passaram na conferência inicial e final de tamanho e SHA-256. Nenhum material foi alterado. Não executei automação, descoberta real de testes, runner global, scanners completos, Git ou acesso ao checkout original.
+
+O contrato observado sustenta a alteração:
+
+| Afirmação | Fonte/localizador | SHA-256, prefixo |
+|---|---|---|
+| O comando nominal de governança usa `run-tests.py --group`, sem solicitar relatório | `scripts/lib/registry.sh:124` | `26a1ce6c3b9e` |
+| A seleção de grupo depende da interface e do escopo; o caminho direto executa o argv nominal | `scripts/automate.sh:62–63,151–168` | `112d080d22a4` |
+| O produtor retorna conforme `wasSuccessful()`; timings são opcionais e abertos com exclusividade | `tools/governance/scripts/run-tests.py:68–88` | `cc6d9abfa079` |
+| O executor captura streams separados e classifica exit não zero como `failed`, exceto 126/127 como `blocked` | `scripts/lib/process.sh:23,44–55` | `6f1509e6a733` |
+| O original associa ao estado genérico a alternativa “relatório inválido” | `scripts/lib/progress.sh:453–460` | `695d68dac7c0` |
+| O candidato especializa somente `governance-tests/failed` | `progress.candidate.sh:462–464` | `1c357e39fa86` |
+| Scanners têm validação própria de relatório | `scripts/lib/reports.sh:4–46,75–139` | `9a81bc5d2001` |
+
+Os hashes completos permanecem no manifesto conferido. Os localizadores descrevem fontes inspecionadas, sem inferir execução. O catálogo não integra o pacote; portanto, não confirmei a seleção efetiva da execução original nem eventuais configurações externas ao caminho nominal.
+
+O diff contém somente três linhas adicionais. O novo resumo identifica falha na execução dos testes de governança e mantém **“causa não determinada”**. Não atribui a falha a assertion, infraestrutura ou relatório específico. Brutos, exits, classificação de estados e parser não são modificados pelo diff.
+
+Os testes executados produziram estes resultados. `D` designa `sdd/tasks/VARREDURA-20261204/r24/governance-diagnostic`; todos os comandos Python usaram `PYTHONDONTWRITEBYTECODE=1 python3 -B`.
+
+| Comando/método | Exit efetivo | Observação e limite |
+|---|---:|---|
+| Verificação Python dos 17 membros contra o manifesto, antes/depois | 0 / 0 | Todos íntegros |
+| `python -B …`, tentativa inicial | 127 | Executável `python` indisponível; usado `python3` |
+| `python3 -B D/test_governance_progress_candidate.py` | 1 | 5 testes externos: 1 failure e 5 errors; fixtures bloqueadas por ausência de temporário gravável |
+| `python3 -B D/test_progress_synthetic.py` | 1 | 10 testes, 13 errors de subcasos pela mesma restrição |
+| Harness importando somente `ProducerContract` e `ConsumerContract` da probe | 1 | 4 testes, 12 errors de subcasos pela mesma restrição |
+| `ProducerContract` com arquivos temporários em memória e descoberta mockada | 0 | 3 testes passaram: resultados, grupos e preservação de timings existentes |
+| Controles próprios do produtor, sem `--timings` | 0 | Sucesso/skip retornaram 0; failure/error retornaram 1; stdout vazio |
+| Primeiro harness diferencial | 1 | Não usado como evidência de defeito; repetido com duração estabilizada |
+| Harness diferencial com Bash/jq reais e entradas JSON em memória | 0 | 192 pares: 189 idênticos e 3 diferenças esperadas; mais 3 pares de cancelamento e 1 de erro de scanner preservados |
+| Parser real `strict_json` → `finding_count` → `assess`, com leitura de fixture em memória | 0, controle completo | Fixture válida: exit 0; truncada, schema inválido, erros de scanner e chave duplicada: exit 1 cada |
+| Controles próprios de `support` na fronteira `subprocess.run` | 0 | Filtro, defaults, overrides vazios, argv, captura, timeout, retorno e propagação de falha passaram |
+| `bash -n` em original, candidato, process, reports, registry e automate | 0 cada | Somente análise sintática |
+
+Ambiente observado: Python 3.13.18, Bash 5.3.20 e jq 1.8.2. A versão do Codex CLI foi informada pelo pedido, sem verificação independente.
+
+O `main()` da probe **não foi chamado**: ele tentaria ler `scripts/lib/backends.sh`, ausente do manifesto, e gravar recibos. Suas classes foram selecionadas explicitamente. Nenhuma descoberta real ocorreu.
+
+As tentativas com arquivos reais **não passaram** e permanecem registradas como bloqueadas pelo ambiente. Nos controles alternativos, Bash e jq executaram funções de produção sem alteração; foram substituídas as fronteiras de leitura de fixtures e, no produtor, descoberta e escrita de timings. Isso não equivale a integração com arquivos reais. As saídas longas das tentativas bloqueadas sofreram truncamento pelo transporte da ferramenta; não foi gravado recibo adicional.
+
+A matriz do pedido integral permanece:
+
+| Pedido → critério | Estado | Observado, esperado e condição de retomada |
+|---|---|---|
+| Links e retomada de registros → AC-01 | UNVERIFIED | Testes de streams examinados; execução direta bloqueada. Faltam oráculos atuais de links históricos, inválidos e evidência alterada. |
+| Clippy, Deny, Trivy, Grype, OSV → AC-02 | UNVERIFIED | Sem grafo ou execução autorizada desses gates. Retomar com entradas e resultados qualificados. |
+| Ruff, Bandit, RustSec → AC-03 | UNVERIFIED | Não há bindings, recibo de base e checks suficientes para julgar a remediação, inclusive das 445 ocorrências informadas. |
+| Gitleaks, history, Opengrep, malware → AC-04 | UNVERIFIED | O controle do parser não prova remediação de achados. Necessários metadados e ocorrências autorizadas. |
+| Rastreabilidade das 14 fases → AC-05 | INCONCLUSIVE | GP-01 e preservação do pacote observados; faltam correspondências e recibos das demais fases. Nenhuma aprovação histórica foi renovada. |
+| SVG, renderer e comportamento nativo → AC-06 | UNVERIFIED | Sem assets, buffers, fontes e jornadas X11/Wayland pertinentes. |
+| Integridade dos inputs Cargo → AC-07 | UNVERIFIED | Sem seleção, mutações e execução focal Machete. |
+| Exclusão Opengrep ancorada → AC-08 | UNVERIFIED | Constante e argv inspecionados; faltam fixture nativa e controles exigidos de alvos. |
+| Execução completa estabilizada → AC-09 | UNVERIFIED | Recibo do mantenedor ausente; runner completo não executado. |
+| Repetição do fluxo SDD → AC-10 | INCONCLUSIVE | Esta observação preserva pendências; faltam eventos recortados para demonstrar o ciclo integral. |
+| Origem documental dos relatórios → AC-11 | INCONCLUSIVE | Cadeia técnica nominal examinada; faltam contratos documentais qualificados de Ox/Toolbox. |
+| Revalidação dos 12 blobs → AC-12 | UNVERIFIED | Os 17 membros deste pacote não substituem os 12 blobs, auxiliares e árvores exigidos. |
+| Pesquisa e proveniência dos insumos → AC-13 | UNVERIFIED | Documentos e objetos nominais necessários não foram fornecidos; nenhuma ausência global foi presumida. |
+| Helper shell e ambiente → AC-14 | INCONCLUSIVE | Comportamento atual passou nos mocks; faltam versão anterior e chamadores suficientes para a comparação integral. |
+
+**Requisito sem AC próprio:** a distinção focal entre falha de execução de governança e rejeição de relatório de scanner, GP-01, foi observada e aprovada. Não identifiquei outra omissão de requisito na correspondência apresentada.
+
+A promoção do candidato é tecnicamente adequada **para essa correção de apresentação**. O fechamento integral continua pendente dos materiais e observações indicados na matriz. A captura real de streams e os dez casos sintéticos completos devem ser retomados em ambiente com temporários graváveis autorizados; isso não exige executar automação global nem descobrir classes reais.

@@ -1,0 +1,2 @@
+def report():
+    return run('coverage-report', ['cargo', 'llvm-cov', 'report', '--locked', '--offline', '--json', '--skip-functions'], destination=OUT / 'coverage.json')

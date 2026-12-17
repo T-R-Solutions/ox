@@ -1,0 +1,47 @@
+test_contaminated_environment_is_selected_and_success_contract_retained (__main__.ScanEnvironmentTests.test_contaminated_environment_is_selected_and_success_contract_retained) ... FAIL
+test_defaults_without_home_or_tmpdir (__main__.ScanEnvironmentTests.test_defaults_without_home_or_tmpdir) ... FAIL
+test_finding_exit_and_json_are_retained (__main__.ScanEnvironmentTests.test_finding_exit_and_json_are_retained) ... FAIL
+test_invalid_json_propagates (__main__.ScanEnvironmentTests.test_invalid_json_propagates) ... ok
+test_other_exit_preserves_diagnostic_error (__main__.ScanEnvironmentTests.test_other_exit_preserves_diagnostic_error) ... ok
+test_timeout_and_process_exception_propagate (__main__.ScanEnvironmentTests.test_timeout_and_process_exception_propagate) ... ok
+
+======================================================================
+FAIL: test_contaminated_environment_is_selected_and_success_contract_retained (__main__.ScanEnvironmentTests.test_contaminated_environment_is_selected_and_success_contract_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py", line 72, in test_contaminated_environment_is_selected_and_success_contract_retained
+    self.assertEqual(self.invoke(), (0, []))
+                     ~~~~~~~~~~~^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py", line 56, in invoke
+    self.assertIn("env", kwargs, "scanner environment must be selected explicitly")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-gitleaks-exact-dmcztr3l'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be selected explicitly
+
+======================================================================
+FAIL: test_defaults_without_home_or_tmpdir (__main__.ScanEnvironmentTests.test_defaults_without_home_or_tmpdir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py", line 79, in test_defaults_without_home_or_tmpdir
+    self.assertEqual(self.invoke(environ={"GITLEAKS_CONFIG": "fake"}), (0, []))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py", line 56, in invoke
+    self.assertIn("env", kwargs, "scanner environment must be selected explicitly")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-gitleaks-exact-z7b07dpj'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be selected explicitly
+
+======================================================================
+FAIL: test_finding_exit_and_json_are_retained (__main__.ScanEnvironmentTests.test_finding_exit_and_json_are_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py", line 76, in test_finding_exit_and_json_are_retained
+    self.assertEqual(self.invoke(1, json.dumps(finding)), (1, finding))
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_scan_environment.py", line 56, in invoke
+    self.assertIn("env", kwargs, "scanner environment must be selected explicitly")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'env' not found in {'cwd': PosixPath('/tmp/ox-gitleaks-exact-wf_90kv7'), 'text': True, 'capture_output': True, 'timeout': 30, 'check': False} : scanner environment must be selected explicitly
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+FAILED (failures=3)

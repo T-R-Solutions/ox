@@ -1,11 +1,10 @@
 """Summarize an explicitly selected Wayland measurement directory."""
 
-from pathlib import Path
 import argparse
-from hashlib import sha256
 import json
 import re
-
+from hashlib import sha256
+from pathlib import Path
 
 FRAME = re.compile(
     r"^OX_F0_CLIENT_FRAME pid=(?P<pid>\d+) window=\S+ "
@@ -40,20 +39,29 @@ def summarize_cell(folder):
         if next_frame is not None:
             item["next_valid_frame_line"] = next_frame["line"]
             item["next_valid_frame_unix_ns"] = int(next_frame["time"])
-    key = (samples["pid"], *samples["physical_client_size"],
-           *samples["logical_size"], samples["scale"])
+    key = (
+        samples["pid"],
+        *samples["physical_client_size"],
+        *samples["logical_size"],
+        samples["scale"],
+    )
     matching = []
     invalid = []
     for index, trial in enumerate(trials):
         interval = [
-            frame for frame in frames
+            frame
+            for frame in frames
             if trial["start_unix_ns"] <= int(frame["time"]) <= trial["observed_unix_ns"]
         ]
         durations = []
         for frame in interval:
             identity = (
-                int(frame["pid"]), int(frame["pw"]), int(frame["ph"]),
-                float(frame["lw"]), float(frame["lh"]), float(frame["scale"]),
+                int(frame["pid"]),
+                int(frame["pw"]),
+                int(frame["ph"]),
+                float(frame["lw"]),
+                float(frame["lh"]),
+                float(frame["scale"]),
             )
             if frame["ok"] == "true" and identity == key:
                 durations.append(float(frame["ms"]))

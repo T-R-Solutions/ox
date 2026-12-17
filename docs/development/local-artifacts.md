@@ -25,6 +25,14 @@ sucesso do check. A política não promete preservação permanente de evidênci
 
 Caches operacionais Cargo, ferramentas e RustSec ficam em `.cache/ox/`; não são
 backups. O preparo RustSec elimina staging com falha e gerações substituídas.
+`.cache/ox/` contém somente `cargo-home` (inclui o `cargo-geiger` com hash
+vinculado), `security`, `security-tools`, `rustsec` e `cargo-geiger-patch` (fonte
+do patch `0.14.0+ox.1`, sem build). Builds de ferramentas, reparos e `target`
+avulsos usam o temporário do sistema e são apagados ao terminar. Em
+`application/target`, não criar diretórios de build nomeados por task ou rodada
+(`CARGO_TARGET_DIR=application/target/<nome>`); use o `target` padrão ou um
+temporário descartável. Em 11/12/2026 foram removidos ~3,4 GB de
+`.cache/ox/geiger-repair` e ~18 GB de `application/target` com essas sobras.
 Referências originais de design foram movidas para `.inputs/design/`, sem cópia.
 Esses caminhos são ignorados pelo Git. Fontes e alterações não commitadas no
 checkout não são apagadas. Não usar `.local` como destino de scripts avulsos,

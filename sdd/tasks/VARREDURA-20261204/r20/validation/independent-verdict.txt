@@ -1,0 +1,141 @@
+A evidência é **tecnicamente suficiente para os dois candidatos exatos no recorte examinado**, sem promoção nem atualização de pins. O pedido completo permanece **INCONCLUSIVE**: não há suporte para declarar todos os erros corrigidos e verificados.
+
+A avaliação foi independente e somente leitura, usando `software-testing` e `application-security` como método. As 202 identidades do manifesto conferiram antes e depois das observações. Nenhum arquivo foi gravado.
+
+**Decisões focais**
+
+| Foco | Estado | Observado versus esperado |
+|---|---|---|
+| GC-01 | APPROVED | Contraparte de 291 bytes coincide com o pin histórico selecionado, com as cópias entregues e com a reconstrução independente pelos dois digests Rust e pela função pura. O relatório original completo não foi reconstruído nem autenticado. |
+| GC-02 | APPROVED | A candidata é exatamente a original acrescida dos 943 bytes de `additions.toml`. Todos os campos antigos e os 219 registros foram preservados; existem somente dois novos registros AND, vinculando `generic-api-key`, caminho exato e linha completa. Descrições e comentários foram tratados como configuração, sem autoridade de aprovação. |
+| GC-03 | APPROVED no envelope nativo relativo | Os 19 scans produziram os exits e findings esperados. A correspondência literal de `/project/` foi examinada separadamente; sua execução nativa em contêiner permanece UNVERIFIED. |
+| LC-01 | APPROVED no corpus projetado | Foram conferidas as 107 ocorrências das 31 fontes explicitamente selecionadas. O preimage apresenta um link inválido; o mapa atual resolve esse link. Contrapartes movida e duplicada são rejeitadas pelo digest integral. |
+| EV-01 | APPROVED na fronteira simulada | O candidato filtra entradas ambientes, preserva configurações selecionadas, overrides explícitos, argv, captura, timeout e retorno. A referência falha nos controles discriminantes. Nenhum Bash ou método físico foi executado. |
+| DR-01 | APPROVED como pesquisa delimitada | Recibo localizado, projeção reconstruída e diagnósticos ainda insuficientes foram distinguidos com fontes e limites. Isso não comprova uma execução completa nova. |
+
+A política SHA-256 **`47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d`** tem evidência técnica suficiente para uma decisão posterior de promoção desses bytes. Esta rodada não a promove e não afirma cobertura nativa de caminhos absolutos de contêiner.
+
+A fonte SHA-256 **`2964f7a59474c84468b55f7dd76c5d67e8be37c1beeb3e7ba5565499eed43768`** tem evidência suficiente para um posterior repin da revisão estática **desse arquivo**. Os gates Ruff/Bandit e seus bindings atuais não foram executados. **B603 permanece fora de qualquer supressão**: a chamada real a `subprocess.run` continua em `environment/test_snapshots.py:66`, sem marcador `nosec`.
+
+**Inputs efetivamente usados e identidades**
+
+| Input e papel | Identidade observada |
+|---|---|
+| `manifest.json`, inventário do pacote | 202 entradas; SHA-256 `e5c93384a1ba5f44d1e686bedf740d0656c2b4c98a86d3647f35b3f607bdc7a1` |
+| Política original, configuração de referência | 93.481 bytes; `18b01dc84c1a621eb9cc5b9d468e5acb87e26ff97aefa9a6e26369bd7fd2bc3b` |
+| Política candidata, objeto julgado | 94.424 bytes; `47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d` |
+| Harness de referência | 16.128 bytes; `90a6af49c91bb460ef89c2980c310ca5eb219bfe2474288fd0743d8433e7b942` |
+| Harness candidato, objeto julgado | 16.106 bytes; `2964f7a59474c84468b55f7dd76c5d67e8be37c1beeb3e7ba5565499eed43768` |
+| `environment/support.py`, dependência examinada | `4da516cedc3c116eb84b18eb18ff84804e9b1b2d06523892074c7b86f96c114b` |
+| `environment/test_shell_environment.py`, oráculo criticamente inspecionado | `b7f9bce9e4773d6b2888e0fabceb14445eed3bbedc7be1dfc4b542c8e9ca844d` |
+| Contraparte histórica selecionada, payload projetado | 291 bytes; `70be457cfb5cef5077900e163f2289f648384785d04f86a5fe3b2512d6e9a487` |
+| Gitleaks, executável externo exato autorizado | `88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509` |
+| Mapas privados, preimage e atual | `2f7d564986952854532a827431d0dcba80821bf021df1dfdee9ff8824a37c0bc` → `ec39442c4bae589621452146ff7a9add3f5dd1eb23084cf0d98f012906760dfb` |
+| Consolidado externo nominado, somente projeção fechada | 4.799 bytes; `8885359a3fa721d5fad6b8aef6aa11ea9279adb6b903e26c530b0abbf3451b31` |
+
+Os dois arquivos Rust foram usados exclusivamente como oráculos de digest. As 28 projeções de callers são inventário sintático parcial, não prova dos corpos omitidos. Os demais inputs locais tiveram tamanho e digest conferidos contra o manifesto; seus pins não representam autenticação externa dos documentos originais.
+
+O pin histórico identifica um **membro selecionado projetado**, distinto da fonte integral de origem. A receita fornecida é `project_machete`, localizada no recorte de origem indicado em `projection-origin.json`, linhas 159–163. Reconstruí o payload diretamente dos digests calculados das fontes Rust e obtive os mesmos 291 bytes.
+
+**Observações discriminantes executadas**
+
+| Política/caso | Exit observado/esperado | Findings observados/esperados |
+|---|---:|---:|
+| Original, positivo | 10 / 10 | 2 / 2, linhas 3 e 4 |
+| Candidata, positivo | 0 / 0 | 0 / 0 |
+| Candidata, `wrong-path` e `wrong-prefix`, cada | 10 / 10 | 2 / 2 |
+| Candidata, `key`, `digest`, `quote`, `punctuation`, `indent` e `spacing`, para cada um dos dois campos | 10 / 10 | 1 / 1 na linha alterada |
+| Candidata, `builtin-synthetic` | 10 / 10 | 1 / 1, linha 8 |
+| Candidata, `moved-lines` e `duplicate-line`, cada | 0 / 0 | 0 / 0 |
+
+Todos os findings observados usam `generic-api-key`. Conferi as relações reais entre fixtures: mutações individuais alteram somente a linha nominada; deslocamento acrescenta uma linha vazia inicial; duplicação repete adjacente a primeira linha de digest.
+
+A allowlist compara **conteúdo completo da linha**, não sua posição numérica. Por isso, mover ou repetir uma linha idêntica continua correspondendo. O resolver de links exerce o controle complementar: as duas contrapartes alteradas geram `ValueError: Link reference counterpart changed`. Não atribuí essa proteção à política Gitleaks.
+
+Nos mapas de links, a única alteração é a inclusão de uma referência no registro selecionado; os bytes das 31 fontes projetadas permanecem iguais. Todos os bindings privados de fontes e destinos conferiram. As diferenças de digests entre metadados brutos e projeções foram contabilizadas, sem substituir uma identidade pela outra.
+
+No ambiente, o candidato passou os quatro testes fornecidos. A referência apresentou quatro falhas de filtragem e um erro por ausência de `LANG`. Acrescentei observações próprias com mocks para:
+
+- igualdade integral do ambiente sem configurações de host;
+- configurações ambientes conflitantes e entradas adicionais filtradas;
+- overrides explícitos, inclusive vazios;
+- conversão dos argumentos, identidade do retorno e propagação de timeout;
+- preservação de `os.environ` e do dicionário de overrides.
+
+O diff textual e a comparação AST do harness completo confirmaram somente duas mudanças: importação de `support` e substituição do inicializador do ambiente. `extra_env.update` e `subprocess.run` permanecem. O seletor `OX_SNAPSHOT_PREIMAGES` ainda é lido diretamente por `fixture()` no processo Python; a filtragem demonstrada é da fronteira do subprocesso. Overrides explícitos podem fornecer dados de startup por contrato; esses dados não foram executados.
+
+**Matriz pedido → requisito → todos os critérios → observação**
+
+| Pedido/requisito | Critério e estado | Observado / esperado e lacuna |
+|---|---|---|
+| Corrigir links e retomada; REQ-01 | AC-01 — INCONCLUSIVE | LC-01 verifica resolução e rejeição de contrapartes alteradas. Falta observação de freshness e retomada de registros fechados, sem tolerância para tasks incompletas. |
+| Resolver erros do grafo; REQ-02 | AC-02 — UNVERIFIED | Não foram executados Clippy, Deny nem examinadas as entradas efetivas de Trivy, Grype e OSV. Esperam-se gates atuais e causas verificadas. |
+| Entradas estáticas e bases válidas; REQ-03 | AC-03 — UNVERIFIED | EV-01 sustenta a mudança focal da fonte. Faltam seleção integral Ruff/Bandit, bindings, recibo da base RustSec e gates nativos aplicáveis. |
+| Corrigir achados segundo consumidores; REQ-04 | AC-04 — INCONCLUSIVE | GC-01/02/03 verificam esta exceção documental Gitleaks. History, Opengrep e malware não foram verificados. |
+| Analisar cada erro e reconciliar fases; REQ-05 | AC-05 — UNVERIFIED | Não há correspondência atual completa das 14 fases geridas. Os números documentais de seleção não substituem essa reconciliação. |
+| Preservar SVG, renderer e envelope; REQ-02 | AC-06 — UNVERIFIED | Sem grafo efetivo, PNG/SVG, comparação raster ou jornadas X11/Wayland. Digests Rust não provam comportamento gráfico. |
+| Integridade dos inputs Cargo; REQ-06 | AC-07 — UNVERIFIED | O harness foi examinado, mas fixtures físicas, mutações de inventário e Machete não foram executados. |
+| Fronteira vigente de vendor; REQ-07 | AC-08 — UNVERIFIED | Sem fixture nativa Opengrep ou observação do argv. Nenhuma ampliação de exclusão foi presumida. |
+| Verificação integral estabilizada; REQ-08 | AC-09 — UNVERIFIED | O consolidado nominado contém `scope=complete`, 24 resultados e `product_acceptance=false`. Não comprova o `run --scope complete` atual, seus exits ou estabilidade dos inputs. |
+| Repetir análise até validação qualificada; REQ-09 | AC-10 — UNVERIFIED | Esta rodada registra pendências, mas não recebeu eventos factuais suficientes para verificar todo o ciclo exigido. |
+| “Como ele produziu?”; REQ-10 | AC-11 — APPROVED para explicação documental | A cadeia contratual abaixo distingue seleção, despacho, captura, interpretação e publicação. Não autentica brutos indisponíveis nem infere execução a partir de código ou plano. |
+| Revalidar os blobs autorizados | AC-12 — UNVERIFIED | Os 12 blobs nominais, dois auxiliares e 211 objetos de árvore não estão disponíveis para a revalidação requerida. As 202 entradas deste pacote são outro inventário. |
+| “Onde fica?”, Ox e dev_audit; REQ-11 | AC-13 — APPROVED para pesquisa | Recibo observado, projeção recuperada e limites dos diagnósticos protegidos foram identificados. Não foi inferida ausência global ou produção de extratos. |
+
+A filtragem do ambiente e a preservação da interface exigidas por EV-01 têm ligação indireta com AC-03/AC-07, mas nenhum dos treze critérios explicita seu próprio oráculo comportamental. Registrei EV-01 separadamente; seu resultado não foi usado para aprovar esses gates.
+
+A principal lacuna do pedido original continua sendo a correspondência **cada erro original → causa → correção → observação atual**. O pacote fornece limites e metadados para quatro diagnósticos de links e um subteste restrito, sem conteúdo atual suficiente para a correção causal. Critérios enumerados ou testes focais não eliminam essa lacuna.
+
+**Pesquisa documental efetiva**
+
+Foram conferidos os hashes e as contagens de linhas dos onze excertos, vinculados aos seis documentos em `documentation/sources.json`.
+
+| Afirmação examinada | Fonte/localizador entregue | Alcance |
+|---|---|---|
+| Seleção legada de 24 checks versus seleção atual de 26 | Ox `scripts/README.md:448–471` | Seleção documentada, sem inferência de execução. |
+| Despacho de argumentos e preservação da saída/código nativos | Toolbox `consumer-integration.md:1–23` | Wrapper e montagem de projeto/resultados. |
+| Interpretação de findings, supressões, bases e gates pertence à aplicação | Mesmo documento, linhas 34–37 e 73–92; Ox README 448–471 | Responsabilidades e precedência agregada. |
+| Captura de streams e distinção de timeout/infraestrutura | Toolbox `consumer-integration.md:73–92` | Contrato documental, sem abrir streams originais. |
+| Publicação, resumo e referências retidas | Ox README 119–126 e 388–396; `lifecycle.sh:44–51,79–89` | Contrato de publicação e composição dos resultados. |
+| Localização e retenção dos diagnósticos | Ox `local-artifacts.md:5–16`; Toolbox `application.md:129–136` | Logs Ox, temporários e volumes Toolbox têm papéis distintos. |
+| Execução completa atual | Ox `workflow.md:273–287` | Procedimento do mantenedor; não executado nesta rodada. |
+
+O arquivo externo observado foi exclusivamente:
+
+`/home/rodrigo/Projetos/ox/.local/logs/2026-12-06/ox-run-qCD9L5Gl--results.json.log`
+
+Sua leitura usou descritores de diretório e `O_NOFOLLOW`, validou arquivo regular, tamanho, estabilidade durante a leitura e SHA-256. A saída permaneceu no esquema autorizado: identidade, tamanho, `scope`, quantidade de resultados e `product_acceptance`. Nenhuma linha por check ou campo livre foi investigado.
+
+Os 24 resultados confirmados, os 26 checks documentados da interface atual e a referência a fases de terminal são grandezas distintas. Não foi observado um recibo completo de fases nem uma execução nova. Os contratos de retenção também não comprovam que um extrato sanitizado específico já foi produzido.
+
+**Comandos e exits efetivos**
+
+Todos os scripts Python usaram `PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -B`; scripts próprios foram fornecidos por stdin e ficaram registrados nas chamadas, sem arquivos auxiliares.
+
+| Comando/método | Exit |
+|---|---:|
+| Leituras dos seis documentos obrigatórios, skills e fontes locais pertinentes | 0 |
+| Leitura dos dois arquivos auxiliares de referência da skill de testes, ausentes no pacote | 1; método limitado ao `SKILL.md` disponível |
+| `diff -u environment/test_snapshots.before.py environment/test_snapshots.py` | 1, diferença esperada |
+| `… inspect-published-input.py` | 0 |
+| `… environment/test_shell_environment.py environment/test_snapshots.py` | 0 |
+| Mesmo oráculo com `environment/test_snapshots.before.py` | 1: quatro falhas e um erro |
+| `… inspect-links.py` e chamada independente de `link_errors` nos inputs permitidos | 0; rejeições esperadas capturadas |
+| Scripts próprios de política, reconstrução, ambiente, AST e integridade final | 0 nas verificações concluídas |
+| Duas assertions exploratórias próprias | 1; hipóteses corrigidas sobre digests projetados e posição da duplicação; verificações corrigidas terminaram em 0 |
+
+Os scans usaram exclusivamente o executável pinado e este argv, com cwd em cada uma das 18 raízes autorizadas:
+
+`{tool} dir --config {policy} --redact=100 --ignore-gitleaks-allow --exit-code 10 --report-format json --report-path - .`
+
+O ambiente foi exatamente o de `tools.json`. O controlador dos 19 scans terminou em 0; os exits nativos individuais estão na tabela de casos.
+
+**Limites e condições de retomada**
+
+- Para afirmar cobertura de `/project/`, falta uma observação nativa autorizada dessa forma absoluta.
+- Para AC-01, faltam casos atuais de freshness e retomada de evidência.
+- Para corrigir os diagnósticos protegidos, são necessários recortes atuais autorizados que identifiquem erro, input relevante e proveniência do stream.
+- Para AC-02/03/06/07/08/12, são necessários os respectivos inputs delimitados e observações exigidas, sem substituir execução por inspeção do harness.
+- Para AC-05/09/10, faltam reconciliação integral e recibo do mantenedor de `run --scope complete` sobre inputs estabilizados, com resultados e integridade verificáveis.
+
+Não houve Git, rede, history bruto, GUI, build, suíte global, execução física de fixtures, alteração de política ou repin. Nenhum resultado focal concede aceite ao produto inteiro.

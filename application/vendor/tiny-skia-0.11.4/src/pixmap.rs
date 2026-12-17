@@ -78,10 +78,12 @@ impl Pixmap {
             std::io::Error::new(std::io::ErrorKind::Other, msg).into()
         }
 
-        let mut decoder = png::Decoder::new(data);
+        let mut decoder = png::Decoder::new(std::io::Cursor::new(data));
         decoder.set_transformations(png::Transformations::normalize_to_color8());
         let mut reader = decoder.read_info()?;
-        let mut img_data = vec![0; reader.output_buffer_size()];
+        let buffer_size = reader.output_buffer_size()
+            .ok_or_else(|| make_custom_png_error("image is too big"))?;
+        let mut img_data = vec![0; buffer_size];
         let info = reader.next_frame(&mut img_data)?;
 
         if info.bit_depth != png::BitDepth::Eight {
@@ -180,7 +182,7 @@ impl Pixmap {
     }
 
     /// Returns a container that references Pixmap's data.
-    pub fn as_ref(&self) -> PixmapRef {
+    pub fn as_ref(&self) -> PixmapRef<'_> {
         PixmapRef {
             data: &self.data,
             size: self.size,
@@ -188,7 +190,7 @@ impl Pixmap {
     }
 
     /// Returns a container that references Pixmap's data.
-    pub fn as_mut(&mut self) -> PixmapMut {
+    pub fn as_mut(&mut self) -> PixmapMut<'_> {
         PixmapMut {
             data: &mut self.data,
             size: self.size,
@@ -476,7 +478,7 @@ impl<'a> PixmapMut<'a> {
     }
 
     /// Returns a container that references Pixmap's data.
-    pub fn as_ref(&self) -> PixmapRef {
+    pub fn as_ref(&self) -> PixmapRef<'_> {
         PixmapRef {
             data: self.data,
             size: self.size,
@@ -521,7 +523,7 @@ impl<'a> PixmapMut<'a> {
     }
 
     /// Creates `SubPixmapMut` that contains the whole `PixmapMut`.
-    pub(crate) fn as_subpixmap(&mut self) -> SubPixmapMut {
+    pub(crate) fn as_subpixmap(&mut self) -> SubPixmapMut<'_> {
         SubPixmapMut {
             size: self.size(),
             real_width: self.width() as usize,
@@ -532,7 +534,7 @@ impl<'a> PixmapMut<'a> {
     /// Returns a mutable reference to the pixmap region that intersects the `rect`.
     ///
     /// Returns `None` when `Pixmap`'s rect doesn't contain `rect`.
-    pub(crate) fn subpixmap(&mut self, rect: IntRect) -> Option<SubPixmapMut> {
+    pub(crate) fn subpixmap(&mut self, rect: IntRect) -> Option<SubPixmapMut<'_>> {
         let rect = self.size.to_int_rect(0, 0).intersect(&rect)?;
         let row_bytes = self.width() as usize * BYTES_PER_PIXEL;
         let offset = rect.top() as usize * row_bytes + rect.left() as usize * BYTES_PER_PIXEL;

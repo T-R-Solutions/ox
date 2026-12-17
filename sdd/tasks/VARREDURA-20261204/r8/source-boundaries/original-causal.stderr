@@ -1,0 +1,1263 @@
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='source-inputs.json', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 165, in prepare
+    (OUT / "source-inputs.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-_hlwg25f/outputs/source-inputs.json'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone.json', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 223, in prepare
+    (OUT / "clone.json").write_text(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        json.dumps(
+        ^^^^^^^^^^^
+    ...<12 lines>...
+        + "\n"
+        ^^^^^^
+    )
+    ^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-myqtc27e/outputs/clone.json'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone-lock.diff', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 243, in prepare
+    (OUT / "clone-lock.diff").write_text(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "".join(
+        ^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-9rqi8m6n/outputs/clone-lock.diff'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='artifact.json', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 262, in prepare
+    (OUT / "artifact.json").write_text(json.dumps(record, indent=2) + "\n")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-9k75g00m/outputs/artifact.json'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='manifest.before', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 167, in prepare
+    edit(
+    ~~~~^
+        application / "Cargo.toml",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "manifest",
+        ^^^^^^^^^^^
+    )
+    ^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 102, in edit
+    (OUT / f"{label}.before").write_text(before)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-jf79f04t/outputs/manifest.before'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='manifest.diff', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 167, in prepare
+    edit(
+    ~~~~^
+        application / "Cargo.toml",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        "manifest",
+        ^^^^^^^^^^^
+    )
+    ^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 103, in edit
+    (OUT / f"{label}.diff").write_text(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "".join(
+        ^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-rqetm399/outputs/manifest.diff'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='desktop-geometry.before', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 173, in prepare
+    edit(
+    ~~~~^
+        application / "crates/ox-ui/src/desktop.rs",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        "desktop-geometry",
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 102, in edit
+    (OUT / f"{label}.before").write_text(before)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-q6h6tdlv/outputs/desktop-geometry.before'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='desktop-geometry.diff', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 173, in prepare
+    edit(
+    ~~~~^
+        application / "crates/ox-ui/src/desktop.rs",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        "desktop-geometry",
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 103, in edit
+    (OUT / f"{label}.diff").write_text(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "".join(
+        ^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-w3_scrt0/outputs/desktop-geometry.diff'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-start.before', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 183, in prepare
+    edit(
+    ~~~~^
+        lib,
+        ^^^^
+    ...<6 lines>...
+        "client-start",
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 102, in edit
+    (OUT / f"{label}.before").write_text(before)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-rp5zl1s9/outputs/client-start.before'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-start.diff', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 183, in prepare
+    edit(
+    ~~~~^
+        lib,
+        ^^^^
+    ...<6 lines>...
+        "client-start",
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 103, in edit
+    (OUT / f"{label}.diff").write_text(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "".join(
+        ^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-95nmj7gj/outputs/client-start.diff'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-present-result.before', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 193, in prepare
+    edit(
+    ~~~~^
+        lib,
+        ^^^^
+    ...<2 lines>...
+        "client-present-result",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 102, in edit
+    (OUT / f"{label}.before").write_text(before)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-zygukmrn/outputs/client-present-result.before'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-present-result.diff', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 193, in prepare
+    edit(
+    ~~~~^
+        lib,
+        ^^^^
+    ...<2 lines>...
+        "client-present-result",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 103, in edit
+    (OUT / f"{label}.diff").write_text(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "".join(
+        ^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-1wu83cc3/outputs/client-present-result.diff'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-end.before', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 222, in prepare
+    edit(lib, anchor, replacement, "client-end")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 102, in edit
+    (OUT / f"{label}.before").write_text(before)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-zxgyfjtk/outputs/client-end.before'
+
+======================================================================
+ERROR: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-end.diff', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 232, in test_every_existing_destination_kind_preserved_before_clone
+    state.module.prepare()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 222, in prepare
+    edit(lib, anchor, replacement, "client-end")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/runner_client.py.txt", line 103, in edit
+    (OUT / f"{label}.diff").write_text(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        "".join(
+        ^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 555, in write_text
+    return PathBase.write_text(self, data, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_abc.py", line 651, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/ox-source-boundary-7ykphhg5/outputs/client-end.diff'
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/iced_tiny_skia-0.14.0/src/lib.rs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/iced_tiny_skia-0.14.0/src/lib.rs']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/iced_tiny_skia-0.14.0/src/lib.rs'
+
+- []
++ ['application/vendor/iced_tiny_skia-0.14.0/src/lib.rs']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/iced_tiny_skia-0.14.0/Cargo.toml')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/iced_tiny_skia-0.14.0/Cargo.toml']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/iced_tiny_skia-0.14.0/Cargo.toml'
+
+- []
++ ['application/vendor/iced_tiny_skia-0.14.0/Cargo.toml']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/iced_tiny_skia-0.14.0/build.rs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/iced_tiny_skia-0.14.0/build.rs']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/iced_tiny_skia-0.14.0/build.rs'
+
+- []
++ ['application/vendor/iced_tiny_skia-0.14.0/build.rs']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/tiny-skia-0.11.4/src/lib.rs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/tiny-skia-0.11.4/src/lib.rs']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/tiny-skia-0.11.4/src/lib.rs'
+
+- []
++ ['application/vendor/tiny-skia-0.11.4/src/lib.rs']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/tiny-skia-0.11.4/Cargo.toml')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/tiny-skia-0.11.4/Cargo.toml']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/tiny-skia-0.11.4/Cargo.toml'
+
+- []
++ ['application/vendor/tiny-skia-0.11.4/Cargo.toml']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/tiny-skia-0.11.4/build.rs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/tiny-skia-0.11.4/build.rs']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/tiny-skia-0.11.4/build.rs'
+
+- []
++ ['application/vendor/tiny-skia-0.11.4/build.rs']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/usvg-0.45.1/src/lib.rs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/usvg-0.45.1/src/lib.rs']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/usvg-0.45.1/src/lib.rs'
+
+- []
++ ['application/vendor/usvg-0.45.1/src/lib.rs']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/usvg-0.45.1/Cargo.toml')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/usvg-0.45.1/Cargo.toml']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/usvg-0.45.1/Cargo.toml'
+
+- []
++ ['application/vendor/usvg-0.45.1/Cargo.toml']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/usvg-0.45.1/build.rs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/usvg-0.45.1/build.rs']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/usvg-0.45.1/build.rs'
+
+- []
++ ['application/vendor/usvg-0.45.1/build.rs']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='vendor/cryoglyph-0.1.0/src/shader.wgsl')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/vendor/cryoglyph-0.1.0/src/shader.wgsl']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/vendor/cryoglyph-0.1.0/src/shader.wgsl'
+
+- []
++ ['application/vendor/cryoglyph-0.1.0/src/shader.wgsl']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='crates/ox-ui/assets/fonts/IBMPlexMono-Regular.ttf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/crates/ox-ui/assets/fonts/IBMPlexMono-Regular.ttf']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/crates/ox-ui/assets/fonts/IBMPlexMono-Regular.ttf'
+
+- []
++ ['application/crates/ox-ui/assets/fonts/IBMPlexMono-Regular.ttf']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf'
+
+- []
++ ['application/crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='crates/ox-ui/assets/fonts/IBMPlexSans-SemiBold.ttf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/crates/ox-ui/assets/fonts/IBMPlexSans-SemiBold.ttf']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/crates/ox-ui/assets/fonts/IBMPlexSans-SemiBold.ttf'
+
+- []
++ ['application/crates/ox-ui/assets/fonts/IBMPlexSans-SemiBold.ttf']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='crates/ox-ui/assets/identity/logo-branco.svg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/crates/ox-ui/assets/identity/logo-branco.svg']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/crates/ox-ui/assets/identity/logo-branco.svg'
+
+- []
++ ['application/crates/ox-ui/assets/identity/logo-branco.svg']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='crates/ox-ui/assets/identity/logo-escuro.svg')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/crates/ox-ui/assets/identity/logo-escuro.svg']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/crates/ox-ui/assets/identity/logo-escuro.svg'
+
+- []
++ ['application/crates/ox-ui/assets/identity/logo-escuro.svg']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='crates/ox-ui/assets/identity/logo-branco.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/crates/ox-ui/assets/identity/logo-branco.png']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/crates/ox-ui/assets/identity/logo-branco.png'
+
+- []
++ ['application/crates/ox-ui/assets/identity/logo-branco.png']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='crates/ox-ui/assets/identity/logo-escuro.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/crates/ox-ui/assets/identity/logo-escuro.png']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/crates/ox-ui/assets/identity/logo-escuro.png'
+
+- []
++ ['application/crates/ox-ui/assets/identity/logo-escuro.png']
+
+======================================================================
+FAIL: test_backend_inventory_all_forks_assets_and_mutations (__main__.SourceBoundaryTests.test_backend_inventory_all_forks_assets_and_mutations) (path='crates/ox-ui/assets/identity/mascote-ox.png')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 148, in test_backend_inventory_all_forks_assets_and_mutations
+    self.assertEqual([key for key in before.keys() | changed.keys() if before.get(key) != changed.get(key)], ['application/' + relative])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['application/crates/ox-ui/assets/identity/mascote-ox.png']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'application/crates/ox-ui/assets/identity/mascote-ox.png'
+
+- []
++ ['application/crates/ox-ui/assets/identity/mascote-ox.png']
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='source-inputs.json', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='source-inputs.json', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='source-inputs.json', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone.json', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone.json', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone.json', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone.Cargo.lock', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone.Cargo.lock', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone.Cargo.lock', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone.Cargo.lock', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone-lock.diff', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone-lock.diff', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='clone-lock.diff', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='artifact.json', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='artifact.json', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='artifact.json', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='manifest.before', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='manifest.before', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='manifest.before', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='manifest.diff', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='manifest.diff', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='manifest.diff', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='desktop-geometry.before', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='desktop-geometry.before', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='desktop-geometry.before', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='desktop-geometry.diff', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='desktop-geometry.diff', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='desktop-geometry.diff', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-start.before', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-start.before', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-start.before', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-start.diff', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-start.diff', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-start.diff', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-present-result.before', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-present-result.before', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-present-result.before', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-present-result.diff', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-present-result.diff', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-present-result.diff', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-end.before', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-end.before', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-end.before', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-end.diff', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-end.diff', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-end.diff', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 231, in test_every_existing_destination_kind_preserved_before_clone
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-build.log', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 233, in test_every_existing_destination_kind_preserved_before_clone
+    self.assertEqual(state.clones, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/ox-source-boundary-wjghm826/clone-0')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/ox-source-boundary-wjghm826/clone-0')
+
+- [PosixPath('/tmp/ox-source-boundary-wjghm826/clone-0')]
++ []
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-build.log', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 233, in test_every_existing_destination_kind_preserved_before_clone
+    self.assertEqual(state.clones, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/ox-source-boundary-lsiw_k9s/clone-0')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/ox-source-boundary-lsiw_k9s/clone-0')
+
+- [PosixPath('/tmp/ox-source-boundary-lsiw_k9s/clone-0')]
++ []
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-build.log', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 233, in test_every_existing_destination_kind_preserved_before_clone
+    self.assertEqual(state.clones, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/ox-source-boundary-0b_bxi7d/clone-0')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/ox-source-boundary-0b_bxi7d/clone-0')
+
+- [PosixPath('/tmp/ox-source-boundary-0b_bxi7d/clone-0')]
++ []
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-build.log', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 233, in test_every_existing_destination_kind_preserved_before_clone
+    self.assertEqual(state.clones, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/ox-source-boundary-znj0qwwl/clone-0')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/ox-source-boundary-znj0qwwl/clone-0')
+
+- [PosixPath('/tmp/ox-source-boundary-znj0qwwl/clone-0')]
++ []
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-build.json', entry='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 233, in test_every_existing_destination_kind_preserved_before_clone
+    self.assertEqual(state.clones, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/ox-source-boundary-4wznr6zi/clone-0')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/ox-source-boundary-4wznr6zi/clone-0')
+
+- [PosixPath('/tmp/ox-source-boundary-4wznr6zi/clone-0')]
++ []
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-build.json', entry='directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 233, in test_every_existing_destination_kind_preserved_before_clone
+    self.assertEqual(state.clones, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/ox-source-boundary-1cdbd4ci/clone-0')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/ox-source-boundary-1cdbd4ci/clone-0')
+
+- [PosixPath('/tmp/ox-source-boundary-1cdbd4ci/clone-0')]
++ []
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-build.json', entry='live-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 233, in test_every_existing_destination_kind_preserved_before_clone
+    self.assertEqual(state.clones, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/ox-source-boundary-v4i1psoi/clone-0')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/ox-source-boundary-v4i1psoi/clone-0')
+
+- [PosixPath('/tmp/ox-source-boundary-v4i1psoi/clone-0')]
++ []
+
+======================================================================
+FAIL: test_every_existing_destination_kind_preserved_before_clone (__main__.SourceBoundaryTests.test_every_existing_destination_kind_preserved_before_clone) (output='client-build.json', entry='dangling-link')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py", line 233, in test_every_existing_destination_kind_preserved_before_clone
+    self.assertEqual(state.clones, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/ox-source-boundary-kyo2lb6o/clone-0')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/ox-source-boundary-kyo2lb6o/clone-0')
+
+- [PosixPath('/tmp/ox-source-boundary-kyo2lb6o/clone-0')]
++ []
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.379s
+
+FAILED (failures=72, errors=14)

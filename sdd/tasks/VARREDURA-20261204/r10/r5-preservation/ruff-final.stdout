@@ -1,0 +1,1898 @@
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / import hashlib
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:21:11: F821 Undefined name `OUT`
+   |
+20 | def save(name, data):
+21 |     with (OUT / name).open('x', encoding='utf-8') as destination:
+   |           ^^^ F821
+22 |         destination.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:26:23: F821 Undefined name `OUT`
+   |
+25 | def bindings():
+26 |     pre = json.loads((OUT / 'pre-build-inputs.json').read_text())
+   |                       ^^^ F821
+27 |     post = {path: sha(path) for path in pre}
+28 |     if not pre == post:
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:34:16: F821 Undefined name `OUT`
+   |
+33 | def run(label, command, extra=None):
+34 |     log_path = OUT / (label + '.log')
+   |                ^^^ F821
+35 |     receipt_path = OUT / (label + '.json')
+36 |     for destination in (log_path, receipt_path):
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:35:20: F821 Undefined name `OUT`
+   |
+33 | def run(label, command, extra=None):
+34 |     log_path = OUT / (label + '.log')
+35 |     receipt_path = OUT / (label + '.json')
+   |                    ^^^ F821
+36 |     for destination in (log_path, receipt_path):
+37 |         if destination.exists() or destination.is_symlink():
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:42:46: F821 Undefined name `ROOT`
+   |
+40 | …     bindings()
+41 | …     start = time.monotonic()
+42 | …     result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                            ^^^^ F821
+43 | …     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', …
+44 | …     receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:42:77: F821 Undefined name `ENV`
+   |
+40 | …     bindings()
+41 | …     start = time.monotonic()
+42 | …     result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                                                           ^^^ F821
+43 | …     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', …
+44 | …     receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:43:48: F821 Undefined name `ROOT`
+   |
+41 |         start = time.monotonic()
+42 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+43 |         data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR'…
+   |                                                ^^^^ F821
+44 |         receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+45 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:43:82: F821 Undefined name `ENV`
+   |
+41 |         start = time.monotonic()
+42 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+43 |         data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR'…
+   |                                                                                  ^^^ F821
+44 |         receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+45 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:43:351: F821 Undefined name `OUT`
+   |
+41 | …
+42 | …
+43 | …art, 'source_bindings_equal_after': bindings() == json.loads((OUT / 'pre-build-inputs.json').read_text())}
+   |                                                                ^^^ F821
+44 | …
+45 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:50:43: F821 Undefined name `OUT`
+   |
+49 | def test_executable(label, target):
+50 |     rows = [json.loads(line) for line in (OUT / (label + '.log')).read_text().splitlines() if line.startswith('{')]
+   |                                           ^^^ F821
+51 |     artifact, = [row for row in rows if row.get('reason') == 'compiler-artifact' and row.get('executable') and (row['target']['name'] …
+52 |     return (Path(artifact['executable']), artifact['profile'])
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:56:14: F821 Undefined name `ROOT`
+   |
+55 | def freeze():
+56 |     frozen = ROOT / 'frozen'
+   |              ^^^^ F821
+57 |     artifact_path = OUT / 'artifact.json'
+58 |     post_path = OUT / 'post-build-bindings.json'
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:57:21: F821 Undefined name `OUT`
+   |
+55 | def freeze():
+56 |     frozen = ROOT / 'frozen'
+57 |     artifact_path = OUT / 'artifact.json'
+   |                     ^^^ F821
+58 |     post_path = OUT / 'post-build-bindings.json'
+59 |     for destination in (frozen, artifact_path, post_path):
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:58:17: F821 Undefined name `OUT`
+   |
+56 |     frozen = ROOT / 'frozen'
+57 |     artifact_path = OUT / 'artifact.json'
+58 |     post_path = OUT / 'post-build-bindings.json'
+   |                 ^^^ F821
+59 |     for destination in (frozen, artifact_path, post_path):
+60 |         if destination.exists() or destination.is_symlink():
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:66:19: F821 Undefined name `TARGET`
+   |
+64 |         hashes = {}
+65 |         for name in ('ox', 'local-task', 'task-oracle', 'held-task-oracle', 'local-agent', 'local-oracle', 'local-plugin'):
+66 |             src = TARGET / 'debug' / name
+   |                   ^^^^^^ F821
+67 |             before = sha(src)
+68 |             shutil.copy2(src, frozen / name)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:75:39: F821 Undefined name `TARGET`
+   |
+73 | …     for label, target, name in (('native-compile', 'desktop', 'native-desktop'), ('renderer-compile', 'iced_tiny_skia', 'renderer-te…
+74 | …         src, profile = test_executable(label, target)
+75 | …         if not src.is_relative_to(TARGET):
+   |                                     ^^^^^^ F821
+76 | …             raise AssertionError
+77 | …         before = sha(src)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:84:27: F821 Undefined name `CONTROL`
+   |
+82 |         if not profiles['renderer-test']['opt_level'] == '3':
+83 |             raise AssertionError(profiles)
+84 |         old = json.loads((CONTROL / 'D12-artifact.json').read_text())
+   |                           ^^^^^^^ F821
+85 |         if not sha(old['test_binary']) == old['test_binary_sha256']:
+86 |             raise AssertionError
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:88:53: F821 Undefined name `ROOT`
+   |
+86 | …         raise AssertionError
+87 | …     data = dict(old)
+88 | …     data.update(variant='D12P', application=str(ROOT / 'application'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox']…
+   |                                                   ^^^^ F821
+89 | …     artifact_stream.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+90 | …     artifact_stream.flush()
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:88:531: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …enderer-test'), renderer_test_env={'OX_F0_OFFSCREEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/ven…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:88:579: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …EEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf'), '…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:88:733: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …EGY': 'grouped'}, binary_sha256=hashes, clone_lock_sha256=sha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'appl…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:88:792: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …ha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'application/crates/ox-app/tests/desktop.rs'), profile='experime…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:88:1018: F821 Undefined name `CONTROL`
+   |
+86 | …
+87 | …
+88 | …ride', test_compile_profiles=profiles, control_artifact=str(CONTROL / 'D12-artifact.json'))
+   |                                                              ^^^^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:91:123: F821 Undefined name `OUT`
+   |
+89 | …ure_ascii=False) + '\n')
+90 | …
+91 | …ngs(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'artifact.json'), 'artifact_sha256': sha(OUT / 'artifact.json'), …
+   |                                                                ^^^ F821
+92 | …)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:91:170: F821 Undefined name `OUT`
+   |
+89 | …
+90 | …
+91 | …artifact': str(OUT / 'artifact.json'), 'artifact_sha256': sha(OUT / 'artifact.json'), 'binary_sha256': {p.name: sha(p) for p in [froz…
+   |                                                                ^^^ F821
+92 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-current-helpers.py:92:27: F821 Undefined name `OUT`
+   |
+90 |         artifact_stream.flush()
+91 |         post_stream.write(json.dumps({'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'artif…
+92 |     print('FROZEN ' + str(OUT / 'artifact.json'), flush=True)
+   |                           ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / import hashlib
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:21:6: F821 Undefined name `OUT`
+   |
+20 | def save(name, data):
+21 |     (OUT / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |      ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:25:23: F821 Undefined name `OUT`
+   |
+24 | def bindings():
+25 |     pre = json.loads((OUT / 'pre-build-inputs.json').read_text())
+   |                       ^^^ F821
+26 |     post = {path: sha(path) for path in pre}
+27 |     if not pre == post:
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:35:11: F821 Undefined name `OUT`
+   |
+33 |     bindings()
+34 |     start = time.monotonic()
+35 |     with (OUT / (label + '.log')).open('xb') as log:
+   |           ^^^ F821
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:36:46: F821 Undefined name `ROOT`
+   |
+34 |     start = time.monotonic()
+35 |     with (OUT / (label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                              ^^^^ F821
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+38 |     save(label + '.json', data)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:36:77: F821 Undefined name `ENV`
+   |
+34 |     start = time.monotonic()
+35 |     with (OUT / (label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                                                             ^^^ F821
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+38 |     save(label + '.json', data)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:37:44: F821 Undefined name `ROOT`
+   |
+35 |     with (OUT / (label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |                                            ^^^^ F821
+38 |     save(label + '.json', data)
+39 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:37:78: F821 Undefined name `ENV`
+   |
+35 |     with (OUT / (label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |                                                                              ^^^ F821
+38 |     save(label + '.json', data)
+39 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:37:347: F821 Undefined name `OUT`
+   |
+35 | …
+36 | …
+37 | …art, 'source_bindings_equal_after': bindings() == json.loads((OUT / 'pre-build-inputs.json').read_text())}
+   |                                                                ^^^ F821
+38 | …
+39 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:44:43: F821 Undefined name `OUT`
+   |
+43 | def test_executable(label, target):
+44 |     rows = [json.loads(line) for line in (OUT / (label + '.log')).read_text().splitlines() if line.startswith('{')]
+   |                                           ^^^ F821
+45 |     artifact, = [row for row in rows if row.get('reason') == 'compiler-artifact' and row.get('executable') and (row['target']['name'] …
+46 |     return (Path(artifact['executable']), artifact['profile'])
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:50:14: F821 Undefined name `ROOT`
+   |
+49 | def freeze():
+50 |     frozen = ROOT / 'frozen'
+   |              ^^^^ F821
+51 |     frozen.mkdir(exist_ok=False)
+52 |     hashes = {}
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:54:15: F821 Undefined name `TARGET`
+   |
+52 |     hashes = {}
+53 |     for name in ('ox', 'local-task', 'task-oracle', 'held-task-oracle', 'local-agent', 'local-oracle', 'local-plugin'):
+54 |         src = TARGET / 'debug' / name
+   |               ^^^^^^ F821
+55 |         before = sha(src)
+56 |         shutil.copy2(src, frozen / name)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:63:35: F821 Undefined name `TARGET`
+   |
+61 |     for label, target, name in (('native-compile', 'desktop', 'native-desktop'), ('renderer-compile', 'iced_tiny_skia', 'renderer-test…
+62 |         src, profile = test_executable(label, target)
+63 |         if not src.is_relative_to(TARGET):
+   |                                   ^^^^^^ F821
+64 |             raise AssertionError
+65 |         before = sha(src)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:72:23: F821 Undefined name `CONTROL`
+   |
+70 |     if not profiles['renderer-test']['opt_level'] == '3':
+71 |         raise AssertionError(profiles)
+72 |     old = json.loads((CONTROL / 'D12-artifact.json').read_text())
+   |                       ^^^^^^^ F821
+73 |     if not sha(old['test_binary']) == old['test_binary_sha256']:
+74 |         raise AssertionError
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:76:49: F821 Undefined name `ROOT`
+   |
+74 |         raise AssertionError
+75 |     data = dict(old)
+76 |     data.update(variant='D12P', application=str(ROOT / 'application'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'], …
+   |                                                 ^^^^ F821
+77 |     save('artifact.json', data)
+78 |     save('post-build-bindings.json', {'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'artif…
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:76:527: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …enderer-test'), renderer_test_env={'OX_F0_OFFSCREEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/ven…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:76:575: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …EEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf'), '…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:76:729: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …EGY': 'grouped'}, binary_sha256=hashes, clone_lock_sha256=sha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'appl…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:76:788: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …ha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'application/crates/ox-app/tests/desktop.rs'), profile='experime…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:76:1014: F821 Undefined name `CONTROL`
+   |
+74 | …
+75 | …
+76 | …ride', test_compile_profiles=profiles, control_artifact=str(CONTROL / 'D12-artifact.json'))
+   |                                                              ^^^^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:78:123: F821 Undefined name `OUT`
+   |
+76 | …ication'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'], native_app_binary=str(frozen / 'ox'), native_app_binary_sha…
+77 | …
+78 | …ngs(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'artifact.json'), 'artifact_sha256': sha(OUT / 'artifact.json'), …
+   |                                                                ^^^ F821
+79 | …)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:78:170: F821 Undefined name `OUT`
+   |
+76 | …inary_sha256=hashes['ox'], native_app_binary=str(frozen / 'ox'), native_app_binary_sha256=hashes['ox'], native_test_binary=str(frozen…
+77 | …
+78 | …artifact': str(OUT / 'artifact.json'), 'artifact_sha256': sha(OUT / 'artifact.json'), 'binary_sha256': {p.name: sha(p) for p in [froz…
+   |                                                                ^^^ F821
+79 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/0-original-helpers.py:79:27: F821 Undefined name `OUT`
+   |
+77 |     save('artifact.json', data)
+78 |     save('post-build-bindings.json', {'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'artif…
+79 |     print('FROZEN ' + str(OUT / 'artifact.json'), flush=True)
+   |                           ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / import hashlib
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:21:11: F821 Undefined name `OUT`
+   |
+20 | def save(name, data):
+21 |     with (OUT / name).open('x', encoding='utf-8') as destination:
+   |           ^^^ F821
+22 |         destination.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:26:23: F821 Undefined name `OUT`
+   |
+25 | def bindings():
+26 |     pre = json.loads((OUT / 'D13-pre-build-inputs.json').read_text())
+   |                       ^^^ F821
+27 |     post = {path: sha(path) for path in pre}
+28 |     if not pre == post:
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:34:16: F821 Undefined name `OUT`
+   |
+33 | def run(label, command, extra=None):
+34 |     log_path = OUT / ('D13-' + label + '.log')
+   |                ^^^ F821
+35 |     receipt_path = OUT / ('D13-' + label + '.json')
+36 |     for destination in (log_path, receipt_path):
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:35:20: F821 Undefined name `OUT`
+   |
+33 | def run(label, command, extra=None):
+34 |     log_path = OUT / ('D13-' + label + '.log')
+35 |     receipt_path = OUT / ('D13-' + label + '.json')
+   |                    ^^^ F821
+36 |     for destination in (log_path, receipt_path):
+37 |         if destination.exists() or destination.is_symlink():
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:42:46: F821 Undefined name `ROOT`
+   |
+40 | …     bindings()
+41 | …     start = time.monotonic()
+42 | …     result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                            ^^^^ F821
+43 | …     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', …
+44 | …     receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:42:77: F821 Undefined name `ENV`
+   |
+40 | …     bindings()
+41 | …     start = time.monotonic()
+42 | …     result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                                                           ^^^ F821
+43 | …     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', …
+44 | …     receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:43:48: F821 Undefined name `ROOT`
+   |
+41 |         start = time.monotonic()
+42 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+43 |         data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR'…
+   |                                                ^^^^ F821
+44 |         receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+45 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:43:82: F821 Undefined name `ENV`
+   |
+41 |         start = time.monotonic()
+42 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+43 |         data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR'…
+   |                                                                                  ^^^ F821
+44 |         receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+45 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:43:351: F821 Undefined name `OUT`
+   |
+41 | …
+42 | …
+43 | …art, 'source_bindings_equal_after': bindings() == json.loads((OUT / 'D13-pre-build-inputs.json').read_text())}
+   |                                                                ^^^ F821
+44 | …
+45 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:50:43: F821 Undefined name `OUT`
+   |
+49 | def test_executable(label, target):
+50 |     rows = [json.loads(line) for line in (OUT / ('D13-' + label + '.log')).read_text().splitlines() if line.startswith('{')]
+   |                                           ^^^ F821
+51 |     artifact, = [row for row in rows if row.get('reason') == 'compiler-artifact' and row.get('executable') and (row['target']['name'] …
+52 |     return (Path(artifact['executable']), artifact['profile'])
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:56:14: F821 Undefined name `ROOT`
+   |
+55 | def freeze():
+56 |     frozen = ROOT / 'frozen'
+   |              ^^^^ F821
+57 |     artifact_path = OUT / 'D13-artifact.json'
+58 |     post_path = OUT / 'D13-post-build-bindings.json'
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:57:21: F821 Undefined name `OUT`
+   |
+55 | def freeze():
+56 |     frozen = ROOT / 'frozen'
+57 |     artifact_path = OUT / 'D13-artifact.json'
+   |                     ^^^ F821
+58 |     post_path = OUT / 'D13-post-build-bindings.json'
+59 |     for destination in (frozen, artifact_path, post_path):
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:58:17: F821 Undefined name `OUT`
+   |
+56 |     frozen = ROOT / 'frozen'
+57 |     artifact_path = OUT / 'D13-artifact.json'
+58 |     post_path = OUT / 'D13-post-build-bindings.json'
+   |                 ^^^ F821
+59 |     for destination in (frozen, artifact_path, post_path):
+60 |         if destination.exists() or destination.is_symlink():
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:66:19: F821 Undefined name `TARGET`
+   |
+64 |         hashes = {}
+65 |         for name in ('ox', 'local-task', 'task-oracle', 'held-task-oracle', 'local-agent', 'local-oracle', 'local-plugin'):
+66 |             src = TARGET / 'debug' / name
+   |                   ^^^^^^ F821
+67 |             before = sha(src)
+68 |             shutil.copy2(src, frozen / name)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:75:39: F821 Undefined name `TARGET`
+   |
+73 | …     for label, target, name in (('native-compile', 'desktop', 'native-desktop'), ('renderer-compile', 'iced_tiny_skia', 'renderer-te…
+74 | …         src, profile = test_executable(label, target)
+75 | …         if not src.is_relative_to(TARGET):
+   |                                     ^^^^^^ F821
+76 | …             raise AssertionError
+77 | …         before = sha(src)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:84:27: F821 Undefined name `CONTROL`
+   |
+82 |         if not profiles['renderer-test']['opt_level'] == '3':
+83 |             raise AssertionError(profiles)
+84 |         old = json.loads((CONTROL / 'D12-artifact.json').read_text())
+   |                           ^^^^^^^ F821
+85 |         if not sha(old['test_binary']) == old['test_binary_sha256']:
+86 |             raise AssertionError
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:88:52: F821 Undefined name `ROOT`
+   |
+86 | …         raise AssertionError
+87 | …     data = dict(old)
+88 | …     data.update(variant='D13', application=str(ROOT / 'application'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'],…
+   |                                                  ^^^^ F821
+89 | …     artifact_stream.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+90 | …     artifact_stream.flush()
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:88:530: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …enderer-test'), renderer_test_env={'OX_F0_OFFSCREEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/ven…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:88:578: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …EEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf'), '…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:88:732: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …EGY': 'grouped'}, binary_sha256=hashes, clone_lock_sha256=sha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'appl…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:88:791: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …ha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'application/crates/ox-app/tests/desktop.rs'), profile='experime…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:88:1017: F821 Undefined name `CONTROL`
+   |
+86 | …
+87 | …
+88 | …ride', test_compile_profiles=profiles, control_artifact=str(CONTROL / 'D12-artifact.json'))
+   |                                                              ^^^^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:91:123: F821 Undefined name `OUT`
+   |
+89 | …ure_ascii=False) + '\n')
+90 | …
+91 | …ngs(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D13-artifact.json'), 'artifact_sha256': sha(OUT / 'D13-artifact.…
+   |                                                                ^^^ F821
+92 | …True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:91:174: F821 Undefined name `OUT`
+   |
+89 | …
+90 | …
+91 | …fact': str(OUT / 'D13-artifact.json'), 'artifact_sha256': sha(OUT / 'D13-artifact.json'), 'binary_sha256': {p.name: sha(p) for p in […
+   |                                                                ^^^ F821
+92 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-current-helpers.py:92:27: F821 Undefined name `OUT`
+   |
+90 |         artifact_stream.flush()
+91 |         post_stream.write(json.dumps({'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D13-a…
+92 |     print('FROZEN ' + str(OUT / 'D13-artifact.json'), flush=True)
+   |                           ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / import hashlib
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:21:6: F821 Undefined name `OUT`
+   |
+20 | def save(name, data):
+21 |     (OUT / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |      ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:25:23: F821 Undefined name `OUT`
+   |
+24 | def bindings():
+25 |     pre = json.loads((OUT / 'D13-pre-build-inputs.json').read_text())
+   |                       ^^^ F821
+26 |     post = {path: sha(path) for path in pre}
+27 |     if not pre == post:
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:35:11: F821 Undefined name `OUT`
+   |
+33 |     bindings()
+34 |     start = time.monotonic()
+35 |     with (OUT / ('D13-' + label + '.log')).open('xb') as log:
+   |           ^^^ F821
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:36:46: F821 Undefined name `ROOT`
+   |
+34 |     start = time.monotonic()
+35 |     with (OUT / ('D13-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                              ^^^^ F821
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+38 |     save('D13-' + label + '.json', data)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:36:77: F821 Undefined name `ENV`
+   |
+34 |     start = time.monotonic()
+35 |     with (OUT / ('D13-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                                                             ^^^ F821
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+38 |     save('D13-' + label + '.json', data)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:37:44: F821 Undefined name `ROOT`
+   |
+35 |     with (OUT / ('D13-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |                                            ^^^^ F821
+38 |     save('D13-' + label + '.json', data)
+39 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:37:78: F821 Undefined name `ENV`
+   |
+35 |     with (OUT / ('D13-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |                                                                              ^^^ F821
+38 |     save('D13-' + label + '.json', data)
+39 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:37:347: F821 Undefined name `OUT`
+   |
+35 | …
+36 | …
+37 | …art, 'source_bindings_equal_after': bindings() == json.loads((OUT / 'D13-pre-build-inputs.json').read_text())}
+   |                                                                ^^^ F821
+38 | …
+39 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:44:43: F821 Undefined name `OUT`
+   |
+43 | def test_executable(label, target):
+44 |     rows = [json.loads(line) for line in (OUT / ('D13-' + label + '.log')).read_text().splitlines() if line.startswith('{')]
+   |                                           ^^^ F821
+45 |     artifact, = [row for row in rows if row.get('reason') == 'compiler-artifact' and row.get('executable') and (row['target']['name'] …
+46 |     return (Path(artifact['executable']), artifact['profile'])
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:50:14: F821 Undefined name `ROOT`
+   |
+49 | def freeze():
+50 |     frozen = ROOT / 'frozen'
+   |              ^^^^ F821
+51 |     frozen.mkdir(exist_ok=False)
+52 |     hashes = {}
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:54:15: F821 Undefined name `TARGET`
+   |
+52 |     hashes = {}
+53 |     for name in ('ox', 'local-task', 'task-oracle', 'held-task-oracle', 'local-agent', 'local-oracle', 'local-plugin'):
+54 |         src = TARGET / 'debug' / name
+   |               ^^^^^^ F821
+55 |         before = sha(src)
+56 |         shutil.copy2(src, frozen / name)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:63:35: F821 Undefined name `TARGET`
+   |
+61 |     for label, target, name in (('native-compile', 'desktop', 'native-desktop'), ('renderer-compile', 'iced_tiny_skia', 'renderer-test…
+62 |         src, profile = test_executable(label, target)
+63 |         if not src.is_relative_to(TARGET):
+   |                                   ^^^^^^ F821
+64 |             raise AssertionError
+65 |         before = sha(src)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:72:23: F821 Undefined name `CONTROL`
+   |
+70 |     if not profiles['renderer-test']['opt_level'] == '3':
+71 |         raise AssertionError(profiles)
+72 |     old = json.loads((CONTROL / 'D12-artifact.json').read_text())
+   |                       ^^^^^^^ F821
+73 |     if not sha(old['test_binary']) == old['test_binary_sha256']:
+74 |         raise AssertionError
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:76:48: F821 Undefined name `ROOT`
+   |
+74 |         raise AssertionError
+75 |     data = dict(old)
+76 |     data.update(variant='D13', application=str(ROOT / 'application'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'], n…
+   |                                                ^^^^ F821
+77 |     save('D13-artifact.json', data)
+78 |     save('D13-post-build-bindings.json', {'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D…
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:76:526: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …enderer-test'), renderer_test_env={'OX_F0_OFFSCREEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/ven…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:76:574: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …EEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf'), '…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:76:728: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …EGY': 'grouped'}, binary_sha256=hashes, clone_lock_sha256=sha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'appl…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:76:787: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …ha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'application/crates/ox-app/tests/desktop.rs'), profile='experime…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:76:1013: F821 Undefined name `CONTROL`
+   |
+74 | …
+75 | …
+76 | …ride', test_compile_profiles=profiles, control_artifact=str(CONTROL / 'D12-artifact.json'))
+   |                                                              ^^^^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:78:127: F821 Undefined name `OUT`
+   |
+76 | …on'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'], native_app_binary=str(frozen / 'ox'), native_app_binary_sha256=h…
+77 | …
+78 | …ngs(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D13-artifact.json'), 'artifact_sha256': sha(OUT / 'D13-artifact.…
+   |                                                                ^^^ F821
+79 | …)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:78:178: F821 Undefined name `OUT`
+   |
+76 | …256=hashes['ox'], native_app_binary=str(frozen / 'ox'), native_app_binary_sha256=hashes['ox'], native_test_binary=str(frozen / 'nativ…
+77 | …
+78 | …fact': str(OUT / 'D13-artifact.json'), 'artifact_sha256': sha(OUT / 'D13-artifact.json'), 'binary_sha256': {p.name: sha(p) for p in […
+   |                                                                ^^^ F821
+79 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/1-original-helpers.py:79:27: F821 Undefined name `OUT`
+   |
+77 |     save('D13-artifact.json', data)
+78 |     save('D13-post-build-bindings.json', {'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D…
+79 |     print('FROZEN ' + str(OUT / 'D13-artifact.json'), flush=True)
+   |                           ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / import hashlib
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:21:11: F821 Undefined name `OUT`
+   |
+20 | def save(name, data):
+21 |     with (OUT / name).open('x', encoding='utf-8') as destination:
+   |           ^^^ F821
+22 |         destination.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:26:23: F821 Undefined name `OUT`
+   |
+25 | def bindings():
+26 |     pre = json.loads((OUT / 'D14-pre-build-inputs.json').read_text())
+   |                       ^^^ F821
+27 |     post = {path: sha(path) for path in pre}
+28 |     if not pre == post:
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:34:16: F821 Undefined name `OUT`
+   |
+33 | def run(label, command, extra=None):
+34 |     log_path = OUT / ('D14-' + label + '.log')
+   |                ^^^ F821
+35 |     receipt_path = OUT / ('D14-' + label + '.json')
+36 |     for destination in (log_path, receipt_path):
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:35:20: F821 Undefined name `OUT`
+   |
+33 | def run(label, command, extra=None):
+34 |     log_path = OUT / ('D14-' + label + '.log')
+35 |     receipt_path = OUT / ('D14-' + label + '.json')
+   |                    ^^^ F821
+36 |     for destination in (log_path, receipt_path):
+37 |         if destination.exists() or destination.is_symlink():
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:42:46: F821 Undefined name `ROOT`
+   |
+40 | …     bindings()
+41 | …     start = time.monotonic()
+42 | …     result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                            ^^^^ F821
+43 | …     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', …
+44 | …     receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:42:77: F821 Undefined name `ENV`
+   |
+40 | …     bindings()
+41 | …     start = time.monotonic()
+42 | …     result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                                                           ^^^ F821
+43 | …     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', …
+44 | …     receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:43:48: F821 Undefined name `ROOT`
+   |
+41 |         start = time.monotonic()
+42 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+43 |         data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR'…
+   |                                                ^^^^ F821
+44 |         receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+45 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:43:82: F821 Undefined name `ENV`
+   |
+41 |         start = time.monotonic()
+42 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+43 |         data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR'…
+   |                                                                                  ^^^ F821
+44 |         receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+45 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:43:351: F821 Undefined name `OUT`
+   |
+41 | …
+42 | …
+43 | …art, 'source_bindings_equal_after': bindings() == json.loads((OUT / 'D14-pre-build-inputs.json').read_text())}
+   |                                                                ^^^ F821
+44 | …
+45 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:50:43: F821 Undefined name `OUT`
+   |
+49 | def test_executable(label, target):
+50 |     rows = [json.loads(line) for line in (OUT / ('D14-' + label + '.log')).read_text().splitlines() if line.startswith('{')]
+   |                                           ^^^ F821
+51 |     artifact, = [row for row in rows if row.get('reason') == 'compiler-artifact' and row.get('executable') and (row['target']['name'] …
+52 |     return (Path(artifact['executable']), artifact['profile'])
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:56:14: F821 Undefined name `ROOT`
+   |
+55 | def freeze():
+56 |     frozen = ROOT / 'frozen'
+   |              ^^^^ F821
+57 |     artifact_path = OUT / 'D14-artifact.json'
+58 |     post_path = OUT / 'D14-post-build-bindings.json'
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:57:21: F821 Undefined name `OUT`
+   |
+55 | def freeze():
+56 |     frozen = ROOT / 'frozen'
+57 |     artifact_path = OUT / 'D14-artifact.json'
+   |                     ^^^ F821
+58 |     post_path = OUT / 'D14-post-build-bindings.json'
+59 |     for destination in (frozen, artifact_path, post_path):
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:58:17: F821 Undefined name `OUT`
+   |
+56 |     frozen = ROOT / 'frozen'
+57 |     artifact_path = OUT / 'D14-artifact.json'
+58 |     post_path = OUT / 'D14-post-build-bindings.json'
+   |                 ^^^ F821
+59 |     for destination in (frozen, artifact_path, post_path):
+60 |         if destination.exists() or destination.is_symlink():
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:66:19: F821 Undefined name `TARGET`
+   |
+64 |         hashes = {}
+65 |         for name in ('ox', 'local-task', 'task-oracle', 'held-task-oracle', 'local-agent', 'local-oracle', 'local-plugin'):
+66 |             src = TARGET / 'debug' / name
+   |                   ^^^^^^ F821
+67 |             before = sha(src)
+68 |             shutil.copy2(src, frozen / name)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:75:39: F821 Undefined name `TARGET`
+   |
+73 | …     for label, target, name in (('native-compile', 'desktop', 'native-desktop'), ('renderer-compile', 'iced_tiny_skia', 'renderer-te…
+74 | …         src, profile = test_executable(label, target)
+75 | …         if not src.is_relative_to(TARGET):
+   |                                     ^^^^^^ F821
+76 | …             raise AssertionError
+77 | …         before = sha(src)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:84:27: F821 Undefined name `CONTROL`
+   |
+82 |         if not profiles['renderer-test']['opt_level'] == '3':
+83 |             raise AssertionError(profiles)
+84 |         old = json.loads((CONTROL / 'D12-artifact.json').read_text())
+   |                           ^^^^^^^ F821
+85 |         if not sha(old['test_binary']) == old['test_binary_sha256']:
+86 |             raise AssertionError
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:88:52: F821 Undefined name `ROOT`
+   |
+86 | …         raise AssertionError
+87 | …     data = dict(old)
+88 | …     data.update(variant='D14', application=str(ROOT / 'application'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'],…
+   |                                                  ^^^^ F821
+89 | …     artifact_stream.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+90 | …     artifact_stream.flush()
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:88:530: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …enderer-test'), renderer_test_env={'OX_F0_OFFSCREEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/ven…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:88:578: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …EEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf'), '…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:88:732: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …EGY': 'grouped'}, binary_sha256=hashes, clone_lock_sha256=sha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'appl…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:88:791: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …ha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'application/crates/ox-app/tests/desktop.rs'), profile='experime…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:88:1017: F821 Undefined name `CONTROL`
+   |
+86 | …
+87 | …
+88 | …ride', test_compile_profiles=profiles, control_artifact=str(CONTROL / 'D12-artifact.json'))
+   |                                                              ^^^^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:91:123: F821 Undefined name `OUT`
+   |
+89 | …ure_ascii=False) + '\n')
+90 | …
+91 | …ngs(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D14-artifact.json'), 'artifact_sha256': sha(OUT / 'D14-artifact.…
+   |                                                                ^^^ F821
+92 | …True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:91:174: F821 Undefined name `OUT`
+   |
+89 | …
+90 | …
+91 | …fact': str(OUT / 'D14-artifact.json'), 'artifact_sha256': sha(OUT / 'D14-artifact.json'), 'binary_sha256': {p.name: sha(p) for p in […
+   |                                                                ^^^ F821
+92 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-current-helpers.py:92:27: F821 Undefined name `OUT`
+   |
+90 |         artifact_stream.flush()
+91 |         post_stream.write(json.dumps({'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D14-a…
+92 |     print('FROZEN ' + str(OUT / 'D14-artifact.json'), flush=True)
+   |                           ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / import hashlib
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:21:6: F821 Undefined name `OUT`
+   |
+20 | def save(name, data):
+21 |     (OUT / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |      ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:25:23: F821 Undefined name `OUT`
+   |
+24 | def bindings():
+25 |     pre = json.loads((OUT / 'D14-pre-build-inputs.json').read_text())
+   |                       ^^^ F821
+26 |     post = {path: sha(path) for path in pre}
+27 |     if not pre == post:
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:35:11: F821 Undefined name `OUT`
+   |
+33 |     bindings()
+34 |     start = time.monotonic()
+35 |     with (OUT / ('D14-' + label + '.log')).open('xb') as log:
+   |           ^^^ F821
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:36:46: F821 Undefined name `ROOT`
+   |
+34 |     start = time.monotonic()
+35 |     with (OUT / ('D14-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                              ^^^^ F821
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+38 |     save('D14-' + label + '.json', data)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:36:77: F821 Undefined name `ENV`
+   |
+34 |     start = time.monotonic()
+35 |     with (OUT / ('D14-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                                                             ^^^ F821
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+38 |     save('D14-' + label + '.json', data)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:37:44: F821 Undefined name `ROOT`
+   |
+35 |     with (OUT / ('D14-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |                                            ^^^^ F821
+38 |     save('D14-' + label + '.json', data)
+39 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:37:78: F821 Undefined name `ENV`
+   |
+35 |     with (OUT / ('D14-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |                                                                              ^^^ F821
+38 |     save('D14-' + label + '.json', data)
+39 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:37:347: F821 Undefined name `OUT`
+   |
+35 | …
+36 | …
+37 | …art, 'source_bindings_equal_after': bindings() == json.loads((OUT / 'D14-pre-build-inputs.json').read_text())}
+   |                                                                ^^^ F821
+38 | …
+39 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:44:43: F821 Undefined name `OUT`
+   |
+43 | def test_executable(label, target):
+44 |     rows = [json.loads(line) for line in (OUT / ('D14-' + label + '.log')).read_text().splitlines() if line.startswith('{')]
+   |                                           ^^^ F821
+45 |     artifact, = [row for row in rows if row.get('reason') == 'compiler-artifact' and row.get('executable') and (row['target']['name'] …
+46 |     return (Path(artifact['executable']), artifact['profile'])
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:50:14: F821 Undefined name `ROOT`
+   |
+49 | def freeze():
+50 |     frozen = ROOT / 'frozen'
+   |              ^^^^ F821
+51 |     frozen.mkdir(exist_ok=False)
+52 |     hashes = {}
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:54:15: F821 Undefined name `TARGET`
+   |
+52 |     hashes = {}
+53 |     for name in ('ox', 'local-task', 'task-oracle', 'held-task-oracle', 'local-agent', 'local-oracle', 'local-plugin'):
+54 |         src = TARGET / 'debug' / name
+   |               ^^^^^^ F821
+55 |         before = sha(src)
+56 |         shutil.copy2(src, frozen / name)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:63:35: F821 Undefined name `TARGET`
+   |
+61 |     for label, target, name in (('native-compile', 'desktop', 'native-desktop'), ('renderer-compile', 'iced_tiny_skia', 'renderer-test…
+62 |         src, profile = test_executable(label, target)
+63 |         if not src.is_relative_to(TARGET):
+   |                                   ^^^^^^ F821
+64 |             raise AssertionError
+65 |         before = sha(src)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:72:23: F821 Undefined name `CONTROL`
+   |
+70 |     if not profiles['renderer-test']['opt_level'] == '3':
+71 |         raise AssertionError(profiles)
+72 |     old = json.loads((CONTROL / 'D12-artifact.json').read_text())
+   |                       ^^^^^^^ F821
+73 |     if not sha(old['test_binary']) == old['test_binary_sha256']:
+74 |         raise AssertionError
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:76:48: F821 Undefined name `ROOT`
+   |
+74 |         raise AssertionError
+75 |     data = dict(old)
+76 |     data.update(variant='D14', application=str(ROOT / 'application'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'], n…
+   |                                                ^^^^ F821
+77 |     save('D14-artifact.json', data)
+78 |     save('D14-post-build-bindings.json', {'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D…
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:76:526: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …enderer-test'), renderer_test_env={'OX_F0_OFFSCREEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/ven…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:76:574: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …EEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf'), '…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:76:728: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …EGY': 'grouped'}, binary_sha256=hashes, clone_lock_sha256=sha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'appl…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:76:787: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …ha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'application/crates/ox-app/tests/desktop.rs'), profile='experime…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:76:1013: F821 Undefined name `CONTROL`
+   |
+74 | …
+75 | …
+76 | …ride', test_compile_profiles=profiles, control_artifact=str(CONTROL / 'D12-artifact.json'))
+   |                                                              ^^^^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:78:127: F821 Undefined name `OUT`
+   |
+76 | …on'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'], native_app_binary=str(frozen / 'ox'), native_app_binary_sha256=h…
+77 | …
+78 | …ngs(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D14-artifact.json'), 'artifact_sha256': sha(OUT / 'D14-artifact.…
+   |                                                                ^^^ F821
+79 | …)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:78:178: F821 Undefined name `OUT`
+   |
+76 | …256=hashes['ox'], native_app_binary=str(frozen / 'ox'), native_app_binary_sha256=hashes['ox'], native_test_binary=str(frozen / 'nativ…
+77 | …
+78 | …fact': str(OUT / 'D14-artifact.json'), 'artifact_sha256': sha(OUT / 'D14-artifact.json'), 'binary_sha256': {p.name: sha(p) for p in […
+   |                                                                ^^^ F821
+79 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/2-original-helpers.py:79:27: F821 Undefined name `OUT`
+   |
+77 |     save('D14-artifact.json', data)
+78 |     save('D14-post-build-bindings.json', {'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'D…
+79 |     print('FROZEN ' + str(OUT / 'D14-artifact.json'), flush=True)
+   |                           ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / import hashlib
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:21:11: F821 Undefined name `OUT`
+   |
+20 | def save(name, data):
+21 |     with (OUT / name).open('x', encoding='utf-8') as destination:
+   |           ^^^ F821
+22 |         destination.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:26:23: F821 Undefined name `OUT`
+   |
+25 | def bindings():
+26 |     pre = json.loads((OUT / 'diagnostic-pre-build-inputs.json').read_text())
+   |                       ^^^ F821
+27 |     post = {path: sha(path) for path in pre}
+28 |     if not pre == post:
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:34:16: F821 Undefined name `OUT`
+   |
+33 | def run(label, command, extra=None):
+34 |     log_path = OUT / ('diagnostic-' + label + '.log')
+   |                ^^^ F821
+35 |     receipt_path = OUT / ('diagnostic-' + label + '.json')
+36 |     for destination in (log_path, receipt_path):
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:35:20: F821 Undefined name `OUT`
+   |
+33 | def run(label, command, extra=None):
+34 |     log_path = OUT / ('diagnostic-' + label + '.log')
+35 |     receipt_path = OUT / ('diagnostic-' + label + '.json')
+   |                    ^^^ F821
+36 |     for destination in (log_path, receipt_path):
+37 |         if destination.exists() or destination.is_symlink():
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:42:46: F821 Undefined name `ROOT`
+   |
+40 | …     bindings()
+41 | …     start = time.monotonic()
+42 | …     result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                            ^^^^ F821
+43 | …     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', …
+44 | …     receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:42:77: F821 Undefined name `ENV`
+   |
+40 | …     bindings()
+41 | …     start = time.monotonic()
+42 | …     result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                                                           ^^^ F821
+43 | …     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', …
+44 | …     receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:43:48: F821 Undefined name `ROOT`
+   |
+41 |         start = time.monotonic()
+42 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+43 |         data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR'…
+   |                                                ^^^^ F821
+44 |         receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+45 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:43:82: F821 Undefined name `ENV`
+   |
+41 |         start = time.monotonic()
+42 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+43 |         data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR'…
+   |                                                                                  ^^^ F821
+44 |         receipt.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+45 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:43:351: F821 Undefined name `OUT`
+   |
+41 | …
+42 | …
+43 | …art, 'source_bindings_equal_after': bindings() == json.loads((OUT / 'diagnostic-pre-build-inputs.json').read_text())}
+   |                                                                ^^^ F821
+44 | …
+45 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:50:43: F821 Undefined name `OUT`
+   |
+49 | def test_executable(label, target):
+50 |     rows = [json.loads(line) for line in (OUT / ('diagnostic-' + label + '.log')).read_text().splitlines() if line.startswith('{')]
+   |                                           ^^^ F821
+51 |     artifact, = [row for row in rows if row.get('reason') == 'compiler-artifact' and row.get('executable') and (row['target']['name'] …
+52 |     return (Path(artifact['executable']), artifact['profile'])
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:56:14: F821 Undefined name `ROOT`
+   |
+55 | def freeze():
+56 |     frozen = ROOT / 'frozen'
+   |              ^^^^ F821
+57 |     artifact_path = OUT / 'diagnostic-artifact.json'
+58 |     post_path = OUT / 'diagnostic-post-build-bindings.json'
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:57:21: F821 Undefined name `OUT`
+   |
+55 | def freeze():
+56 |     frozen = ROOT / 'frozen'
+57 |     artifact_path = OUT / 'diagnostic-artifact.json'
+   |                     ^^^ F821
+58 |     post_path = OUT / 'diagnostic-post-build-bindings.json'
+59 |     for destination in (frozen, artifact_path, post_path):
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:58:17: F821 Undefined name `OUT`
+   |
+56 |     frozen = ROOT / 'frozen'
+57 |     artifact_path = OUT / 'diagnostic-artifact.json'
+58 |     post_path = OUT / 'diagnostic-post-build-bindings.json'
+   |                 ^^^ F821
+59 |     for destination in (frozen, artifact_path, post_path):
+60 |         if destination.exists() or destination.is_symlink():
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:66:19: F821 Undefined name `TARGET`
+   |
+64 |         hashes = {}
+65 |         for name in ('ox', 'local-task', 'task-oracle', 'held-task-oracle', 'local-agent', 'local-oracle', 'local-plugin'):
+66 |             src = TARGET / 'debug' / name
+   |                   ^^^^^^ F821
+67 |             before = sha(src)
+68 |             shutil.copy2(src, frozen / name)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:75:39: F821 Undefined name `TARGET`
+   |
+73 | …     for label, target, name in (('native-compile', 'desktop', 'native-desktop'), ('renderer-compile', 'iced_tiny_skia', 'renderer-te…
+74 | …         src, profile = test_executable(label, target)
+75 | …         if not src.is_relative_to(TARGET):
+   |                                     ^^^^^^ F821
+76 | …             raise AssertionError
+77 | …         before = sha(src)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:84:27: F821 Undefined name `CONTROL`
+   |
+82 |         if not profiles['renderer-test']['opt_level'] == '3':
+83 |             raise AssertionError(profiles)
+84 |         old = json.loads((CONTROL / 'D12-artifact.json').read_text())
+   |                           ^^^^^^^ F821
+85 |         if not sha(old['test_binary']) == old['test_binary_sha256']:
+86 |             raise AssertionError
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:88:61: F821 Undefined name `ROOT`
+   |
+86 | …         raise AssertionError
+87 | …     data = dict(old)
+88 | …     data.update(variant='diagnostic-B', application=str(ROOT / 'application'), app_binary=str(frozen / 'ox'), app_binary_sha256=hash…
+   |                                                           ^^^^ F821
+89 | …     artifact_stream.write(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+90 | …     artifact_stream.flush()
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:88:539: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …enderer-test'), renderer_test_env={'OX_F0_OFFSCREEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/ven…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:88:587: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …EEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf'), '…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:88:741: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …EGY': 'grouped'}, binary_sha256=hashes, clone_lock_sha256=sha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'appl…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:88:800: F821 Undefined name `ROOT`
+   |
+86 | …
+87 | …
+88 | …ha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'application/crates/ox-app/tests/desktop.rs'), profile='diagnost…
+   |                                                                ^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:88:1059: F821 Undefined name `CONTROL`
+   |
+86 | …
+87 | …
+88 | …ride', test_compile_profiles=profiles, control_artifact=str(CONTROL / 'D12-artifact.json'))
+   |                                                              ^^^^^^^ F821
+89 | …
+90 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:91:123: F821 Undefined name `OUT`
+   |
+89 | …ure_ascii=False) + '\n')
+90 | …
+91 | …ngs(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'diagnostic-artifact.json'), 'artifact_sha256': sha(OUT / 'diagno…
+   |                                                                ^^^ F821
+92 | … flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:91:181: F821 Undefined name `OUT`
+   |
+89 | …
+90 | …
+91 | …str(OUT / 'diagnostic-artifact.json'), 'artifact_sha256': sha(OUT / 'diagnostic-artifact.json'), 'binary_sha256': {p.name: sha(p) for…
+   |                                                                ^^^ F821
+92 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-current-helpers.py:92:27: F821 Undefined name `OUT`
+   |
+90 |         artifact_stream.flush()
+91 |         post_stream.write(json.dumps({'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'diagn…
+92 |     print('FROZEN ' + str(OUT / 'diagnostic-artifact.json'), flush=True)
+   |                           ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | / import hashlib
+2 | | import json
+3 | | import shutil
+4 | | import subprocess
+5 | | import time
+6 | | from pathlib import Path
+  | |________________________^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:21:6: F821 Undefined name `OUT`
+   |
+20 | def save(name, data):
+21 |     (OUT / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+   |      ^^^ F821
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:25:23: F821 Undefined name `OUT`
+   |
+24 | def bindings():
+25 |     pre = json.loads((OUT / 'diagnostic-pre-build-inputs.json').read_text())
+   |                       ^^^ F821
+26 |     post = {path: sha(path) for path in pre}
+27 |     if not pre == post:
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:35:11: F821 Undefined name `OUT`
+   |
+33 |     bindings()
+34 |     start = time.monotonic()
+35 |     with (OUT / ('diagnostic-' + label + '.log')).open('xb') as log:
+   |           ^^^ F821
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:36:46: F821 Undefined name `ROOT`
+   |
+34 |     start = time.monotonic()
+35 |     with (OUT / ('diagnostic-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                              ^^^^ F821
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+38 |     save('diagnostic-' + label + '.json', data)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:36:77: F821 Undefined name `ENV`
+   |
+34 |     start = time.monotonic()
+35 |     with (OUT / ('diagnostic-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+   |                                                                             ^^^ F821
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+38 |     save('diagnostic-' + label + '.json', data)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:37:44: F821 Undefined name `ROOT`
+   |
+35 |     with (OUT / ('diagnostic-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |                                            ^^^^ F821
+38 |     save('diagnostic-' + label + '.json', data)
+39 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:37:78: F821 Undefined name `ENV`
+   |
+35 |     with (OUT / ('diagnostic-' + label + '.log')).open('xb') as log:
+36 |         result = subprocess.run(command, cwd=ROOT / 'application', env=dict(ENV, **extra or {}), stdout=log, stderr=subprocess.STDOUT)
+37 |     data = {'command': command, 'cwd': str(ROOT / 'application'), 'env': {k: ENV.get(k) for k in ('CARGO_HOME', 'CARGO_TARGET_DIR', 'R…
+   |                                                                              ^^^ F821
+38 |     save('diagnostic-' + label + '.json', data)
+39 |     print(json.dumps(data), flush=True)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:37:347: F821 Undefined name `OUT`
+   |
+35 | …
+36 | …
+37 | …art, 'source_bindings_equal_after': bindings() == json.loads((OUT / 'diagnostic-pre-build-inputs.json').read_text())}
+   |                                                                ^^^ F821
+38 | …
+39 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:44:43: F821 Undefined name `OUT`
+   |
+43 | def test_executable(label, target):
+44 |     rows = [json.loads(line) for line in (OUT / ('diagnostic-' + label + '.log')).read_text().splitlines() if line.startswith('{')]
+   |                                           ^^^ F821
+45 |     artifact, = [row for row in rows if row.get('reason') == 'compiler-artifact' and row.get('executable') and (row['target']['name'] …
+46 |     return (Path(artifact['executable']), artifact['profile'])
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:50:14: F821 Undefined name `ROOT`
+   |
+49 | def freeze():
+50 |     frozen = ROOT / 'frozen'
+   |              ^^^^ F821
+51 |     frozen.mkdir(exist_ok=False)
+52 |     hashes = {}
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:54:15: F821 Undefined name `TARGET`
+   |
+52 |     hashes = {}
+53 |     for name in ('ox', 'local-task', 'task-oracle', 'held-task-oracle', 'local-agent', 'local-oracle', 'local-plugin'):
+54 |         src = TARGET / 'debug' / name
+   |               ^^^^^^ F821
+55 |         before = sha(src)
+56 |         shutil.copy2(src, frozen / name)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:63:35: F821 Undefined name `TARGET`
+   |
+61 |     for label, target, name in (('native-compile', 'desktop', 'native-desktop'), ('renderer-compile', 'iced_tiny_skia', 'renderer-test…
+62 |         src, profile = test_executable(label, target)
+63 |         if not src.is_relative_to(TARGET):
+   |                                   ^^^^^^ F821
+64 |             raise AssertionError
+65 |         before = sha(src)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:72:23: F821 Undefined name `CONTROL`
+   |
+70 |     if not profiles['renderer-test']['opt_level'] == '3':
+71 |         raise AssertionError(profiles)
+72 |     old = json.loads((CONTROL / 'D12-artifact.json').read_text())
+   |                       ^^^^^^^ F821
+73 |     if not sha(old['test_binary']) == old['test_binary_sha256']:
+74 |         raise AssertionError
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:76:57: F821 Undefined name `ROOT`
+   |
+74 |         raise AssertionError
+75 |     data = dict(old)
+76 |     data.update(variant='diagnostic-B', application=str(ROOT / 'application'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes…
+   |                                                         ^^^^ F821
+77 |     save('diagnostic-artifact.json', data)
+78 |     save('diagnostic-post-build-bindings.json', {'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(O…
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:76:535: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …enderer-test'), renderer_test_env={'OX_F0_OFFSCREEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/ven…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:76:583: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …EEN_OUT': str(ROOT / 'rendered'), 'OX_F0_OFFSCREEN_FONT': str(ROOT / 'application/vendor/cryoglyph-0.1.0/examples/Inter-Bold.ttf'), '…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:76:737: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …EGY': 'grouped'}, binary_sha256=hashes, clone_lock_sha256=sha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'appl…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:76:796: F821 Undefined name `ROOT`
+   |
+74 | …
+75 | …
+76 | …ha(ROOT / 'application/Cargo.lock'), native_source_sha256=sha(ROOT / 'application/crates/ox-app/tests/desktop.rs'), profile='diagnost…
+   |                                                                ^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:76:1055: F821 Undefined name `CONTROL`
+   |
+74 | …
+75 | …
+76 | …ride', test_compile_profiles=profiles, control_artifact=str(CONTROL / 'D12-artifact.json'))
+   |                                                              ^^^^^^^ F821
+77 | …
+78 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:78:134: F821 Undefined name `OUT`
+   |
+76 | …tion'), app_binary=str(frozen / 'ox'), app_binary_sha256=hashes['ox'], native_app_binary=str(frozen / 'ox'), native_app_binary_sha256…
+77 | …
+78 | …ngs(), 'all_unchanged_since_pre_build': True, 'artifact': str(OUT / 'diagnostic-artifact.json'), 'artifact_sha256': sha(OUT / 'diagno…
+   |                                                                ^^^ F821
+79 | …)
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:78:192: F821 Undefined name `OUT`
+   |
+76 | …ashes['ox'], native_app_binary=str(frozen / 'ox'), native_app_binary_sha256=hashes['ox'], native_test_binary=str(frozen / 'native-des…
+77 | …
+78 | …str(OUT / 'diagnostic-artifact.json'), 'artifact_sha256': sha(OUT / 'diagnostic-artifact.json'), 'binary_sha256': {p.name: sha(p) for…
+   |                                                                ^^^ F821
+79 | …
+   |
+
+/tmp/readonly-preservation-n_ubdmgb/3-original-helpers.py:79:27: F821 Undefined name `OUT`
+   |
+77 |     save('diagnostic-artifact.json', data)
+78 |     save('diagnostic-post-build-bindings.json', {'source_inputs': bindings(), 'all_unchanged_since_pre_build': True, 'artifact': str(O…
+79 |     print('FROZEN ' + str(OUT / 'diagnostic-artifact.json'), flush=True)
+   |                           ^^^ F821
+   |
+
+Found 196 errors.
+[*] 8 fixable with the `--fix` option.

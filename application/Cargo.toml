@@ -1,5 +1,5 @@
 [workspace]
-exclude = ["vendor/cryoglyph-0.1.0", "vendor/png-0.18.1", "vendor/iced_tiny_skia-0.14.0", "vendor/tiny-skia-0.11.4"]
+exclude = ["vendor/cryoglyph-0.1.0", "vendor/png-0.18.1", "vendor/iced_tiny_skia-0.14.0", "vendor/tiny-skia-0.11.4", "vendor/usvg-0.45.1"]
 resolver = "3"
 members = [
     "crates/ox-app",
@@ -54,3 +54,6 @@ png = { path = "vendor/png-0.18.1" }
 # Qualified local D14 forks; see docs/decisions/integracao-d14-f0-20261202.md.
 iced_tiny_skia = { path = "vendor/iced_tiny_skia-0.14.0" }
 tiny-skia = { path = "vendor/tiny-skia-0.11.4" }
+
+# Backport maintained shaping while preserving the qualified SVG geometry APIs.
+usvg = { path = "vendor/usvg-0.45.1" }

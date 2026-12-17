@@ -1,0 +1,108 @@
+{
+  "commands": [
+    {
+      "phase": "tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py"
+      ],
+      "env_override": {},
+      "exit_code": 0,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r4/f0/tests-final.log",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r4/f0/tests-final.stderr"
+    },
+    {
+      "phase": "ruff",
+      "argv": [
+        "/tmp/ox-r2-native-scanners-ixbah6u0/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-fix",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py"
+      ],
+      "env_override": {},
+      "exit_code": 0,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r4/f0/ruff-final.json",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r4/f0/ruff-final.stderr",
+      "findings": 0
+    },
+    {
+      "phase": "bandit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py"
+      ],
+      "env_override": {
+        "PYTHONPATH": "/tmp/ox-r2-native-scanners-ixbah6u0/bandit-runtime/opt/bandit/lib/python3.13/site-packages"
+      },
+      "exit_code": 1,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r4/f0/bandit-final.json",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r4/f0/bandit-final.stderr",
+      "findings": 44,
+      "rules": {
+        "B404": 4,
+        "B108": 4,
+        "B607": 16,
+        "B603": 20
+      },
+      "errors": []
+    }
+  ],
+  "inputs_before": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py": "1e2d41866af51cf37a7bc729a56ae3c8cac59405bc71134a1fab42d272e527ce",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py": "0c2bc70cd55d031b2fe1ead8950c9cfee118fb7f94c411928b4cb152195c34ab",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py": "dce914dc17867828e82199c05a93c03415ce2dfff25e8528699dd4e41516f9df",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py": "3113da4f6197ddb2cb3cbb9bcb43becf70f71e46ae3b36211e07cc44edac5568",
+    "sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py": "89fbde6d85f7f881645eb827bc92ec5b9f56ee0c7abb4f9ed1a74efe6bfe031a"
+  },
+  "inputs_after": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py": "1e2d41866af51cf37a7bc729a56ae3c8cac59405bc71134a1fab42d272e527ce",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py": "0c2bc70cd55d031b2fe1ead8950c9cfee118fb7f94c411928b4cb152195c34ab",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py": "dce914dc17867828e82199c05a93c03415ce2dfff25e8528699dd4e41516f9df",
+    "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py": "3113da4f6197ddb2cb3cbb9bcb43becf70f71e46ae3b36211e07cc44edac5568",
+    "sdd/tasks/VARREDURA-20261204/r4/f0/test_binary_paths.py": "89fbde6d85f7f881645eb827bc92ec5b9f56ee0c7abb4f9ed1a74efe6bfe031a"
+  },
+  "stable": true,
+  "originals_verified": 4,
+  "test_cases": 19,
+  "entry_points_per_case": 4,
+  "bandit_baseline": null,
+  "controls": [
+    "CLI main() is the same entry point used by the script guard.",
+    "The binary and every controlled directory are checked with lstat in root-to-leaf order.",
+    "Current uid, absence of group/other write, regular executable file and contracted location are required.",
+    "Owned roots with mode 0700 or 0755 remain accepted."
+  ],
+  "limits": [
+    "Only four edited probes and their CLI regression were scanned.",
+    "No graphical process was started. CLI main() was called with probe/runtime and subprocess collaborators substituted.",
+    "Foreign ownership was simulated for exact fixture paths through lstat.",
+    "The checks do not prevent concurrent replacement by another process of the same user and do not authenticate binary content.",
+    "Original CLI AST harness and results were retained before replacing the harness with explicit main() tests."
+  ]
+}

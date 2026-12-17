@@ -1,0 +1,30 @@
+{
+  "changed_source": "scripts/config/native/gitleaks/gitleaks.toml",
+  "test": "scripts/tests/test_gitleaks_manifest_exceptions.py",
+  "tests": 7,
+  "scanner_invocations_in_current_suite": 14,
+  "current_receipt": "current-v2.receipt.json",
+  "counterproof_receipt": "original-counterproof-v2.receipt.json",
+  "actual_manifest_receipts": [
+    "manifest-current.receipt.json",
+    "manifest-original.receipt.json"
+  ],
+  "ruff_receipt": "ruff-v2.receipt.json",
+  "preservation": "195 entries and useDefault retained byte for byte, exactly two AND exceptions appended",
+  "counterproof": "Actual complete nominal manifest: original policy exit 1 with 2 generic-api-key findings; current exit 0 with none. Fixture mutations of digest/key/path/quotes/punctuation/indentation and synthetic extra secret are detected. Original-policy suite exits 1 with 3 expected failing assertions.",
+  "limits": [
+    "Only nominal manifest and disposable projected pair scanned; no global scan or history",
+    "Optional absolute /project/ path checked structurally; scanner runtime observes canonical repository-relative path",
+    "Initial current/original receipts predate final counterproof-selector fix and are superseded by v2",
+    "No Bandit baseline, automation.json, application source or registration/spec/project edit"
+  ],
+  "skills_read": [
+    ".codex/skills/application-security/SKILL.md",
+    ".codex/skills/software-testing/SKILL.md",
+    ".codex/skills/application-security/references/delegation-and-artifacts.md"
+  ],
+  "delivery_files_sha256": {
+    "scripts/config/native/gitleaks/gitleaks.toml": "6052bc87bedbfd910f60b97bec8d1d1ad924669114d4a7fe3c8ce56f09bb55e2",
+    "scripts/tests/test_gitleaks_manifest_exceptions.py": "aec97f2c29e1b161e529196713dfdc963843c28a678a5aaadff1b09a9a3d5709"
+  }
+}

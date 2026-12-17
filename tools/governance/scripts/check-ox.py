@@ -14,12 +14,13 @@ Um exit 0 não aceita o produto.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import re
 import sys
 import unicodedata
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
 
 sys.dont_write_bytecode = True
@@ -33,6 +34,7 @@ inspect_bytes = _support.inspect_bytes
 WORKFLOW = "sdd/workflow.md"
 CONSTITUTION = "sdd/constitution.md"
 KIT_AUDITOR = "tools/auditor/"
+LINK_ORIGINS = "tools/governance/config/link-origins.json"
 RULE_ID_RE = re.compile(r"^- ((?:POL|GOV|RQ)-\d+):", re.M)
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INSPECTED_PREFIXES = ("sdd/", "docs/", ".codex/skills/", ".codex/", ".claude/", "tools/governance/", "scripts/")
@@ -137,32 +139,166 @@ def anchors(path: Path, cache: dict) -> set[str]:
     return cache[path]
 
 
+def link_path(value: str) -> PurePosixPath:
+    """Validate metadata before touching a path, including prohibited Git material."""
+    if not isinstance(value, str) or not value or "\\" in value or "\x00" in value:
+        raise ValueError("Invalid link origin path")
+    path = PurePosixPath(value)
+    if (path.is_absolute() or path.as_posix() != value or
+            any(part in {".", "..", ".git"} for part in path.parts) or
+            path.parts[:2] == ("tools", "auditor")):
+        raise ValueError("Invalid or prohibited link origin path")
+    return path
+
+
+def no_link_symlinks(root: Path, rel: PurePosixPath) -> Path:
+    """Do not follow symbolic links: their destination may exceed the allowed scope."""
+    path = root
+    for part in rel.parts:
+        path = path / part
+        if path.is_symlink():
+            raise ValueError("Symbolic link in local link path")
+    return path
+
+
+def link_reference(root: Path, entry: dict) -> tuple[Path, str]:
+    """Resolve one reviewed occurrence to a content-bound repository counterpart."""
+    if (not isinstance(entry, dict) or
+            set(entry) != {"line", "target", "destination", "sha256"} or
+            type(entry["line"]) is not int or entry["line"] < 1 or
+            not isinstance(entry["target"], str) or not entry["target"] or
+            not isinstance(entry["destination"], str) or
+            not isinstance(entry["sha256"], str) or
+            not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])):
+        raise ValueError("Invalid link reference binding")
+    parsed = urlsplit(entry["destination"])
+    if parsed.scheme or parsed.netloc or parsed.query or not parsed.path:
+        raise ValueError("Invalid link reference destination")
+    destination = no_link_symlinks(root, link_path(unquote(parsed.path)))
+    if not destination.is_file():
+        raise ValueError("Missing link reference counterpart")
+    data = destination.read_bytes()
+    if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+        raise ValueError("Link reference counterpart changed")
+    numbered = re.search(r":([0-9]+)$", entry["target"])
+    if numbered and not 1 <= int(numbered.group(1)) <= len(data.splitlines()):
+        raise ValueError("Invalid link reference line locator")
+    if parsed.fragment and destination.suffix != ".md":
+        raise ValueError("Link reference fragments require Markdown")
+    return destination, unquote(parsed.fragment).lower()
+
+
+def link_origins(root: Path, files: list[str]) -> tuple[dict, dict]:
+    """Only explicitly selected snapshots are read; origins supply a lexical base.
+
+    Origin documents may have evolved or disappeared. Their contents are never
+    substituted for the bound snapshot. Fragment-only links use that snapshot
+    unless a particular occurrence has a content-bound reference of its own.
+    """
+    manifest = no_link_symlinks(root, link_path(LINK_ORIGINS))
+    if not manifest.exists():
+        return {}, {}
+    if not manifest.is_file():
+        raise ValueError("Invalid link origins manifest file")
+    data = read_json(manifest)
+    if not isinstance(data, dict):
+        raise ValueError("Invalid link origins map")
+    selected = set(files)
+    origins, references = {}, {}
+    for snapshot, entry in data.items():
+        snapshot_rel = link_path(snapshot)
+        if (not isinstance(entry, dict) or
+                set(entry) not in ({"origin", "sha256"}, {"origin", "sha256", "links"}) or
+                not isinstance(entry["sha256"], str) or
+                not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])):
+            raise ValueError("Invalid link origin binding")
+        if "links" in entry and not isinstance(entry["links"], list):
+            raise ValueError("Invalid link references list")
+        origin_rel = link_path(entry["origin"])
+        if snapshot_rel.suffix != ".md" or origin_rel.suffix != ".md":
+            raise ValueError("Link origins require Markdown paths")
+        if snapshot not in selected:
+            continue
+        path = no_link_symlinks(root, snapshot_rel)
+        origin = no_link_symlinks(root, origin_rel)
+        if not path.is_file() or (origin.exists() and not origin.is_file()):
+            raise ValueError("Invalid link origin file")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+            raise ValueError(f"Link origin snapshot changed: {snapshot}")
+        origins[snapshot] = origin
+        for reference in entry.get("links", []):
+            destination = link_reference(root, reference)
+            key = (snapshot, reference["line"], reference["target"])
+            if key in references:
+                raise ValueError("Duplicate link reference occurrence")
+            references[key] = destination
+    return origins, references
+
+
+def local_link_destination(root: Path, source: Path, target: str) -> Path:
+    """Normalize traversal lexically and reject forbidden paths before filesystem IO."""
+    parts = list(source.parent.relative_to(root).parts)
+    relative = PurePosixPath(target)
+    if relative.is_absolute() or "\\" in target or "\x00" in target:
+        raise ValueError("Invalid local link target")
+    for part in relative.parts:
+        if part == "..":
+            if not parts:
+                raise ValueError("Escaping local link target")
+            parts.pop()
+        elif part != ".":
+            parts.append(part)
+    if not parts:
+        return root
+    rel = link_path(PurePosixPath(*parts).as_posix())
+    return no_link_symlinks(root, rel)
+
+
 def link_errors(root: Path, files: list[str]) -> list[str]:
     sys.path.insert(0, str(root / "sdd/tools"))
     import sddtask
     errors, cache = [], {}
-    root_resolved = root.resolve()
+    origins, references = link_origins(root, files)
+    used_references = set()
     for rel in files:
-        # tools/auditor (POL-11) não existe na cópia do Codex e guarda documentos históricos com
-        # links da época; os testes do próprio kit cobrem o kit. O resultado fica igual nas duas árvores.
         if not rel.endswith(".md") or rel.startswith(KIT_AUDITOR):
             continue
-        path = root / rel
-        if path.is_symlink():
+        rel_path = link_path(rel)
+        try:
+            path = no_link_symlinks(root, rel_path)
+        except ValueError:
+            # Ordinary source symlinks retain the prior skip behavior without
+            # following any ancestor. Registered snapshots already failed closed.
+            if rel in origins:
+                raise
             continue
-        for _, line in sddtask.unfenced(path.read_text(encoding="utf-8").splitlines()):
+        source = origins.get(rel, path)
+        for number, line in sddtask.unfenced(path.read_text(encoding="utf-8").splitlines()):
             for target in LINK_RE.findall(re.sub(r"`[^`]*`", "", line)):
                 parsed = urlsplit(target.strip("<>"))
                 if parsed.scheme or parsed.netloc:
                     continue
-                dest = path if not parsed.path else (path.parent / unquote(parsed.path))
-                resolved = dest.resolve()
-                if not resolved.is_relative_to(root_resolved) or not resolved.exists():
+                try:
+                    key = (rel, number, target)
+                    if key in references:
+                        if key in used_references:
+                            raise ValueError("Repeated link reference occurrence")
+                        used_references.add(key)
+                        dest, fragment = references[key]
+                    else:
+                        dest = (local_link_destination(root, source, unquote(parsed.path))
+                                if parsed.path else path)
+                        fragment = unquote(parsed.fragment).lower()
+                    if not dest.exists():
+                        raise ValueError("Missing local link target")
+                except ValueError:
                     errors.append(f"Broken/escaping link: {rel}: {target}")
                     continue
-                if parsed.fragment and resolved.is_file() and resolved.suffix == ".md":
-                    if unquote(parsed.fragment).lower() not in anchors(resolved, cache):
+                if fragment and dest.is_file() and dest.suffix == ".md":
+                    if fragment not in anchors(dest, cache):
                         errors.append(f"Broken/escaping link: {rel}: {target}")
+    if used_references != references.keys():
+        raise ValueError("Missing link reference occurrence")
     return errors
 
 

@@ -1,0 +1,104 @@
+{
+  "scope": {
+    "F0_sources": 140,
+    "new_offline_test": 1,
+    "paths_retained": 140,
+    "original_bytes_preserved": 140
+  },
+  "originals_receipts": [
+    "sdd/tasks/VARREDURA-20261204/r3/scripts/originals-receipt.json",
+    "sdd/tasks/VARREDURA-20261204/r3/scripts/f0-additional-originals-receipt.json"
+  ],
+  "current_receipt": "sdd/tasks/VARREDURA-20261204/r3/scripts/f0-current-receipt.json",
+  "changes": {
+    "ruff_findings_before": 704,
+    "ruff_findings_after": 0,
+    "asserts_to_explicit_guards": 1102,
+    "mutable_defaults_removed": 12,
+    "lambda_assignments_to_functions": 26,
+    "expected_transient_failures_reported": 5,
+    "url_redirect_and_final_body_validation": true,
+    "exclusive_output_creation": true,
+    "SHA256_before_git_identity_consumers": 7,
+    "system_git_literal_fixed": 1
+  },
+  "checks": {
+    "ruff": {
+      "files": 141,
+      "exit": 0,
+      "findings": 0
+    },
+    "bandit": {
+      "files": 141,
+      "exit": 1,
+      "findings": 386,
+      "errors": 0,
+      "rules": {
+        "B108": 212,
+        "B603": 90,
+        "B404": 51,
+        "B607": 33
+      }
+    },
+    "semver_tests": {
+      "cases": 11,
+      "exit": 0
+    },
+    "acquisition_tests": {
+      "cases": 7,
+      "exit": 0,
+      "network_requests": 0
+    },
+    "guard_matrix_git_fixture_tests": {
+      "checks": 17,
+      "exit": 0
+    },
+    "SHA256_inputs_and_mutations": {
+      "checks": 458,
+      "exit": 0,
+      "real_advisories": 31,
+      "real_origin_texts": 2,
+      "missing_source_blobs": 12
+    },
+    "exclusive_output_test": {
+      "checks": 3,
+      "exit": 0
+    },
+    "git_argv_stub": {
+      "exit": 0,
+      "executed_git": false
+    },
+    "compile": {
+      "files": 141,
+      "optimization_levels": [
+        0,
+        2
+      ],
+      "exit": 0
+    },
+    "opengrep_intermediate": {
+      "files": 131,
+      "exit": 0,
+      "findings": 0,
+      "errors": 0,
+      "limit": "Before later security strengthening; current final collective run belongs to root."
+    }
+  },
+  "limits": [
+    "No historical GUI/probe/build/main executed.",
+    "No new suppressions, severity change, risk acceptance or historical hash renewal.",
+    "All386 residuals remain native findings with contextual classification; they are not silently accepted.",
+    "The one authorized .crate path is absent, preventing replay of twelve sourceblob bytes.",
+    "Preexisting origin binding receipt is now an explicit SHA256-pinned trust input, not an independent new-origin oracle."
+  ],
+  "path_contexts": {
+    "desktop/audio PATH": 27,
+    "toolchain PATH": 6
+  },
+  "attempts": [
+    "Ruff safe F401 removal was reviewed for dynamic exports; F0 exports were restored explicitly, D14 sys export issue sent to its owner.",
+    "Initial Git SHA1 nonsecurity labeling was withdrawn; flags reinstated only after per-body/object SHA256 checks with preexisting pinned inputs.",
+    "Opengrep first run could not prepare external cache under sandbox; approved retry completed with no findings.",
+    "Intermediate scanner reports and original bytes retained separately from final sources."
+  ]
+}

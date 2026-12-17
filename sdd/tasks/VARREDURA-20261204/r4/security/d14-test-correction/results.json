@@ -1,0 +1,43 @@
+{
+  "cause": "The earlier focused Ruff commands used defaults. The canonical ruff.toml additionally enabled import ordering and loop-closure binding diagnostics, exposing3 findings in2new tests.",
+  "scope": "Only the two delegated D14 regression tests changed. Production sources remained untouched.",
+  "changes": [
+    "Imports sorted using the canonical Ruff configuration.",
+    "The reservation-race closure binds the current competing path through the reserved_path default parameter."
+  ],
+  "files": [
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py",
+      "before_sha256": "de510187a9a36be205aa8001d98d64e405dc47bfdbfa985b978afc66a85d54cc",
+      "preserved_as": "sdd/tasks/VARREDURA-20261204/r4/security/d14-test-correction/d14-test_output_preservation.py.txt",
+      "after_sha256": "491dc71a1ecd71597eaff5892d1a3de2f25fadc61e2f7649c0b2e3ed369b531a"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py",
+      "before_sha256": "da4dd7a730c95947e36e168a8556d01f9175ecd9249a0988a1dc2864508187f9",
+      "preserved_as": "sdd/tasks/VARREDURA-20261204/r4/security/d14-test-correction/phase2-test_phase_transition.py.txt",
+      "after_sha256": "f7dc309277a68dda17caa15ba08a851461f76168b4ff9ac9773e4341233bbdf7"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 -B sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py -v",
+      "exit": 0,
+      "cases": 8,
+      "log": "sdd/tasks/VARREDURA-20261204/r4/security/d14-test-correction/builder-tests.log"
+    },
+    {
+      "command": "python3 -B sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py -v",
+      "exit": 0,
+      "cases": 11,
+      "log": "sdd/tasks/VARREDURA-20261204/r4/security/d14-test-correction/transition-tests.log"
+    },
+    {
+      "command": "/tmp/ox-r2-native-scanners-ixbah6u0/ruff check --config scripts/config/native/ruff/ruff.toml --ignore-noqa --no-fix --no-cache --output-format json sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py",
+      "exit": 0,
+      "findings": 0,
+      "report": "sdd/tasks/VARREDURA-20261204/r4/security/d14-test-correction/ruff.json"
+    }
+  ],
+  "limit": "Execution observations only. The broader frozen-input collection and independent acceptance remain separate steps."
+}

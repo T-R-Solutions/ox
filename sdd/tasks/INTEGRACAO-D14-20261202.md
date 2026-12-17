@@ -2,9 +2,9 @@
 
 - Data de abertura: 2026-12-02
 - Rota: Completa — promoção de dependências e configuração de build, com risco de procedência, compatibilidade e revalidação nativa
-- Revisão atual: r1
+- Revisão atual: r2
 - Spec(s): `sdd/specs/f0-gate.md`
-- Estado: concluída
+- Estado: incompleta
 
 ## 1. Prompt
 
@@ -311,3 +311,48 @@ idênticos; o novo parecer foi acrescentado como I-80, sem renovar hashes.
 - Escopo: task nomeada, spec f0-gate, autoridades/templates e inputs explicitamente nominados; alcance dos validadores/imports conferido. Sem gate global por POL-11 e sem verificação completa. Sem layout novo; o recorte Claro anterior e os controles atuais não são ampliados a outras plataformas ou acessibilidade integral.
 - Pendências: nenhuma para os cinco ACs e o fechamento operacional F0. Auditoria externa permanece sob custódia do mantenedor, sem acesso por esta execução. Persistência, distribuição, stage/commit/push e decisões amplas do produto permanecem fora deste aceite.
 - Estado final: concluída — AC-01–05 APPROVED, Q08/Q10 resolvidos no build dev integrado e vinte cláusulas tecnicamente aceitas no envelope delimitado, com critérios e oráculos preservados.
+
+## Revisão r2 — 2026-12-04
+
+Motivo: scripts referenciados pelas observações efetivas receberam correções de qualidade na revisão r3 de `VARREDURA-20261204`. A dependência foi mapeada por caminho e os originais foram preservados antes das edições; esta revisão registra a retomada sem renovar a observação histórica.
+
+### 7. Execução
+
+O mapa dos inputs efetivos identifica 5 critérios dependentes dos scripts alterados. Para cada dependência, o SHA-256 dos bytes da transcrição original preservada foi comparado com o hash histórico registrado, com igualdade, e a fonte atual foi constatada diferente. Nenhum caminho ou hash histórico deste registro foi reescrito.
+
+A proveniência está em `sdd/tasks/VARREDURA-20261204/r3/scripts/originals-receipt.json`; cada campo `path` identifica a fonte e `original` identifica a transcrição byte-idêntica em `r3/scripts/originals/`. A correspondência deste registro está em `sdd/tasks/VARREDURA-20261204/r3/governance/script-dependent-retomada.json`. Essas referências documentam preservação; não constituem novo aceite dos critérios.
+
+### 8. Validação
+
+#### Observações vigentes da retomada
+
+| AC | Critério (SHA-256) | Método executado | Inputs | Resultado observado | Estado |
+|---|---|---|---|---|---|
+| AC-01 | `f3553a38b977a360a83a34307219eeae6b055fd7ca1602c503827645385bb983` | Retomada documental pelo mapa nominal de scripts alterados e conferência dos originais preservados; nenhuma reobservação funcional | — | Scripts históricos I-14, I-15, I-16 mudaram; seus bytes originais conferem com os hashes registrados e permanecem em VARREDURA r3. Reobservar o critério sobre as fontes atuais antes de decidir novamente | UNVERIFIED |
+| AC-02 | `a6fd1e300988a59ba9a3ef71afddc993299e3230817ecc22fc74e747c2f82f94` | Retomada documental pelo mapa nominal de scripts alterados e conferência dos originais preservados; nenhuma reobservação funcional | — | Scripts históricos I-21, I-41, I-65, I-69 mudaram; seus bytes originais conferem com os hashes registrados e permanecem em VARREDURA r3. Reobservar o critério sobre as fontes atuais antes de decidir novamente | UNVERIFIED |
+| AC-03 | `0a927a53376f14779c9a26593bc9bd9381cfe7508b169a34297839e4802edddc` | Retomada documental pelo mapa nominal de scripts alterados e conferência dos originais preservados; nenhuma reobservação funcional | — | Scripts históricos I-16, I-39, I-57, I-71 mudaram; seus bytes originais conferem com os hashes registrados e permanecem em VARREDURA r3. Reobservar o critério sobre as fontes atuais antes de decidir novamente | UNVERIFIED |
+| AC-04 | `2f1c130c24246a0dfb98a09f6e9f80a753abcd3cb7111f96e6827476262d66c6` | Retomada documental pelo mapa nominal de scripts alterados e conferência dos originais preservados; nenhuma reobservação funcional | — | Scripts históricos I-29, I-30, I-31, I-32 mudaram; seus bytes originais conferem com os hashes registrados e permanecem em VARREDURA r3. Reobservar o critério sobre as fontes atuais antes de decidir novamente | UNVERIFIED |
+| AC-05 | `648da6e7e8c75b84fef35979b1304f0fc8b5bf08c57eccbac86c6054575b951e` | Retomada documental pelo mapa nominal de scripts alterados e conferência dos originais preservados; nenhuma reobservação funcional | — | Scripts históricos I-41, I-53 mudaram; seus bytes originais conferem com os hashes registrados e permanecem em VARREDURA r3. Reobservar o critério sobre as fontes atuais antes de decidir novamente | UNVERIFIED |
+
+As linhas UNVERIFIED registram ausência de reobservação sobre as fontes atuais. As reprovações e aprovações anteriores continuam preservadas com seu domínio e seus inputs originais. Critérios sem dependência identificada conservam suas observações e limites anteriores.
+
+#### Observações substituídas por alteração de scripts (obsoletas)
+
+Cópias literais das linhas anteriormente efetivas, conservadas também nas camadas de origem. A preservação dos bytes anteriores não recompõe os comandos nem renova suas conclusões.
+
+| AC | Critério (SHA-256) | Método executado | Inputs | Resultado observado | Estado |
+|---|---|---|---|---|---|
+| AC-01 | `f3553a38b977a360a83a34307219eeae6b055fd7ca1602c503827645385bb983` | Reconstrução própria pristine/patches/SVG; confronto upstream e leitura real de fontes/perfis/features/frozen, mais revisão do harness sucessor | I-1, I-2, I-3, I-4, I-5, I-6, I-7, I-8, I-9, I-10, I-11, I-12, I-13, I-14, I-15, I-16, I-17, I-18, I-19, I-20, I-45, I-51, I-60, I-61, I-62, I-67, I-68 | Origem/delta/decisão correspondem aos forks; 210 units/181 identidades com mesmos perfis/features. Harness mudou somente picker, app/coletor/helpers byte-idênticos. Archive ausente explícito; sem alegação de rebuild independente bit a bit. | APPROVED |
+| AC-02 | `a6fd1e300988a59ba9a3ef71afddc993299e3230817ecc22fc74e747c2f82f94` | Replay próprio renderer 21 e 27 controles, inspeção dos sete checks; recomposição de seis jornadas X11 e Wayland, PPM/PNG integrais e binding corrigido | I-21, I-22, I-23, I-24, I-25, I-40, I-41, I-45, I-48, I-50, I-60, I-61, I-62, I-63, I-64, I-65, I-66, I-67, I-68, I-69, I-70, I-76, I-77, I-78 | 21 testes renderer,20 RGBA/12 D2/16 metadados/12 SVG exatos;27 controles próprios e checks passam. Seis casos X11 e Wayland exit 0;35 raws e30 correlações conferidos; foco 1280×820 zero diferenças. Predecessor sem binding não aprova cancelamento canônico. | APPROVED |
+| AC-03 | `0a927a53376f14779c9a26593bc9bd9381cfe7508b169a34297839e4802edddc` | Recompôs ponte fonte/perfil/features e corpus backend/histórico; leu brutos das 12 células e conferiu binários, launcher interno e wrapper externo | I-16, I-19, I-38, I-39, I-44, I-45, I-55, I-56, I-57, I-58, I-59, I-71, I-72 | 12/12,240 medidas,36 warmups,36 janelas. X11 máx 98,351768 ms/68,863963 ms/40764 KiB; Wayland 68,526899 ms/48,122479 ms/55516 KiB. CPU 0% à resolução do contador. Backend/histórico atuais também passam. | APPROVED |
+| AC-04 | `2f1c130c24246a0dfb98a09f6e9f80a753abcd3cb7111f96e6827476262d66c6` | Recomposição própria metadata/units, seleção na árvore RustSec completa, leitura fontes/notices/VCS e revisão native/unsafe | I-7, I-8, I-20, I-26, I-27, I-28, I-29, I-30, I-31, I-32, I-33, I-34, I-35, I-36, I-45 | 239 pacotes/181 compilados/210 units;33 corpos/35 comparações;414 registros de notices conferidos. ttf-parser sob disposição vigente, rustybuzz inativo; nenhum aviso aplicável sem disposição no snapshot 2026-12-01. Sem clearance de distribuição. | APPROVED |
+| AC-05 | `648da6e7e8c75b84fef35979b1304f0fc8b5bf08c57eccbac86c6054575b951e` | Integração do mapa 20/spec/decisões/projeto, replays próprios e cobertura recomposta; gates focados executados pelo escritor e repetidos independentemente | I-20, I-37, I-40, I-41, I-42, I-43, I-44, I-45, I-46, I-47, I-48, I-49, I-50, I-51, I-52, I-53, I-54, I-55, I-56, I-58, I-59, I-61, I-63, I-64, I-66, I-68, I-70, I-72, I-73, I-74, I-75, I-79, I-80 | Vinte cláusulas favoráveis; cobertura alterada 646/767=84,224%, totais separados. Matriz/spec/evidence focados exit 0 em ambos contextos; parecer complementar aprova AC-05. Auditoria externa permanece sob o mantenedor. | APPROVED |
+
+### 9. Fechamento
+
+- Documentação: retomada dos critérios dependentes registrada; evidências, caminhos, hashes e critérios anteriores preservados.
+- `sdd/project.md`: integração do estado atual a cargo do escritor de VARREDURA; esta revisão não executa novo aceite funcional.
+- Inputs da seção 8 alterados no fechamento: nenhum hash ou caminho histórico renovado; observações dependentes sucedidas por UNVERIFIED sem novos inputs de aceitação.
+- Checks de governança: conferência de originais, mapeamento de dependências e integridade do prefixo histórico passaram; `validate.py --root . --task INTEGRACAO-D14-20261202 --matrix` e `sddtask.py evidence --root . --task INTEGRACAO-D14-20261202 --check --require-all` passaram com exit 0. A conferência nominal registra formato, critérios e hashes vigentes; não recompõe comandos nem aprova critérios UNVERIFIED. Nenhum check global ou nova sessão independente foi iniciado nesta revisão.
+- Pendências: executar reobservação independente qualificada dos critérios UNVERIFIED com fontes atuais, oráculos e configuração identificados; conservar as limitações funcionais e a auditoria externa pendentes.
+- Estado final: incompleta — retomada documental aplicada; não há nova conclusão funcional.

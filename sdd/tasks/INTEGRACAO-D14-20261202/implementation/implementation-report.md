@@ -100,3 +100,8 @@ retenção excepcional documentada em `retained-large-artifacts.json`. Não houv
 rede, instalação, verificação completa, stage/commit, alteração de layout,
 persistência, publicação nem acesso a escopos vedados nesta implementação.
 Não há processo Cargo, de teste ou de medição do implementador em execução.
+
+
+## Historical transcript relocation — 2026-12-04
+
+The one-off source transcripts `oxd14-coverage-resume.py` and `oxd14-final-build.py` are preserved byte-for-byte as `.py.txt`. Their original paths in `delivery-manifest.json` denote the historical capture; that manifest and its recorded digests remain unchanged. These transcripts depended on discarded `/tmp` inputs and have no operational caller in the current scoped product/automation/docs contracts. They are retained for inspection, not execution. The relocation receipt is `sdd/tasks/VARREDURA-20261204/r2/security/opengrep-relocation.json`.

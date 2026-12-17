@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
 """Clone-only X11 collector; compositor and scheduling belong to the caller."""
+
 import difflib
 import hashlib
 import json
 import math
 import os
-from pathlib import Path
 import re
-import signal
 import shutil
+import signal
 import struct
 import subprocess
 import sys
 import tempfile
 import time
 import zlib
+from itertools import pairwise
+from pathlib import Path
 
 TASK = Path(__file__).resolve().parent
 ROOT = TASK.parents[2]
 CLIENT = TASK / "client"
 
-RUST = r'''
+RUST = r"""
 
 // F0 collection exists only in the isolated instrumentation clone.
 fn f0_client_stderr() -> Result<std::process::Stdio> {
@@ -228,9 +230,9 @@ fn f0_x11_measurement_cell() -> Result {
     successful_exit(&mut app)?;
     Ok(())
 }
-'''
+"""
 
-VISUAL_RUST = r'''
+VISUAL_RUST = r"""
 
 #[test]
 #[ignore = "clone-only standalone visual evidence in caller-owned private X11"]
@@ -275,7 +277,7 @@ fn f0_x11_visual_cell() -> Result {
     assert!(observed_movement, "PageDown must move actual content in the visual corpus");
     Ok(())
 }
-'''
+"""
 
 
 def digest(path):
@@ -287,9 +289,13 @@ def prepare(revision="initial"):
     app = Path(clone["application"])
     source = app / "crates/ox-app/tests/desktop.rs"
     if revision == "sampler":
-        expected = json.loads((CLIENT / "x11-mouse-final-artifact.json").read_text())["source_sha256"]
+        expected = json.loads((CLIENT / "x11-mouse-final-artifact.json").read_text())[
+            "source_sha256"
+        ]
     elif revision == "mouse":
-        expected = json.loads((CLIENT / "x11-modifier-desktop-artifact.json").read_text())["source_sha256"]
+        expected = json.loads((CLIENT / "x11-modifier-desktop-artifact.json").read_text())[
+            "source_sha256"
+        ]
     elif revision == "modifier":
         expected = json.loads((CLIENT / "x11-desktop-artifact.json").read_text())["source_sha256"]
     else:
@@ -298,39 +304,103 @@ def prepare(revision="initial"):
         raise RuntimeError("Clone desktop source differs from the observed base")
     before = source.read_text()
     after = (ROOT / "application/crates/ox-app/tests/desktop.rs").read_text() + RUST
-    anchor = '            .current_dir(std::env::temp_dir())\n            .spawn()?'
+    anchor = "            .current_dir(std::env::temp_dir())\n            .spawn()?"
     if after.count(anchor) != 1:
         raise RuntimeError("Expected exactly one clone client stderr insertion point")
-    after = after.replace(anchor, '            .current_dir(std::env::temp_dir())\n            .stderr(f0_client_stderr()?)\n            .spawn()?', 1)
+    after = after.replace(
+        anchor,
+        "            .current_dir(std::env::temp_dir())\n            .stderr(f0_client_stderr()?)\n            .spawn()?",
+        1,
+    )
     prefix = "x11" if revision == "initial" else f"x11-{revision}"
     (CLIENT / f"{prefix}-collector.before.rs").write_text(before)
-    (CLIENT / f"{prefix}-collector.diff").write_text("".join(difflib.unified_diff(
-        before.splitlines(True), after.splitlines(True), fromfile="clone/desktop.before.rs", tofile="clone/desktop.after.rs")))
+    (CLIENT / f"{prefix}-collector.diff").write_text(
+        "".join(
+            difflib.unified_diff(
+                before.splitlines(True),
+                after.splitlines(True),
+                fromfile="clone/desktop.before.rs",
+                tofile="clone/desktop.after.rs",
+            )
+        )
+    )
     if digest(source) != expected:
         raise RuntimeError("Concurrent clone desktop edit")
     source.write_text(after)
     env = dict(os.environ, CARGO_HOME=str(ROOT / ".cache/ox/cargo-home"))
     commands = [
         (f"{prefix}-format", ["rustfmt", "--edition", "2024", str(source)]),
-        (f"{prefix}-clippy", ["cargo", "clippy", "-p", "ox-app", "--test", "desktop", "--locked", "--offline", "--", "-D", "warnings"]),
-        (f"{prefix}-compile", ["cargo", "test", "-p", "ox-app", "--test", "desktop", "--locked", "--offline", "--no-run", "--message-format=json"]),
+        (
+            f"{prefix}-clippy",
+            [
+                "cargo",
+                "clippy",
+                "-p",
+                "ox-app",
+                "--test",
+                "desktop",
+                "--locked",
+                "--offline",
+                "--",
+                "-D",
+                "warnings",
+            ],
+        ),
+        (
+            f"{prefix}-compile",
+            [
+                "cargo",
+                "test",
+                "-p",
+                "ox-app",
+                "--test",
+                "desktop",
+                "--locked",
+                "--offline",
+                "--no-run",
+                "--message-format=json",
+            ],
+        ),
     ]
     for name, command in commands:
         started = time.monotonic()
         with (CLIENT / f"{name}.log").open("xb") as output:
-            result = subprocess.run(command, cwd=app, env=env, stdout=output, stderr=subprocess.STDOUT, check=False)
-        record = dict(command=command, cwd=str(app), exit=result.returncode, elapsed_seconds=time.monotonic() - started)
+            result = subprocess.run(
+                command, cwd=app, env=env, stdout=output, stderr=subprocess.STDOUT, check=False
+            )
+        record = dict(
+            command=command,
+            cwd=str(app),
+            exit=result.returncode,
+            elapsed_seconds=time.monotonic() - started,
+        )
         (CLIENT / f"{name}.json").write_text(json.dumps(record, indent=2) + "\n")
         print(json.dumps(record), flush=True)
         if result.returncode:
             raise RuntimeError(f"{name} failed; raw log preserved")
-    artifacts = [json.loads(line) for line in (CLIENT / f"{prefix}-compile.log").read_text().splitlines() if line.startswith("{")]
-    test = next(item["executable"] for item in artifacts if item.get("reason") == "compiler-artifact"
-                and item.get("executable") and item["target"]["name"] == "desktop")
+    artifacts = [
+        json.loads(line)
+        for line in (CLIENT / f"{prefix}-compile.log").read_text().splitlines()
+        if line.startswith("{")
+    ]
+    test = next(
+        item["executable"]
+        for item in artifacts
+        if item.get("reason") == "compiler-artifact"
+        and item.get("executable")
+        and item["target"]["name"] == "desktop"
+    )
     frozen = Path(clone["root"]) / "frozen-596420/ox"
-    record = dict(test_binary=test, test_binary_sha256=digest(Path(test)), source=str(source), source_sha256=digest(source),
-                  app_binary=str(frozen), app_binary_sha256=digest(frozen),
-                  clone_lock_sha256=digest(app / "Cargo.lock"), runner_sha256=digest(Path(__file__)))
+    record = dict(
+        test_binary=test,
+        test_binary_sha256=digest(Path(test)),
+        source=str(source),
+        source_sha256=digest(source),
+        app_binary=str(frozen),
+        app_binary_sha256=digest(frozen),
+        clone_lock_sha256=digest(app / "Cargo.lock"),
+        runner_sha256=digest(Path(__file__)),
+    )
     (CLIENT / f"{prefix}-collector.after.rs").write_text(source.read_text())
     (CLIENT / f"{prefix}-desktop-artifact.json").write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record, indent=2), flush=True)
@@ -339,12 +409,31 @@ def prepare(revision="initial"):
 def markers(raw, marker, rejected=None):
     required = {
         "OX_F0_X11_RSS": {"pid": int, "unix_ns": int, "rss_kib": int},
-        "OX_F0_CLIENT_FRAME": {"pid": int, "unix_ns": int, "elapsed_ms": float, "scale": float,
-                               "physical_width": int, "physical_height": int, "logical_width": float,
-                               "logical_height": float, "success": str},
-        "OX_F0_X11_RESPONSE": {"pid": int, "sample": int, "phase": str, "elapsed_ms": float,
-                                "action_unix_ns": int, "changed_unix_ns": int},
-        "OX_F0_X11_CPU": {"pid": int, "sample": int, "wall_seconds": float, "cpu_percent_one_core": float},
+        "OX_F0_CLIENT_FRAME": {
+            "pid": int,
+            "unix_ns": int,
+            "elapsed_ms": float,
+            "scale": float,
+            "physical_width": int,
+            "physical_height": int,
+            "logical_width": float,
+            "logical_height": float,
+            "success": str,
+        },
+        "OX_F0_X11_RESPONSE": {
+            "pid": int,
+            "sample": int,
+            "phase": str,
+            "elapsed_ms": float,
+            "action_unix_ns": int,
+            "changed_unix_ns": int,
+        },
+        "OX_F0_X11_CPU": {
+            "pid": int,
+            "sample": int,
+            "wall_seconds": float,
+            "cpu_percent_one_core": float,
+        },
         "OX_F0_X11_CELL": {"pid": int, "physical_width": int, "physical_height": int},
         "OX_F0_X11_INPUT": {"target_x": int, "target_y": int, "actual_x": int, "actual_y": int},
     }
@@ -353,7 +442,7 @@ def markers(raw, marker, rejected=None):
         match = re.search(r"(?<![A-Z0-9_])" + re.escape(marker) + r"(?=\s|$)", line)
         if match is None:
             continue
-        payload = re.split(r"\bOX_[A-Z0-9_]+\b", line[match.end():], maxsplit=1)[0]
+        payload = re.split(r"\bOX_[A-Z0-9_]+\b", line[match.end() :], maxsplit=1)[0]
         record = dict(re.findall(r"([a-z_]+)=([^\s]+)", payload))
         try:
             for key, conversion in required.get(marker, {}).items():
@@ -372,14 +461,23 @@ def markers(raw, marker, rejected=None):
 
 def prepare_small_roi(visual=False):
     validation = json.loads((CLIENT / "small-roi-validation.json").read_text())
-    if len(validation["cells"]) != 6 or not all(item["changed_pixels"] == item["total_pixels"] for item in validation["cells"]):
+    if len(validation["cells"]) != 6 or not all(
+        item["changed_pixels"] == item["total_pixels"] for item in validation["cells"]
+    ):
         raise RuntimeError("Small ROI lacks consistent prior-image evidence")
     prior = Path(json.loads((CLIENT / "clone.json").read_text())["root"])
     prefix = "visual" if visual else "small-roi"
     clone = Path(tempfile.mkdtemp(prefix=f"ox-f0-{prefix}-20261201-"))
     inputs = {}
-    for relative in ["application/Cargo.toml", "application/Cargo.lock", "application/rust-toolchain.toml",
-                     "application/crates", "application/vendor/cryoglyph-0.1.0", "application/vendor/png-0.18.1", "iced_winit-0.14.1"]:
+    for relative in [
+        "application/Cargo.toml",
+        "application/Cargo.lock",
+        "application/rust-toolchain.toml",
+        "application/crates",
+        "application/vendor/cryoglyph-0.1.0",
+        "application/vendor/png-0.18.1",
+        "iced_winit-0.14.1",
+    ]:
         source = prior / relative
         current = source
         while True:
@@ -402,37 +500,111 @@ def prepare_small_roi(visual=False):
     app = clone / "application"
     source = app / "crates/ox-app/tests/desktop.rs"
     before = source.read_text()
-    after = (ROOT / "application/crates/ox-app/tests/desktop.rs").read_text() + RUST + (VISUAL_RUST if visual else "")
-    anchor = '            .current_dir(std::env::temp_dir())\n            .spawn()?'
+    after = (
+        (ROOT / "application/crates/ox-app/tests/desktop.rs").read_text()
+        + RUST
+        + (VISUAL_RUST if visual else "")
+    )
+    anchor = "            .current_dir(std::env::temp_dir())\n            .spawn()?"
     if after.count(anchor) != 1:
         raise RuntimeError("Missing explicit client stderr insertion point")
-    source.write_text(after.replace(anchor, '            .current_dir(std::env::temp_dir())\n            .stderr(f0_client_stderr()?)\n            .spawn()?', 1))
-    (CLIENT / f"{prefix}-clone.json").write_text(json.dumps(dict(root=str(clone), source_inputs=inputs,
-        original_test_source_sha256=digest(ROOT / "application/crates/ox-app/tests/desktop.rs")), indent=2) + "\n")
+    source.write_text(
+        after.replace(
+            anchor,
+            "            .current_dir(std::env::temp_dir())\n            .stderr(f0_client_stderr()?)\n            .spawn()?",
+            1,
+        )
+    )
+    (CLIENT / f"{prefix}-clone.json").write_text(
+        json.dumps(
+            dict(
+                root=str(clone),
+                source_inputs=inputs,
+                original_test_source_sha256=digest(
+                    ROOT / "application/crates/ox-app/tests/desktop.rs"
+                ),
+            ),
+            indent=2,
+        )
+        + "\n"
+    )
     env = dict(os.environ, CARGO_HOME=str(ROOT / ".cache/ox/cargo-home"))
-    commands = [("fmt", ["rustfmt", "--edition", "2024", str(source)]),
-                ("clippy", ["cargo", "clippy", "-p", "ox-app", "--test", "desktop", "--locked", "--offline", "--", "-D", "warnings"]),
-                ("compile", ["cargo", "test", "-p", "ox-app", "--test", "desktop", "--locked", "--offline", "--no-run", "--message-format=json"])]
+    commands = [
+        ("fmt", ["rustfmt", "--edition", "2024", str(source)]),
+        (
+            "clippy",
+            [
+                "cargo",
+                "clippy",
+                "-p",
+                "ox-app",
+                "--test",
+                "desktop",
+                "--locked",
+                "--offline",
+                "--",
+                "-D",
+                "warnings",
+            ],
+        ),
+        (
+            "compile",
+            [
+                "cargo",
+                "test",
+                "-p",
+                "ox-app",
+                "--test",
+                "desktop",
+                "--locked",
+                "--offline",
+                "--no-run",
+                "--message-format=json",
+            ],
+        ),
+    ]
     for name, command in commands:
         started = time.monotonic()
         with (CLIENT / f"{prefix}-{name}.log").open("xb") as output:
-            result = subprocess.run(command, cwd=app, env=env, stdout=output, stderr=subprocess.STDOUT, check=False)
-        record = dict(command=command, cwd=str(app), exit=result.returncode, elapsed_seconds=time.monotonic() - started)
+            result = subprocess.run(
+                command, cwd=app, env=env, stdout=output, stderr=subprocess.STDOUT, check=False
+            )
+        record = dict(
+            command=command,
+            cwd=str(app),
+            exit=result.returncode,
+            elapsed_seconds=time.monotonic() - started,
+        )
         (CLIENT / f"{prefix}-{name}.json").write_text(json.dumps(record, indent=2) + "\n")
         print(json.dumps(record), flush=True)
         if result.returncode:
             raise RuntimeError(f"small ROI {name} failed")
-    values = [json.loads(line) for line in (CLIENT / f"{prefix}-compile.log").read_text().splitlines() if line.startswith("{")]
-    test = next(Path(value["executable"]) for value in values if value.get("reason") == "compiler-artifact"
-                and value.get("executable") and value["target"]["name"] == "desktop")
+    values = [
+        json.loads(line)
+        for line in (CLIENT / f"{prefix}-compile.log").read_text().splitlines()
+        if line.startswith("{")
+    ]
+    test = next(
+        Path(value["executable"])
+        for value in values
+        if value.get("reason") == "compiler-artifact"
+        and value.get("executable")
+        and value["target"]["name"] == "desktop"
+    )
     frozen = clone / f"frozen-{prefix}"
     frozen.mkdir()
     shutil.copy2(test, frozen / "desktop")
     artifact = json.loads((CLIENT / "x11-diagnostic-baseline-artifact.json").read_text())
-    artifact.update(test_binary=str(frozen / "desktop"), test_binary_sha256=digest(frozen / "desktop"),
-        source=str(source), source_sha256=digest(source), extra_env={"OX_F0_SMALL_ROI": "1"},
-        roi_logical=[100, 200, 16, 16], roi_validation_sha256=digest(CLIENT / "small-roi-validation.json"),
-        runner_sha256=digest(Path(__file__)))
+    artifact.update(
+        test_binary=str(frozen / "desktop"),
+        test_binary_sha256=digest(frozen / "desktop"),
+        source=str(source),
+        source_sha256=digest(source),
+        extra_env={"OX_F0_SMALL_ROI": "1"},
+        roi_logical=[100, 200, 16, 16],
+        roi_validation_sha256=digest(CLIENT / "small-roi-validation.json"),
+        runner_sha256=digest(Path(__file__)),
+    )
     if visual:
         artifact["extra_env"] = {"OX_F0_SMALL_ROI": "0"}
         artifact["test_filter"] = "f0_x11_visual_cell"
@@ -442,10 +614,27 @@ def prepare_small_roi(visual=False):
     (CLIENT / "x11-small-roi-artifact.json").write_text(json.dumps(artifact, indent=2) + "\n")
     artifact["extra_env"] = {"OX_F0_SMALL_ROI": "0"}
     (CLIENT / "x11-scroll-artifact.json").write_text(json.dumps(artifact, indent=2) + "\n")
-    (CLIENT / "small-roi-source.diff").write_text("".join(difflib.unified_diff(
-        before.splitlines(True), source.read_text().splitlines(True), fromfile="clone/prior-desktop.rs", tofile="clone/small-roi-desktop.rs")))
-    print(json.dumps(dict(artifact=str(CLIENT / "x11-small-roi-artifact.json"), test=str(frozen / "desktop"),
-        test_sha256=artifact["test_binary_sha256"], app=artifact["app_binary"])), flush=True)
+    (CLIENT / "small-roi-source.diff").write_text(
+        "".join(
+            difflib.unified_diff(
+                before.splitlines(True),
+                source.read_text().splitlines(True),
+                fromfile="clone/prior-desktop.rs",
+                tofile="clone/small-roi-desktop.rs",
+            )
+        )
+    )
+    print(
+        json.dumps(
+            dict(
+                artifact=str(CLIENT / "x11-small-roi-artifact.json"),
+                test=str(frozen / "desktop"),
+                test_sha256=artifact["test_binary_sha256"],
+                app=artifact["app_binary"],
+            )
+        ),
+        flush=True,
+    )
 
 
 def ppm_png(source, target):
@@ -454,18 +643,36 @@ def ppm_png(source, target):
     width, height = map(int, dimensions.split())
     if magic != b"P6" or maximum != b"255" or len(pixels) != width * height * 3:
         raise ValueError(f"Unsupported PPM: {source}")
+
     def chunk(kind, payload):
-        return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload))
-    scanlines = b"".join(b"\0" + pixels[row * width * 3:(row + 1) * width * 3] for row in range(height))
+        return (
+            struct.pack(">I", len(payload))
+            + kind
+            + payload
+            + struct.pack(">I", zlib.crc32(kind + payload))
+        )
+
+    scanlines = b"".join(
+        b"\0" + pixels[row * width * 3 : (row + 1) * width * 3] for row in range(height)
+    )
     compressed = zlib.compress(scanlines, 6)
     if zlib.decompress(compressed) != scanlines:
         raise RuntimeError("Lossless PNG verification failed")
-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+    png = b"\x89PNG\r\n\x1a\n" + chunk(
+        b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    )
     png += chunk(b"IDAT", compressed) + chunk(b"IEND", b"")
     target.write_bytes(png)
-    return dict(raw_path=str(source), raw_bytes=len(raw), raw_sha256=hashlib.sha256(raw).hexdigest(),
-                png=str(target), png_sha256=hashlib.sha256(png).hexdigest(), width=width, height=height,
-                conversion="lossless RGB; filter 0; raw retained in /tmp")
+    return dict(
+        raw_path=str(source),
+        raw_bytes=len(raw),
+        raw_sha256=hashlib.sha256(raw).hexdigest(),
+        png=str(target),
+        png_sha256=hashlib.sha256(png).hexdigest(),
+        width=width,
+        height=height,
+        conversion="lossless RGB; filter 0; raw retained in /tmp",
+    )
 
 
 def _run_cells(directory, x11_env, resolution, selection, artifact_path, measure, diagnostic):
@@ -474,14 +681,40 @@ def _run_cells(directory, x11_env, resolution, selection, artifact_path, measure
     directory.mkdir(parents=True, exist_ok=False)
     artifact = json.loads(Path(artifact_path).read_text())
     test = Path(artifact["test_binary"])
-    if digest(test) != artifact["test_binary_sha256"] or digest(Path(artifact["app_binary"])) != artifact["app_binary_sha256"]:
+    if (
+        digest(test) != artifact["test_binary_sha256"]
+        or digest(Path(artifact["app_binary"])) != artifact["app_binary_sha256"]
+    ):
         raise RuntimeError("Collector binary binding changed")
-    (directory / "inputs.json").write_text(json.dumps(dict(artifact=artifact, requested_resolution=resolution,
-        runner_sha256=digest(Path(__file__)), measure=measure, diagnostic=diagnostic, selected_cells=selection,
-        x11_env={key: x11_env.get(key) for key in ["DISPLAY", "XAUTHORITY", "XDG_RUNTIME_DIR"]},
-        limits=dict(response_ms=120, client_frame_ms=125, rss_kib=65536, cpu_percent_one_core=5),
-        sampling=dict(warmups=3, measured=20, poll_sleep_ms=2, rss_period_ms=50, cpu_windows=3, cpu_window_seconds=10),
-        scheduling="caller grants exclusive host slot after Wayland matrix"), indent=2) + "\n")
+    (directory / "inputs.json").write_text(
+        json.dumps(
+            dict(
+                artifact=artifact,
+                requested_resolution=resolution,
+                runner_sha256=digest(Path(__file__)),
+                measure=measure,
+                diagnostic=diagnostic,
+                selected_cells=selection,
+                x11_env={
+                    key: x11_env.get(key) for key in ["DISPLAY", "XAUTHORITY", "XDG_RUNTIME_DIR"]
+                },
+                limits=dict(
+                    response_ms=120, client_frame_ms=125, rss_kib=65536, cpu_percent_one_core=5
+                ),
+                sampling=dict(
+                    warmups=3,
+                    measured=20,
+                    poll_sleep_ms=2,
+                    rss_period_ms=50,
+                    cpu_windows=3,
+                    cpu_window_seconds=10,
+                ),
+                scheduling="caller grants exclusive host slot after Wayland matrix",
+            ),
+            indent=2,
+        )
+        + "\n"
+    )
     cells = []
     for scale in [1.0, 1.5, 2.0]:
         for width, height in [(640, 480), (900, 700)]:
@@ -493,16 +726,35 @@ def _run_cells(directory, x11_env, resolution, selection, artifact_path, measure
             captures = Path(tempfile.mkdtemp(prefix="ox-f0-x11-ppm-"))
             env = dict(os.environ, **x11_env)
             env.pop("WAYLAND_DISPLAY", None)
-            env.update(WINIT_X11_SCALE_FACTOR=f"{scale:g}", OX_F0_WIDTH=str(width), OX_F0_HEIGHT=str(height),
-                       OX_F0_MEASURE="1" if measure else "0", OX_F0_BINARY=artifact["app_binary"], OX_DESKTOP_CAPTURE_DIR=str(captures),
-                       OX_F0_X11_CLIENT_LOG=str(cell / "app-stderr.log"))
+            env.update(
+                WINIT_X11_SCALE_FACTOR=f"{scale:g}",
+                OX_F0_WIDTH=str(width),
+                OX_F0_HEIGHT=str(height),
+                OX_F0_MEASURE="1" if measure else "0",
+                OX_F0_BINARY=artifact["app_binary"],
+                OX_DESKTOP_CAPTURE_DIR=str(captures),
+                OX_F0_X11_CLIENT_LOG=str(cell / "app-stderr.log"),
+            )
             env.update(artifact.get("extra_env", {}))
-            command = [str(test), "f0_x11_measurement_cell", "--exact", "--ignored", "--nocapture", "--test-threads=1"]
+            command = [
+                str(test),
+                "f0_x11_measurement_cell",
+                "--exact",
+                "--ignored",
+                "--nocapture",
+                "--test-threads=1",
+            ]
             started = time.monotonic()
             timeout = False
             with (cell / "raw.log").open("xb") as output:
-                process = subprocess.Popen(command, cwd=ROOT / "application", env=env, stdout=output,
-                                           stderr=subprocess.STDOUT, start_new_session=True)
+                process = subprocess.Popen(
+                    command,
+                    cwd=ROOT / "application",
+                    env=env,
+                    stdout=output,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                )
                 try:
                     exit_code = process.wait(timeout=150)
                 except subprocess.TimeoutExpired:
@@ -514,7 +766,9 @@ def _run_cells(directory, x11_env, resolution, selection, artifact_path, measure
                         os.killpg(process.pid, signal.SIGKILL)
                         exit_code = process.wait()
             raw = (cell / "raw.log").read_text()
-            app_raw = (cell / "app-stderr.log").read_text() if (cell / "app-stderr.log").exists() else ""
+            app_raw = (
+                (cell / "app-stderr.log").read_text() if (cell / "app-stderr.log").exists() else ""
+            )
             parser_rejections = []
             response_all = markers(raw, "OX_F0_X11_RESPONSE", parser_rejections)
             responses = [item for item in response_all if item["phase"] == "measured"]
@@ -525,85 +779,188 @@ def _run_cells(directory, x11_env, resolution, selection, artifact_path, measure
             input_method = markers(raw, "OX_F0_X11_INPUT", parser_rejections)
             correlations = []
             for response in responses:
-                candidates = [frame for frame in frames if frame["pid"] == response["pid"]
-                              and int(response["action_unix_ns"]) <= int(frame["unix_ns"])
-                              <= int(response["changed_unix_ns"]) + 2_000_000]
-                correlations.append(dict(response=response, frames=candidates,
-                    maximum_frame_ms=max((float(frame["elapsed_ms"]) for frame in candidates), default=None)))
+                candidates = [
+                    frame
+                    for frame in frames
+                    if frame["pid"] == response["pid"]
+                    and int(response["action_unix_ns"])
+                    <= int(frame["unix_ns"])
+                    <= int(response["changed_unix_ns"]) + 2_000_000
+                ]
+                correlations.append(
+                    dict(
+                        response=response,
+                        frames=candidates,
+                        maximum_frame_ms=max(
+                            (float(frame["elapsed_ms"]) for frame in candidates), default=None
+                        ),
+                    )
+                )
             peak_rss = max((int(item["rss_kib"]) for item in rss), default=None)
             maximum_response = max((float(item["elapsed_ms"]) for item in responses), default=None)
-            maximum_frame = max((item["maximum_frame_ms"] for item in correlations if item["maximum_frame_ms"] is not None), default=None)
-            gaps = [(int(b["unix_ns"]) - int(a["unix_ns"])) / 1e6 for a, b in zip(rss, rss[1:])]
-            screenshots = [ppm_png(source, cell / (source.stem + ".png")) for source in sorted(captures.glob("*.ppm"))]
-            checks = dict(command=exit_code == 0 and not timeout,
+            maximum_frame = max(
+                (
+                    item["maximum_frame_ms"]
+                    for item in correlations
+                    if item["maximum_frame_ms"] is not None
+                ),
+                default=None,
+            )
+            gaps = [(int(b["unix_ns"]) - int(a["unix_ns"])) / 1e6 for a, b in pairwise(rss)]
+            screenshots = [
+                ppm_png(source, cell / (source.stem + ".png"))
+                for source in sorted(captures.glob("*.ppm"))
+            ]
+            checks = dict(
+                command=exit_code == 0 and not timeout,
                 samples=len(response_all) == 23 and len(responses) == 20,
                 response=maximum_response is not None and maximum_response <= 120,
-                frames=len(correlations) == 20 and all(item["frames"] for item in correlations)
-                       and maximum_frame is not None and maximum_frame <= 125 and all(frame["success"] == "true" for frame in frames),
+                frames=len(correlations) == 20
+                and all(item["frames"] for item in correlations)
+                and maximum_frame is not None
+                and maximum_frame <= 125
+                and all(frame["success"] == "true" for frame in frames),
                 rss=peak_rss is not None and peak_rss <= 65536,
-                cpu=len(cpu) == 3 and all(float(item["wall_seconds"]) >= 10 and float(item["cpu_percent_one_core"]) <= 5 for item in cpu),
-                geometry=len(geometry) == 1 and int(geometry[0]["physical_width"]) == int(width * scale)
-                         and int(geometry[0]["physical_height"]) == int(height * scale),
-                input=len(input_method) == 1 and input_method[0]["target_x"] == input_method[0]["actual_x"]
-                      and input_method[0]["target_y"] == input_method[0]["actual_y"],
-                raw_complete=(cell / "raw.log").stat().st_size <= 1048576 and "OX_F0_X11_RSS_ERROR" not in raw
-                             and (cell / "app-stderr.log").is_file() and (cell / "app-stderr.log").stat().st_size <= 1048576
-                             and not parser_rejections,
+                cpu=len(cpu) == 3
+                and all(
+                    float(item["wall_seconds"]) >= 10 and float(item["cpu_percent_one_core"]) <= 5
+                    for item in cpu
+                ),
+                geometry=len(geometry) == 1
+                and int(geometry[0]["physical_width"]) == int(width * scale)
+                and int(geometry[0]["physical_height"]) == int(height * scale),
+                input=len(input_method) == 1
+                and input_method[0]["target_x"] == input_method[0]["actual_x"]
+                and input_method[0]["target_y"] == input_method[0]["actual_y"],
+                raw_complete=(cell / "raw.log").stat().st_size <= 1048576
+                and "OX_F0_X11_RSS_ERROR" not in raw
+                and (cell / "app-stderr.log").is_file()
+                and (cell / "app-stderr.log").stat().st_size <= 1048576
+                and not parser_rejections,
                 binary_bindings=digest(test) == artifact["test_binary_sha256"]
-                                and digest(Path(artifact["app_binary"])) == artifact["app_binary_sha256"])
+                and digest(Path(artifact["app_binary"])) == artifact["app_binary_sha256"],
+            )
             if not measure:
                 checks["frames"] = None
-            result = dict(cell=name, scale=scale, logical_width=width, logical_height=height,
-                command=command, exit=exit_code, timeout=timeout, elapsed_seconds=time.monotonic() - started,
-                geometry=geometry, input_method=input_method, responses=response_all, cpu_windows=cpu, rss_samples=len(rss), peak_rss_kib=peak_rss,
-                rss_maximum_sampling_gap_ms=max(gaps, default=None), frames_total=len(frames), frame_correlations=correlations,
-                frame_correlation_tolerance_ms=2, maximum_response_ms=maximum_response, maximum_client_frame_ms=maximum_frame,
-                screenshots=screenshots, raw_log_sha256=digest(cell / "raw.log"), raw_log_bytes=(cell / "raw.log").stat().st_size,
-                app_stderr_sha256=hashlib.sha256(app_raw.encode()).hexdigest(), app_stderr_bytes=len(app_raw.encode()),
+            result = dict(
+                cell=name,
+                scale=scale,
+                logical_width=width,
+                logical_height=height,
+                command=command,
+                exit=exit_code,
+                timeout=timeout,
+                elapsed_seconds=time.monotonic() - started,
+                geometry=geometry,
+                input_method=input_method,
+                responses=response_all,
+                cpu_windows=cpu,
+                rss_samples=len(rss),
+                peak_rss_kib=peak_rss,
+                rss_maximum_sampling_gap_ms=max(gaps, default=None),
+                frames_total=len(frames),
+                frame_correlations=correlations,
+                frame_correlation_tolerance_ms=2,
+                maximum_response_ms=maximum_response,
+                maximum_client_frame_ms=maximum_frame,
+                screenshots=screenshots,
+                raw_log_sha256=digest(cell / "raw.log"),
+                raw_log_bytes=(cell / "raw.log").stat().st_size,
+                app_stderr_sha256=hashlib.sha256(app_raw.encode()).hexdigest(),
+                app_stderr_bytes=len(app_raw.encode()),
                 parser_rejections=parser_rejections,
-                checks=checks, measure=measure, diagnostic=diagnostic,
+                checks=checks,
+                measure=measure,
+                diagnostic=diagnostic,
                 frame_status="measured" if measure else "UNVERIFIED: instrumentation disabled",
-                passed=None if diagnostic else all(checks.values()))
+                passed=None if diagnostic else all(checks.values()),
+            )
             (cell / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
             cells.append(result)
-            print(f"OX_F0_X11_CELL_FINISHED cell={name} exit={exit_code} checks={json.dumps(checks)}", flush=True)
-    summary = dict(backend="X11 via private Xwayland; caller-owned nested compositor", cells=cells,
-                   passed=None if diagnostic else len(cells) == 6 and all(cell["passed"] for cell in cells),
-                   source_bindings=str(artifact_path), diagnostic=diagnostic, measure=measure,
-                   limits="sampled process RSS; client return is not physical scanout; helper/input/capture overhead is included in response")
+            print(
+                f"OX_F0_X11_CELL_FINISHED cell={name} exit={exit_code} checks={json.dumps(checks)}",
+                flush=True,
+            )
+    summary = dict(
+        backend="X11 via private Xwayland; caller-owned nested compositor",
+        cells=cells,
+        passed=None if diagnostic else len(cells) == 6 and all(cell["passed"] for cell in cells),
+        source_bindings=str(artifact_path),
+        diagnostic=diagnostic,
+        measure=measure,
+        limits="sampled process RSS; client return is not physical scanout; helper/input/capture overhead is included in response",
+    )
     (directory / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
 
 def run_matrix(directory, x11_env, resolution):
     """Official callback: six adopted cells, original pinned instrumented app."""
-    selection = [(scale, width, height) for scale in [1.0, 1.5, 2.0] for width, height in [(640, 480), (900, 700)]]
-    return _run_cells(directory, x11_env, resolution, selection,
-                      CLIENT / "x11-sampler-desktop-artifact.json", True, False)
+    selection = [
+        (scale, width, height)
+        for scale in [1.0, 1.5, 2.0]
+        for width, height in [(640, 480), (900, 700)]
+    ]
+    return _run_cells(
+        directory,
+        x11_env,
+        resolution,
+        selection,
+        CLIENT / "x11-sampler-desktop-artifact.json",
+        True,
+        False,
+    )
 
 
 def run_diagnostic_cells(directory, x11_env, resolution, *, artifact_path=None, measure=False):
     """Explicit two-cell diagnostic; disabled timing never approves client frames."""
-    return _run_cells(directory, x11_env, resolution, [(1.5, 900, 700), (2.0, 900, 700)],
-                      artifact_path or CLIENT / "x11-diagnostic-baseline-artifact.json", measure, True)
+    return _run_cells(
+        directory,
+        x11_env,
+        resolution,
+        [(1.5, 900, 700), (2.0, 900, 700)],
+        artifact_path or CLIENT / "x11-diagnostic-baseline-artifact.json",
+        measure,
+        True,
+    )
 
 
 def run_render_breakdown(directory, x11_env, resolution):
     """One 200%/900x700 diagnostic; identical baseline collector and profile."""
-    return _run_cells(directory, x11_env, resolution, [(2.0, 900, 700)],
-                      CLIENT / "x11-draw-artifact.json", True, True)
+    return _run_cells(
+        directory,
+        x11_env,
+        resolution,
+        [(2.0, 900, 700)],
+        CLIENT / "x11-draw-artifact.json",
+        True,
+        True,
+    )
 
 
 def run_union_diagnostic(directory, x11_env, resolution):
     """One 200%/900x700 damage-union candidate; no acceptance decision."""
-    return _run_cells(directory, x11_env, resolution, [(2.0, 900, 700)],
-                      CLIENT / "x11-union-artifact.json", True, True)
+    return _run_cells(
+        directory,
+        x11_env,
+        resolution,
+        [(2.0, 900, 700)],
+        CLIENT / "x11-union-artifact.json",
+        True,
+        True,
+    )
 
 
 def run_supplementary_matrix(directory, x11_env, resolution):
     """Six visual supplements with the large ROI; no acceptance decision."""
-    selection = [(scale, width, height) for scale in [1.0, 1.5, 2.0] for width, height in [(640, 480), (900, 700)]]
-    return _run_cells(directory, x11_env, resolution, selection, CLIENT / "x11-scroll-artifact.json", True, True)
+    selection = [
+        (scale, width, height)
+        for scale in [1.0, 1.5, 2.0]
+        for width, height in [(640, 480), (900, 700)]
+    ]
+    return _run_cells(
+        directory, x11_env, resolution, selection, CLIENT / "x11-scroll-artifact.json", True, True
+    )
 
 
 def run_visual_matrix(directory, x11_env, resolution):
@@ -611,7 +968,10 @@ def run_visual_matrix(directory, x11_env, resolution):
     directory = Path(directory) / "x11-visual"
     directory.mkdir(parents=True, exist_ok=False)
     artifact = json.loads((CLIENT / "x11-visual-artifact.json").read_text())
-    if digest(Path(artifact["test_binary"])) != artifact["test_binary_sha256"] or digest(Path(artifact["app_binary"])) != artifact["app_binary_sha256"]:
+    if (
+        digest(Path(artifact["test_binary"])) != artifact["test_binary_sha256"]
+        or digest(Path(artifact["app_binary"])) != artifact["app_binary_sha256"]
+    ):
         raise RuntimeError("Visual binary binding changed")
     results = []
     for scale in [1.0, 1.5, 2.0]:
@@ -621,25 +981,63 @@ def run_visual_matrix(directory, x11_env, resolution):
             captures = Path(tempfile.mkdtemp(prefix="ox-f0-visual-ppm-"))
             env = dict(os.environ, **x11_env)
             env.pop("WAYLAND_DISPLAY", None)
-            env.update(WINIT_X11_SCALE_FACTOR=f"{scale:g}", OX_F0_WIDTH=str(width), OX_F0_HEIGHT=str(height),
-                OX_F0_MEASURE="0", OX_F0_BINARY=artifact["app_binary"], OX_DESKTOP_CAPTURE_DIR=str(captures),
-                OX_F0_X11_CLIENT_LOG=str(cell / "app-stderr.log"))
-            command = [artifact["test_binary"], "f0_x11_visual_cell", "--exact", "--ignored", "--nocapture", "--test-threads=1"]
+            env.update(
+                WINIT_X11_SCALE_FACTOR=f"{scale:g}",
+                OX_F0_WIDTH=str(width),
+                OX_F0_HEIGHT=str(height),
+                OX_F0_MEASURE="0",
+                OX_F0_BINARY=artifact["app_binary"],
+                OX_DESKTOP_CAPTURE_DIR=str(captures),
+                OX_F0_X11_CLIENT_LOG=str(cell / "app-stderr.log"),
+            )
+            command = [
+                artifact["test_binary"],
+                "f0_x11_visual_cell",
+                "--exact",
+                "--ignored",
+                "--nocapture",
+                "--test-threads=1",
+            ]
             with (cell / "raw.log").open("xb") as output:
-                result = subprocess.run(command, cwd=ROOT / "application", env=env, stdout=output,
-                    stderr=subprocess.STDOUT, check=False, timeout=90)
+                result = subprocess.run(
+                    command,
+                    cwd=ROOT / "application",
+                    env=env,
+                    stdout=output,
+                    stderr=subprocess.STDOUT,
+                    check=False,
+                    timeout=90,
+                )
             raw = (cell / "raw.log").read_text()
-            screenshots = [ppm_png(source, cell / (source.stem + ".png")) for source in sorted(captures.glob("*.ppm"))]
-            entry = dict(cell=cell.name, command=command, exit=result.returncode,
-                geometry=markers(raw, "OX_F0_X11_VISUAL_CELL"), scroll=markers(raw, "OX_F0_X11_VISUAL_SCROLL"),
-                screenshots=screenshots, raw_sha256=digest(cell / "raw.log"),
-                test_sha256=digest(Path(artifact["test_binary"])), app_sha256=digest(Path(artifact["app_binary"])),
-                performance="NOT MEASURED", visual_verdict="UNVERIFIED; independent review required")
+            screenshots = [
+                ppm_png(source, cell / (source.stem + ".png"))
+                for source in sorted(captures.glob("*.ppm"))
+            ]
+            entry = dict(
+                cell=cell.name,
+                command=command,
+                exit=result.returncode,
+                geometry=markers(raw, "OX_F0_X11_VISUAL_CELL"),
+                scroll=markers(raw, "OX_F0_X11_VISUAL_SCROLL"),
+                screenshots=screenshots,
+                raw_sha256=digest(cell / "raw.log"),
+                test_sha256=digest(Path(artifact["test_binary"])),
+                app_sha256=digest(Path(artifact["app_binary"])),
+                performance="NOT MEASURED",
+                visual_verdict="UNVERIFIED; independent review required",
+            )
             (cell / "summary.json").write_text(json.dumps(entry, indent=2) + "\n")
             results.append(entry)
-            print(f"OX_F0_X11_VISUAL_FINISHED cell={cell.name} exit={result.returncode}", flush=True)
-    summary = dict(artifact=artifact, requested_resolution=resolution, cells=results,
-        visual_verdict="UNVERIFIED; independent review required", performance="NOT MEASURED")
+            print(
+                f"OX_F0_X11_VISUAL_FINISHED cell={cell.name} exit={result.returncode}", flush=True
+            )
+    summary = dict(
+        artifact=artifact,
+        requested_resolution=resolution,
+        cells=results,
+        visual_verdict="UNVERIFIED; independent review required",
+        performance="NOT MEASURED",
+    )
     (directory / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
@@ -651,7 +1049,14 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["prepare-small-roi"]:
         prepare_small_roi()
         raise SystemExit(0)
-    revisions = {"prepare": "initial", "revise-modifier": "modifier", "revise-mouse": "mouse", "revise-sampler": "sampler"}
+    revisions = {
+        "prepare": "initial",
+        "revise-modifier": "modifier",
+        "revise-mouse": "mouse",
+        "revise-sampler": "sampler",
+    }
     if len(sys.argv) != 2 or sys.argv[1] not in revisions:
-        raise SystemExit("Use prepare/revise-modifier/revise-mouse; compositor owner imports run_matrix(directory, x11_env, resolution)")
+        raise SystemExit(
+            "Use prepare/revise-modifier/revise-mouse; compositor owner imports run_matrix(directory, x11_env, resolution)"
+        )
     prepare(revision=revisions[sys.argv[1]])

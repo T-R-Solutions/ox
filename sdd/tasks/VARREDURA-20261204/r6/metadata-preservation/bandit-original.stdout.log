@@ -1,0 +1,896 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-05T00:13:48Z",
+  "metrics": {
+    "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d10.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 72,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d11.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 4,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 4,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 72,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d12.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 4,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 4,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 72,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d5.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 4,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 4,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 72,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d6.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 72,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d8.py": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 72,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-metadata-scanners-rpkbofak/original/test_metadata_preservation.py": {
+      "CONFIDENCE.HIGH": 1,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 4,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 1,
+      "SEVERITY.MEDIUM": 4,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 323,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 13,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 25,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 13,
+      "SEVERITY.MEDIUM": 25,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 755,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "4 import os\n5 import subprocess\n6 from pathlib import Path\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d10.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "10 HERE = Path(__file__).resolve().parent\n11 APP = Path(\"/tmp/ox-f0-r4-candidate-D10/application\")\n12 \n",
+      "col_offset": 11,
+      "end_col_offset": 52,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d10.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 11,
+      "line_range": [
+        11
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "29             \"CARGO_HOME\": \"/home/rodrigo/Projetos/ox/.cache/ox/cargo-home\",\n30             \"CARGO_TARGET_DIR\": \"/tmp/ox-f0-union-20261201-0ghmbk1h/application/target\",\n31         }\n32     )\n33     env.pop(\"RUSTFLAGS\", None)\n34     env.pop(\"RUSTC_WRAPPER\", None)\n",
+      "col_offset": 32,
+      "end_col_offset": 87,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d10.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 30,
+      "line_range": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "36     with output.open(\"xb\") as stream, (HERE / \"D10-metadata-replay.stderr\").open(\"xb\") as error:\n37         result = subprocess.run(command, cwd=APP, env=env, stdout=stream, stderr=error, timeout=60)\n38     if not ((APP / \"Cargo.lock\").read_bytes() == before):\n",
+      "col_offset": 17,
+      "end_col_offset": 99,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d10.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 37,
+      "line_range": [
+        37
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "56         and renderer[\"manifest_path\"]\n57         == \"/tmp/ox-f0-r4-candidate-D10/iced_tiny_skia-0.14.0/Cargo.toml\"\n58     ):\n59         raise AssertionError\n",
+      "col_offset": 11,
+      "end_col_offset": 73,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d10.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 57,
+      "line_range": [
+        56,
+        57
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "4 import os\n5 import subprocess\n6 from pathlib import Path\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d11.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "10 HERE = Path(__file__).resolve().parent\n11 APP = Path(\"/tmp/ox-f0-r4-candidate-D11/application\")\n12 \n",
+      "col_offset": 11,
+      "end_col_offset": 52,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d11.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 11,
+      "line_range": [
+        11
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "29             \"CARGO_HOME\": \"/home/rodrigo/Projetos/ox/.cache/ox/cargo-home\",\n30             \"CARGO_TARGET_DIR\": \"/tmp/ox-f0-union-20261201-0ghmbk1h/application/target\",\n31         }\n32     )\n33     env.pop(\"RUSTFLAGS\", None)\n34     env.pop(\"RUSTC_WRAPPER\", None)\n",
+      "col_offset": 32,
+      "end_col_offset": 87,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d11.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 30,
+      "line_range": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "36     with output.open(\"xb\") as stream, (HERE / \"D11-metadata-replay.stderr\").open(\"xb\") as error:\n37         result = subprocess.run(command, cwd=APP, env=env, stdout=stream, stderr=error, timeout=60)\n38     if not ((APP / \"Cargo.lock\").read_bytes() == before):\n",
+      "col_offset": 17,
+      "end_col_offset": 99,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d11.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 37,
+      "line_range": [
+        37
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "50         tiny[\"version\"] == \"0.11.4\"\n51         and tiny[\"manifest_path\"] == \"/tmp/ox-f0-r4-candidate-D11/tiny-skia-0.11.4/Cargo.toml\"\n52     ):\n",
+      "col_offset": 37,
+      "end_col_offset": 94,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d11.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 51,
+      "line_range": [
+        51
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "56         and renderer[\"manifest_path\"]\n57         == \"/tmp/ox-f0-r4-candidate-D11/iced_tiny_skia-0.14.0/Cargo.toml\"\n58     ):\n59         raise AssertionError\n",
+      "col_offset": 11,
+      "end_col_offset": 73,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d11.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 57,
+      "line_range": [
+        56,
+        57
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "4 import os\n5 import subprocess\n6 from pathlib import Path\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d12.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "10 HERE = Path(__file__).resolve().parent\n11 APP = Path(\"/tmp/ox-f0-r4-candidate-D12/application\")\n12 \n",
+      "col_offset": 11,
+      "end_col_offset": 52,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d12.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 11,
+      "line_range": [
+        11
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "29             \"CARGO_HOME\": \"/home/rodrigo/Projetos/ox/.cache/ox/cargo-home\",\n30             \"CARGO_TARGET_DIR\": \"/tmp/ox-f0-union-20261201-0ghmbk1h/application/target\",\n31         }\n32     )\n33     env.pop(\"RUSTFLAGS\", None)\n34     env.pop(\"RUSTC_WRAPPER\", None)\n",
+      "col_offset": 32,
+      "end_col_offset": 87,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d12.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 30,
+      "line_range": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "36     with output.open(\"xb\") as stream, (HERE / \"D12-metadata-replay.stderr\").open(\"xb\") as error:\n37         result = subprocess.run(command, cwd=APP, env=env, stdout=stream, stderr=error, timeout=60)\n38     if not ((APP / \"Cargo.lock\").read_bytes() == before):\n",
+      "col_offset": 17,
+      "end_col_offset": 99,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d12.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 37,
+      "line_range": [
+        37
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "50         tiny[\"version\"] == \"0.11.4\"\n51         and tiny[\"manifest_path\"] == \"/tmp/ox-f0-r4-candidate-D12/tiny-skia-0.11.4/Cargo.toml\"\n52     ):\n",
+      "col_offset": 37,
+      "end_col_offset": 94,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d12.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 51,
+      "line_range": [
+        51
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "56         and renderer[\"manifest_path\"]\n57         == \"/tmp/ox-f0-r4-candidate-D12/iced_tiny_skia-0.14.0/Cargo.toml\"\n58     ):\n59         raise AssertionError\n",
+      "col_offset": 11,
+      "end_col_offset": 73,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d12.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 57,
+      "line_range": [
+        56,
+        57
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "4 import os\n5 import subprocess\n6 from pathlib import Path\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d5.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "10 HERE = Path(__file__).resolve().parent\n11 APP = Path(\"/tmp/ox-f0-r4-candidate-D5/application\")\n12 \n",
+      "col_offset": 11,
+      "end_col_offset": 51,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d5.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 11,
+      "line_range": [
+        11
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "29             \"CARGO_HOME\": \"/home/rodrigo/Projetos/ox/.cache/ox/cargo-home\",\n30             \"CARGO_TARGET_DIR\": \"/tmp/ox-f0-union-20261201-0ghmbk1h/application/target\",\n31         }\n32     )\n33     env.pop(\"RUSTFLAGS\", None)\n34     env.pop(\"RUSTC_WRAPPER\", None)\n",
+      "col_offset": 32,
+      "end_col_offset": 87,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d5.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 30,
+      "line_range": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "36     with output.open(\"xb\") as stream, (HERE / \"D5-metadata-replay.stderr\").open(\"xb\") as error:\n37         result = subprocess.run(command, cwd=APP, env=env, stdout=stream, stderr=error, timeout=60)\n38     if not ((APP / \"Cargo.lock\").read_bytes() == before):\n",
+      "col_offset": 17,
+      "end_col_offset": 99,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d5.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 37,
+      "line_range": [
+        37
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "50         tiny[\"version\"] == \"0.11.4\"\n51         and tiny[\"manifest_path\"] == \"/tmp/ox-f0-r4-candidate-D5/tiny-skia-0.11.4/Cargo.toml\"\n52     ):\n",
+      "col_offset": 37,
+      "end_col_offset": 93,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d5.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 51,
+      "line_range": [
+        51
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "56         and renderer[\"manifest_path\"]\n57         == \"/tmp/ox-f0-r4-candidate-D5/iced_tiny_skia-0.14.0/Cargo.toml\"\n58     ):\n59         raise AssertionError\n",
+      "col_offset": 11,
+      "end_col_offset": 72,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d5.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 57,
+      "line_range": [
+        56,
+        57
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "4 import os\n5 import subprocess\n6 from pathlib import Path\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d6.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "10 HERE = Path(__file__).resolve().parent\n11 APP = Path(\"/tmp/ox-f0-r4-candidate-D6/application\")\n12 \n",
+      "col_offset": 11,
+      "end_col_offset": 51,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d6.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 11,
+      "line_range": [
+        11
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "29             \"CARGO_HOME\": \"/home/rodrigo/Projetos/ox/.cache/ox/cargo-home\",\n30             \"CARGO_TARGET_DIR\": \"/tmp/ox-f0-union-20261201-0ghmbk1h/application/target\",\n31         }\n32     )\n33     env.pop(\"RUSTFLAGS\", None)\n34     env.pop(\"RUSTC_WRAPPER\", None)\n",
+      "col_offset": 32,
+      "end_col_offset": 87,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d6.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 30,
+      "line_range": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "36     with output.open(\"xb\") as stream, (HERE / \"D6-metadata-replay.stderr\").open(\"xb\") as error:\n37         result = subprocess.run(command, cwd=APP, env=env, stdout=stream, stderr=error, timeout=60)\n38     if not ((APP / \"Cargo.lock\").read_bytes() == before):\n",
+      "col_offset": 17,
+      "end_col_offset": 99,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d6.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 37,
+      "line_range": [
+        37
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "56         and renderer[\"manifest_path\"]\n57         == \"/tmp/ox-f0-r4-candidate-D6/iced_tiny_skia-0.14.0/Cargo.toml\"\n58     ):\n59         raise AssertionError\n",
+      "col_offset": 11,
+      "end_col_offset": 72,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d6.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 57,
+      "line_range": [
+        56,
+        57
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "4 import os\n5 import subprocess\n6 from pathlib import Path\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d8.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 5,
+      "line_range": [
+        5
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "10 HERE = Path(__file__).resolve().parent\n11 APP = Path(\"/tmp/ox-f0-r4-candidate-D8/application\")\n12 \n",
+      "col_offset": 11,
+      "end_col_offset": 51,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d8.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 11,
+      "line_range": [
+        11
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "29             \"CARGO_HOME\": \"/home/rodrigo/Projetos/ox/.cache/ox/cargo-home\",\n30             \"CARGO_TARGET_DIR\": \"/tmp/ox-f0-union-20261201-0ghmbk1h/application/target\",\n31         }\n32     )\n33     env.pop(\"RUSTFLAGS\", None)\n34     env.pop(\"RUSTC_WRAPPER\", None)\n",
+      "col_offset": 32,
+      "end_col_offset": 87,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d8.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 30,
+      "line_range": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "36     with output.open(\"xb\") as stream, (HERE / \"D8-metadata-replay.stderr\").open(\"xb\") as error:\n37         result = subprocess.run(command, cwd=APP, env=env, stdout=stream, stderr=error, timeout=60)\n38     if not ((APP / \"Cargo.lock\").read_bytes() == before):\n",
+      "col_offset": 17,
+      "end_col_offset": 99,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d8.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 37,
+      "line_range": [
+        37
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "56         and renderer[\"manifest_path\"]\n57         == \"/tmp/ox-f0-r4-candidate-D8/iced_tiny_skia-0.14.0/Cargo.toml\"\n58     ):\n59         raise AssertionError\n",
+      "col_offset": 11,
+      "end_col_offset": 72,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/metadata_d8.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 57,
+      "line_range": [
+        56,
+        57
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "9 import os\n10 import subprocess\n11 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/test_metadata_preservation.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 10,
+      "line_range": [
+        10
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "44     def setUp(self):\n45         temporary = tempfile.TemporaryDirectory(prefix=\"ox-metadata-preservation-\", dir=\"/tmp\")\n46         self.addCleanup(temporary.cleanup)\n",
+      "col_offset": 88,
+      "end_col_offset": 94,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/test_metadata_preservation.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 45,
+      "line_range": [
+        45
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "64         self.lock_before = self.lock.read_bytes()\n65         tiny_path = f\"/tmp/ox-f0-r4-candidate-D{variant}/tiny-skia-0.11.4/Cargo.toml\"\n66         renderer_path = f\"/tmp/ox-f0-r4-candidate-D{variant}/iced_tiny_skia-0.14.0/Cargo.toml\"\n",
+      "col_offset": 22,
+      "end_col_offset": 47,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/test_metadata_preservation.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 65,
+      "line_range": [
+        65
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "65         tiny_path = f\"/tmp/ox-f0-r4-candidate-D{variant}/tiny-skia-0.11.4/Cargo.toml\"\n66         renderer_path = f\"/tmp/ox-f0-r4-candidate-D{variant}/iced_tiny_skia-0.14.0/Cargo.toml\"\n67         self.metadata = {\n",
+      "col_offset": 26,
+      "end_col_offset": 51,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/test_metadata_preservation.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 66,
+      "line_range": [
+        66
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "136         self.assertEqual(env[\"CARGO_HOME\"], \"/home/rodrigo/Projetos/ox/.cache/ox/cargo-home\")\n137         self.assertEqual(env[\"CARGO_TARGET_DIR\"], \"/tmp/ox-f0-union-20261201-0ghmbk1h/application/target\")\n138         self.assertNotIn(\"RUSTFLAGS\", env)\n",
+      "col_offset": 50,
+      "end_col_offset": 105,
+      "filename": "/tmp/ox-metadata-scanners-rpkbofak/original/test_metadata_preservation.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 137,
+      "line_range": [
+        137
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    }
+  ]
+}

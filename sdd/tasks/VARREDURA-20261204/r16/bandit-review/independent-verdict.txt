@@ -1,0 +1,58 @@
+**A proposta permanece sem aceite: BR-01 e BR-02 aprovados no escopo observado; BR-03 não verificado.** Isso não aprova a varredura completa.
+
+A autochecagem exigiu interromper somente uma observação contextual dependente. Solicito nova rodada com esse recorte corrigido para completar o cotejo do pedido original, sem reproduzir o conteúdo incidental. As verificações técnicas abaixo prosseguiram independentemente.
+
+| Pedido → critério | Estado | Resultado observado e limites |
+|---|---|---|
+| Identificar exatamente as exceções → BR-01 | **APPROVED** | AST confirmou **90/90** ocorrências como `ast.Import` contendo somente `subprocess`, nas linhas, colunas e posições finais propostas. Nenhuma chamada integra esse conjunto. Os 90 vínculos SHA-256 coincidem com o índice canônico fornecido. |
+| Preservar a política anterior e medir a diferença nativa → BR-02 | **APPROVED** | A candidata conserva os **97 registros anteriores** e acrescenta exatamente os **90 propostos**, por multiconjunto dos registros completos. No Bandit, a diferença por caminho/linha/coluna/regra corresponde exatamente aos 90 B404. |
+| Impedir despacho após alteração → BR-03 | **UNVERIFIED** | Inspeção e hashes sustentam a condição esperada, mas as três fixtures não foram executadas pelo guard: seu caminho real exige criar e remover um temporário, incompatível com esta validação somente em leitura. |
+
+Foram conferidos tamanho e SHA-256 de **350 entradas**, em seis blocos do manifesto, sem divergências. O conteúdo de `prompt.txt` ficou sem observação. `sources.json` corresponde exatamente às **317 fontes** entregues.
+
+Em BR-01, foram consideradas as **11 linhas recortadas em 10 arquivos**. Cinco arquivos propostos têm projeções; seus imports continuam nas coordenadas indicadas, fora das linhas recortadas. Os outros 85 arquivos propostos coincidem integralmente com os hashes canônicos informados. Os originais das projeções não foram recuperados.
+
+O Bandit **1.9.4**, pela instalação nominada em `tools.json`, produziu:
+
+| Política / entrada | Exit nativo | Achados | Cobertura |
+|---|---:|---|---|
+| `policies/prior-local.json` / 317 fontes | **1** | **535**: 90 B404, 116 B603, 329 B108 | 317 arquivos com métricas; zero erros |
+| `policies/candidate-local.json` / mesmas fontes | **1** | **445**: 116 B603, 329 B108 | Métricas integralmente idênticas |
+| `policies/mutated-local.json` / contraprova | **1** | **2 B603**, em **64:11** e **326:0** | Um arquivo com métricas; zero erros |
+
+Não surgiu nenhum achado adicional na comparação das duas políticas principais. As projeções locais modificam exclusivamente o prefixo de `filename`; os demais campos permanecem iguais aos canônicos.
+
+Os comandos nativos foram construídos e executados com o ambiente de `tools.json`:
+
+```text
+/usr/bin/python3 -B -m bandit --quiet
+  --configfile policies/bandit.yaml --ini policies/bandit.ini
+  --ignore-nosec --baseline policies/{prior-local,candidate-local}.json
+  -f json [317 caminhos absolutos derivados de sources.json]
+```
+
+Cada política foi executada separadamente. Na contraprova, foram usados `policies/mutated-local.json` e somente `/tmp/material-bandit-12ytpom_/controls/changed/scripts/tests/test_snapshots.py`. O corpus foi analisado como texto, sem importação ou execução.
+
+Para BR-03, [backends.sh:77](/tmp/material-bandit-12ytpom_/guards/backends.sh:77) lê os vínculos; a comparação de hash ocorre na linha **83**, antes de `native_command`, na **89**. Entretanto, [common.sh:128](/tmp/material-bandit-12ytpom_/guards/common.sh:128) chama `mktemp`, seguido de gravação e remoção. Não executei esse caminho nem substituí sua verificação por outra implementação.
+
+| Fixture | Hashes observados | Execução do guard |
+|---|---|---|
+| `controls/guard-stable` | Fonte e políticas coincidem | Não executada; sem exit |
+| `controls/guard-source-drift` | Somente a fonte diverge | Não executada; sem exit |
+| `controls/guard-policy-drift` | Somente a baseline diverge | Não executada; sem exit |
+
+A contraprova preserva o prefixo original e acrescenta `subprocess.run` na **linha 326**, detectado como B603. Isso demonstra detecção dessa chamada; **não demonstra que o matcher nativo imponha coordenadas**. A comparação por coordenadas foi feita externamente nesta validação. O risco de supressão por equivalência permanece dependente da proteção de integridade, cujo teste dinâmico está pendente.
+
+SHA-256 calculados dos principais inputs:
+
+| Input | SHA-256 |
+|---|---|
+| `manifest.json` | `7ae888d50a6e48963047d1a5348202673b655a41740fab2f6811ef298d4fd6d9` |
+| `sources.json` | `5d978b25ebae3484635e49f28f3a0829300d4f6874849c990bb1da48eabb0f66` |
+| `proposed-imports.json` | `25ceefff16aa08e2c3490684274e324499d88d3f800f48142abb2c2b60971522` |
+| `policies/prior.json` | `08024674462c7df5e0f1be46eb15bfd8d70f44994d99d26e526220406caaa6a2` |
+| `policies/candidate.json` | `aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a` |
+
+As saídas nativas foram capturadas integralmente em memória, sem stderr, e não persistidas. Duas sondagens auxiliares tiveram exit **1** — uma asserção de normalização e um erro sintático — e foram corrigidas; as verificações substitutas terminaram com exit **0**.
+
+**Condição de retorno:** completar o cotejo documental interrompido e fornecer um método autorizado para exercitar o guard real nas três fixtures. Deve-se observar `NATIVE_BOUNDARY`/exit **0** na inalterada e bloqueio anterior ao despacho/exit **97** nas duas alteradas. Até lá, não cabe atualização canônica com aceite desta validação. Os **sete arquivos omitidos** do corpus publicado de 324 e os **445 achados preservados** permanecem fora de qualquer aprovação integral.

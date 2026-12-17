@@ -1,0 +1,681 @@
+{
+  "method": "AST comparison after explicit normalization of reviewed transformations; compile only, no historical code execution",
+  "normalizations": [
+    "imports separated for export review",
+    "lambda assignment to function",
+    "assert to explicit guard",
+    "fresh optional dictionary",
+    "explicit immediate loop capture",
+    "equivalent pairwise and zip default",
+    "Git SHA1 nonsecurity marker",
+    "late importlib binding preserving order",
+    "expected matrix errors enumeration"
+  ],
+  "files": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-bound.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-final.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe-union.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-mutter-probe.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-private-bus-probe.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey-final.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-journey.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-wayland-matrix.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/ox-f0-x11-modifier-bridge.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/gui/summarize-wayland.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/acquire.py",
+      "canonical_ast_equal": false,
+      "normal_and_optimized_compile": true,
+      "first_difference": {
+        "original": "atetime', ctx=Load()), attr='datetime', ctx=Load()), attr='now', ctx=Load()), args=[Attribute(value=Attribute(value=Name(id='datetime', ctx=Load()), attr='timezone', ctx=Load()), attr='utc', ctx=Load())]), attr='isoformat', ctx=Load()))), Try(body=[Assign(targets=[Name(id='response', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Na",
+        "current": "atetime', ctx=Load()), attr='datetime', ctx=Load()), attr='now', ctx=Load()), args=[Attribute(value=Name(id='datetime', ctx=Load()), attr='UTC', ctx=Load())]), attr='isoformat', ctx=Load()))), Try(body=[Assign(targets=[Name(id='response', ctx=Store())], value=Call(func=Attribute(value=Attribute(value=Name(id='urllib', ctx=Load()), attr='request', c"
+      },
+      "reviewed_difference": "datetime.timezone.utc replaced by datetime.UTC; aliases are same object in Python3.11+",
+      "alias_identity_verified": true,
+      "limit": "Canonical dump differs in module-qualified UTC attribute; equivalence reviewed separately."
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/review.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/test_review.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/origin/review.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r2/verification/observe.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/build.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/checks.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/finalize.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/prepare.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/runtime_bindings.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/dependencies/compare.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/equivalence/recompose.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/equivalence/replay.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/aggregate.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/summarize.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/measurements/summarize_wayland.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/origin/verify_origin.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_advisories.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_candidate.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_focus.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_measurements.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/reobserve_origin.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_metadata.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/verification/replay_renderer.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/finalize_d2.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/patch_text_damage.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/prepare.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/prepare_d2.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/report.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/run.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/run_d2.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/finalize_d12.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d11.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d12.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d4.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d5.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_d6.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/patch_restricted_fill.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d10.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d11.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d12.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d4.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d7.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/prepare_d8.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d10.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d11.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d12.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d3.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d4.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d5.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d6.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d7.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d8.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/run_d9.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d11_source.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d12_source.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d2.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d5_source.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/d_gui.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/diagnostics.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/final_bindings.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/journeys.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/matrix.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d10.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d11.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d12.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d5.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d6.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d8.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/origin.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/patches.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/prepare_renderer.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d10.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d11.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d12.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d5.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d6.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/replay_d8.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/x11_metrics.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gui/decompose.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/gui/profile_stages.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d13.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/finalize_d14.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare_d13.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare_d14.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/prepare_diagnostic.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/rebuild_d14.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_d13.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_d14.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/replay_diagnostic.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/bindings.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/cargo_review.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/contrast.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/critical.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/diagnostic_reduce.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/gates_scope.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/journeys.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/matrix_reduce.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/patch_replay.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/reduce_gui.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r5/verification/replay_renderer.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_backend.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_client.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/runner_x11.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose-r3.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/recompose.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/verification/source-bindings.py",
+      "canonical_ast_equal": true,
+      "normal_and_optimized_compile": true
+    }
+  ],
+  "stage": "Intermediate Ruff/refactor observation before later security strengthening",
+  "superseded_for_current_sources": true,
+  "reason": "Final sources add URL/redirect enforcement, explicit failure diagnostics, exclusive output and SHA256 trust checks. Current behavior is covered by separate focused tests and final source receipt; this earlier canonical-AST comparison is not final-byte evidence."
+}

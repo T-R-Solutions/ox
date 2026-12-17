@@ -1,0 +1,193 @@
+from collections import Counter
+from pathlib import Path, PurePosixPath
+import ast
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+
+root = Path.cwd()
+lease = Path(__file__).resolve().parent
+source = lease / 'source'
+source.mkdir()
+recovery = root / '.local/tasks/VARREDURA-20261204/recovery-r4'
+published_path = root / '.local/logs/2026-12-06/ox-run-qCD9L5Gl--bandit--tool--stdout.log.log'
+input_path = recovery / 'python-r14-final.json'
+policy_path = root / 'scripts/config/native/bandit/bandit-baseline.json'
+scanner_home = recovery / 'scanner-runtime/bandit'
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_bound(path, expected=None):
+    assert path.resolve(strict=True) == path and path.is_file(), path
+    data = path.read_bytes()
+    if expected is not None:
+        assert digest(data) == expected, path
+    return data
+
+
+def persist(path, value):
+    with path.open('x', encoding='utf-8') as stream:
+        json.dump(value, stream, ensure_ascii=False, indent=2, sort_keys=True)
+        stream.write('\n')
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('xb') as stream:
+        stream.write(data)
+
+
+def relative(name, prefix):
+    value = PurePosixPath(name).relative_to(prefix).as_posix()
+    assert not set(PurePosixPath(value).parts) & {'.', '..', '.git', 'auditor'}
+    return value
+
+
+def coordinate(row, prefix):
+    return (relative(row['filename'], prefix), row['line_number'], row['col_offset'], row['test_id'])
+
+
+def counts(rows, prefix):
+    return Counter(coordinate(row, prefix) for row in rows)
+
+
+published_sha = '7f423a806173eb59670108ea1bf247cedd2234e603c3d9bc9ff2eeb3c2129488'
+old_sha = '08024674462c7df5e0f1be46eb15bfd8d70f44994d99d26e526220406caaa6a2'
+published = json.loads(read_bound(published_path, published_sha))
+old_policy = json.loads(read_bound(policy_path, old_sha))
+inputs = json.loads(read_bound(input_path, '638f05d1c62db3e33829739a3c2ce6f709e55155506e86374faa48ddb614bd1a'))['files']
+bindings = {row['path']: row['sha256'] for row in inputs}
+assert len(inputs) == len(bindings) == 317
+for name, sha in sorted(bindings.items()):
+    assert name.startswith(('application/', 'docs/', 'scripts/', 'sdd/', 'tools/governance/'))
+    assert relative('/project/'+name, '/project') == name and name.endswith('.py')
+    write(source / name, read_bound(root / name, sha))
+
+published_sources = {relative(name, '/project') for name in published['metrics'] if name != '_totals'}
+assert bindings.keys() <= published_sources and len(published_sources) == 324
+original = counts(published['results'], '/project')
+assert len(original) == sum(original.values()) == 535 and not published['errors']
+assert all(key[0] in bindings for key in original)
+offset_rows = [row for row in published['results'] if row['test_id'] == 'B404']
+selected = counts(offset_rows, '/project')
+assert len(selected) == sum(selected.values()) == 90
+assert len({key[0] for key in selected}) == 90
+assert {x['filename'] for x in offset_rows}.isdisjoint({x['filename'] for x in old_policy['results'] if x['test_id']=='B404'})
+additions = []
+reviewed = {}
+for row in offset_rows:
+    name, line, column, rule = coordinate(row, '/project')
+    material = read_bound(source / name, bindings[name])
+    tree = ast.parse(material, name)
+    node = next(n for n in ast.walk(tree) if isinstance(n, ast.Import) and (n.lineno, n.col_offset) == (line, column))
+    assert len(node.names) == 1 and node.names[0].name == 'subprocess'
+    assert row['issue_severity'] == 'LOW' and row['line_range'] == [line]
+    addition = {k: row[k] for k in ('col_offset', 'end_col_offset', 'filename', 'issue_confidence', 'issue_cwe', 'issue_severity', 'issue_text', 'line_number', 'line_range', 'more_info', 'test_id', 'test_name')}
+    addition['code'] = f'{line} {ast.get_source_segment(material.decode("utf-8"), node)}\n'
+    additions.append(addition)
+    reviewed[name] = bindings[name]
+
+assert len(old_policy['results']) == 97
+persist(lease / 'proposed-imports.json', {'sources': reviewed, 'results': additions})
+proposed = {**old_policy, 'results': old_policy['results'] + additions}
+persist(lease / 'proposed-native-baseline.json', proposed)
+
+
+def projected_baseline(name, directory, policy):
+    path = lease / name
+    rows = [{**row, 'filename': str(directory / relative(row['filename'], '/project'))} for row in policy['results']]
+    persist(path, {**policy, 'results': rows})
+    return path
+
+
+bandit_dir = root / 'scripts/config/native/bandit'
+flags = ['--quiet', '--configfile', str(bandit_dir / 'bandit.yaml'), '--ini', str(bandit_dir / 'bandit.ini'), '--ignore-nosec']
+base_env = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C.UTF-8', 'PYTHONPATH': str(scanner_home), 'PYTHONDONTWRITEBYTECODE': '1'}
+all_sources = [str(source / name) for name in sorted(bindings)]
+
+
+def run(name, directory, argv, env=None):
+    with (lease / f'{name}.stdout').open('xb') as stdout, (lease / f'{name}.stderr').open('xb') as stderr:
+        result = subprocess.run(argv, cwd=directory, env=env or base_env, stdout=stdout, stderr=stderr, check=False, timeout=120)
+    persist(lease / f'{name}.command.json', {'argv': argv, 'cwd': str(directory), 'exit': result.returncode})
+    return result.returncode, (lease / f'{name}.stdout').read_bytes(), (lease / f'{name}.stderr').read_bytes()
+
+
+def bandit(name, directory, names, baseline):
+    argv = ['/usr/bin/python3', '-B', '-m', 'bandit', *flags, '--baseline', str(baseline), '-f', 'json', *names]
+    code, stdout, stderr = run(name, directory, argv)
+    result = json.loads(stdout)
+    assert not result['errors'] and code == 1
+    return counts(result['results'], directory), len(result['metrics']) - 1
+
+
+def freeze_matches():
+    assert all(digest(read_bound(source / name)) == sha for name, sha in bindings.items())
+
+
+prior, prior_scanned = bandit('prior', source, all_sources, projected_baseline('prior-projected.json', source, old_policy))
+assert prior == original and prior_scanned == len(bindings)
+candidate, proposed_scanned = bandit('candidate', source, all_sources, projected_baseline('candidate-projected.json', source, proposed))
+assert not candidate - prior and prior - candidate == selected and proposed_scanned == len(bindings)
+assert sum(candidate.values()) == 445
+freeze_matches()
+
+# This fixture is scanned as text only. It is never imported or executed.
+changed = lease / 'changed'
+example = 'scripts/tests/test_snapshots.py'
+unchanged = read_bound(source / example, reviewed[example])
+mutation = unchanged + b'\n\nsubprocess.run(["/bin/true"], check=True)\n'
+write(changed / example, mutation)
+changed_rows, changed_scanned = bandit('changed', changed, [str(changed/example)], projected_baseline('changed-projected.json', changed, proposed))
+assert changed_scanned == 1
+assert changed_rows == Counter({(example, row[1], row[2], row[3]): count for row,count in candidate.items() if row[0] == example}) + Counter({(example, mutation.count(b'\n'), 0, 'B603'): 1})
+
+# Use the actual policy check at the adapter entry. Stop at the native boundary.
+# No backend, container, scanner, or fixture Python source executes from this bridge.
+common, backends = (root / 'scripts/lib/common.sh', root / 'scripts/lib/backends.sh')
+backend = '''source "$1"
+source "$2"
+CONFIG= RULE=
+fail_check() { printf '%s\\n' "$1"; exit 97; }
+native_command() { printf '%s\\n' NATIVE_BOUNDARY; exit 0; }
+run_toolbox bandit "$3" "$3" '' ''
+'''
+canonical_ruff = root / 'scripts/config/native/ruff/ruff.toml'
+rule = 'scripts/config/native/bandit/bandit-baseline.json'
+ruff_rule = 'scripts/config/native/ruff/ruff.toml'
+baseline_bytes = (lease / 'proposed-native-baseline.json').read_bytes()
+ruff_bytes = read_bound(canonical_ruff)
+config = {'reviews': {'static': {'sources': {example: reviewed[example]}, 'policy_files': {rule: digest(baseline_bytes), ruff_rule: digest(ruff_bytes)}}}}
+for label, source_bytes, rule_bytes, expected in (
+    ('guard-stable', unchanged, baseline_bytes, (0, b'NATIVE_BOUNDARY\n')),
+    ('guard-source-drift', mutation, baseline_bytes, (97, b'INPUT_INVALID\n')),
+    ('guard-policy-drift', unchanged, baseline_bytes + b' ', (97, b'INPUT_INVALID\n')),
+):
+    isolated = lease / label
+    write(isolated / example, source_bytes)
+    write(isolated / rule, rule_bytes)
+    write(isolated / ruff_rule, ruff_bytes)
+    persist(isolated / 'scripts/config/automation.json', config)
+    result, stdout, stderr = run(label, isolated, ['/bin/bash', '-c', backend, '_', str(common), str(backends), str(isolated)])
+    assert (result, stdout) == expected and not stderr, label
+
+assert digest(read_bound(policy_path)) == old_sha
+assert all(digest(read_bound(root / name)) == sha for name, sha in bindings.items())
+summary = {
+    'checks_scoped': {'original_native_findings': 535, 'local_scanned_inputs': 317, 'published_scanned_inputs': 324,
+                      'additional_published_inputs_not_accessed': 7, 'original_reproduced': True, 'proposed_retained_findings': 445,
+                      'only_exact_B404_removed': 90, 'unchanged_B108': 329, 'unchanged_B603': 116, 'source_and_policy_drift': 0},
+    'contraprovas': ['Additional B603 detected at exactly one new coordinate', 'Changed reviewed source returned INPUT_INVALID before native boundary',
+                    'Changed reviewed baseline returned INPUT_INVALID before native boundary'],
+    'published_native_sha256': published_sha, 'canonical_baseline_sha256': old_sha,
+    'proposed_baseline_sha256': digest(baseline_bytes),
+    'proposed_additions_sha256': digest((lease / 'proposed-imports.json').read_bytes()),
+    'validation_scope': 'Private comparison and protected native boundary observation. Independent review and canonical acceptance are future decisions.',
+}
+persist(lease / 'summary.json', summary)
+print(json.dumps(summary))

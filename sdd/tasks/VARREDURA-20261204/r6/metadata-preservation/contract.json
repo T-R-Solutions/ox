@@ -1,0 +1,90 @@
+{
+  "variants": [
+    {
+      "variant": "D5",
+      "source": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d5.py",
+      "destinations": [
+        "D5-metadata-replay.raw.json",
+        "D5-metadata-replay.stderr",
+        "D5-metadata-independent.json"
+      ],
+      "tiny_origin": "local tiny-skia-0.11.4 under exact Dn root",
+      "renderer_origin": "local iced_tiny_skia-0.14.0 under exact Dn root"
+    },
+    {
+      "variant": "D6",
+      "source": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d6.py",
+      "destinations": [
+        "D6-metadata-replay.raw.json",
+        "D6-metadata-replay.stderr",
+        "D6-metadata-independent.json"
+      ],
+      "tiny_origin": "literal registry+https://github.com/rust-lang/crates.io-index",
+      "renderer_origin": "local iced_tiny_skia-0.14.0 under exact Dn root"
+    },
+    {
+      "variant": "D8",
+      "source": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d8.py",
+      "destinations": [
+        "D8-metadata-replay.raw.json",
+        "D8-metadata-replay.stderr",
+        "D8-metadata-independent.json"
+      ],
+      "tiny_origin": "literal registry+https://github.com/rust-lang/crates.io-index",
+      "renderer_origin": "local iced_tiny_skia-0.14.0 under exact Dn root"
+    },
+    {
+      "variant": "D10",
+      "source": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d10.py",
+      "destinations": [
+        "D10-metadata-replay.raw.json",
+        "D10-metadata-replay.stderr",
+        "D10-metadata-independent.json"
+      ],
+      "tiny_origin": "literal registry+https://github.com/rust-lang/crates.io-index",
+      "renderer_origin": "local iced_tiny_skia-0.14.0 under exact Dn root"
+    },
+    {
+      "variant": "D11",
+      "source": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d11.py",
+      "destinations": [
+        "D11-metadata-replay.raw.json",
+        "D11-metadata-replay.stderr",
+        "D11-metadata-independent.json"
+      ],
+      "tiny_origin": "local tiny-skia-0.11.4 under exact Dn root",
+      "renderer_origin": "local iced_tiny_skia-0.14.0 under exact Dn root"
+    },
+    {
+      "variant": "D12",
+      "source": "sdd/tasks/FECHAMENTO-F0-20261201/r4/verification/metadata_d12.py",
+      "destinations": [
+        "D12-metadata-replay.raw.json",
+        "D12-metadata-replay.stderr",
+        "D12-metadata-independent.json"
+      ],
+      "tiny_origin": "local tiny-skia-0.11.4 under exact Dn root",
+      "renderer_origin": "local iced_tiny_skia-0.14.0 under exact Dn root"
+    }
+  ],
+  "reservation": "Preflight all three paths including dangling symlinks, then exclusively open all three and retain descriptors in ExitStack before lock/input reads or subprocess.run. Receipt writes use the reserved descriptor.",
+  "collision": "Prior collision creates no outputs and performs no operational reads/processes. Reservation race preserves competitor, starts no process, and may retain own earlier empty reservations.",
+  "preserved_contract": [
+    "cargo metadata --format-version 1 --filter-platform x86_64-unknown-linux-gnu --locked --offline",
+    "timeout 60",
+    "per-candidate APP cwd and historical CARGO_HOME/CARGO_TARGET_DIR",
+    "remove RUSTFLAGS and RUSTC_WRAPPER only; retain other environment entries",
+    "byte-identical pre/post Cargo.lock comparison",
+    "d2.graph normalised nodes/edges/dependency kinds/features/licenses",
+    "tiny-skia 0.11.4 and iced_tiny_skia 0.14.0 version/origin checks",
+    "observation fields, formatting and dynamic graph count unchanged"
+  ],
+  "failure_evidence": "Raw stdout/stderr survive nonzero child, timeout, lock/graph/license/origin/version/JSON failures. Reserved independent receipt remains empty on those failures.",
+  "limits": [
+    "No real Cargo/d2 or historical candidate/cache/target access occurred in tests",
+    "This is neither multi-file transaction nor crash durability",
+    "Post-reservation path replacement by same uid is outside any confinement guarantee; descriptor test shows a replacement peer is preserved and our receipt follows its already-reserved inode",
+    "No historical execution of D5/D6 or new 213-package claim is established",
+    "D12 raw/independent results, final_bindings.py and F0 I-130/I-131 records were not edited or regenerated"
+  ]
+}

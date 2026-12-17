@@ -226,7 +226,7 @@ variáveis para evitar uma segunda autoridade. Remova-as dos ambientes anteriore
 | gitleaks | gitleaks dir, redact=100, ignore-gitleaks-allow, exit-code 10 | obrigatório security |
 | history | gitleaks git, log-opts=--all, mesma política | opcional; Git completo |
 | osv | osv-scanner scan source --offline --all-packages --lockfile | obrigatório security |
-| opengrep | opengrep scan, regras locais, strict, no-git-ignore, disable-nosem; exclui `application/vendor/` ([ADR](../docs/decisions/verification-repair-20261123.md)) | obrigatório security |
+| opengrep | opengrep scan, regras locais, strict, no-git-ignore, disable-nosem, exclusão ancorada de `application/vendor/` na raiz explícita do snapshot ([ADR](../docs/decisions/verification-repair-20261123.md)) | obrigatório security |
 | bandit | bandit, YAML + INI explícitos, ignore-nosec, arquivos explícitos | somente complete no runner plan/run |
 | ruff | ruff check --ignore-noqa --no-fix --no-cache | obrigatório quality |
 | shellcheck | shellcheck --format=json, rcfile explícito | selecionado pelo catálogo no runner plan/run; opcional no CLI legado |
@@ -323,6 +323,9 @@ Rust 1.99.1, fmt/Clippy/build/test e dependências Cargo continuam responsabilid
 do produto, sempre locked/offline. cargo-audit, cargo-deny, cargo-machete,
 cargo-geiger e cargo-llvm-cov estão fora do catálogo central inspecionado e usam
 preparo local separado com proveniência. Não há suporte central simulado.
+Machete, Geiger e cobertura executam sobre uma cópia de `application/`, incluindo
+os crates e dependências vendorizados. A conferência de integridade usa os arquivos
+selecionados da aplicação e as entradas de configuração do check.
 RustSec usa prepare-datasets.sh --review ... --import ... --only rustsec ou
 --download somente com autorização específica. Os comandos Cargo locais não fazem download, fetch ou instalação em gates;
 a renovação central de OSV segue a regra acima. Cache não comprova cobertura.

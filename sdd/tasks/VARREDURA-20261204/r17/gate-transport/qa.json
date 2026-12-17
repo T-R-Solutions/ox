@@ -1,0 +1,108 @@
+{
+  "runs": [
+    {
+      "case": "transport",
+      "argv": [
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r17/gate-transport/guard-transport.sh.txt",
+        "transport"
+      ],
+      "exit_code": 0,
+      "stdout": "TRANSPORT_CHECKS_PASSED\n",
+      "stderr": ""
+    },
+    {
+      "case": "guard-stable",
+      "argv": [
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r17/gate-transport/guard-transport.sh.txt",
+        "guard",
+        "/tmp/material-bandit-12ytpom_/guards/common.sh",
+        "/tmp/material-bandit-12ytpom_/guards/backends.sh",
+        "/tmp/material-bandit-12ytpom_/controls/guard-stable"
+      ],
+      "exit_code": 0,
+      "stdout": "NATIVE_BOUNDARY\n",
+      "stderr": ""
+    },
+    {
+      "case": "guard-source-drift",
+      "argv": [
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r17/gate-transport/guard-transport.sh.txt",
+        "guard",
+        "/tmp/material-bandit-12ytpom_/guards/common.sh",
+        "/tmp/material-bandit-12ytpom_/guards/backends.sh",
+        "/tmp/material-bandit-12ytpom_/controls/guard-source-drift"
+      ],
+      "exit_code": 97,
+      "stdout": "INPUT_INVALID\n",
+      "stderr": ""
+    },
+    {
+      "case": "guard-policy-drift",
+      "argv": [
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r17/gate-transport/guard-transport.sh.txt",
+        "guard",
+        "/tmp/material-bandit-12ytpom_/guards/common.sh",
+        "/tmp/material-bandit-12ytpom_/guards/backends.sh",
+        "/tmp/material-bandit-12ytpom_/controls/guard-policy-drift"
+      ],
+      "exit_code": 97,
+      "stdout": "INPUT_INVALID\n",
+      "stderr": ""
+    },
+    {
+      "case": "bash-syntax",
+      "argv": [
+        "/bin/bash",
+        "-n",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r17/gate-transport/guard-transport.sh.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "case": "shellcheck",
+      "argv": [
+        "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/shellcheck-runtime-r7-b8_nzzzd/shellcheck",
+        "--shell=bash",
+        "--rcfile",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/shellcheck/shellcheckrc",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r17/gate-transport/guard-transport.sh.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C.UTF-8",
+    "TMPDIR": "/nonexistent/ox-gate-transport-check"
+  },
+  "method_digest": "a00f68146811944b50a283b2caeea88d1ff445f1f7d7415ce9a9987be2a82757",
+  "first_attempt": {
+    "tool_output_chunk": "ece3cd",
+    "shellcheck_exit": 1,
+    "diagnostics": [
+      "SC2312",
+      "SC2310",
+      "SC2034",
+      "SC1007"
+    ],
+    "method_digest": "a9d16b6842e5cf51c0e37a4074af4cb106b0c13176093dadafd1767e4f83e471",
+    "resolution": "wait e controle negativo documentados nos dois avisos pertinentes, variáveis explicitamente exportadas vazias."
+  },
+  "limits": "O gate real consumiu tokens do jq real por pipe e wait no substituto somente leitura. Os resultados cobrem a verificação de hashes e a barreira anterior ao despacho."
+}

@@ -1,0 +1,106 @@
+**BA-01: APPROVED, exclusivamente para as alocações B108 atuais das 12 fontes. BA-02: REJECTED quanto ao negativo de fonte revisada ausente. A promoção conjunta e o fechamento das falhas originais não estão aprovados.**
+
+Não recebi histórico, identidades, atribuições ou instruções de equipe desta execução fora do pacote. Não houve contato incidental que exigisse interromper a observação.
+
+Abri primeiro `material-manifest.json`. Revalidei os **727 arquivos únicos, totalizando 10.330.796 bytes**, por tamanho e SHA-256: nenhuma divergência, inclusive na verificação final. Não alterei os materiais nem executei fontes analisadas, runner global, Toolbox ou `RealRepositoryTests`. A conclusão é de consistência local, sem autenticação externa.
+
+**Julgamento individual de BA-01.** Os caminhos abaixo são relativos a `sdd/tasks/VARREDURA-20261204/`. Examinei todas as ocorrências B108 de cada arquivo, pois a baseline opera por classe de identidade no arquivo.
+
+| Fonte e linha | Alocação e destinação | Estado focal |
+|---|---|---|
+| `r10/r5-preservation/prepare_readonly.py:236` | `mkdtemp`; exportação retida, arquivos `0444`, raiz `0555` | APPROVED |
+| `r10/r5-preservation/test_preservation.py:39` | `TemporaryDirectory`; `addCleanup` | APPROVED |
+| `r6/gitleaks/prepare_readonly_corpus.py:21` | `mkdtemp`; corpus exportado, arquivos `0444`, diretórios `0555` | APPROVED |
+| `r6/test-loader/check_loader_scanners.py:43` | `TemporaryDirectory` em contexto; relatórios destinados separadamente | APPROVED |
+| `r6/wayland-helpers/prepare_readonly_helpers.py:21` | `mkdtemp`; fixtures retidas com modos deliberadamente variados para controles | APPROVED |
+| `r7/desktop-commands/prepare_readonly_oracle.py:122` | `mkdtemp`; fontes e adapter exportados para leitura | APPROVED |
+| `r7/desktop-commands/test_desktop_commands.py:124,168` | Dois `TemporaryDirectory`; cleanup de classe e de caso | APPROVED |
+| `r8/run-preservation/test_runs.py:26` | `TemporaryDirectory`; `addCleanup` | APPROVED |
+| `r8/rustfmt/prepare_readonly.py:248` | `mkdtemp`; projeções e documentos retidos para leitura | APPROVED |
+| `r8/rustfmt/test_rustfmt.py:35` | `TemporaryDirectory`; `addCleanup` | APPROVED |
+| `r9/runtime-comparison/prepare_readonly.py:123` | `mkdtemp`; fontes, catálogo e projeções retidos | APPROVED |
+| `r9/runtime-comparison/test_comparison.py:35` | `TemporaryDirectory`; `addCleanup` | APPROVED |
+
+As 13 ocorrências são argumentos `dir="/tmp"` desses alocadores seguros; não encontrei outro uso B108 nessas 12 fontes. As seis exportações com `mkdtemp` permanecem após sucesso e podem deixar material parcial após falha; não possuem limpeza automática ou prazo de expiração. Isso corresponde à exportação retida observada. Os modos finais permitem leitura pública e não conferem imutabilidade contra o proprietário. O aceite focal não comprova confidencialidade dos documentos exportados, funcionamento integral dos produtores ou comportamento físico do filesystem.
+
+A proposta preserva as 187 entradas anteriores e acrescenta **13 registros B108, correspondentes a 12 classes de identidade**. Os dois registros de desktop têm a mesma identidade para o matcher. O prefixo anterior de 218.904 bytes permanece idêntico; a diferença começa na inclusão das novas entradas. Nenhuma disposição B603 foi acrescentada.
+
+O digest necessário para vincular a baseline proposta em eventual promoção é:
+
+```text
+arquivo: proposed-bandit-baseline.json
+bytes:   227735
+sha256:  2fde0cff8e6f95200b9f88dbd36e7e529f3643c977e1ffbdebb3a12e09964e22
+```
+
+Os cinco pins existentes pertinentes e os sete pins propostos conferem com as fontes. Entretanto, `policy_files` em `static-bindings.json` ainda contém o digest da baseline anterior. A proposta isolada não constitui configuração promovida.
+
+**Matcher e testes próprios.** Examinei `Issue.__eq__`, `_compare_baseline_results`, `_find_candidate_matches` e o plugin B108. A identidade considera texto, severidade, CWE, confiança, filename, nome e ID do teste. Linha, coluna, código e quantidade de ocorrências não restringem a supressão.
+
+Executei os harnesses com `/usr/bin/python3 -B -S -`, exit **0** nas execuções concluídas. A CLI real do Bandit foi acionada por `runpy.run_module("bandit", run_name="__main__")`, conservando os argumentos:
+
+```text
+--quiet --configfile bandit.yaml --ini bandit.ini
+--ignore-nosec --baseline [baseline escolhida] -f json
+[alvos .py explicitamente nominados]
+```
+
+Por ser um ambiente somente leitura, usei arquivos, cwd e ambiente sintéticos em memória. Somente o prefixo `filename /project` das baselines foi projetado para a raiz absoluta sintética. A descoberta de módulos e entry points usou exclusivamente membros manifestados do runtime, sem enumeração. Isso observa a CLI, plugins e matcher reais com fronteiras simuladas; **não equivale à execução literal de `python -m bandit`, em `/project` ou pela Toolbox**.
+
+| Caso observado | Exit Bandit | Resultado |
+|---|---:|---|
+| 12 fontes, baseline anterior | 1 | 13 B108 e 1 B603 |
+| 12 fontes, baseline proposta | 1 | Somente 1 B603 |
+| 13 fontes, incluindo metadata, baseline proposta | 1 | 4 B108 metadata e 1 B603 |
+| Nova chamada insegura, mesma identidade e arquivo baselinado | 0 | B108 oculto |
+| Substituição do alocador por caminho previsível, mesma identidade | 0 | B108 oculto |
+| Chamada insegura em outro caminho | 1 | B108 detectado |
+| Outro caminho com `# nosec B108` | 1 | B108 detectado com `--ignore-nosec` |
+| Metadata com uma entrada B108 hipotética | 0 | Os quatro B108 ficam ocultos |
+| Novo B603 em arquivo com B108 baselinado | 1 | B603 permanece detectado |
+
+Todas essas varreduras produziram JSON com `errors: []` e stderr vazio. A baseline hipotética de metadata foi apenas controle em memória; não integra o aceite.
+
+Também testei a biblioteca padrão, sem executar as fontes: `mkdtemp` solicitou modo `0700`, repetiu a criação após 0, 1 e 3 colisões e propagou falta de permissão. `TemporaryDirectory` limpou nos caminhos normal e excepcional; os mecanismos de cleanup de caso e classe foram exercitados com efeitos em memória.
+
+**BA-02 e impedimento observado.** Executei os bytes de `preflight-material.sh`, `common.sh` e `backends.sh` em Bash, usando descritores `memfd` para cópias nominadas e configuração sintética. Redirecionei somente as fronteiras de localização, configuração e arquivo temporário para esses descritores; a sentinela `native_command` permaneceu a fornecida. O jq local utilizado foi `jq-1.8.2`.
+
+| Controle | Exit efetivo | Observação |
+|---|---:|---|
+| Cinco bindings atuais pertinentes | 73 | `PREFLIGHT_PASSED` |
+| 12 bindings e pin da baseline proposta | 73 | `PREFLIGHT_PASSED` |
+| Mutação individual de cada uma das 12 fontes | 1 | `INPUT_INVALID`; sem sentinela |
+| Nova chamada em fonte ainda sem os sete pins | 73 | Guard não cobre essa fonte |
+| Mesma alteração após incorporar os pins | 1 | `INPUT_INVALID` |
+| Baseline alterada ou proposta com pin antigo | 1 | `INPUT_INVALID` |
+| Política ausente em `scripts/config/...` | 1 | `POLICY_INVALID` |
+| Registro vazio | 1 | `POLICY_INVALID` |
+| Caminho inseguro ou digest malformado | 1 | `INPUT_INVALID` |
+| Fonte revisada ausente | **73** | **Alcança a sentinela** |
+
+O exit 73 significa somente que o guard chegou à sentinela; não representa scanner aprovado.
+
+O achado está em [backends.sh:81](/tmp/ox-r24-allocator-review-vlf69afq/scripts/lib/backends.sh:81): o ramo de ausência bloqueia caminhos sob `scripts/config/`, mas deixa passar outras fontes registradas. Portanto, o negativo de fonte ausente não é satisfeito. Não observei exploração integrada dessa lacuna; observei diretamente a ausência de bloqueio.
+
+Para retomada, o contrato e a implementação precisam assegurar tratamento verificável da fonte revisada ausente e repetir esse controle antes de afirmar proteção de todas as entradas registradas. Também é necessário incorporar conjuntamente os sete pins e o digest correto da baseline. Os bytes atuais sustentam a classificação focal das alocações; **não bastam para promover o conjunto com todos os negativos de BA-02 atendidos**.
+
+**Matriz pedido → critério → observação.**
+
+| Parte do pedido | AC | Estado | Observado, lacuna e condição de retomada |
+|---|---|---|---|
+| Corrigir ox e governance-tests | AC-01 | UNVERIFIED | Sem consumidores e fixtures nominais suficientes para testar links e evidência alterada. Requer recortes e testes focados autorizados. |
+| Clippy, Deny, OSV, Trivy e Grype | AC-02 | UNVERIFIED | Sem grafo efetivo, fontes e checks correspondentes. Requer inspeção e execução qualificadas. |
+| Ruff, Bandit e RustSec | AC-03 | REJECTED | BA-01 aprovado focalmente; BA-02 falha no negativo de ausência e Bandit ainda retorna 1 por B603. Ruff/RustSec sem observação atual. |
+| Gitleaks, history, Opengrep e malware | AC-04 | UNVERIFIED | Os geradores examinados não comprovam remediação dessas fases. Requer ocorrências e oráculos próprios. |
+| Correspondência das 14 fases e preservação | AC-05 | UNVERIFIED | Preservação local da baseline observada; faltam correspondências e recibos por fase. |
+| Perfil SVG, renderer e comportamento nativo | AC-06 | UNVERIFIED | Nenhum PNG/SVG, buffer raster ou jornada X11/Wayland executado. Requer material e envelope próprios. |
+| Integridade dos checks Cargo | AC-07 | UNVERIFIED | Sem seleção vendor/outputs e Machete focal observados. |
+| Exclusão ancorada do Opengrep | AC-08 | UNVERIFIED | Sem fixture nativa e argv desse scanner exercitados. |
+| `run --scope complete` estabilizado | AC-09 | UNVERIFIED | Recibo dessa execução não está no pacote; execução global vedada nesta rodada. |
+| Repetição do fluxo SDD antes do fechamento | AC-10 | UNVERIFIED | Contrato do observador recebido; eventos factuais das rodadas não fornecidos. |
+| Origem e responsabilidades dos relatórios | AC-11 | UNVERIFIED | Código técnico parcial não substitui documentação nominal qualificada Ox/Toolbox. |
+| Revalidação dos 12 blobs offline | AC-12 | UNVERIFIED | Esses blobs, auxiliares e árvores não são as 12 fontes Python aqui julgadas. Oráculos correspondentes não fornecidos. |
+| Localização e proveniência dos insumos | AC-13 | UNVERIFIED | Sem documentação e metadados nominais suficientes; não pesquisei locais externos vedados. |
+| Helper shell, ambiente e interface subprocesso | AC-14 | UNVERIFIED | As fontes anterior/atual de `support` não estão incluídas. Um pin nominal não permite esse julgamento. |
+
+Não identifiquei requisito adicional sem AC no recorte autorizado. A cobertura é **parcial**: nenhum aceite desta rodada fecha as falhas originais, renova aprovações históricas ou comprova execução completa. O B603 observado, a ausência de bloqueio para fonte revisada ausente e todas as lacunas da matriz permanecem pendentes.

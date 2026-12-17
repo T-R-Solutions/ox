@@ -1,0 +1,81 @@
+$ cargo test --locked --offline --no-fail-fast
+   Compiling ox-agent-telemetry v0.1.0 (/home/rodrigo/Projetos/ox/tools/agent-telemetry)
+    Finished `test` profile [unoptimized] target(s) in 0.19s
+     Running unittests src/lib.rs (<scratch>/at-target/debug/deps/ox_agent_telemetry-cebd911832782adc)
+
+running 26 tests
+test inputs::tests::caminhos_invalidos ... ok
+test inputs::tests::veta_areas_privadas_e_segredos ... ok
+test inputs::tests::veto_lexical_do_kit_em_qualquer_caixa_e_posicao ... ok
+test json::tests::escritor_e_deterministico_e_escapa ... ok
+test json::tests::le_valores_e_preserva_lexema_numerico ... ok
+test json::tests::inteiro_fora_de_u64_nao_e_inteiro ... ok
+test json::tests::rejeita_gramatica_invalida ... ok
+test json::tests::sub_rogados_validos_e_invalidos ... ok
+test model::tests::rotulos_seguros ... ok
+test json::tests::rejeita_chave_duplicada_em_objeto_pequeno_e_grande ... ok
+test model::tests::soma_com_campo_ausente_e_indisponivel_nunca_zero ... ok
+test model::tests::soma_de_metricas_propaga_indisponibilidade ... ok
+test reader::tests::fonte_vazia ... ok
+test model::tests::tipos_distintos_limitados ... ok
+test reader::tests::limite_exato_e_aceito ... ok
+test model::tests::diagnosticos_limitados_e_ordenados ... ok
+test reader::tests::separa_linhas_com_buffer_minimo_e_hash_da_fonte ... ok
+test sha256::tests::digest_hexadecimal_estrito ... ok
+test sha256::tests::comprimentos_em_torno_do_bloco ... ok
+test json::tests::limita_profundidade ... ok
+test reader::tests::descarta_linha_excessiva_sem_perder_as_seguintes ... ok
+test time::tests::epoca_e_valores_conhecidos ... ok
+test time::tests::ida_e_volta_inclusive_antes_da_epoca_e_ano_bissexto ... ok
+test time::tests::recusa_carimbos_invalidos ... ok
+test sha256::tests::incremental_igual_ao_inteiro_em_todas_as_fronteiras ... ok
+test sha256::tests::vetores_fips_180_4 ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/main.rs (<scratch>/at-target/debug/deps/agent_telemetry-d7271b3f82a0c280)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (<scratch>/at-target/debug/deps/cli-a1ad47aedc132a4b)
+
+running 27 tests
+test caminho_do_kit_do_auditor_e_recusado_sem_acesso ... ok
+test erros_de_uso_e_es_saem_com_2 ... ok
+test campos_ausentes_sao_unavailable_nunca_zero ... ok
+test link_simbolico_como_fonte_e_recusado ... ok
+test limite_de_registros_e_erro_explicito ... ok
+test codex_exec_snapshots_cumulativos_nao_sao_somados ... ok
+test codex_exec_replica_de_item_e_fechamento_repetido ... ok
+test agregacao_rejeita_resumo_invalido ... ok
+test codex_exec_representativo ... ok
+test conflito_de_identidade_degrada_e_mantem_o_primeiro ... ok
+test json_invalido_truncado_e_sem_tipo_sao_contados ... ok
+test claude_stream_deduplica_message_id_e_separa_cache ... ok
+test fonte_vazia_e_degradada_sem_zeros ... ok
+test codex_rollout_representativo ... ok
+test snapshot_nao_monotonico_torna_tokens_indisponiveis ... ok
+test tempo_invertido_degrada ... ok
+test claude_transcript_representativo ... ok
+test agregacao_detecta_mesma_rodada_com_fontes_diferentes ... ok
+test declarados_preenchem_lacunas_sem_sobrepor_observado ... ok
+test linha_excessiva_e_descartada_sem_perder_as_demais ... ok
+test manifesto_de_inputs_com_vetos_lexicais ... ok
+test agregacao_soma_parcial_e_sem_dupla_contagem ... ok
+test binario_usa_os_codigos_de_saida_documentados ... ok
+test replica_exata_nao_e_contada_duas_vezes ... ok
+test saida_deterministica_independe_do_local_e_preserva_original ... ok
+test saida_nao_copia_conteudo_nem_caminho ... ok
+test entrada_arbitraria_nao_causa_panico ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+   Doc-tests ox_agent_telemetry
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0

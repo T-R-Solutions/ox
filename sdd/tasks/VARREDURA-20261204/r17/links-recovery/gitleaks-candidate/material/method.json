@@ -1,0 +1,127 @@
+{
+  "tool": {
+    "path": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/gitleaks",
+    "sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509"
+  },
+  "argv_template": [
+    "{tool}",
+    "dir",
+    "--config",
+    "{policy}",
+    "--redact=100",
+    "--ignore-gitleaks-allow",
+    "--exit-code",
+    "10",
+    "--report-format",
+    "json",
+    "--report-path",
+    "-",
+    "."
+  ],
+  "working_directory": "Each named case root from case-inputs.json. The source member path and SHA bind the exact single file in that root.",
+  "scans": [
+    {
+      "name": "original-positive",
+      "policy": "original-policy.toml",
+      "case": "positive"
+    },
+    {
+      "name": "positive",
+      "policy": "candidate-policy.toml",
+      "case": "positive"
+    },
+    {
+      "name": "wrong-path",
+      "policy": "candidate-policy.toml",
+      "case": "wrong-path"
+    },
+    {
+      "name": "wrong-prefix",
+      "policy": "candidate-policy.toml",
+      "case": "wrong-prefix"
+    },
+    {
+      "name": "key-1",
+      "policy": "candidate-policy.toml",
+      "case": "key-1"
+    },
+    {
+      "name": "digest-1",
+      "policy": "candidate-policy.toml",
+      "case": "digest-1"
+    },
+    {
+      "name": "quote-1",
+      "policy": "candidate-policy.toml",
+      "case": "quote-1"
+    },
+    {
+      "name": "punctuation-1",
+      "policy": "candidate-policy.toml",
+      "case": "punctuation-1"
+    },
+    {
+      "name": "indent-1",
+      "policy": "candidate-policy.toml",
+      "case": "indent-1"
+    },
+    {
+      "name": "spacing-1",
+      "policy": "candidate-policy.toml",
+      "case": "spacing-1"
+    },
+    {
+      "name": "key-2",
+      "policy": "candidate-policy.toml",
+      "case": "key-2"
+    },
+    {
+      "name": "digest-2",
+      "policy": "candidate-policy.toml",
+      "case": "digest-2"
+    },
+    {
+      "name": "quote-2",
+      "policy": "candidate-policy.toml",
+      "case": "quote-2"
+    },
+    {
+      "name": "punctuation-2",
+      "policy": "candidate-policy.toml",
+      "case": "punctuation-2"
+    },
+    {
+      "name": "indent-2",
+      "policy": "candidate-policy.toml",
+      "case": "indent-2"
+    },
+    {
+      "name": "spacing-2",
+      "policy": "candidate-policy.toml",
+      "case": "spacing-2"
+    },
+    {
+      "name": "builtin-synthetic",
+      "policy": "candidate-policy.toml",
+      "case": "builtin-synthetic"
+    },
+    {
+      "name": "moved-lines",
+      "policy": "candidate-policy.toml",
+      "case": "moved-lines"
+    },
+    {
+      "name": "duplicate-line",
+      "policy": "candidate-policy.toml",
+      "case": "duplicate-line"
+    }
+  ],
+  "policy_comparison": "Compare the original byte prefix and parsed 219 previous allowlists and all previous top-level fields. The candidate adds exactly two AND records for generic-api-key.",
+  "source_comparison": "Compare the positive counterpart bytes to the preserved member and derive its two values from the two nominated Rust sources.",
+  "path_forms": [
+    "relative exact",
+    "/project/ plus relative exact"
+  ],
+  "path_check_scope": "Native fixture runs report relative paths. Evaluate the optional /project/ expression branch over exact literal strings; runtime behavior for a container path requires a separate actual observation.",
+  "form_boundary_scope": "Quote, punctuation, indentation and spacing change complete line content. Moving or repeating the same line examines the distinction between content matching and numeric positions."
+}

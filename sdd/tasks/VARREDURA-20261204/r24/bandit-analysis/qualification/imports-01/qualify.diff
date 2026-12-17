@@ -1,0 +1,21 @@
+--- sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.py
++++ sdd/tasks/VARREDURA-20261204/r24/bandit-analysis/qualification/qualify.py
+@@ -1,16 +1,14 @@
+ """Native Bandit and preflight characterization over explicit disposable copies."""
+ 
+ import argparse
+-from collections import Counter
+ import gzip
+ import hashlib
+ import json
+-import os
+-from pathlib import Path, PurePosixPath
+-import shutil
+ import stat
+ import subprocess
+ import tempfile
++from collections import Counter
++from pathlib import Path, PurePosixPath
+ 
+ PACKAGES = (
+     'bandit', 'yaml', 'stevedore', 'rich', 'markdown_it', 'mdurl', 'pygments',

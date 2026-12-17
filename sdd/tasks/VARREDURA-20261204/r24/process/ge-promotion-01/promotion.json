@@ -1,0 +1,30 @@
+{
+  "approval_sha256_provided_by_coordination": "0a8d8c9180f2dce74fae9e34ba9cf09dbccca598b2156190863fbe61d6b534d3",
+  "inputs_before": {
+    "scripts/tests/test_gitleaks_manifest_exceptions.py": "94f7093d27fac9686012933b5cc30e45807890a64bbb9700e8f24dab675b7f3b",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_manifest_exceptions.py": "8fad8dee02980c4b6e807e8ca269dcf5cd75b265f619c1cc201086ed1348abd2",
+    "scripts/config/automation.json": "618e7c46fd616d01d9cd99c0a526b2e67806bec6e7854d14805e68ef844a0cbf",
+    "scripts/config/native/bandit/bandit-baseline.json": "aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a"
+  },
+  "inputs_after": {
+    "scripts/tests/test_gitleaks_manifest_exceptions.py": "8fad8dee02980c4b6e807e8ca269dcf5cd75b265f619c1cc201086ed1348abd2",
+    "sdd/tasks/VARREDURA-20261204/r24/candidates/test_gitleaks_manifest_exceptions.py": "8fad8dee02980c4b6e807e8ca269dcf5cd75b265f619c1cc201086ed1348abd2",
+    "scripts/config/automation.json": "097066ae87da17eaf937f6c708568f48ce7743637eed3c0b0d6aab1f87ae063c",
+    "scripts/config/native/bandit/bandit-baseline.json": "aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a"
+  },
+  "changed_review_entry": "scripts/tests/test_gitleaks_manifest_exceptions.py",
+  "checks": {
+    "source_matches_reviewed_candidate": true,
+    "source_is_exact_environment_change": true,
+    "catalog_bytes_match_one_pin_replacement": true,
+    "catalog_semantics_only_selected_pin_changed": true,
+    "baseline_bytes_unchanged": true,
+    "candidate_bytes_unchanged": true,
+    "preimage_exact": true
+  },
+  "limits": [
+    "Only reviewed source bytes and their single static review pin promoted.",
+    "No native ManifestExceptionTests, baseline or other policy mutation.",
+    "Historical observations and previous counterexample outputs remain unchanged."
+  ]
+}

@@ -1,9 +1,52 @@
-from pathlib import Path
+import os
+import stat
 import subprocess
 import time
+from pathlib import Path
 
 from gi.repository import Gio, GLib
 from PIL import Image
+
+DESKTOP_COMMANDS = (
+    "/usr/bin/Xwayland",
+    "/usr/bin/xprop",
+    "/usr/bin/mutter",
+    "/usr/bin/gdbus",
+    "/usr/bin/dbus-broker",
+    "/usr/bin/pw-cli",
+    "/usr/bin/pipewire",
+    "/usr/bin/wireplumber",
+    "/usr/bin/gst-launch-1.0",
+)
+
+
+def checked_desktop_command(command):
+    if not isinstance(command, str) or command not in DESKTOP_COMMANDS:
+        raise ValueError("Expected one of the nine literal desktop utility paths")
+    unsafe_mode = 0o022 | stat.S_ISUID | stat.S_ISGID
+    try:
+        for ancestor in (Path("/"), Path("/usr"), Path("/usr/bin")):
+            info = ancestor.lstat()
+            if (
+                not stat.S_ISDIR(info.st_mode)
+                or info.st_uid != 0
+                or info.st_mode & unsafe_mode
+                or not info.st_mode & 0o111
+                or not os.access(ancestor, os.X_OK)
+            ):
+                raise ValueError(f"Expected a protected root-owned desktop ancestor: {ancestor}")
+        binary = Path(command)
+        info = binary.lstat()
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != 0
+            or info.st_mode & unsafe_mode
+            or not info.st_mode & 0o111
+            or not os.access(binary, os.X_OK)
+        ):
+            raise ValueError(f"Expected a protected root-owned executable desktop utility: {command}")
+    except OSError as error:
+        raise ValueError(f"Cannot qualify desktop utility: {command}") from error
 
 
 def wait_for(condition, description, timeout=8):
@@ -21,26 +64,48 @@ class RemoteDesktop:
 
     def __init__(self, address):
         self.conn = Gio.DBusConnection.new_for_address_sync(
-            address, Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
-            Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None,
+            address,
+            Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT
+            | Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION,
+            None,
+            None,
         )
-        (self.session,) = self.call(self.remote, self.path(self.remote), self.remote, "CreateSession")
+        (self.session,) = self.call(
+            self.remote, self.path(self.remote), self.remote, "CreateSession"
+        )
         session_id = self.call(
-            self.remote, self.session, "org.freedesktop.DBus.Properties", "Get",
-            "(ss)", (self.remote + ".Session", "SessionId"),
+            self.remote,
+            self.session,
+            "org.freedesktop.DBus.Properties",
+            "Get",
+            "(ss)",
+            (self.remote + ".Session", "SessionId"),
         )[0]
         (cast_session,) = self.call(
-            self.cast, self.path(self.cast), self.cast, "CreateSession", "(a{sv})",
+            self.cast,
+            self.path(self.cast),
+            self.cast,
+            "CreateSession",
+            "(a{sv})",
             ({"remote-desktop-session-id": GLib.Variant("s", session_id)},),
         )
         (self.stream,) = self.call(
-            self.cast, cast_session, self.cast + ".Session", "RecordMonitor", "(sa{sv})",
+            self.cast,
+            cast_session,
+            self.cast + ".Session",
+            "RecordMonitor",
+            "(sa{sv})",
             ("Meta-0", {}),
         )
         self.node = None
         self.conn.signal_subscribe(
-            self.cast, self.cast + ".Stream", "PipeWireStreamAdded", self.stream,
-            None, Gio.DBusSignalFlags.NONE, self.stream_ready,
+            self.cast,
+            self.cast + ".Stream",
+            "PipeWireStreamAdded",
+            self.stream,
+            None,
+            Gio.DBusSignalFlags.NONE,
+            self.stream_ready,
         )
         self.control("Start")
         wait_for(self.node_id, "PipeWire stream")
@@ -52,8 +117,15 @@ class RemoteDesktop:
     def call(self, dest, path, interface, method, types=None, args=()):
         params = GLib.Variant(types, args) if types else None
         return self.conn.call_sync(
-            dest, path, interface, method, params, None, Gio.DBusCallFlags.NONE,
-            4000, None,
+            dest,
+            path,
+            interface,
+            method,
+            params,
+            None,
+            Gio.DBusCallFlags.NONE,
+            4000,
+            None,
         ).unpack()
 
     def control(self, method, types=None, args=()):
@@ -71,18 +143,20 @@ class RemoteDesktop:
     def key(self, keysym, shifted=False):
         def event(code, active):
             self.control("NotifyKeyboardKeysym", "(ub)", (code, active))
+
         if shifted:
-            event(0xffe1, True)
+            event(0xFFE1, True)
         try:
             event(keysym, True)
             event(keysym, False)
         finally:
             if shifted:
-                event(0xffe1, False)
+                event(0xFFE1, False)
 
     def tab(self, shifted=False):
         def event(code, active):
             self.control("NotifyKeyboardKeycode", "(ub)", (code, active))
+
         if shifted:
             event(42, True)
         try:
@@ -107,17 +181,43 @@ class RemoteDesktop:
 
 
 def capture(node, path, env):
+    checked_desktop_command("/usr/bin/gst-launch-1.0")
     pipeline = [
-        "gst-launch-1.0", "-q", "pipewiresrc", f"path={node}", "num-buffers=1", "!",
-        "videoconvert", "!", "pngenc", "snapshot=true", "!", "filesink", f"location={path}",
+        "/usr/bin/gst-launch-1.0",
+        "-q",
+        "pipewiresrc",
+        f"path={node}",
+        "num-buffers=1",
+        "!",
+        "videoconvert",
+        "!",
+        "pngenc",
+        "snapshot=true",
+        "!",
+        "filesink",
+        f"location={path}",
     ]
     with (path.parent / "gstreamer.log").open("a") as log:
         try:
-            subprocess.run(pipeline, env={**env, "GST_DEBUG": "pipewire*:4"}, cwd=path.parent,
-                           check=True, timeout=8, stdout=log, stderr=subprocess.STDOUT)
+            subprocess.run(
+                pipeline,
+                env={**env, "GST_DEBUG": "pipewire*:4"},
+                cwd=path.parent,
+                check=True,
+                timeout=8,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+            )
         except subprocess.TimeoutExpired:
-            subprocess.run(["pw-cli", "list-objects", "Node"], env=env, cwd=path.parent,
-                           timeout=2, stdout=log, stderr=subprocess.STDOUT)
+            checked_desktop_command("/usr/bin/pw-cli")
+            subprocess.run(
+                ["/usr/bin/pw-cli", "list-objects", "Node"],
+                env=env,
+                cwd=path.parent,
+                timeout=2,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+            )
             raise
     with Image.open(path) as frame:
         if frame.size != (1920, 1440):
@@ -132,11 +232,13 @@ def owned_producers(pid):
         try:
             children = (thread / "children").read_text().split()
         except FileNotFoundError:
+            print(f"Producer scan: thread exited before children were read: {thread}", flush=True)
             continue
         for child in children:
             try:
                 executable = Path(f"/proc/{child}/cmdline").read_bytes().split(b"\0", 1)[0]
             except FileNotFoundError:
+                print(f"Producer scan: child exited before command was read: {child}", flush=True)
                 continue
             if executable.endswith(b"/local-task"):
                 producers.add(int(child))
@@ -151,38 +253,52 @@ def task_journey(remote, workspace, output, env, app):
     unverified = frame("project")
     remote.click(667.0, 1015.0)  # Executar correto.
     attempt = wait_for(
-        lambda: next((item for item in workspace.iterdir() if (item / "result.txt").is_file()), None),
+        lambda: next(
+            (item for item in workspace.iterdir() if (item / "result.txt").is_file()), None
+        ),
         "controlled task result",
     )
     expected = (attempt / "request.txt").read_bytes() + b"result=42\n"
     result = attempt / "result.txt"
-    assert result.read_bytes() == expected
+    if not (result.read_bytes() == expected):
+        raise AssertionError
     remote.click(813.0, 1072.0)  # Verificar resultado.
     approved = frame("approved")
-    assert approved != unverified
+    if not (approved != unverified):
+        raise AssertionError
     result.write_bytes(b"incorrect controlled result")
     remote.click(970.0, 1072.0)  # Atualizar inputs.
     stale = frame("stale")
-    assert stale != approved
+    if not (stale != approved):
+        raise AssertionError
     remote.click(813.0, 1072.0)
     rejected = frame("rejected")
-    assert rejected != approved
+    if not (rejected != approved):
+        raise AssertionError
     remote.click(1067.0, 1015.0)  # Exercitar prazo.
     producers = wait_for(lambda: owned_producers(app.pid), "owned producer process")
     frame("running")
-    assert all(Path(f"/proc/{pid}").exists() for pid in producers)
+    if not (all(Path(f"/proc/{pid}").exists() for pid in producers)):
+        raise AssertionError
     remote.click(400.0, 398.0)  # Global Cancelar operação row, added while busy.
     wait_for(lambda: all(not Path(f"/proc/{pid}").exists() for pid in producers), "producer reaped")
     frame("cancelled")
-    assert result.read_bytes() == b"incorrect controlled result"
-    assert (workspace / "sentinel").read_bytes() == b"user content"
-    print(f"Wayland task, evidence invalidation and cancellation: attempt {attempt.name}; "
-          f"reaped owned producer PIDs {sorted(producers)}", flush=True)
+    if not (result.read_bytes() == b"incorrect controlled result"):
+        raise AssertionError
+    if not ((workspace / "sentinel").read_bytes() == b"user content"):
+        raise AssertionError
+    print(
+        f"Wayland task, evidence invalidation and cancellation: attempt {attempt.name}; "
+        f"reaped owned producer PIDs {sorted(producers)}",
+        flush=True,
+    )
     remote.click(1582.0, 310.0)  # Native Wayland close button.
-    assert app.wait(timeout=8) == 0
+    if not (app.wait(timeout=8) == 0):
+        raise AssertionError
 
 
 def probe(directory, env, repo, output, stop):
+    checked_desktop_command("/usr/bin/pipewire")
     workspace = directory / "fixture"
     workspace.mkdir()
     (workspace / "sentinel").write_bytes(b"user content")
@@ -193,7 +309,8 @@ def probe(directory, env, repo, output, stop):
     picker.chmod(0o700)
     marker = directory / "picker-invoked"
     app_env = {
-        **env, "PATH": f"{fixture_bin}:{env['PATH']}",
+        **env,
+        "PATH": f"{fixture_bin}:{env['PATH']}",
         "OX_VALIDATION_SESSION": "F0 private Wayland",
         "OX_NATIVE_PICKER_MARKER": str(marker),
         "WAYLAND_DEBUG": "client",
@@ -201,30 +318,47 @@ def probe(directory, env, repo, output, stop):
     output.mkdir(exist_ok=True)
     print(f"Wayland evidence directory: {output}", flush=True)
     with (output / "pipewire.log").open("x") as pipewire_log:
-        pw = subprocess.Popen(["pipewire"], env=env, cwd=directory, start_new_session=True,
-                              stdout=pipewire_log, stderr=subprocess.STDOUT)
+        pw = subprocess.Popen(
+            ["/usr/bin/pipewire"],
+            env=env,
+            cwd=directory,
+            start_new_session=True,
+            stdout=pipewire_log,
+            stderr=subprocess.STDOUT,
+        )
         policy = None
         try:
             wait_for((directory / "pipewire-0").is_socket, "private PipeWire socket")
-            policy = subprocess.Popen(["wireplumber", "--profile", "policy"], env=env,
-                                      cwd=directory, start_new_session=True, stdout=pipewire_log,
-                                      stderr=subprocess.STDOUT)
+            checked_desktop_command("/usr/bin/wireplumber")
+            policy = subprocess.Popen(
+                ["/usr/bin/wireplumber", "--profile", "policy"],
+                env=env,
+                cwd=directory,
+                start_new_session=True,
+                stdout=pipewire_log,
+                stderr=subprocess.STDOUT,
+            )
             time.sleep(0.15)
             remote = RemoteDesktop(env["DBUS_SESSION_BUS_ADDRESS"])
             try:
                 wait_for(remote.node_id, "compositor screencast node")
                 with (output / "wayland-app.log").open("x") as app_log:
                     app = subprocess.Popen(
-                        [str(repo / "application/target/debug/ox")], env=app_env,
-                        cwd=directory, stdout=app_log, stderr=subprocess.STDOUT,
+                        [str(repo / "application/target/debug/ox")],
+                        env=app_env,
+                        cwd=directory,
+                        stdout=app_log,
+                        stderr=subprocess.STDOUT,
                         start_new_session=True,
                     )
                     try:
                         time.sleep(0.65)
                         if app.poll() is not None:
-                            raise RuntimeError(f"Wayland app exited before first capture: {app.returncode}")
+                            raise RuntimeError(
+                                f"Wayland app exited before first capture: {app.returncode}"
+                            )
                         remote.click(900.0, 750.0)
-                        remote.key(0xffe1)  # Create the remote keyboard before testing Tab.
+                        remote.key(0xFFE1)  # Create the remote keyboard before testing Tab.
                         time.sleep(0.2)
                         before = capture(remote.node, output / "wayland-welcome.png", env)
                         remote.tab()
@@ -233,22 +367,34 @@ def probe(directory, env, repo, output, stop):
                         remote.tab(shifted=True)
                         time.sleep(0.25)
                         shifted = capture(remote.node, output / "wayland-shift-tab.png", env)
-                        print(f"Wayland visible transitions: Tab={before != after}, "
-                              f"Shift+Tab={after != shifted}", flush=True)
+                        print(
+                            f"Wayland visible transitions: Tab={before != after}, "
+                            f"Shift+Tab={after != shifted}",
+                            flush=True,
+                        )
                         remote.click(440.0, 531.0)
                         wait_for(marker.is_file, "controlled picker invocation")
                         time.sleep(0.2)
                         for character in str(workspace):
                             remote.key(ord(character))
-                        remote.key(0xff0d)
+                        remote.key(0xFF0D)
                         recent = directory / "state/ox/recent-projects.v1"
-                        wait_for(lambda: recent.is_file() and str(workspace).encode() in recent.read_bytes(),
-                                 "canonical project identity in isolated recents")
-                        assert (workspace / "sentinel").read_bytes() == b"user content"
-                        print("Wayland selected the fixture project and preserved its sentinel", flush=True)
+                        wait_for(
+                            lambda: recent.is_file()
+                            and str(workspace).encode() in recent.read_bytes(),
+                            "canonical project identity in isolated recents",
+                        )
+                        if not ((workspace / "sentinel").read_bytes() == b"user content"):
+                            raise AssertionError
+                        print(
+                            "Wayland selected the fixture project and preserved its sentinel",
+                            flush=True,
+                        )
                         task_journey(remote, workspace, output, env, app)
                         if before == after or after == shifted:
-                            raise AssertionError("A keyboard focus transition had no visible difference")
+                            raise AssertionError(
+                                "A keyboard focus transition had no visible difference"
+                            )
                     finally:
                         stop(app)
             finally:

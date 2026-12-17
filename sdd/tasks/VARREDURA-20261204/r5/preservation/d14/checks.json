@@ -1,0 +1,112 @@
+{
+  "scope": "Named controlled fixtures only; no Cargo, GUI, network, Git, auditor or broad traversal.",
+  "method": "Complete D14 __main__ with four fixed root projections and controlled subprocess adapter; replay main with private fixture inputs and controlled subprocess adapter. Legacy D14 suites retain their actual isolated Python children.",
+  "inputs_sha256": {
+    "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py": "05402324129680741be69101fb12409e1488cec5c52573e9d99adf8a0131d3b9",
+    "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py": "f3951a6ee38f66eb7a5623452e5ae08fd8bf68f9d22d997b6a7e87f6351ac736",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py": "292694fc09ef5e17da46f1e472d2769aee639615b6f03ba7fcd10f8d18bb4bc7",
+    "sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py": "491dc71a1ecd71597eaff5892d1a3de2f25fadc61e2f7649c0b2e3ed369b531a",
+    "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py": "f7dc309277a68dda17caa15ba08a851461f76168b4ff9ac9773e4341233bbdf7",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-build.py": "d047dd1f4ee3979d3a2b97a57a93d4fcae07120036ef5469ef2387fecf578820",
+    "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-preserve-lock.py": "f3951a6ee38f66eb7a5623452e5ae08fd8bf68f9d22d997b6a7e87f6351ac736",
+    "scripts/config/native/ruff/ruff.toml": "32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb",
+    ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff": "934898b2a680435c864137ae7b6e6b32a055b69f2bc92440c417c60786a1e883"
+  },
+  "checks": [
+    {
+      "name": "main-current",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/main-current.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/main-current.stderr",
+      "stderr_sha256": "2f48937a4df5de3244742641c7a2c1e7b8840ad1ae0cfac8e277cc0d46b8a7b0"
+    },
+    {
+      "name": "main-original",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py",
+        "--source",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/preimages/oxd14-build.py",
+        "-v"
+      ],
+      "exit": 1,
+      "expected_exit": 1,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/main-original.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/main-original.stderr",
+      "stderr_sha256": "b711f4cfb2ddd0d5d8f888a15d26feb0cb5dbc493f0b4a763b63ae6b65ca9071"
+    },
+    {
+      "name": "legacy-output",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/legacy-output.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/legacy-output.stderr",
+      "stderr_sha256": "cc2a02d1b4ea35dd9483a13e5082e4db565cd45a1161054927f047c1203d6b11"
+    },
+    {
+      "name": "legacy-phase-transition",
+      "command": [
+        "python3",
+        "-B",
+        "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py",
+        "-v"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/legacy-phase-transition.stdout",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/legacy-phase-transition.stderr",
+      "stderr_sha256": "507ae0471dbce01b07a71651b49956a9b00c4e80c7efd041cc24b6c22189ffeb"
+    },
+    {
+      "name": "ruff",
+      "command": [
+        ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+        "check",
+        "--config",
+        "scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-cache",
+        "--no-fix",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py",
+        "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/test_main_preservation.py"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "matches_expected_exit": true,
+      "stdout": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/ruff.stdout",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "stderr": "sdd/tasks/VARREDURA-20261204/r5/preservation/d14/ruff.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs_unchanged": true,
+  "limits": [
+    "Implementation tests are not independent acceptance.",
+    "No real Cargo invocation or renderer executable was run by the new fixtures.",
+    "Exclusive creation prevents collisions at reservation; partial own reservations can remain and are not a multi-file transaction.",
+    "No guarantee against arbitrary same-uid writers replacing paths or mutating open inodes."
+  ]
+}

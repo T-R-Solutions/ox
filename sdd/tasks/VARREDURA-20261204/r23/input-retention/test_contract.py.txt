@@ -1,0 +1,133 @@
+"""Read-only tests: explicit external pins, invalid inputs and exact reconstruction."""
+import copy
+import hashlib
+import json
+import runpy
+import sys
+import unittest
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+method = Path(sys.argv.pop(1))
+projection = Path(sys.argv.pop(1))
+reference = Path(sys.argv.pop(1))
+pins_file = Path(sys.argv.pop(1))
+reconstruct = runpy.run_path(str(method))["reconstruct"]
+DATA = projection.read_bytes()
+REFERENCE = reference.read_bytes()
+PINS = json.loads(pins_file.read_bytes())
+DOCUMENT = json.loads(DATA)
+
+
+def encode(value):
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+
+class ReconstructionContract(unittest.TestCase):
+    def reject(self, value):
+        with self.assertRaises(ValueError):
+            reconstruct(value if type(value) is bytes else encode(value), **PINS)
+
+    def test_exact_bytes_and_reordered_rows(self):
+        self.assertEqual(reconstruct(DATA, **PINS), REFERENCE)
+        alternate = copy.deepcopy(DOCUMENT)
+        alternate["files"].reverse()
+        self.assertEqual(reconstruct(encode(alternate), **PINS), REFERENCE)
+
+    def test_origin_shape_and_pins(self):
+        for operation in ("missing", "null", "extra", "path", "size-float", "sha"):
+            with self.subTest(operation=operation):
+                value = copy.deepcopy(DOCUMENT)
+                if operation == "missing":
+                    del value["origin"]["path"]
+                elif operation == "null":
+                    value["origin"] = None
+                elif operation == "extra":
+                    value["origin"]["extra"] = True
+                elif operation == "path":
+                    value["origin"]["path"] = "different/reference.json"
+                elif operation == "size-float":
+                    value["origin"]["bytes"] = float(value["origin"]["bytes"])
+                else:
+                    value["origin"]["sha256"] = "0" * 64
+                self.reject(value)
+
+    def test_serialization_requires_exact_types(self):
+        mutations = (("indent", 2.0), ("sort_keys", 1), ("ensure_ascii", 1.0),
+                     ("trailing_newline", 1), ("encoding", None))
+        for key, replacement in mutations:
+            with self.subTest(key=key):
+                value = copy.deepcopy(DOCUMENT)
+                value["serialization"][key] = replacement
+                self.reject(value)
+
+    def test_pairs_types_and_schema(self):
+        for operation in ("missing-row", "duplicate-row", "extra-row-key", "digest", "path-type",
+                          "files-type", "method-type", "policies-type", "policy-digest", "extra-top"):
+            with self.subTest(operation=operation):
+                value = copy.deepcopy(DOCUMENT)
+                if operation == "missing-row":
+                    value["files"].pop()
+                elif operation == "duplicate-row":
+                    value["files"].append(dict(value["files"][0]))
+                elif operation == "extra-row-key":
+                    value["files"][0]["extra"] = 1
+                elif operation == "digest":
+                    value["files"][0]["sha256"] = "0" * 64
+                elif operation == "path-type":
+                    value["files"][0]["path"] = 1
+                elif operation == "files-type":
+                    value["files"] = {}
+                elif operation == "method-type":
+                    value["method"] = []
+                elif operation == "policies-type":
+                    value["policies"] = []
+                elif operation == "policy-digest":
+                    value["policies"][next(iter(value["policies"]))] = False
+                else:
+                    value["extra"] = 1
+                self.reject(value)
+
+    def test_self_reanchor_does_not_replace_external_reference(self):
+        value = copy.deepcopy(DOCUMENT)
+        value["files"][0]["sha256"] = "0" * 64
+        changed_raw = {
+            "baseline_projection_sha256": value["baseline_projection_sha256"],
+            "files": {row["path"]: row["sha256"] for row in value["files"]},
+            "method": value["method"], "policies": value["policies"],
+        }
+        payload = encode(changed_raw)
+        value["origin"]["bytes"] = len(payload)
+        value["origin"]["sha256"] = hashlib.sha256(payload).hexdigest()
+        self.assertNotEqual(payload, REFERENCE)
+        self.reject(value)
+
+    def test_duplicate_json_rejected_at_every_layer(self):
+        compact = json.dumps(DOCUMENT, separators=(",", ":")).encode()
+        for fragment in (b'"schema":"ox-focused-inputs-path-digest-rows-v1"',
+                         b'"indent":2', b'"bytes":654519'):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, compact)
+                self.reject(compact.replace(fragment, fragment + b"," + fragment, 1))
+
+    def test_invalid_json_and_input_types(self):
+        for value in (b"{", b"\xff", b"[]", b"null", b'{"x":NaN}', b"[" * 2000):
+            with self.subTest(case=value[:20]):
+                self.reject(value)
+        for value in (DOCUMENT, DATA.decode(), bytearray(DATA), None):
+            with self.subTest(input_type=type(value).__name__):
+                with self.assertRaises(ValueError):
+                    reconstruct(value, **PINS)
+
+    def test_invalid_external_pin_types(self):
+        for key, value in (("expected_bytes", True), ("expected_bytes", 654519.0),
+                           ("expected_sha256", None), ("expected_origin", "/absolute"),
+                           ("expected_origin", "../escape")):
+            with self.subTest(key=key, value_type=type(value).__name__):
+                pins = dict(PINS, **{key: value})
+                with self.assertRaises(ValueError):
+                    reconstruct(DATA, **pins)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

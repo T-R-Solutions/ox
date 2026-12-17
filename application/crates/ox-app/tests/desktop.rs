@@ -60,8 +60,15 @@ fn launch_in_workspace(
     binary: &std::path::Path,
     workspace: &std::path::Path,
 ) -> Result<(App, RustConnection, Window)> {
+    launch_with_state(binary, workspace, fixture_directory("state")?)
+}
+/// Launches with an isolated XDG state directory the caller may have seeded.
+fn launch_with_state(
+    binary: &std::path::Path,
+    workspace: &std::path::Path,
+    state: std::path::PathBuf,
+) -> Result<(App, RustConnection, Window)> {
     use std::os::unix::fs::PermissionsExt as _;
-    let state = fixture_directory("state")?;
     let fixture_bin = state.join("bin");
     std::fs::create_dir(&fixture_bin)?;
     let picker = fixture_bin.join("zenity");
@@ -196,16 +203,26 @@ fn capture(conn: &RustConnection, window: Window, name: &str) -> Result<Vec<u8>>
             u32::MAX,
         )?
         .reply()?;
+    save_frame(conn, &geometry, reply.depth, &reply.data, name)?;
+    Ok(reply.data)
+}
+fn save_frame(
+    conn: &RustConnection,
+    geometry: &GetGeometryReply,
+    depth: u8,
+    pixels: &[u8],
+    name: &str,
+) -> Result {
     if let Ok(directory) = std::env::var("OX_DESKTOP_CAPTURE_DIR") {
         // This harness supports the observed little-endian 24-bit X11 framebuffer only.
-        if reply.depth != 24
+        if depth != 24
             || conn.setup().image_byte_order != ImageOrder::LSB_FIRST
-            || reply.data.len() != usize::from(geometry.width) * usize::from(geometry.height) * 4
+            || pixels.len() != usize::from(geometry.width) * usize::from(geometry.height) * 4
         {
             return Err("unsupported screenshot pixel layout".into());
         }
         let mut ppm = format!("P6\n{} {}\n255\n", geometry.width, geometry.height).into_bytes();
-        for pixel in reply.data.as_chunks::<4>().0 {
+        for pixel in pixels.as_chunks::<4>().0 {
             ppm.extend_from_slice(&[pixel[2], pixel[1], pixel[0]]);
         }
         std::fs::write(
@@ -219,7 +236,7 @@ fn capture(conn: &RustConnection, window: Window, name: &str) -> Result<Vec<u8>>
             ppm,
         )?;
     }
-    Ok(reply.data)
+    Ok(())
 }
 fn successful_exit(app: &mut App) -> Result {
     wait_until(|| match app.0.try_wait()? {
@@ -585,7 +602,7 @@ fn task_action(conn: &RustConnection, window: Window, action: usize) -> Result {
 }
 fn toggle_details(conn: &RustConnection, window: Window) -> Result {
     navigate(conn, window, "s04", "Tarefas — ")?;
-    // Actual fixed-width Exibir menu in the maintained IDE chrome.
+    // Actual Exibir menu in the maintained IDE chrome.
     let before = window_pixels(conn, window)?;
     click(conn, window, 312, 24)?;
     wait_render_change(conn, window, &before)?;
@@ -784,6 +801,363 @@ fn keyboard_focus_activation_and_exit() -> Result {
     quit_action(&conn, window)?;
     successful_exit(&mut app)
 }
+
+#[test]
+#[ignore = "requires a dedicated X11 session at scale 1 and native pixel capture"]
+fn command_menu_hover_changes_only_the_pointed_row() -> Result {
+    use x11rb::protocol::xtest::ConnectionExt as _;
+
+    let (mut app, conn, window) = launch()?;
+    open_fixture_project(&app, &conn, window)?;
+    let geometry = conn.get_geometry(window)?.reply()?;
+    let root = geometry.root;
+    let stride = usize::from(geometry.width) * 4;
+    let move_pointer = |x, y| -> Result {
+        let target = conn.translate_coordinates(window, root, x, y)?.reply()?;
+        conn.xtest_fake_input(
+            MOTION_NOTIFY_EVENT,
+            0,
+            0,
+            root,
+            target.dst_x,
+            target.dst_y,
+            0,
+        )?
+        .check()?;
+        conn.flush()?;
+        wait_until(|| {
+            let pointer = conn.query_pointer(window)?.reply()?;
+            Ok(pointer.win_x == x && pointer.win_y == y)
+        })
+    };
+
+    let mut trigger_width = None;
+    for (menu, trigger_x, second_top) in [("file", 220, 84), ("view", 312, 84), ("tools", 410, 92)]
+    {
+        let before_open = window_pixels(&conn, window)?;
+        click(&conn, window, trigger_x, 24)?;
+        wait_render_change(&conn, window, &before_open)?;
+        move_pointer(475, 360)?;
+        thread::sleep(Duration::from_millis(120));
+        let rest = capture(&conn, window, &format!("{menu}-rest"))?;
+        // Sample the header away from the text and the rounded corners.
+        let header = rest[13 * stride..14 * stride].as_chunks::<4>().0;
+        let center = usize::try_from(trigger_x)?;
+        let (left, right) = (
+            header[..center]
+                .iter()
+                .rposition(|pixel| *pixel != header[center])
+                .ok_or("missing left button edge")?
+                + 1,
+            center
+                + header[center..]
+                    .iter()
+                    .position(|pixel| *pixel != header[center])
+                    .ok_or("missing right button edge")?,
+        );
+        assert_eq!(
+            right - left,
+            *trigger_width.get_or_insert(right - left),
+            "{menu} trigger width differs"
+        );
+        let dropdown_left = rest[56 * stride..57 * stride]
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .zip(before_open[56 * stride..57 * stride].as_chunks::<4>().0)
+            .position(|(open, closed)| open != closed);
+        assert_eq!(dropdown_left, Some(left), "{menu} dropdown is misaligned");
+
+        let item_x = ((left + 4) * 4)..((left + 320 - 4) * 4);
+        let mut previous = rest.clone();
+        for (item, row_top) in [("first", 52), ("second", second_top)] {
+            move_pointer(475, i16::try_from(row_top + 14)?)?;
+            wait_render_change(&conn, window, &previous)?;
+            let hovered = capture(&conn, window, &format!("{menu}-{item}-hover"))?;
+            assert!(rest != hovered, "{menu} hover must highlight {item}");
+            assert!(
+                rest.iter()
+                    .zip(&hovered)
+                    .enumerate()
+                    .all(|(i, (base, hovered))| {
+                        base == hovered
+                            || ((row_top..row_top + 28).contains(&(i / stride))
+                                && item_x.contains(&(i % stride)))
+                    }),
+                "{menu} hover changed pixels outside {item}"
+            );
+            move_pointer(465, i16::try_from(row_top + 14)?)?;
+            thread::sleep(Duration::from_millis(120));
+            let held = capture(&conn, window, &format!("{menu}-{item}-hold"))?;
+            assert!(
+                hovered == held,
+                "{menu} hovered {item} changed during motion within its row"
+            );
+            previous = held;
+        }
+        move_pointer(475, 360)?;
+        wait_render_change(&conn, window, &previous)?;
+        let exited = capture(&conn, window, &format!("{menu}-exit"))?;
+        assert!(rest == exited, "{menu} changed after leaving its dropdown");
+        visible_key(&conn, window, 0xff1b)?;
+    }
+
+    quit_action(&conn, window)?;
+    successful_exit(&mut app)
+}
+
+#[test]
+#[ignore = "requires a dedicated X11 graphical session at scale 1"]
+#[expect(
+    clippy::too_many_lines,
+    reason = "one native acceptance journey kept in a single sequence"
+)]
+fn navigation_keeps_icon_positions_and_dismisses_tooltips() -> Result {
+    use x11rb::protocol::xtest::ConnectionExt as _;
+
+    let (mut app, conn, window) = launch()?;
+    open_fixture_project(&app, &conn, window)?;
+    let geometry = conn.get_geometry(window)?.reply()?;
+    let stride = usize::from(geometry.width) * 4;
+    let root = geometry.root;
+    let move_pointer = |x, y| -> Result {
+        let point = conn.translate_coordinates(window, root, x, y)?.reply()?;
+        conn.xtest_fake_input(MOTION_NOTIFY_EVENT, 0, 0, root, point.dst_x, point.dst_y, 0)?
+            .check()?;
+        wait_until(|| {
+            let pointer = conn.query_pointer(window)?.reply()?;
+            Ok((pointer.win_x, pointer.win_y) == (x, y))
+        })
+    };
+    let toggle = || chord(&conn, 0xffe3, u32::from(b'b'));
+    let press_navigation = || -> Result {
+        for event in [BUTTON_PRESS_EVENT, BUTTON_RELEASE_EVENT] {
+            conn.xtest_fake_input(event, 1, 0, root, 0, 0, 0)?.check()?;
+        }
+        Ok(())
+    };
+    let capture_frame = |name: &str| capture(&conn, window, name);
+    let region = |frame: &[u8], x: usize, y: usize, width: usize, height: usize| -> Vec<u8> {
+        (y..y + height)
+            .flat_map(|row| &frame[row * stride + x * 4..row * stride + (x + width) * 4])
+            .copied()
+            .collect()
+    };
+    let chrome_label = |frame: &[u8]| region(frame, 8, 48, 245, 35);
+    let rail_label = |frame: &[u8]| region(frame, 55, 201, 140, 44);
+    // At this height the white document begins directly after the sidebar and divider.
+    let document_edge = |frame: &[u8]| {
+        region(frame, 0, 95, 430, 1)
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .position(|pixel| pixel[..3] == [255, 255, 255])
+    };
+    // Exact opaque pixels from both Light navigation icon roles. Separators,
+    // scrollbars, labels and selection/focus markers are outside this mask.
+    let icon_positions = |frame: &[u8]| -> Vec<usize> {
+        region(frame, 19, 94, 17, usize::from(geometry.height) - 135)
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .enumerate()
+            .filter(|(_, pixel)| matches!(pixel[..3], [110, 86, 67] | [72, 53, 38]))
+            .map(|(index, _)| index)
+            .collect()
+    };
+    let observe_motion = |name: &str, from: usize, to: usize, icons: &[usize]| -> Result {
+        let mut widths = vec![from];
+        let mut captures = Vec::new();
+        let start = Instant::now();
+        while start.elapsed() < Duration::from_secs(2) {
+            let frame = window_pixels(&conn, window)?;
+            let edge = document_edge(&frame).ok_or("missing document edge during animation")?;
+            let last = *widths.last().ok_or("missing starting edge")?;
+            if last != edge {
+                assert!(
+                    if from < to {
+                        (last..=to).contains(&edge)
+                    } else {
+                        (to..=last).contains(&edge)
+                    },
+                    "{name} changed direction or overshot: {edge} after {last}"
+                );
+                assert!(icon_positions(&frame) == icons, "icons moved during {name}");
+                widths.push(edge);
+                // Keep capture encoding and disk I/O out of the sampling loop.
+                if captures.len() < 4 || edge == to {
+                    captures.push((edge, frame));
+                }
+                if edge == to {
+                    break;
+                }
+            }
+            thread::sleep(Duration::from_millis(5));
+        }
+        eprintln!("navigation {name}: document edges {widths:?}");
+        assert_eq!(widths.last(), Some(&to), "{name} did not settle");
+        assert!(
+            widths.len() >= 4,
+            "{name} needs at least two intermediate widths"
+        );
+        for (edge, frame) in captures {
+            save_frame(
+                &conn,
+                &geometry,
+                geometry.depth,
+                &frame,
+                &format!("motion-{name}-{edge:03}"),
+            )?;
+        }
+        Ok(())
+    };
+
+    move_pointer(900, 350)?;
+    let expanded = capture_frame("expanded")?;
+    let positions = icon_positions(&expanded);
+    assert!(positions.len() > 150, "missing navigation icons");
+    assert_eq!(document_edge(&expanded), Some(262));
+    move_pointer(25, 148)?;
+    wait_render_change(&conn, window, &expanded)?;
+    let expanded_hover = capture_frame("expanded-hover")?;
+    assert_eq!(
+        region(&expanded, 256, 125, 210, 45),
+        region(&expanded_hover, 256, 125, 210, 45),
+        "expanded navigation displayed an overlay"
+    );
+    move_pointer(28, 24)?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) != chrome_label(&expanded)))?;
+    capture_frame("chrome-hover")?;
+    move_pointer(900, 350)?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) == chrome_label(&expanded)))?;
+
+    move_pointer(28, 24)?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) != chrome_label(&expanded)))?;
+    key(&conn, 0xff1b)?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) == chrome_label(&expanded)))?;
+    move_pointer(27, 24)?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) != chrome_label(&expanded)))?;
+    let control = 0xffe3;
+    let control_mask = modifier_mask(&conn, control)?;
+    key_state(&conn, control, true)?;
+    let collapse = (|| {
+        wait_until(|| {
+            Ok(conn
+                .query_pointer(window)?
+                .reply()?
+                .mask
+                .contains(control_mask))
+        })?;
+        key(&conn, u32::from(b'b'))?;
+        observe_motion("collapse", 262, 53, &positions)
+    })();
+    let release = key_state(&conn, control, false);
+    collapse?;
+    release?;
+    let collapsed_under_pointer = capture_frame("collapsed-after-shortcut")?;
+    move_pointer(900, 350)?;
+    let collapsed = capture_frame("collapsed")?;
+    assert_eq!(
+        chrome_label(&collapsed_under_pointer),
+        chrome_label(&collapsed)
+    );
+    assert!(
+        positions == icon_positions(&collapsed),
+        "icons moved after collapse"
+    );
+
+    move_pointer(25, 222)?;
+    wait_until(|| Ok(rail_label(&window_pixels(&conn, window)?) != rail_label(&collapsed)))?;
+    capture_frame("collapsed-hover")?;
+    move_pointer(900, 350)?;
+    wait_until(|| Ok(rail_label(&window_pixels(&conn, window)?) == rail_label(&collapsed)))?;
+    capture_frame("collapsed-hover-exit")?;
+
+    // Tab until the selected row also has the independent keyboard focus outline.
+    let tasks_focused = |frame: &[u8]| frame[206 * stride + 25 * 4..][..3] == [159, 103, 40];
+    let mut focused = collapsed.clone();
+    for _ in 0..32 {
+        tabs(&conn, 1, false)?;
+        focused = window_pixels(&conn, window)?;
+        if tasks_focused(&focused) {
+            break;
+        }
+    }
+    assert!(tasks_focused(&focused), "Tab did not reach Tarefas");
+    assert_ne!(rail_label(&focused), rail_label(&collapsed));
+    capture_frame("collapsed-keyboard-focus")?;
+    move_pointer(899, 350)?;
+    wait_until(|| Ok(rail_label(&window_pixels(&conn, window)?) == rail_label(&collapsed)))?;
+    assert!(tasks_focused(&window_pixels(&conn, window)?));
+
+    move_pointer(28, 24)?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) != chrome_label(&collapsed)))?;
+    press_navigation()?;
+    observe_motion("expand", 53, 262, &positions)?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) == chrome_label(&expanded)))?;
+    let expanded_focused = capture_frame("expanded-keyboard-focus")?;
+    assert!(tasks_focused(&expanded_focused));
+    assert_eq!(
+        region(&expanded_focused, 256, 201, 210, 44),
+        region(&expanded, 256, 201, 210, 44),
+        "expanded keyboard focus displayed an overlay"
+    );
+
+    move_pointer(25, 500)?;
+    conn.xtest_fake_input(BUTTON_PRESS_EVENT, 5, 0, root, 0, 0, 0)?
+        .check()?;
+    conn.xtest_fake_input(BUTTON_RELEASE_EVENT, 5, 0, root, 0, 0, 0)?
+        .check()?;
+    wait_until(|| Ok(icon_positions(&window_pixels(&conn, window)?) != positions))?;
+    move_pointer(900, 350)?;
+    let expanded_scrolled = capture_frame("expanded-scrolled")?;
+    let before_toggle = icon_positions(&expanded_scrolled);
+    toggle()?;
+    wait_until(|| Ok(document_edge(&window_pixels(&conn, window)?) == Some(53)))?;
+    let collapsed_scrolled = capture_frame("collapsed-scrolled")?;
+    assert!(
+        before_toggle == icon_positions(&collapsed_scrolled),
+        "scroll changed after collapse"
+    );
+    toggle()?;
+    wait_until(|| Ok(document_edge(&window_pixels(&conn, window)?) == Some(262)))?;
+    let reopened = capture_frame("expanded-reopened")?;
+    assert!(
+        before_toggle == icon_positions(&reopened),
+        "scroll changed after expansion"
+    );
+    assert!(title(&conn, window)?.starts_with("Tarefas"));
+
+    move_pointer(28, 24)?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) != chrome_label(&reopened)))?;
+    conn.set_input_focus(InputFocus::POINTER_ROOT, root, x11rb::CURRENT_TIME)?
+        .check()?;
+    wait_until(|| Ok(chrome_label(&window_pixels(&conn, window)?) == chrome_label(&reopened)))?;
+
+    click(&conn, window, 312, 24)?;
+    tabs(&conn, 6, false)?; // From Navegação to Movimento reduzido in Exibir.
+    capture_frame("reduced-motion-command")?;
+    visible_key(&conn, window, 0xff0d)?;
+    move_pointer(28, 24)?;
+    for (from, to) in [(262, 53), (53, 262)] {
+        press_navigation()?;
+        wait_until(|| {
+            let edge = document_edge(&window_pixels(&conn, window)?);
+            if edge == Some(from) {
+                return Ok(false);
+            }
+            assert_eq!(
+                edge,
+                Some(to),
+                "reduced motion rendered an intermediate width"
+            );
+            Ok(true)
+        })?;
+    }
+    native_close(&conn, window)?;
+    successful_exit(&mut app)
+}
+
 /// Resizes through the logical size matrix and checks keyboard scrolling.
 fn window_size_matrix(conn: &RustConnection, window: Window, scale: f32) -> Result {
     for (logical_width, logical_height) in [(640_u16, 480_u16), (900, 700)] {
@@ -1069,5 +1443,461 @@ fn local_task_rendered_flow() -> Result {
             .all(|pid| !std::path::Path::new(&format!("/proc/{pid}")).exists())
     );
     assert_eq!(std::fs::read(app.1.join("sentinel"))?, b"user content");
+    Ok(())
+}
+
+/// Writes a format-2 recent-projects snapshot (most recent first) into an
+/// isolated state directory: path, opening time (0 = unknown) and pin.
+fn seed_recents(state: &std::path::Path, entries: &[(&std::path::Path, u64, bool)]) -> Result {
+    let directory = state.join("ox");
+    std::fs::create_dir_all(&directory)?;
+    let mut bytes = b"OXRECENT".to_vec();
+    bytes.extend_from_slice(&2_u32.to_le_bytes());
+    bytes.extend_from_slice(&u32::try_from(entries.len())?.to_le_bytes());
+    for (path, opened, pinned) in entries {
+        let text = path.to_str().ok_or("fixture path is UTF-8")?;
+        bytes.extend_from_slice(&u32::try_from(text.len())?.to_le_bytes());
+        bytes.extend_from_slice(text.as_bytes());
+        bytes.extend_from_slice(&opened.to_le_bytes());
+        bytes.push(u8::from(*pinned));
+    }
+    std::fs::write(directory.join("recent-projects.v1"), bytes)?;
+    Ok(())
+}
+/// Small real projects: languages by file size and an optional Git branch.
+fn redesign_projects(root: &std::path::Path) -> Result<Vec<std::path::PathBuf>> {
+    let write = |relative: &str, bytes: usize| -> Result {
+        let path = root.join(relative);
+        std::fs::create_dir_all(path.parent().ok_or("fixture parent")?)?;
+        std::fs::write(path, "x".repeat(bytes))?;
+        Ok(())
+    };
+    write("ox-demo/src/main.rs", 9_000)?;
+    write("ox-demo/src/lib.rs", 4_000)?;
+    write("ox-demo/README.md", 2_000)?;
+    write("ox-demo/Cargo.toml", 600)?;
+    write("ox-demo/scripts/build.py", 1_400)?;
+    write("ox-demo/target/debug/ignored.rs", 50_000)?;
+    write("site/src/app.ts", 6_000)?;
+    write("site/src/style.css", 2_500)?;
+    write("site/package.json", 700)?;
+    write("notes/index.md", 3_000)?;
+    std::fs::create_dir_all(root.join("ox-demo/.git"))?;
+    std::fs::write(
+        root.join("ox-demo/.git/HEAD"),
+        b"ref: refs/heads/development\n",
+    )?;
+    std::fs::create_dir_all(root.join("site/.git"))?;
+    std::fs::write(root.join("site/.git/HEAD"), b"ref: refs/heads/main\n")?;
+    Ok(["ox-demo", "site", "notes"]
+        .iter()
+        .map(|name| root.join(name))
+        .collect())
+}
+fn press(conn: &RustConnection, keysym: u32, count: usize) -> Result {
+    for _ in 0..count {
+        key(conn, keysym)?;
+        thread::sleep(Duration::from_millis(60));
+    }
+    thread::sleep(Duration::from_millis(250));
+    Ok(())
+}
+fn resize(conn: &RustConnection, window: Window, width: u32, height: u32) -> Result {
+    conn.configure_window(
+        window,
+        &ConfigureWindowAux::new().width(width).height(height),
+    )?
+    .check()?;
+    conn.flush()?;
+    wait_until(|| {
+        let g = conn.get_geometry(window)?.reply()?;
+        Ok(u32::from(g.width) == width && u32::from(g.height) == height)
+    })?;
+    thread::sleep(Duration::from_millis(400));
+    Ok(())
+}
+/// Moves the pointer onto the context bar so hover never selects a row and
+/// the inspector follows keyboard focus only.
+fn park_pointer(conn: &RustConnection, window: Window) -> Result {
+    park_pointer_at(conn, window, 320, 20)
+}
+fn park_pointer_at(conn: &RustConnection, window: Window, x: i16, y: i16) -> Result {
+    use x11rb::protocol::xtest::ConnectionExt as _;
+    let root = conn.get_geometry(window)?.reply()?.root;
+    let target = conn.translate_coordinates(window, root, x, y)?.reply()?;
+    conn.xtest_fake_input(
+        MOTION_NOTIFY_EVENT,
+        0,
+        0,
+        root,
+        target.dst_x,
+        target.dst_y,
+        0,
+    )?
+    .check()?;
+    conn.flush()?;
+    thread::sleep(Duration::from_millis(150));
+    Ok(())
+}
+const TAB: u32 = 0xff09;
+const ENTER: u32 = 0xff0d;
+const ESCAPE: u32 = 0xff1b;
+/// REDESIGN-DESKTOP-20261212: S01, S12 and S13 in each theme and size,
+/// driven only by keyboard so focus order is exercised as rendered.
+#[test]
+#[ignore = "requires a dedicated X11 session at scale 1 and native pixel capture"]
+#[expect(
+    clippy::too_many_lines,
+    reason = "one native acceptance journey kept in a single sequence"
+)]
+fn redesigned_surfaces_rendered_by_keyboard() -> Result {
+    // The pointer starts over the window; park it on the context bar before
+    // any launch so hover never selects a row (windows open at the origin).
+    {
+        use x11rb::protocol::xtest::ConnectionExt as _;
+        let (conn, screen) = x11rb::connect(None)?;
+        let root = conn.setup().roots[screen].root;
+        conn.xtest_fake_input(MOTION_NOTIFY_EVENT, 0, 0, root, 320, 20, 0)?
+            .check()?;
+        conn.flush()?;
+    }
+    let projects = fixture_directory("redesign-projects")?;
+    let paths = redesign_projects(&projects)?;
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)?
+        .as_secs();
+    let missing = projects.join("removed-project");
+    for (width, height) in [(1600_u32, 1000_u32), (1024, 768)] {
+        for (theme, label) in [(0_usize, "claro"), (1, "escuro"), (2, "alto-contraste")] {
+            let state = fixture_directory("redesign-state")?;
+            // Only readable projects here: whichever row the pointer hovers,
+            // the controls stay the same; the unavailable folder is observed
+            // by keyboard in the focus session below.
+            seed_recents(
+                &state,
+                &[
+                    (&paths[0], now - 300, true),
+                    (&paths[1], now - 2 * 86_400, false),
+                    (&paths[2], now - 40 * 86_400, false),
+                ],
+            )?;
+            let workspace = fixture_directory("redesign-workspace")?;
+            let (mut app, conn, window) = launch_with_state(
+                std::path::Path::new(env!("CARGO_BIN_EXE_ox")),
+                &workspace,
+                state,
+            )?;
+            wait_until(|| {
+                Ok(conn.get_window_attributes(window)?.reply()?.map_state == MapState::VIEWABLE)
+            })?;
+            resize(&conn, window, width, height)?;
+            conn.set_input_focus(InputFocus::POINTER_ROOT, window, x11rb::CURRENT_TIME)?
+                .check()?;
+            park_pointer(&conn, window)?;
+            thread::sleep(Duration::from_millis(1_200));
+            let size = format!("{width}x{height}");
+            // Unset start focus: Plugins, Settings.
+            press(&conn, TAB, 2)?;
+            press(&conn, ENTER, 1)?;
+            if theme > 0 {
+                // Focus opens on Geral e aparência; six tree entries follow.
+                press(&conn, TAB, 7 + theme)?;
+                press(&conn, ENTER, 1)?;
+                capture(&conn, window, &format!("{size}-{label}-s13-preview"))?;
+                // Remaining cards, density x2, motion, Cancel, then Aplicar:
+                // the window stays, Aplicar leaves the order and focus goes to OK.
+                press(&conn, TAB, 7 - theme)?;
+                capture(&conn, window, &format!("{size}-{label}-s13-foco-aplicar"))?;
+                press(&conn, ENTER, 1)?;
+                capture(&conn, window, &format!("{size}-{label}-s13-aplicado"))?;
+                // OK (activated below) keeps the applied theme and returns
+                // to the start screen.
+            } else {
+                // Preview the dark theme, then Cancelar (five stops later:
+                // high-contrast card, density x2, motion, Cancelar) discards it;
+                // the S01 capture below must still be light.
+                press(&conn, TAB, 8)?;
+                press(&conn, ENTER, 1)?;
+                capture(
+                    &conn,
+                    window,
+                    &format!("{size}-{label}-s13-cancelar-previa"),
+                )?;
+                press(&conn, TAB, 5)?;
+                capture(&conn, window, &format!("{size}-{label}-s13-foco-cancelar"))?;
+            }
+            press(&conn, ENTER, 1)?;
+            // Back on S01; focus is on Abrir pasta (273).
+            capture(&conn, window, &format!("{size}-{label}-s01"))?;
+            // Abrir projeto (285) shows the primary focus ring.
+            press(&conn, TAB, 1)?;
+            capture(&conn, window, &format!("{size}-{label}-s01-foco-abrir"))?;
+            // 286, 275, then Settings.
+            press(&conn, TAB, 3)?;
+            press(&conn, ENTER, 1)?;
+            capture(&conn, window, &format!("{size}-{label}-s13-geral"))?;
+            press(&conn, TAB, 1)?;
+            press(&conn, ENTER, 1)?;
+            capture(&conn, window, &format!("{size}-{label}-s13-teclado"))?;
+            for page in ["modelos", "agentes", "permissoes", "execucao"] {
+                press(&conn, TAB, 1)?;
+                press(&conn, ENTER, 1)?;
+                capture(&conn, window, &format!("{size}-{label}-s13-{page}"))?;
+            }
+            press(&conn, ESCAPE, 1)?;
+            // Back on S01 at Abrir pasta: 285, 286, then Plugins.
+            press(&conn, TAB, 3)?;
+            press(&conn, ENTER, 1)?;
+            thread::sleep(Duration::from_millis(400));
+            capture(&conn, window, &format!("{size}-{label}-s12"))?;
+            // From the navigation button, 29 stops reach the last plugin tab
+            // (PLUGIN_TAB_STOPS in ox-ui), revealed when the layout scrolls.
+            press(&conn, TAB, 29)?;
+            thread::sleep(Duration::from_millis(400));
+            capture(&conn, window, &format!("{size}-{label}-s12-foco-aba"))?;
+            native_close(&conn, window)?;
+            successful_exit(&mut app)?;
+        }
+    }
+    // Keyboard focus on the first recent row, from a fresh window.
+    for (width, height) in [(1600_u32, 1000_u32), (1024, 768)] {
+        let state = fixture_directory("redesign-state")?;
+        seed_recents(
+            &state,
+            &[
+                (&paths[0], now - 300, true),
+                (&paths[1], now - 2 * 86_400, false),
+                (&paths[2], now - 40 * 86_400, false),
+                (&missing, 0, false),
+            ],
+        )?;
+        let workspace = fixture_directory("redesign-workspace")?;
+        let (mut app, conn, window) = launch_with_state(
+            std::path::Path::new(env!("CARGO_BIN_EXE_ox")),
+            &workspace,
+            state,
+        )?;
+        wait_until(|| {
+            Ok(conn.get_window_attributes(window)?.reply()?.map_state == MapState::VIEWABLE)
+        })?;
+        resize(&conn, window, width, height)?;
+        conn.set_input_focus(InputFocus::POINTER_ROOT, window, x11rb::CURRENT_TIME)?
+            .check()?;
+        park_pointer(&conn, window)?;
+        thread::sleep(Duration::from_millis(1_200));
+        // Plugins, Settings, filter, then the first (pinned) row.
+        press(&conn, TAB, 4)?;
+        capture(
+            &conn,
+            window,
+            &format!("{width}x{height}-claro-s01-row-focus"),
+        )?;
+        // Nine more stops reach the unavailable folder's row (open, pin and
+        // remove for each earlier row); its inspector explains the failure.
+        press(&conn, TAB, 9)?;
+        thread::sleep(Duration::from_millis(600));
+        capture(
+            &conn,
+            window,
+            &format!("{width}x{height}-claro-s01-indisponivel"),
+        )?;
+        native_close(&conn, window)?;
+        successful_exit(&mut app)?;
+    }
+    // Empty history: honest empty states at both sizes.
+    for (width, height) in [(1600_u32, 1000_u32), (1024, 768)] {
+        let (mut app, conn, window) = launch()?;
+        wait_until(|| {
+            Ok(conn.get_window_attributes(window)?.reply()?.map_state == MapState::VIEWABLE)
+        })?;
+        resize(&conn, window, width, height)?;
+        thread::sleep(Duration::from_millis(600));
+        capture(&conn, window, &format!("{width}x{height}-claro-s01-vazio"))?;
+        native_close(&conn, window)?;
+        successful_exit(&mut app)?;
+    }
+    Ok(())
+}
+
+/// `tema:<escuro|contraste>`: from Settings (focus on Geral e aparência),
+/// applies the theme by keyboard, captures S13 and S12 in it and returns to
+/// S01 through the go-to field.
+fn capture_theme(
+    conn: &RustConnection,
+    window: Window,
+    size: &str,
+    variant: &str,
+    height: u32,
+) -> Result {
+    // Focus opens on Geral e aparência (710): six tree entries, then
+    // the theme cards; Aplicar keeps Settings open with focus on OK.
+    let card = match variant {
+        "escuro" => 1,
+        "contraste" => 2,
+        other => return Err(format!("unknown theme variant {other}").into()),
+    };
+    press(conn, TAB, 7 + card)?;
+    press(conn, ENTER, 1)?;
+    press(conn, TAB, 2 - card + 5)?;
+    press(conn, ENTER, 1)?;
+    thread::sleep(Duration::from_millis(400));
+    park_pointer_at(
+        conn,
+        window,
+        900,
+        i16::try_from(height.saturating_sub(10)).unwrap_or(600),
+    )?;
+    thread::sleep(Duration::from_millis(300));
+    capture(conn, window, &format!("{size}-s13-{variant}"))?;
+    // From OK, Tab wraps through close, search and the tree to
+    // Plugins (718), which opens S12 keeping the applied theme.
+    press(conn, TAB, 9)?;
+    press(conn, ENTER, 1)?;
+    thread::sleep(Duration::from_millis(600));
+    park_pointer_at(
+        conn,
+        window,
+        900,
+        i16::try_from(height.saturating_sub(10)).unwrap_or(600),
+    )?;
+    thread::sleep(Duration::from_millis(300));
+    capture(conn, window, &format!("{size}-s12-{variant}"))?;
+    // The tool panel and S02 in the same theme, through the go-to field.
+    for (code, name) in [("problemas", "s12-dock"), ("s02", "s02")] {
+        press(conn, ENTER, 1)?;
+        thread::sleep(Duration::from_millis(300));
+        type_ascii(conn, code)?;
+        press(conn, ENTER, 1)?;
+        thread::sleep(Duration::from_millis(600));
+        park_pointer_at(
+            conn,
+            window,
+            900,
+            i16::try_from(height.saturating_sub(10)).unwrap_or(600),
+        )?;
+        thread::sleep(Duration::from_millis(300));
+        capture(conn, window, &format!("{size}-{name}-{variant}"))?;
+    }
+    // S02 keeps focus in its name field, where typed codes would land:
+    // Escape returns to S01 instead.
+    press(conn, ESCAPE, 1)?;
+    thread::sleep(Duration::from_millis(600));
+    Ok(())
+}
+
+/// REDESIGN-CANVAS-20261212: one capture per surface, reached through the
+/// go-to palette (Ctrl+K, code, Enter) from a fresh window, for side-by-side
+/// comparison with the canvas renders. `OX_CANVAS_SCENES` (comma-separated
+/// codes, default `s01,s02,s12,s13`) and `OX_CANVAS_SIZE` (default
+/// `1600x1000`) select the scenes; `OX_DEMO` passes through to the app.
+#[test]
+#[ignore = "requires a dedicated X11 session at scale 1 and native pixel capture"]
+fn canvas_scenes_rendered() -> Result {
+    {
+        use x11rb::protocol::xtest::ConnectionExt as _;
+        let (conn, screen) = x11rb::connect(None)?;
+        let root = conn.setup().roots[screen].root;
+        conn.xtest_fake_input(MOTION_NOTIFY_EVENT, 0, 0, root, 320, 20, 0)?
+            .check()?;
+        conn.flush()?;
+    }
+    let scenes = std::env::var("OX_CANVAS_SCENES").unwrap_or_else(|_| "s01,s02,s12,s13".into());
+    let size = std::env::var("OX_CANVAS_SIZE").unwrap_or_else(|_| "1600x1000".into());
+    let (width, height) = size.split_once('x').ok_or("OX_CANVAS_SIZE is WxH")?;
+    let (width, height): (u32, u32) = (width.parse()?, height.parse()?);
+    let projects = fixture_directory("canvas-projects")?;
+    let paths = redesign_projects(&projects)?;
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)?
+        .as_secs();
+    for scene in scenes.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+        let (code, variant) = scene.split_once(':').unwrap_or((scene, ""));
+        let state = fixture_directory("canvas-state")?;
+        if variant != "vazio" {
+            seed_recents(
+                &state,
+                &[
+                    (&paths[0], now - 300, true),
+                    (&paths[1], now - 2 * 86_400, false),
+                    (&paths[2], now - 40 * 86_400, false),
+                ],
+            )?;
+        }
+        let workspace = fixture_directory("canvas-workspace")?;
+        let (mut app, conn, window) = launch_with_state(
+            std::path::Path::new(env!("CARGO_BIN_EXE_ox")),
+            &workspace,
+            state,
+        )?;
+        wait_until(|| {
+            Ok(conn.get_window_attributes(window)?.reply()?.map_state == MapState::VIEWABLE)
+        })?;
+        resize(&conn, window, width, height)?;
+        conn.set_input_focus(InputFocus::POINTER_ROOT, window, x11rb::CURRENT_TIME)?
+            .check()?;
+        park_pointer(&conn, window)?;
+        thread::sleep(Duration::from_millis(1_200));
+        if code != "s01" {
+            if std::env::var_os("OX_CANVAS_BASELINE").is_some() {
+                // Pre-redesign start screen: Plugins, then Settings.
+                press(&conn, TAB, if code == "s13" { 2 } else { 1 })?;
+            } else {
+                // The hub's first control is the go-to field: Enter opens the
+                // palette, which takes the surface code.
+                press(&conn, TAB, 1)?;
+                press(&conn, ENTER, 1)?;
+                thread::sleep(Duration::from_millis(300));
+                // `tema:<variante>` starts in Settings to apply the theme.
+                type_ascii(&conn, if code == "tema" { "s13" } else { code })?;
+            }
+            press(&conn, ENTER, 1)?;
+            thread::sleep(Duration::from_millis(600));
+        }
+        if variant == "dock" {
+            // After the palette the focus rests on the go-to field again.
+            press(&conn, ENTER, 1)?;
+            thread::sleep(Duration::from_millis(300));
+            type_ascii(&conn, "problemas")?;
+            press(&conn, ENTER, 1)?;
+            thread::sleep(Duration::from_millis(400));
+        }
+        // Settings pages: focus opens on the tree entry of Geral e aparência;
+        // the next pages follow in tree order (teclado, modelos, agentes,
+        // permissoes, execucao).
+        if let Some(steps) = ["teclado", "modelos", "agentes", "permissoes", "execucao"]
+            .iter()
+            .position(|page| *page == variant)
+        {
+            press(&conn, TAB, steps + 1)?;
+            press(&conn, ENTER, 1)?;
+            thread::sleep(Duration::from_millis(400));
+        }
+        if code == "tema" {
+            capture_theme(&conn, window, &size, variant, height)?;
+        }
+        if code == "s01" && variant != "vazio" {
+            // The canvas inspects the first (pinned) row: hovering it undoes
+            // any selection made while the window was resized under the
+            // pointer, before the pointer rests on the status bar.
+            park_pointer_at(&conn, window, 300, 270)?;
+            thread::sleep(Duration::from_millis(300));
+        }
+        // Rest the pointer on the passive status bar so no hover shows.
+        park_pointer_at(
+            &conn,
+            window,
+            i16::try_from(width / 2).unwrap_or(400),
+            i16::try_from(height.saturating_sub(10)).unwrap_or(600),
+        )?;
+        thread::sleep(Duration::from_millis(300));
+        let name = if variant.is_empty() {
+            format!("{size}-{code}")
+        } else {
+            format!("{size}-{code}-{variant}")
+        };
+        capture(&conn, window, &name)?;
+        native_close(&conn, window)?;
+        successful_exit(&mut app)?;
+    }
     Ok(())
 }

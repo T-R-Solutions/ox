@@ -1,6 +1,4 @@
-from pathlib import Path
 import argparse
-from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
@@ -8,11 +6,55 @@ import resource
 import runpy
 import secrets
 import select
+import stat
 import struct
 import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager, nullcontext
+from pathlib import Path
+
+DESKTOP_COMMANDS = (
+    "/usr/bin/Xwayland",
+    "/usr/bin/xprop",
+    "/usr/bin/mutter",
+    "/usr/bin/gdbus",
+    "/usr/bin/dbus-broker",
+    "/usr/bin/pw-cli",
+    "/usr/bin/pipewire",
+    "/usr/bin/wireplumber",
+    "/usr/bin/gst-launch-1.0",
+)
+
+
+def checked_desktop_command(command):
+    if not isinstance(command, str) or command not in DESKTOP_COMMANDS:
+        raise ValueError("Expected one of the nine literal desktop utility paths")
+    unsafe_mode = 0o022 | stat.S_ISUID | stat.S_ISGID
+    try:
+        for ancestor in (Path("/"), Path("/usr"), Path("/usr/bin")):
+            info = ancestor.lstat()
+            if (
+                not stat.S_ISDIR(info.st_mode)
+                or info.st_uid != 0
+                or info.st_mode & unsafe_mode
+                or not info.st_mode & 0o111
+                or not os.access(ancestor, os.X_OK)
+            ):
+                raise ValueError(f"Expected a protected root-owned desktop ancestor: {ancestor}")
+        binary = Path(command)
+        info = binary.lstat()
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != 0
+            or info.st_mode & unsafe_mode
+            or not info.st_mode & 0o111
+            or not os.access(binary, os.X_OK)
+        ):
+            raise ValueError(f"Expected a protected root-owned executable desktop utility: {command}")
+    except OSError as error:
+        raise ValueError(f"Cannot qualify desktop utility: {command}") from error
 
 
 bus = runpy.run_path(str(Path(__file__).with_name("ox-f0-private-bus-probe.py")))
@@ -20,9 +62,54 @@ repo = Path("/home/rodrigo/Projetos/ox")
 gui_evidence = repo / "sdd/tasks/FECHAMENTO-F0-20261201/gui"
 
 
-def xwayland_probe(directory, env, run_tests, resolution, keyboard_only, modifiers, run_matrix,
-                   diagnostic, diagnostic_artifact, diagnostic_timer, native_filters, visual,
-                   breakdown):
+def checked_binary(path):
+    if ".." in path.parts:
+        raise ValueError("binary path must not contain parent traversal")
+    binary = path.absolute()
+    if binary.name != "ox":
+        raise ValueError("binary must be named ox")
+    if binary.is_relative_to(repo / "application/target"):
+        root = repo
+    elif (
+        len(binary.parts) > 3
+        and binary.is_relative_to("/tmp")
+        and binary.parts[2].startswith("ox-f0-")
+    ):
+        root = Path(*binary.parts[:3])
+    else:
+        raise ValueError("binary must be in the repository build or an owned F0 temp build")
+    current = root
+    for part in binary.relative_to(root).parts:
+        info = current.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022:
+            raise ValueError(
+                f"binary directory must be owned and protected from other writers: {current}"
+            )
+        current = current / part
+    info = binary.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o022:
+        raise ValueError("binary must be a regular owned file protected from other writers")
+    if not info.st_mode & 0o111 or not os.access(binary, os.X_OK):
+        raise ValueError("binary must be executable")
+    return binary
+
+
+def xwayland_probe(
+    directory,
+    env,
+    run_tests,
+    resolution,
+    keyboard_only,
+    modifiers,
+    run_matrix,
+    diagnostic,
+    diagnostic_artifact,
+    diagnostic_timer,
+    native_filters,
+    visual,
+    breakdown,
+):
+    checked_desktop_command("/usr/bin/Xwayland")
     auth = directory / "Xauthority"
     cookie = secrets.token_bytes(16)
     fields = [b"", b"", b"MIT-MAGIC-COOKIE-1", cookie]
@@ -34,9 +121,21 @@ def xwayland_probe(directory, env, run_tests, resolution, keyboard_only, modifie
             stream.write(field)
     read_fd, write_fd = os.pipe()
     xwayland = subprocess.Popen(
-        ["Xwayland", "-displayfd", str(write_fd), "-geometry", resolution,
-         "-nolisten", "tcp", "-auth", str(auth)],
-        env=env, cwd=directory, pass_fds=(write_fd,), start_new_session=True,
+        [
+            "/usr/bin/Xwayland",
+            "-displayfd",
+            str(write_fd),
+            "-geometry",
+            resolution,
+            "-nolisten",
+            "tcp",
+            "-auth",
+            str(auth),
+        ],
+        env=env,
+        cwd=directory,
+        pass_fds=(write_fd,),
+        start_new_session=True,
     )
     os.close(write_fd)
     try:
@@ -47,11 +146,19 @@ def xwayland_probe(directory, env, run_tests, resolution, keyboard_only, modifie
         if not display.isdecimal():
             raise RuntimeError(f"Xwayland display not available, status {xwayland.poll()}")
         print(f"Observed private Xwayland display :{display}", flush=True)
-        x11_env = {**env, "DISPLAY": f":{display}", "XAUTHORITY": str(auth), "TMPDIR": str(directory)}
+        x11_env = {
+            **env,
+            "DISPLAY": f":{display}",
+            "XAUTHORITY": str(auth),
+            "TMPDIR": str(directory),
+        }
+        checked_desktop_command("/usr/bin/xprop")
         subprocess.run(
-            ["xprop", "-root", "RESOURCE_MANAGER"],
+            ["/usr/bin/xprop", "-root", "RESOURCE_MANAGER"],
             env=x11_env,
-            cwd=directory, timeout=5, check=True,
+            cwd=directory,
+            timeout=5,
+            check=True,
         )
         if modifiers:
             module = runpy.run_path(str(Path(__file__).with_name("ox-f0-x11-modifier-bridge.py")))
@@ -66,19 +173,33 @@ def xwayland_probe(directory, env, run_tests, resolution, keyboard_only, modifie
                     desktop_tests(directory, x11_env, resolution, keyboard_only, case)
             if run_matrix or diagnostic or visual or breakdown:
                 runner = runpy.run_path(str(gui_evidence.parent / "runner_x11.py"))
-                prefix = ("x11-breakdown-run-" if breakdown else "x11-visual-run-" if visual
-                          else "x11-diagnostic-run-" if diagnostic else "x11-run-")
+                prefix = (
+                    "x11-breakdown-run-"
+                    if breakdown
+                    else "x11-visual-run-"
+                    if visual
+                    else "x11-diagnostic-run-"
+                    if diagnostic
+                    else "x11-run-"
+                )
                 output = gui_evidence / (prefix + secrets.token_hex(4))
                 print(f"X11 matrix evidence: {output}", flush=True)
                 if breakdown:
                     runner["run_render_breakdown"](output, x11_env, resolution)
                 elif visual:
                     result = runner["run_visual_matrix"](output, x11_env, resolution)
-                    if len(result["cells"]) != 6 or any(cell["exit"] != 0 for cell in result["cells"]):
-                        raise RuntimeError(f"X11 visual collection failed in at least one cell: {output}")
+                    if len(result["cells"]) != 6 or any(
+                        cell["exit"] != 0 for cell in result["cells"]
+                    ):
+                        raise RuntimeError(
+                            f"X11 visual collection failed in at least one cell: {output}"
+                        )
                 elif diagnostic:
                     runner["run_diagnostic_cells"](
-                        output, x11_env, resolution, artifact_path=diagnostic_artifact,
+                        output,
+                        x11_env,
+                        resolution,
+                        artifact_path=diagnostic_artifact,
                         measure=diagnostic_timer,
                     )
                 else:
@@ -94,7 +215,9 @@ def desktop_tests(directory, env, resolution, keyboard_only, native_filter=None)
     raw = Path(tempfile.mkdtemp(prefix="ox-f0-x11-frames-"))
     binary = repo / "application/target/debug/deps/desktop-c64b02931dbbe2e6"
     test_env = {
-        **env, "TMPDIR": str(directory), "OX_DESKTOP_CAPTURE_DIR": str(raw),
+        **env,
+        "TMPDIR": str(directory),
+        "OX_DESKTOP_CAPTURE_DIR": str(raw),
         "WINIT_X11_SCALE_FACTOR": "1",
     }
     command = [str(binary), "--ignored", "--test-threads=1", "--nocapture"]
@@ -109,10 +232,13 @@ def desktop_tests(directory, env, resolution, keyboard_only, native_filter=None)
     with (gui_evidence / f"x11-{name}.log").open("x") as log:
         print(f"Command: {command}", file=log)
         print(f"Raw PPM captures: {raw}", file=log)
-        print(f"Mutter headless {resolution}, Xwayland rootful {resolution}, Winit scale=1", file=log)
+        print(
+            f"Mutter headless {resolution}, Xwayland rootful {resolution}, Winit scale=1", file=log
+        )
         log.flush()
-        result = subprocess.run(command, cwd=directory, env=test_env, timeout=170,
-                                stdout=log, stderr=subprocess.STDOUT)
+        result = subprocess.run(
+            command, cwd=directory, env=test_env, timeout=170, stdout=log, stderr=subprocess.STDOUT
+        )
         print(f"Exit: {result.returncode}", file=log)
     print(f"X11 native tests exit {result.returncode}, raw captures {raw}", flush=True)
     result.check_returncode()
@@ -124,13 +250,18 @@ def configure_scale(address, scale):
     service = "org.gnome.Mutter.DisplayConfig"
     path = "/org/gnome/Mutter/DisplayConfig"
     connection = Gio.DBusConnection.new_for_address_sync(
-        address, Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
-        Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None,
+        address,
+        Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT
+        | Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION,
+        None,
+        None,
     )
     try:
+
         def call(method, parameters=None):
-            return connection.call_sync(service, path, service, method, parameters, None,
-                                        Gio.DBusCallFlags.NONE, 5000, None).unpack()
+            return connection.call_sync(
+                service, path, service, method, parameters, None, Gio.DBusCallFlags.NONE, 5000, None
+            ).unpack()
 
         serial, monitors, _logical, properties = call("GetCurrentState")
         if len(monitors) != 1 or monitors[0][0][0] != "Meta-0":
@@ -143,10 +274,13 @@ def configure_scale(address, scale):
         props = {}
         if properties.get("supports-changing-layout-mode"):
             props["layout-mode"] = GLib.Variant("u", 1)
-        call("ApplyMonitorsConfig", GLib.Variant(
-            "(uua(iiduba(ssa{sv}))a{sv})",
-            (serial, 1, [(0, 0, scale, 0, True, [(monitor[0], mode[0], {})])], props),
-        ))
+        call(
+            "ApplyMonitorsConfig",
+            GLib.Variant(
+                "(uua(iiduba(ssa{sv}))a{sv})",
+                (serial, 1, [(0, 0, scale, 0, True, [(monitor[0], mode[0], {})])], props),
+            ),
+        )
         _, _, effective, _ = call("GetCurrentState")
         if len(effective) != 1 or effective[0][2] != scale:
             raise RuntimeError(f"Mutter configured unexpected scale {effective}")
@@ -155,10 +289,29 @@ def configure_scale(address, scale):
         connection.close_sync(None)
 
 
-def probe(directory, with_xwayland, run_tests, wayland_tests, resolution, check_scales,
-          wayland_matrix, binary, smoke, keyboard_only, baseline, visual_only, modifiers,
-          x11_matrix, x11_diagnostic, diagnostic_artifact, diagnostic_timer, native_filters,
-          x11_visual, x11_breakdown):
+def probe(
+    directory,
+    with_xwayland,
+    run_tests,
+    wayland_tests,
+    resolution,
+    check_scales,
+    wayland_matrix,
+    binary,
+    smoke,
+    keyboard_only,
+    baseline,
+    visual_only,
+    modifiers,
+    x11_matrix,
+    x11_diagnostic,
+    diagnostic_artifact,
+    diagnostic_timer,
+    native_filters,
+    x11_visual,
+    x11_breakdown,
+):
+    checked_desktop_command("/usr/bin/mutter")
     broker, controller = bus["start_bus"](directory / "bus")
     display = "wayland-ox-f0"
     env = {
@@ -177,9 +330,19 @@ def probe(directory, with_xwayland, run_tests, wayland_tests, resolution, check_
     try:
         with (directory / "mutter.log").open("w+") as log:
             compositor = subprocess.Popen(
-                ["mutter", "--headless", "--no-x11", "--virtual-monitor", resolution,
-                 "--wayland-display", display],
-                cwd=directory, env=env, stdout=log, stderr=subprocess.STDOUT,
+                [
+                    "/usr/bin/mutter",
+                    "--headless",
+                    "--no-x11",
+                    "--virtual-monitor",
+                    resolution,
+                    "--wayland-display",
+                    display,
+                ],
+                cwd=directory,
+                env=env,
+                stdout=log,
+                stderr=subprocess.STDOUT,
                 start_new_session=True,
             )
             try:
@@ -189,31 +352,65 @@ def probe(directory, with_xwayland, run_tests, wayland_tests, resolution, check_
                         break
                     time.sleep(0.05)
                 if compositor.poll() is not None or not (directory / display).is_socket():
-                    raise RuntimeError(f"private Wayland compositor unavailable: exit {compositor.poll()}")
-                print(f"Observed private Wayland socket, compositor PID {compositor.pid}", flush=True)
-                subprocess.run(["gdbus", "call", "--session", "--timeout", "4",
-                                "--dest", "org.freedesktop.DBus",
-                                "--object-path", "/org/freedesktop/DBus",
-                                "--method", "org.freedesktop.DBus.ListNames"],
-                               cwd=directory, env=env, check=True, timeout=5)
+                    raise RuntimeError(
+                        f"private Wayland compositor unavailable: exit {compositor.poll()}"
+                    )
+                print(
+                    f"Observed private Wayland socket, compositor PID {compositor.pid}", flush=True
+                )
+                checked_desktop_command("/usr/bin/gdbus")
+                subprocess.run(
+                    [
+                        "/usr/bin/gdbus",
+                        "call",
+                        "--session",
+                        "--timeout",
+                        "4",
+                        "--dest",
+                        "org.freedesktop.DBus",
+                        "--object-path",
+                        "/org/freedesktop/DBus",
+                        "--method",
+                        "org.freedesktop.DBus.ListNames",
+                    ],
+                    cwd=directory,
+                    env=env,
+                    check=True,
+                    timeout=5,
+                )
                 if with_xwayland:
-                    xwayland_probe(directory, {**env, "WAYLAND_DISPLAY": display},
-                                   run_tests, resolution, keyboard_only, modifiers, x11_matrix,
-                                   x11_diagnostic, diagnostic_artifact, diagnostic_timer,
-                                   native_filters, x11_visual, x11_breakdown)
+                    xwayland_probe(
+                        directory,
+                        {**env, "WAYLAND_DISPLAY": display},
+                        run_tests,
+                        resolution,
+                        keyboard_only,
+                        modifiers,
+                        x11_matrix,
+                        x11_diagnostic,
+                        diagnostic_artifact,
+                        diagnostic_timer,
+                        native_filters,
+                        x11_visual,
+                        x11_breakdown,
+                    )
                 if check_scales:
                     for scale in (1.5, 2.0, 1.0):
                         configure_scale(env["DBUS_SESSION_BUS_ADDRESS"], scale)
                 if wayland_tests:
                     gui_evidence.mkdir(exist_ok=True)
-                    harness = runpy.run_path(str(Path(__file__).with_name("ox-f0-wayland-journey.py")))
+                    harness = runpy.run_path(
+                        str(Path(__file__).with_name("ox-f0-wayland-journey.py"))
+                    )
                     output = gui_evidence / ("wayland-" + secrets.token_hex(4))
                     harness["probe"](
                         directory, {**env, "WAYLAND_DISPLAY": display}, repo, output, bus["stop"]
                     )
                 if wayland_matrix:
                     gui_evidence.mkdir(exist_ok=True)
-                    module = runpy.run_path(str(Path(__file__).with_name("ox-f0-wayland-matrix.py")))
+                    module = runpy.run_path(
+                        str(Path(__file__).with_name("ox-f0-wayland-matrix.py"))
+                    )
                     prefix = "visual" if visual_only else "baseline" if baseline else "matrix"
                     output = gui_evidence / (prefix + "-" + secrets.token_hex(4))
                     print(f"Wayland matrix directory: {output}", flush=True)
@@ -222,12 +419,22 @@ def probe(directory, with_xwayland, run_tests, wayland_tests, resolution, check_
                     elif baseline:
                         cells = ((1.0, (640, 480)),)
                     else:
-                        cells = [(scale, dimensions)
-                                 for scale in (1.0, 1.5, 2.0)
-                                 for dimensions in ((640, 480), (900, 700))]
+                        cells = [
+                            (scale, dimensions)
+                            for scale in (1.0, 1.5, 2.0)
+                            for dimensions in ((640, 480), (900, 700))
+                        ]
                     module["matrix"](
-                        directory, {**env, "WAYLAND_DISPLAY": display}, binary, output,
-                        configure_scale, bus["stop"], cells, smoke, not baseline, visual_only,
+                        directory,
+                        {**env, "WAYLAND_DISPLAY": display},
+                        binary,
+                        output,
+                        configure_scale,
+                        bus["stop"],
+                        cells,
+                        smoke,
+                        not baseline,
+                        visual_only,
                     )
             finally:
                 bus["stop"](compositor)
@@ -264,10 +471,15 @@ def bind_native_journal():
     observed = [
         target / "deps/desktop-c64b02931dbbe2e6",
         *(target / name for name in ("ox", "local-task", "task-oracle", "held-task-oracle")),
-        *(scripts / name for name in (
-            "ox-f0-mutter-probe.py", "ox-f0-private-bus-probe.py",
-            "ox-f0-x11-modifier-bridge.py", "ox-f0-wayland-journey.py",
-        )),
+        *(
+            scripts / name
+            for name in (
+                "ox-f0-mutter-probe.py",
+                "ox-f0-private-bus-probe.py",
+                "ox-f0-x11-modifier-bridge.py",
+                "ox-f0-wayland-journey.py",
+            )
+        ),
         repo / "application/Cargo.lock",
         repo / "application/crates/ox-app/tests/desktop.rs",
     ]
@@ -287,26 +499,37 @@ def bind_native_journal():
             if path.is_file() and path.name.startswith("x11-") and path.suffix == ".log":
                 outputs.append(file_identity(path))
             if path.is_dir() and path.name.startswith("wayland-"):
-                outputs.extend(file_identity(item) for item in sorted(path.iterdir()) if item.is_file())
-        journal.write_text(json.dumps({
-            "command": [sys.executable, *sys.argv],
-            "journeys_finished": finished,
-            "identity_stable": before == after,
-            "before": before,
-            "after": after,
-            "outputs": outputs,
-        }, indent=2) + "\n")
+                outputs.extend(
+                    file_identity(item) for item in sorted(path.iterdir()) if item.is_file()
+                )
+        journal.write_text(
+            json.dumps(
+                {
+                    "command": [sys.executable, *sys.argv],
+                    "journeys_finished": finished,
+                    "identity_stable": before == after,
+                    "before": before,
+                    "after": after,
+                    "outputs": outputs,
+                },
+                indent=2,
+            )
+            + "\n"
+        )
         if before != after and finished:
             raise RuntimeError("Native input identity changed during the run")
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--xwayland", action="store_true")
     parser.add_argument("--desktop-tests", action="store_true")
     parser.add_argument("--keyboard-test", action="store_true")
-    parser.add_argument("--native-test", action="append",
-                        choices=("local_task_rendered_flow", "cancel_verification_observes_oracle_exit_in_ui"))
+    parser.add_argument(
+        "--native-test",
+        action="append",
+        choices=("local_task_rendered_flow", "cancel_verification_observes_oracle_exit_in_ui"),
+    )
     parser.add_argument("--modifier-bridge", action="store_true")
     parser.add_argument("--x11-matrix", action="store_true")
     parser.add_argument("--x11-visual", action="store_true")
@@ -316,38 +539,66 @@ if __name__ == "__main__":
     parser.add_argument("--x11-diagnostic-timer", action="store_true")
     parser.add_argument("--wayland-tests", action="store_true")
     parser.add_argument("--bind-native-journal", action="store_true")
-    parser.add_argument("--resolution", choices=("900x700", "1920x1440", "2400x1800"), default="900x700")
+    parser.add_argument(
+        "--resolution", choices=("900x700", "1920x1440", "2400x1800"), default="900x700"
+    )
     parser.add_argument("--check-scales", action="store_true")
     parser.add_argument("--wayland-matrix", action="store_true")
     parser.add_argument("--matrix-smoke", action="store_true")
     parser.add_argument("--matrix-baseline", action="store_true")
     parser.add_argument("--matrix-visual", action="store_true")
-    parser.add_argument("--binary", type=Path, default=repo/"application/target/debug/ox")
+    parser.add_argument("--binary", type=Path, default=repo / "application/target/debug/ox")
     args = parser.parse_args()
     if args.wayland_tests and args.resolution != "1920x1440":
         parser.error("--wayland-tests requires --resolution 1920x1440")
     if args.wayland_matrix and args.resolution != "2400x1800":
         parser.error("--wayland-matrix requires --resolution 2400x1800")
-    binary = args.binary.resolve(strict=True)
-    if binary.name != "ox" or not (
-        binary.is_relative_to(repo / "application/target")
-        or (binary.is_relative_to("/tmp") and binary.parts[2].startswith("ox-f0-"))
-    ):
-        parser.error("binary must be ox in the repository build or an owned F0 temp build")
+    try:
+        binary = checked_binary(args.binary)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     diagnostic_artifact = args.x11_diagnostic_artifact
     if diagnostic_artifact is not None:
         diagnostic_artifact = diagnostic_artifact.resolve(strict=True)
         if not diagnostic_artifact.is_relative_to(gui_evidence.parent / "client"):
-            parser.error("diagnostic artifact must be a reviewed binding in the F0 client directory")
+            parser.error(
+                "diagnostic artifact must be a reviewed binding in the F0 client directory"
+            )
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     binding = bind_native_journal() if args.bind_native_journal else nullcontext()
     with binding, runtime_directory() as directory:
         x11_tests = args.desktop_tests or args.keyboard_test or bool(args.native_test)
-        x11_mode = (args.xwayland or x11_tests or args.x11_matrix or args.x11_diagnostic
-                    or args.x11_visual or args.x11_breakdown)
-        probe(directory, x11_mode, x11_tests,
-              args.wayland_tests, args.resolution, args.check_scales,
-              args.wayland_matrix, binary, args.matrix_smoke, args.keyboard_test,
-              args.matrix_baseline, args.matrix_visual, args.modifier_bridge, args.x11_matrix,
-              args.x11_diagnostic, diagnostic_artifact, args.x11_diagnostic_timer,
-              args.native_test, args.x11_visual, args.x11_breakdown)
+        x11_mode = (
+            args.xwayland
+            or x11_tests
+            or args.x11_matrix
+            or args.x11_diagnostic
+            or args.x11_visual
+            or args.x11_breakdown
+        )
+        probe(
+            directory,
+            x11_mode,
+            x11_tests,
+            args.wayland_tests,
+            args.resolution,
+            args.check_scales,
+            args.wayland_matrix,
+            binary,
+            args.matrix_smoke,
+            args.keyboard_test,
+            args.matrix_baseline,
+            args.matrix_visual,
+            args.modifier_bridge,
+            args.x11_matrix,
+            args.x11_diagnostic,
+            diagnostic_artifact,
+            args.x11_diagnostic_timer,
+            args.native_test,
+            args.x11_visual,
+            args.x11_breakdown,
+        )
+
+
+if __name__ == "__main__":
+    main()

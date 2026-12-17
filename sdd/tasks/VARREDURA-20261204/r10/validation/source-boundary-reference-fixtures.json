@@ -1,0 +1,45 @@
+{
+  "inputs": "Physical pre-created fixtures only; all symlink targets remain strictly inside their case. No FIFO, executable fixture or native child.",
+  "outputs": "All output opens/reservations use in-memory collaborators. No fixture creation on observation.",
+  "source_selection": {
+    "patches": {
+      "cryoglyph": "cryoglyph-0.1.0",
+      "png": "png-0.18.1",
+      "iced_tiny_skia": "iced_tiny_skia-0.14.0",
+      "tiny-skia": "tiny-skia-0.11.4",
+      "usvg": "usvg-0.45.1"
+    },
+    "assets": [
+      "vendor/cryoglyph-0.1.0/src/shader.wgsl",
+      "crates/ox-ui/assets/fonts/IBMPlexMono-Regular.ttf",
+      "crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf",
+      "crates/ox-ui/assets/fonts/IBMPlexSans-SemiBold.ttf",
+      "crates/ox-ui/assets/identity/logo-branco.svg",
+      "crates/ox-ui/assets/identity/logo-escuro.svg",
+      "crates/ox-ui/assets/identity/logo-branco.png",
+      "crates/ox-ui/assets/identity/logo-escuro.png",
+      "crates/ox-ui/assets/identity/mascote-ox.png"
+    ],
+    "headers": [
+      "Cargo.toml",
+      "Cargo.lock",
+      "rust-toolchain.toml"
+    ],
+    "code_configuration": "Existing selected crates and five vendor roots: .rs and Cargo.toml only."
+  },
+  "recipes": [
+    "python3 -B observe.py --mode snapshot --fixture positive",
+    "Compare snapshot inventories for usvg-source/usvg-manifest/usvg-build/asset versus positive: exactly the corresponding consumed path must differ. docs-target must have the same inventory as positive.",
+    "missing-root/linked-root/unknown-patch must refuse final snapshot.",
+    "python3 -B observe.py --mode prepare --effect existing --index 16; repeat using --effect race and each index 0..16. Final must not reach prepared_effect_stub after collision; competing bytes must remain. before-sources must expose clone_requested before any complete reservation.",
+    "python3 -B observe.py --mode init --effect existing; repeat race, success, child-exit7 and child-error. Init uses exact pre-extracted AST branch, not main.",
+    "python3 -B observe.py --mode report --effect existing --index 2; repeat race across0..2, success, child-exit7, child-error and invalid-json. before-outputs exposes the old output-path behavior.",
+    "Inspect projections against source AST; no summarize or other legacy main branch executes."
+  ],
+  "limits": [
+    "Memory reservations demonstrate ordering/collaborator behavior; they are not a real-FS concurrency or durability observation.",
+    "Positive preparation effect is a stub after all reservations; full instrumentation and clone integration are separate private writable tests.",
+    "Native coverage file/stdout equivalence is external and is not claimed by this stub.",
+    "No transaction or protection from arbitrary same-uid writers."
+  ]
+}

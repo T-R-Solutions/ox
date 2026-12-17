@@ -1,0 +1,30 @@
+sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py:244:32: B023 Function definition does not bind loop variable `target`
+    |
+243 |                 def race(path, mode='r', *args, **kwargs):
+244 |                     if path == target and mode.startswith(('w', 'x')):
+    |                                ^^^^^^ B023
+245 |                         with opener(path, 'xb') as output:
+246 |                             output.write(b'concurrent\x00\xff')
+    |
+
+sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py:245:30: B023 Function definition does not bind loop variable `opener`
+    |
+243 |                 def race(path, mode='r', *args, **kwargs):
+244 |                     if path == target and mode.startswith(('w', 'x')):
+245 |                         with opener(path, 'xb') as output:
+    |                              ^^^^^^ B023
+246 |                             output.write(b'concurrent\x00\xff')
+247 |                     return opener(path, mode, *args, **kwargs)
+    |
+
+sdd/tasks/VARREDURA-20261204/r8/source-boundaries/test_sources.py:247:28: B023 Function definition does not bind loop variable `opener`
+    |
+245 |                         with opener(path, 'xb') as output:
+246 |                             output.write(b'concurrent\x00\xff')
+247 |                     return opener(path, mode, *args, **kwargs)
+    |                            ^^^^^^ B023
+248 |
+249 |                 with mock.patch.object(Path, 'open', race), self.assertRaises(FileExistsError):
+    |
+
+Found 3 errors.

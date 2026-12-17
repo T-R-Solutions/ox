@@ -1,0 +1,58 @@
+{
+  "current_test_cases": 92,
+  "current_exit": 0,
+  "original_counterproof_exit": 1,
+  "original_failed_assertions": 44,
+  "loader_contract_cases": 3,
+  "loader_contract_exit": 0,
+  "bytecode_observation": "Both fixed source paths exercised while global dont_write_bytecode=False; SourceFileLoader.set_data not called",
+  "bandit_current": {
+    "exit": 1,
+    "findings": 3,
+    "ids": [
+      "B108"
+    ],
+    "B102_absent": true,
+    "acceptance": "unaccepted contextual fixture findings; no baseline used"
+  },
+  "bandit_original": {
+    "exit": 1,
+    "findings": 4,
+    "includes": "B102"
+  },
+  "opengrep_current": {
+    "exit": 0,
+    "findings": 0
+  },
+  "opengrep_original": {
+    "exit": 1,
+    "findings": 1,
+    "includes": "ox.python.dynamic-eval"
+  },
+  "scanner_receipts": "scanners-v2/",
+  "earlier_failure": "Initial Opengrep XDG directory missing; original stderr/report/receipt remain preserved. Harness now creates directories before invoking scanner.",
+  "ruff_receipt": "ruff.receipt.json",
+  "limit": "The successful harness comparison targets B102 and dynamic-eval removal; it does not approve retained Bandit findings.",
+  "inputs": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/run_native.py",
+      "sha256": "e7521687d86d087e505b680d61385215e0600bbe64800bcc1820e71cc96d796e"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r5/artifact-boundary/test_artifact_boundary.py",
+      "sha256": "ae69e6b6538651126dcd67d1917960fb22b8b6f72bd9f9ced4d0402b9db8e466"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r6/test-loader/test_loader_contract.py",
+      "sha256": "bccf4715ad0b9aa782fd2d6b60db4b2cb5f6f3bd891bebb0bf1a133074d3954b"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r6/test-loader/check_loader_scanners.py",
+      "sha256": "edfa926892f6508a09b7c9f0feab61b1c8c9c6e8626932339917b6ed29d0ebcc"
+    }
+  ],
+  "skills_read": [
+    ".codex/skills/application-security/SKILL.md",
+    ".codex/skills/software-testing/SKILL.md"
+  ]
+}

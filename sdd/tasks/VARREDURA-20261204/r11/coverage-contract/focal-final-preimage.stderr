@@ -1,0 +1,257 @@
+test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) ... 
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'\xff') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'null') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'[]') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{}') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":null}') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":{}}') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":[]}') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":[0]}') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":[{}]}') ... FAIL
+  test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"totals":[]}]}') ... FAIL
+test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) ... 
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'\xff') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'null') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":{}}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[0]}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{}]}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":null}]}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":" "}]}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[]}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":"other.rs","summary":{}}]}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":"controlled.rs"}]}]}') ... FAIL
+  test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":"controlled.rs","summary":[]}]}]}') ... FAIL
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'\xff')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":null}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":{}}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":[]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":[0]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":[{}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_general_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_general_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"totals":[]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 107, in test_invalid_general_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid coverage JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'\xff')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":{}}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[0]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{}]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":null}]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":" "}]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":"other.rs","summary":{}}]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":"controlled.rs"}]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_changed_payloads_fail_preserving_native_zero (__main__.CoverageTests.test_invalid_changed_payloads_fail_preserving_native_zero) (raw=b'{"data":[{"files":[{"filename":"controlled.rs","summary":[]}]}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r11/coverage-contract/test_contract.py", line 115, in test_invalid_changed_payloads_fail_preserving_native_zero
+    with self.assertRaisesRegex(ValueError, 'Invalid changed JSON'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.298s
+
+FAILED (failures=25)

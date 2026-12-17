@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges:true",
+    "--user",
+    "1000:1000",
+    "--tmpfs",
+    "/tmp:rw,nosuid,nodev,mode=1777",
+    "--volume",
+    "/tmp/ox-r2-lock-scanners-tvmb6awq/project:/project:ro,z",
+    "--workdir",
+    "/project",
+    "--mount",
+    "type=bind,src=/home/rodrigo/Projetos/dev_audit/shared-toolbox/tools/grype/volume/databases/0.121.3/eb5454c6fcf56cb3b73d2c32b96df3186193850d6b8dc0d978127f17c72500f5,dst=/db,readonly",
+    "--env",
+    "GRYPE_DB_CACHE_DIR=/db",
+    "sha256:bbffd0b0b025a0674ac2cfdc33ce4be03d36104e4738d523914134df7f0b4bcb",
+    "--config",
+    "/project/scripts/config/native/grype/grype.yaml",
+    "dir:/project",
+    "-o",
+    "json"
+  ],
+  "scanner_exit": 0,
+  "image": "sha256:bbffd0b0b025a0674ac2cfdc33ce4be03d36104e4738d523914134df7f0b4bcb",
+  "version": "0.121.3"
+}

@@ -1,0 +1,216 @@
+"""Assemble applied sources and read-only oracles without prior outcomes."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import sys
+import tempfile
+
+ROOT=Path('/home/rodrigo/Projetos/ox')
+OLD=Path('/tmp/material-review-ed13jcun')
+STATIC=Path('/tmp/material-links-j5rcleyu')
+PKG=Path(tempfile.mkdtemp(prefix='material-applied-'))
+OUT=ROOT/'sdd/tasks/VARREDURA-20261204/r21/validation'
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    current=Path('/')
+    for part in path.absolute().parts[1:]:
+        current/=part
+        assert not current.is_symlink(),current
+    assert path.is_file()
+    return path.read_bytes()
+
+
+def put(name,data):
+    if isinstance(data,str):data=data.encode()
+    p=PKG/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+
+
+def dump(name,data):
+    put(name,json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+
+
+raw=read(OLD/'manifest.json')
+assert sha(raw)=='e5c93384a1ba5f44d1e686bedf740d0656c2b4c98a86d3647f35b3f607bdc7a1'
+omit={'prompt.txt','request.md','scope.md','criteria.md','requirements.md','criterion-origins.json','package-inputs.json'}
+for row in json.loads(raw)['entries']:
+    if row['path']in omit:continue
+    data=read(OLD/row['path']);assert sha(data)==row['sha256'];put(row['path'],data)
+
+current={
+ 'scripts/config/native/gitleaks/gitleaks.toml':'47f7f6020a05631deabfb3b14d72332760df93cabbc62b1be85b31ce7bd8cf2d',
+ 'scripts/tests/test_snapshots.py':'2964f7a59474c84468b55f7dd76c5d67e8be37c1beeb3e7ba5565499eed43768',
+ 'scripts/config/automation.json':'618e7c46fd616d01d9cd99c0a526b2e67806bec6e7854d14805e68ef844a0cbf',
+ 'scripts/config/native/bandit/bandit-baseline.json':'aee670e6aee3ba70498aaa010df81d8c8ddca1cb586e1f36d484b6909546250a',
+ 'tools/governance/config/link-origins.json':'ff8634b218b736e1e574a6200d39bce6927fdc5f422d5b944d7284640a6b5efb',
+}
+applied=[]
+for name,digest in current.items():
+    data=read(ROOT/name);assert sha(data)==digest
+    applied.append({'path':str(ROOT/name),'bytes':len(data),'sha256':digest})
+put('policies/candidate-policy.toml',read(ROOT/'scripts/config/native/gitleaks/gitleaks.toml'))
+put('environment/test_snapshots.py',read(ROOT/'scripts/tests/test_snapshots.py'))
+put('policies/bandit-canonical.json',read(ROOT/'scripts/config/native/bandit/bandit-baseline.json'))
+automation=json.loads(read(ROOT/'scripts/config/automation.json'))
+dump('static-review-bindings.json',{'origin':'scripts/config/automation.json','source_sha256':current['scripts/config/automation.json'],
+    'sources':automation['reviews']['static']['sources'],'policy_files':automation['reviews']['static']['policy_files'],
+    'projection':'Only static source/policy binding maps; other configuration and free reason omitted.'})
+dump('applied-inputs.json',{'inputs':applied,'scope':'External access authorized only to compute bytes/SHA for these exact regular files using no-follow traversal; never output their raw content or inspect neighbors.'})
+
+oldmanifest=read(STATIC/'manifest.json')
+assert sha(oldmanifest)=='f86165bbe868b3760fb812bde39996ba74be2b00ea91fe9edfc6ffc8b3d8ebd1'
+entries={r['path']:r for r in json.loads(oldmanifest)['entries']}
+sr=read(STATIC/'sources.json');assert sha(sr)==entries['sources.json']['sha256']
+sources=json.loads(sr);assert len(sources)==317
+changed={
+ 'tools/governance/scripts/check-ox.py':'0ceb57a4c7a32b5236e1d65e1c0e868b49518c1b3d15bd22bdb869894a0668be',
+ 'tools/governance/tests/test_check_ox.py':'71e97927993b2fca85d75ac43060c4ea568e96196722957861dbb63e5827d717',
+ 'scripts/tests/test_snapshots.py':current['scripts/tests/test_snapshots.py']}
+newrows=[]
+for row in sources:
+    name='corpus/'+row['path'];data=read(STATIC/name)
+    assert sha(data)==entries[name]['sha256']==row['delivered_sha256']
+    newrow=dict(row)
+    if row['path']in changed:
+        data=read(ROOT/row['path']);assert sha(data)==changed[row['path']]
+        newrow.update(canonical_sha256=sha(data),delivered_sha256=sha(data),projected_lines=[])
+    put(name,data);newrows.append(newrow)
+dump('static-sources.json',{'sources':newrows,
+    'scope':'Exactly 317 selected Python sources; preserve ten positive narrative projections. Only three nominated current sources replace reference bytes. No whole-checkout coverage claim.'})
+for name in ['policies/bandit.yaml','policies/bandit.ini']:
+    data=read(STATIC/name);assert sha(data)==entries[name]['sha256'];put(name,data)
+put('policies/ruff.toml',read(ROOT/'scripts/config/native/ruff/ruff.toml'))
+baseline=json.loads(read(ROOT/'scripts/config/native/bandit/bandit-baseline.json'))
+for result in baseline['results']:
+    assert result['filename'].startswith('/project/')
+    result['filename']=str(PKG/'corpus'/result['filename'][len('/project/'):])
+dump('policies/bandit-local.json',baseline)
+oldtools=json.loads(read(STATIC/'tools.json'))
+tools=json.loads(read(PKG/'tools.json'));tools['bandit']=oldtools['python']
+tools['ruff']={'path':'/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff',
+    'sha256':'934898b2a680435c864137ae7b6e6b32a055b69f2bc92440c417c60786a1e883'}
+dump('tools.json',tools)
+for name in ['case-design.md','suite-quality.md']:
+    path=ROOT/'.codex/skills/software-testing/references'/name
+    put('.codex/skills/software-testing/references/'+name,read(path))
+
+put('inspect-applied-inputs.py','''"""Observe only size and SHA of five exact current canonical objects."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+root=Path(__file__).resolve().parent
+allowed={
+ '/home/rodrigo/Projetos/ox/scripts/config/native/gitleaks/gitleaks.toml',
+ '/home/rodrigo/Projetos/ox/scripts/tests/test_snapshots.py',
+ '/home/rodrigo/Projetos/ox/scripts/config/automation.json',
+ '/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit-baseline.json',
+ '/home/rodrigo/Projetos/ox/tools/governance/config/link-origins.json',
+}
+spec=json.loads((root/'applied-inputs.json').read_bytes())
+assert {x['path'] for x in spec['inputs']}==allowed
+results=[]
+for row in spec['inputs']:
+    path=Path(row['path']);assert path.is_absolute()
+    parent=os.open('/',os.O_RDONLY|os.O_DIRECTORY)
+    try:
+        for part in path.parts[1:-1]:
+            nxt=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=parent)
+            os.close(parent);parent=nxt
+        fd=os.open(path.name,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=parent)
+    finally:os.close(parent)
+    with os.fdopen(fd,'rb') as stream:
+        before=os.fstat(stream.fileno());assert stat.S_ISREG(before.st_mode)
+        assert before.st_size==row['bytes']
+        data=stream.read(row['bytes']+1);after=os.fstat(stream.fileno())
+    assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns)
+    digest=hashlib.sha256(data).hexdigest()
+    assert len(data)==row['bytes'] and digest==row['sha256']
+    results.append({'path':row['path'],'bytes':len(data),'sha256':digest})
+print(json.dumps({'inputs':results},indent=2))
+''')
+put('inspect-static.py','''"""Run nominated native static tools over the explicit delivered source list."""
+from pathlib import Path
+import collections
+import hashlib
+import json
+import subprocess
+import sys
+ROOT=Path(__file__).resolve().parent
+tools=json.loads((ROOT/'tools.json').read_bytes())
+rows=json.loads((ROOT/'static-sources.json').read_bytes())['sources']
+paths=[]
+for row in rows:
+    path=ROOT/'corpus'/row['path']
+    assert hashlib.sha256(path.read_bytes()).hexdigest()==row['delivered_sha256']
+    paths.append(str(path))
+assert len(paths)==317 and len(set(paths))==317
+kind=sys.argv[1]
+if kind=='bandit':
+    config=tools['bandit'];environment=config['env']
+    args=config['argv_prefix']+['-m','bandit','--quiet','--configfile',str(ROOT/'policies/bandit.yaml'),'--ini',str(ROOT/'policies/bandit.ini'),'--ignore-nosec','--baseline',str(ROOT/'policies/bandit-local.json'),'--format','json']+paths
+elif kind=='ruff':
+    config=tools['ruff'];tool=Path(config['path'])
+    assert hashlib.sha256(tool.read_bytes()).hexdigest()==config['sha256']
+    environment={'PATH':'/usr/bin:/bin','LC_ALL':'C.UTF-8','PYTHONDONTWRITEBYTECODE':'1'}
+    args=[str(tool),'check','--no-cache','--config',str(ROOT/'policies/ruff.toml'),'--output-format','json']+paths
+else:raise ValueError('Only bandit or ruff are permitted')
+result=subprocess.run(args,cwd=ROOT,env=environment,capture_output=True,check=False)
+report=json.loads(result.stdout)
+if kind=='bandit':
+    findings=report['results'];errors=report['errors']
+    summary={'native_exit':result.returncode,'findings':len(findings),'errors':len(errors),
+        'rules':dict(collections.Counter(x['test_id']for x in findings)),
+        'severity':dict(collections.Counter(x['issue_severity']for x in findings)),
+        'coordinates':[{'path':str(Path(x['filename']).relative_to(ROOT/'corpus')),'line':x['line_number'],'column':x['col_offset'],'rule':x['test_id']}for x in findings]}
+else:summary={'native_exit':result.returncode,'findings':len(report)}
+summary['stdout_bytes']=len(result.stdout);summary['stdout_sha256']=hashlib.sha256(result.stdout).hexdigest()
+summary['stderr_bytes']=len(result.stderr);summary['stderr_sha256']=hashlib.sha256(result.stderr).hexdigest()
+print(json.dumps(summary,indent=2))
+sys.exit(result.returncode)
+''')
+
+sys.path.insert(0,str(ROOT/'sdd/tools'));import sddtask
+task=sddtask.parse(ROOT/'sdd/tasks/VARREDURA-20261204.md');assert len(task.criteria)==14
+put('criteria.md','# Managed criteria\n\n'+'\n'.join(c.line for c in task.criteria)+'\n')
+put('requirements.md','# Managed requirements\n\n'+'\n'.join(f'- {k}: {v}'for k,v in task.reqs.items())+'\n')
+dump('criterion-origins.json',{'source':'sdd/tasks/VARREDURA-20261204.md','criteria':[{'id':c.id,'line':c.lineno,'sha256':c.sha256}for c in task.criteria]})
+request=read(OLD/'request.md').decode()
+request=request.replace('all thirteen','all fourteen').replace('all thirteen','all fourteen')
+request=request.replace('Decide whether the exact candidate policy digest has sufficient technical evidence for promotion, without applying it.','The exact policy is now the applied current policy; reobserve its behavior and current identity without further editing.')
+request=request.replace('Decide specifically whether the exact new test_snapshots source digest is sufficient for a later static-review repin.','The exact source and its static pin are now applied; observe the current source and AC-14 behavior.')
+request+='''
+
+ST-01: independently inspect and run native Ruff/Bandit over exactly the 317 explicit delivered sources using current configuration. The ten projected sources retain their projection boundaries; source hashes and delivered hashes remain distinct. The baseline changes only filename root for the package. Confirm the current static source/policy bindings against available exact source bytes and classify gaps for projected or otherwise absent objects. Inspect raw findings if needed only within the authorized source set; report coordinates/counts without reproducing code snippets. Findings do not become acceptance merely because they are anticipated; classify residual risk and unavailable runtime evidence without blanket disposition.
+AP-01: observe size/SHA of exactly five canonical objects using inspect-applied-inputs.py or an equivalent closed no-follow method. Current delivered objects must match these observed identities where full exact copies are supplied. The static binding document is a projection of automation; it is not the full raw configuration and does not prove omitted fields. No external content is returned or investigated.
+AC-14 now explicitly governs the environment behavior. The oracles, named current/reference sources and complete internal calls are provided. Inspect failure propagation and preservation of input mappings as well as the supplied mock cases. No real Bash or physical fixture methods are permitted.
+
+This package contains current applied material and safe original receipt metadata, not outputs of previous executions. No acceptance state is inherited. Record all fourteen managed states and each remaining original-error coverage gap.
+'''
+put('request.md',request)
+scope=read(OLD/'scope.md').decode()
+scope=scope.replace('and the single externally nominated consolidated file','the exact Bandit installation invoked only through the documented Python module, the exact Ruff executable, and the single externally nominated consolidated file')
+scope+='''
+
+Additional external authorization: only the five exact absolute files in applied-inputs.json, and only size/hash through no-follow descriptor traversal. Do not output raw bytes, parse free fields, enumerate directories or follow references. inspect-applied-inputs.py demonstrates the closed method and must be inspected before execution. It does not grant authority over any other file.
+
+Native static tools: only explicit static-sources.json paths under this package's corpus/. Ruff runs with --no-cache and the supplied exact ruff.toml. Bandit runs via the exact tools.json Python installation and supplied config/INI/current baseline rebased only to this package. Do not enumerate the external installation or parent; standard Python library is allowed. Both tools emit JSON to memory/stdout; no report/cache file writes. inspect-static.py is a transparent proposed method, not an asserted result. Preserve native nonzero findings and error exits. Source bodies outside the delivered positives and ten documented projections stay excluded.
+
+Do not execute any other program copied in corpus/; those are scanner inputs, not harnesses to run. No whole-repository checks, complete runs, policy amendments or new suppression. The returned fourteen-criterion matrix must separate current observations from gaps, including protected diagnostics and full maintainer-run evidence.
+'''
+put('scope.md',scope)
+put('prompt.txt','''Read review-contract.md, request.md, requirements.md, criteria.md, scope.md and tools.json. This is a fresh independent observation of the current applied material. All fourteen managed criteria remain binding. No previous outputs or decisions are supplied or authoritative.
+
+Critically inspect the provided oracles and execute your own meaningful observations for GC-01/02/03, LC-01, EV-01/AC-14, DR-01/AC-13, ST-01 and AP-01. The current policy and source identities are in applied-inputs.json; observe only the explicitly allowed external hash/size and consolidated structural projections. Run native static checks on the explicit 317-source corpus with preserved projection limits and inspect current bindings; do not treat remaining findings as approved by expectation. No fixture writes, actual startup payload execution, whole-repository scans or changes are authorized.
+
+Return request→all fourteen criteria→actual observation with states, input roles/identities, observed/expected, commands/exits, coverage gaps and resumption conditions. Distinguish exact material from projected metadata, runtime observations from static claims, and focused correction from whole-request completion. A resposta final será capturada automaticamente pelo controlador pelo canal opaco; responda na própria mensagem final, sem abrir ou gravar destino.
+''')
+OUT.mkdir(parents=True,exist_ok=True)
+(OUT/'unsealed-package.json').write_text(json.dumps({'package':str(PKG)},indent=2)+'\n')
+print(json.dumps({'package':str(PKG),'static_sources':len(newrows),'projected_sources':sum(bool(x['projected_lines'])for x in newrows),'criteria':len(task.criteria)}))

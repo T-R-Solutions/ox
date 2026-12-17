@@ -1,0 +1,17 @@
+/tmp/readonly-runtime-comparison-010z_kw5/projections/finalize_original.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+  |
+1 | import difflib
+  | ^^^^^^^^^^^^^^ I001
+  |
+  = help: Organize imports
+
+/tmp/readonly-runtime-comparison-010z_kw5/projections/finalize_original.py:20:79: F821 Undefined name `text`
+   |
+19 | def emit_compositor_diffs(OUT, before, after):
+20 |     (OUT / 'runtime-compositor.diff').write_text(''.join(difflib.unified_diff(text.split('\n#[cfg(test)]')[0].splitlines(True), after.…
+   |                                                                               ^^^^ F821
+21 |     (OUT / 'union-compositor-final.diff').write_text(''.join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), fro…
+   |
+
+Found 2 errors.
+[*] 1 fixable with the `--fix` option.

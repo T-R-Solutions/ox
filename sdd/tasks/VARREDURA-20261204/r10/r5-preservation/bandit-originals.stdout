@@ -1,0 +1,417 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-05T17:32:12Z",
+  "metrics": {
+    "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run.py.txt": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 1,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 1,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 247,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d13.py.txt": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 264,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d14.py.txt": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 301,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_diagnostic.py.txt": {
+      "CONFIDENCE.HIGH": 2,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 2,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 2,
+      "SEVERITY.MEDIUM": 2,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 247,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 8,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 8,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 8,
+      "SEVERITY.MEDIUM": 8,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 1059,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "6 import shutil\n7 import subprocess\n8 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run.py.txt",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 7,
+      "line_range": [
+        7
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "12 OUT = Path(__file__).resolve().parent\n13 ROOT = Path(\"/tmp/ox-f0-r5-candidate-D12P\")\n14 REPO = OUT.parents[4]\n",
+      "col_offset": 12,
+      "end_col_offset": 42,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run.py.txt",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 13,
+      "line_range": [
+        13
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "42     with (OUT / (label + \".log\")).open(\"xb\") as log:\n43         result = subprocess.run(\n44             command,\n45             cwd=ROOT / \"application\",\n46             env=dict(ENV, **(extra or {})),\n47             stdout=log,\n48             stderr=subprocess.STDOUT,\n49         )\n50     data = {\n",
+      "col_offset": 17,
+      "end_col_offset": 9,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run.py.txt",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 43,
+      "line_range": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "6 import shutil\n7 import subprocess\n8 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d13.py.txt",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 7,
+      "line_range": [
+        7
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "12 OUT = Path(__file__).resolve().parent\n13 ROOT = Path(\"/tmp/ox-f0-r5-candidate-D13\")\n14 REPO = OUT.parents[4]\n",
+      "col_offset": 12,
+      "end_col_offset": 41,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d13.py.txt",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 13,
+      "line_range": [
+        13
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "15 CONTROL = OUT.parents[1] / \"r4/optimization\"\n16 TARGET = Path(\"/tmp/ox-f0-r5-candidate-D12P/target\")\n17 ENV = dict(os.environ, CARGO_HOME=str(REPO / \".cache/ox/cargo-home\"), CARGO_TARGET_DIR=str(TARGET))\n",
+      "col_offset": 14,
+      "end_col_offset": 51,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d13.py.txt",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 16,
+      "line_range": [
+        16
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "42     with (OUT / (\"D13-\" + label + \".log\")).open(\"xb\") as log:\n43         result = subprocess.run(\n44             command,\n45             cwd=ROOT / \"application\",\n46             env=dict(ENV, **(extra or {})),\n47             stdout=log,\n48             stderr=subprocess.STDOUT,\n49         )\n50     data = {\n",
+      "col_offset": 17,
+      "end_col_offset": 9,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d13.py.txt",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 43,
+      "line_range": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "6 import shutil\n7 import subprocess\n8 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d14.py.txt",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 7,
+      "line_range": [
+        7
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "12 OUT = Path(__file__).resolve().parent\n13 ROOT = Path(\"/tmp/ox-f0-r5-candidate-D14\")\n14 REPO = OUT.parents[4]\n",
+      "col_offset": 12,
+      "end_col_offset": 41,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d14.py.txt",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 13,
+      "line_range": [
+        13
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "15 CONTROL = OUT.parents[1] / \"r4/optimization\"\n16 TARGET = Path(\"/tmp/ox-f0-r5-candidate-D12P/target\")\n17 ENV = dict(os.environ, CARGO_HOME=str(REPO / \".cache/ox/cargo-home\"), CARGO_TARGET_DIR=str(TARGET))\n",
+      "col_offset": 14,
+      "end_col_offset": 51,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d14.py.txt",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 16,
+      "line_range": [
+        16
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "42     with (OUT / (\"D14-\" + label + \".log\")).open(\"xb\") as log:\n43         result = subprocess.run(\n44             command,\n45             cwd=ROOT / \"application\",\n46             env=dict(ENV, **(extra or {})),\n47             stdout=log,\n48             stderr=subprocess.STDOUT,\n49         )\n50     data = {\n",
+      "col_offset": 17,
+      "end_col_offset": 9,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d14.py.txt",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 43,
+      "line_range": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "268             [\"cargo\", \"test\", \"--workspace\", \"--locked\", \"--offline\"],\n269             {\"CARGO_INCREMENTAL\": \"0\", \"TMPDIR\": \"/tmp\"},\n270         )\n",
+      "col_offset": 49,
+      "end_col_offset": 55,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_d14.py.txt",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 269,
+      "line_range": [
+        269
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "6 import shutil\n7 import subprocess\n8 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_diagnostic.py.txt",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 7,
+      "line_range": [
+        7
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "12 OUT = Path(__file__).resolve().parent\n13 ROOT = Path(\"/tmp/ox-f0-r5-diagnostic-B\")\n14 REPO = OUT.parents[4]\n",
+      "col_offset": 12,
+      "end_col_offset": 40,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_diagnostic.py.txt",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 13,
+      "line_range": [
+        13
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "15 CONTROL = OUT.parents[1] / \"r4/optimization\"\n16 TARGET = Path(\"/tmp/ox-f0-r5-candidate-D12P/target\")\n17 ENV = dict(os.environ, CARGO_HOME=str(REPO / \".cache/ox/cargo-home\"), CARGO_TARGET_DIR=str(TARGET))\n",
+      "col_offset": 14,
+      "end_col_offset": 51,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_diagnostic.py.txt",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 16,
+      "line_range": [
+        16
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "42     with (OUT / (\"diagnostic-\" + label + \".log\")).open(\"xb\") as log:\n43         result = subprocess.run(\n44             command,\n45             cwd=ROOT / \"application\",\n46             env=dict(ENV, **(extra or {})),\n47             stdout=log,\n48             stderr=subprocess.STDOUT,\n49         )\n50     data = {\n",
+      "col_offset": 17,
+      "end_col_offset": 9,
+      "filename": "./sdd/tasks/VARREDURA-20261204/r10/r5-preservation/originals/run_diagnostic.py.txt",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 43,
+      "line_range": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 - Data de abertura: 2026-12-01
 - Rota: Completa — integridade de dados, dependências nativas, recuperação e decisão condicionada à evidência
-- Revisão atual: r1
+- Revisão atual: r2
 - Spec(s): `sdd/specs/local-persistence.md`
 - Estado: incompleta
 
@@ -198,3 +198,40 @@ Checks finais observados em 2026-12-01:
 - Chamada direta `validate.spec_errors(Path('sdd/specs/local-persistence.md'))`, com import restrito de `sdd/tools`: exit 0, lista de erros vazia.
 - `python3 sdd/tools/sddtask.py evidence --task PREFLIGHT-PERSISTENCIA-20261201 --write`: exit 0, 31 células preenchidas.
 - `python3 sdd/tools/sddtask.py evidence --task PREFLIGHT-PERSISTENCIA-20261201 --check --require-all`: exit 0, zero problemas em 31 verificações; repetido após este registro de fechamento.
+
+## Revisão r2 — 2026-12-04
+
+Motivo: scripts referenciados pelas observações efetivas receberam correções de qualidade na revisão r3 de `VARREDURA-20261204`. A dependência foi mapeada por caminho e os originais foram preservados antes das edições; esta revisão registra a retomada sem renovar a observação histórica.
+
+### 7. Execução
+
+O mapa dos inputs efetivos identifica 1 critérios dependentes dos scripts alterados. Para cada dependência, o SHA-256 dos bytes da transcrição original preservada foi comparado com o hash histórico registrado, com igualdade, e a fonte atual foi constatada diferente. Nenhum caminho ou hash histórico deste registro foi reescrito.
+
+A proveniência está em `sdd/tasks/VARREDURA-20261204/r3/scripts/originals-receipt.json`; cada campo `path` identifica a fonte e `original` identifica a transcrição byte-idêntica em `r3/scripts/originals/`. A correspondência deste registro está em `sdd/tasks/VARREDURA-20261204/r3/governance/script-dependent-retomada.json`. Essas referências documentam preservação; não constituem novo aceite dos critérios.
+
+### 8. Validação
+
+#### Observações vigentes da retomada
+
+| AC | Critério (SHA-256) | Método executado | Inputs | Resultado observado | Estado |
+|---|---|---|---|---|---|
+| AC-02 | `70434723be9f2bdfa4446763a1cf6ff235fb9b38bf52c0e2b819b9a4fa1eadc5` | Retomada documental pelo mapa nominal de scripts alterados e conferência dos originais preservados; nenhuma reobservação funcional | — | Scripts históricos I-18, I-19, I-28 mudaram; seus bytes originais conferem com os hashes registrados e permanecem em VARREDURA r3. Reobservar o critério sobre as fontes atuais antes de decidir novamente | UNVERIFIED |
+
+As linhas UNVERIFIED registram ausência de reobservação sobre as fontes atuais. As reprovações e aprovações anteriores continuam preservadas com seu domínio e seus inputs originais. Critérios sem dependência identificada conservam suas observações e limites anteriores.
+
+#### Observações substituídas por alteração de scripts (obsoletas)
+
+Cópias literais das linhas anteriormente efetivas, conservadas também nas camadas de origem. A preservação dos bytes anteriores não recompõe os comandos nem renova suas conclusões.
+
+| AC | Critério (SHA-256) | Método executado | Inputs | Resultado observado | Estado |
+|---|---|---|---|---|---|
+| AC-02 | `70434723be9f2bdfa4446763a1cf6ff235fb9b38bf52c0e2b819b9a4fa1eadc5` | Reobservação independente de corpus, grafo, fontes/logs/efeitos neutros e bytes/contas de admissão; inspeção de Cargo e notices sem recompor build | I-02, I-06, I-07, I-08, I-09, I-10, I-11, I-12, I-13, I-14, I-15, I-16, I-17, I-18, I-19, I-20, I-21, I-22, I-23, I-24, I-25, I-26, I-28 | 83 payloads, 159 deps Linux, seis casos neutros e limites 128 MiB/128 MiB+1 sustentados; notice iced_tiny_skia 0.14.1 exato ausente impede congelamento pronto | INCONCLUSIVE |
+
+### 9. Fechamento
+
+- Documentação: retomada dos critérios dependentes registrada; evidências, caminhos, hashes e critérios anteriores preservados.
+- `sdd/project.md`: integração do estado atual a cargo do escritor de VARREDURA; esta revisão não executa novo aceite funcional.
+- Inputs da seção 8 alterados no fechamento: nenhum hash ou caminho histórico renovado; observações dependentes sucedidas por UNVERIFIED sem novos inputs de aceitação.
+- Checks de governança: conferência de originais, mapeamento de dependências e integridade do prefixo histórico passaram; `validate.py --root . --task PREFLIGHT-PERSISTENCIA-20261201 --matrix` e `sddtask.py evidence --root . --task PREFLIGHT-PERSISTENCIA-20261201 --check --require-all` passaram com exit 0. A conferência nominal registra formato, critérios e hashes vigentes; não recompõe comandos nem aprova critérios UNVERIFIED. Nenhum check global ou nova sessão independente foi iniciado nesta revisão.
+- Pendências: executar reobservação independente qualificada dos critérios UNVERIFIED com fontes atuais, oráculos e configuração identificados; conservar as limitações funcionais e a auditoria externa pendentes.
+- Estado final: incompleta — retomada documental aplicada; não há nova conclusão funcional.

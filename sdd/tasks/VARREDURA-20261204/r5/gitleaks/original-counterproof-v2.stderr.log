@@ -1,0 +1,45 @@
+test_exact_pair_passes (__main__.ManifestExceptionTests.test_exact_pair_passes) ... FAIL
+test_independent_line_mutations_are_detected (__main__.ManifestExceptionTests.test_independent_line_mutations_are_detected) ... ok
+test_manifest_hashes_match_current_rust_bytes (__main__.ManifestExceptionTests.test_manifest_hashes_match_current_rust_bytes) ... ok
+test_new_synthetic_secret_is_detected_in_allowed_file (__main__.ManifestExceptionTests.test_new_synthetic_secret_is_detected_in_allowed_file) ... FAIL
+test_original_policy_detects_both_occurrences (__main__.ManifestExceptionTests.test_original_policy_detects_both_occurrences) ... ok
+test_path_mutation_detects_both (__main__.ManifestExceptionTests.test_path_mutation_detects_both) ... ok
+test_policy_preserves_195_entries_and_defaults (__main__.ManifestExceptionTests.test_policy_preserves_195_entries_and_defaults) ... FAIL
+
+======================================================================
+FAIL: test_exact_pair_passes (__main__.ManifestExceptionTests.test_exact_pair_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/scripts/tests/test_gitleaks_manifest_exceptions.py", line 84, in test_exact_pair_passes
+    self.assertEqual(scan(reviewed_lines()), (0, []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (1, [{'RuleID': 'generic-api-key', 'Descri[1047 chars]2'}]) != (0, [])
+
+First differing element 0:
+1
+0
+
+Diff is 1330 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_new_synthetic_secret_is_detected_in_allowed_file (__main__.ManifestExceptionTests.test_new_synthetic_secret_is_detected_in_allowed_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/scripts/tests/test_gitleaks_manifest_exceptions.py", line 113, in test_new_synthetic_secret_is_detected_in_allowed_file
+    self.assertEqual(len(findings), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 1
+
+======================================================================
+FAIL: test_policy_preserves_195_entries_and_defaults (__main__.ManifestExceptionTests.test_policy_preserves_195_entries_and_defaults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/scripts/tests/test_gitleaks_manifest_exceptions.py", line 60, in test_policy_preserves_195_entries_and_defaults
+    self.assertEqual(len(current["allowlists"]), 197)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 195 != 197
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.610s
+
+FAILED (failures=3)

@@ -1,0 +1,42 @@
+{
+  "name": "wayland_helpers",
+  "required_when": {
+    "backend": "wayland",
+    "mode": "journey"
+  },
+  "public_function": "checked_wayland_helpers(artifact, binary)",
+  "fields": [
+    "local-task",
+    "task-oracle",
+    "held-task-oracle"
+  ],
+  "binding_fields": [
+    "path",
+    "sha256"
+  ],
+  "path_rule": "Exactly str(selected_app.with_name(helper_name)); no fallback or extra helper",
+  "selected_app_rule": "native_app_binary when present in journey, else app_binary",
+  "checks": [
+    "canonical /tmp path",
+    "no symlink or traversal",
+    "protected experiment ancestors owned by current uid",
+    "regular file owned by current uid",
+    "no group/other write",
+    "no setuid/setgid",
+    "owner executable and os.access X_OK",
+    "SHA-256 equality"
+  ],
+  "effects_order": [
+    "main validates before output.mkdir, runpy, runtime helpers and processes",
+    "direct journey validates app and all helpers before fixture bin_dir.mkdir",
+    "each source is revalidated immediately before its hard link",
+    "app and helper bindings revalidated in finally after probe",
+    "main repeats postcheck after successful runtime teardown"
+  ],
+  "compatibility": "Only new Wayland journey artifacts require additive pins. Old artifacts remain intact. X11 paths and Wayland matrix do not require helper map.",
+  "limits": [
+    "No resistance claim against arbitrary process of same uid",
+    "Direct D14 historical producer inspected structurally, never executed in checkout",
+    "F0 producer exercised in disposable filesystem with mocked build subprocesses"
+  ]
+}

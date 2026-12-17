@@ -1,0 +1,102 @@
+[
+  {
+    "command": [
+      "python3",
+      "-B",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py"
+    ],
+    "environment_overrides": {},
+    "exit": 0,
+    "stdout": "tests-final-v2.stdout",
+    "stderr": "tests-final-v2.stderr"
+  },
+  {
+    "command": [
+      ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+      "check",
+      "--config",
+      "scripts/config/native/ruff/ruff.toml",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/method.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py",
+      "/tmp/readonly-preservation-40b8rjzi/model.py",
+      "/tmp/readonly-preservation-40b8rjzi/0-current-helpers.py",
+      "/tmp/readonly-preservation-40b8rjzi/0-original-helpers.py",
+      "/tmp/readonly-preservation-40b8rjzi/1-current-helpers.py",
+      "/tmp/readonly-preservation-40b8rjzi/1-original-helpers.py",
+      "/tmp/readonly-preservation-40b8rjzi/2-current-helpers.py",
+      "/tmp/readonly-preservation-40b8rjzi/2-original-helpers.py",
+      "/tmp/readonly-preservation-40b8rjzi/3-current-helpers.py",
+      "/tmp/readonly-preservation-40b8rjzi/3-original-helpers.py"
+    ],
+    "environment_overrides": {},
+    "exit": 0,
+    "stdout": "ruff-final-v2.stdout",
+    "stderr": "ruff-final-v2.stderr"
+  },
+  {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "bandit",
+      "--quiet",
+      "--configfile",
+      "scripts/config/native/bandit/bandit.yaml",
+      "--ini",
+      "scripts/config/native/bandit/bandit.ini",
+      "--ignore-nosec",
+      "-f",
+      "json",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/method.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py",
+      "/tmp/readonly-preservation-40b8rjzi/model.py"
+    ],
+    "environment_overrides": {
+      "PYTHONPATH": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/bandit",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "XDG_CONFIG_HOME": "/home/rodrigo/.config",
+      "XDG_CACHE_HOME": "/home/rodrigo/.cache"
+    },
+    "exit": 1,
+    "stdout": "bandit-focal-v2.stdout",
+    "stderr": "bandit-focal-v2.stderr"
+  },
+  {
+    "command": [
+      ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/opengrep",
+      "scan",
+      "--config",
+      "scripts/rules/opengrep/ox.yml",
+      "--config",
+      "scripts/rules/opengrep/rust.yml",
+      "--json",
+      "--disable-version-check",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d13.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_d14.py",
+      "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/run_diagnostic.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/method.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/test_preservation.py",
+      "sdd/tasks/VARREDURA-20261204/r10/r5-preservation/prepare_readonly.py",
+      "/tmp/readonly-preservation-40b8rjzi/model.py"
+    ],
+    "environment_overrides": {
+      "XDG_CONFIG_HOME": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/opengrep-config",
+      "XDG_CACHE_HOME": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/opengrep-cache",
+      "SEMGREP_SEND_METRICS": "off"
+    },
+    "exit": 0,
+    "stdout": "opengrep-focal.stdout",
+    "stderr": "opengrep-focal.stderr"
+  }
+]

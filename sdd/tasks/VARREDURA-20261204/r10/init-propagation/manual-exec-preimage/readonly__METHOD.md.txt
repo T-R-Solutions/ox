@@ -1,0 +1,19 @@
+# Método de observação
+
+Material: backend-source.py.txt conserva os bytes da fonte indicada no manifesto.
+init-extract.py.txt contém somente reserve_evidence, run e o corpo do ramo init
+como função independente. readonly_method.extract permite recompor esse recorte
+com AST sem importar ou executar o módulo de origem.
+
+O observador pode fornecer seus próprios globals a bind, ou usar memory_adapter.observe
+com bytes da fonte e uma sequência de respostas inteiras ou OSError simulados.
+O modelo representa destinos, reservas, streams, snapshot e filhos em memória.
+observe devolve chamadas, bytes, streams, snapshot, resultado e exceção capturada
+(OSError ou SystemExit); outras exceções escapam do adaptador. Não há asserções
+ou vereditos incorporados. Para repetir a operação sobre o mesmo estado, chamar
+state.namespace['init'](). Nenhum subprocesso, arquivo ou ambiente real é consultado
+durante observe; a leitura inicial dos bytes do material cabe ao observador.
+
+Os exemplos modelados não demonstram execução nativa, sinais físicos, durabilidade,
+proteção contra escritores de mesmo UID, Cargo, Rustfmt ou GUI. O observador deve
+examinar a adequação do modelo e pode extrair e testar a fonte por método próprio.

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import importlib.util\nfrom pathlib import Path\nimport sys\nimport unittest\npath = Path(sys.argv[1])\nspec = importlib.util.spec_from_file_location(\"capture_type_regression\", path)\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\nmodule.SUBJECT = path.with_name(\"run_checks_r10.name-guard-v1.py.txt\")\nsuite = unittest.TestSuite([module.CaptureNamesTests(\"test_string_subclasses_are_refused_without_parser_operators_or_io\")])\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nraise SystemExit(int(not result.wasSuccessful()))\n",
+    "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r24/candidates/test_capture_r10_names.py"
+  ],
+  "cwd": "/tmp/ox-r24-capture-types-6edo6cwy",
+  "exit": 1,
+  "expected_exit": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "bdbb9161b6c1388954c9f4cb3771b78078c44b56469552daf46f0f0f3a27eabd",
+  "method": "Run only the in-memory subclass rejection contract against retained v1; parser and source/output I/O protected by failure sentinels.",
+  "limits": [
+    "No output path redirection, historical main, scanner or child executed.",
+    "Rejection of v1 remains distinct from the current six passing contracts."
+  ]
+}

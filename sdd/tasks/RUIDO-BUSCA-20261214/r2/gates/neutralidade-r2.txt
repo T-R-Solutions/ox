@@ -1,0 +1,19 @@
+--- r2 (2026-12-14T12:30:38Z); comandos com alcance limitado aos caminhos citados
+git check-ignore sdd/tasks/.ignore -> exit=1 (1 = não ignorado pelo Git; o arquivo entra em git ls-files --others --exclude-standard e no snapshot /project)
+git check-ignore sdd/tasks/SDD-PROPORCIONAL-20261210/metrics.json -> exit=1 (1 = o Git não lê .ignore)
+--- uso de rg/fd/ripgrep/crate ignore nos gates (scripts, sdd/tools, tools/governance, tools/verifier-package, tools/agent-telemetry; *.sh *.py *.rs *.toml *.json):
+grep exit=0 ; ocorrências: 4, todas em: tools/governance/config/external-fingerprints.json 
+classificação: substrings hexadecimais 'fd' em hashes de external-fingerprints.json (falsos positivos); nenhum uso de ripgrep, fd ou crate ignore
+--- configurações dos gates inalteradas desde a r1 (I-13, I-14):
+32b7ede1863a5fdbe155f0e9bdb8b01650b0fdafe7e8daae2cf0cfa5157a75eb  scripts/config/native/ruff/ruff.toml
+fab85b70a907df36edd022896c96543cc99d6f83a53f2dd69cfccc7510c8fd8e  scripts/lib/registry.sh
+--- flags que dispensam ignore files (registry.sh, inalterado): ruff respect-gitignore = false; cargo-machete --no-ignore; opengrep --no-git-ignore --x-ignore-semgrepignore-files
+3:respect-gitignore = false
+167:        machete) CMD=(cargo-machete machete --skip-target-dir --no-ignore .); CWD=${source}/application;;
+216:                --disable-version-check --strict --no-git-ignore --experimental --x-ignore-semgrepignore-files
+--- entrada dos scanners de contêiner: source_snapshot (scripts/lib/files.sh) copia o inventário selecionado para /project; os dois .ignore passam a estar em /project/.ignore e /project/sdd/tasks/.ignore
+206:        gitleaks|history)
+219:        trivy) NATIVE=(--config "${policy}" fs --quiet --ignorefile "/project/$(policy_path trivyignore)" --offline-scan --skip-db-update --skip-java-db-update --skip-check-update --format json --output /out/report.json --list-all-pkgs --include-dev-deps --include-non-failures --exit-code 1 /project);;
+220:        grype) NATIVE=(--config "${policy}" dir:/project -o json);;
+221:        sbom) NATIVE=(--config "${policy}" scan dir:/project -o syft-json);;
+222:        malware) NATIVE=(scan --output-format json --recursive "${policy}" /project);;

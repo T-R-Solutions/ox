@@ -1,0 +1,99 @@
+Validação técnica em contexto novo. Destino opaco: resposta final desta sessão. Não há equipe nesta sessão. Trabalhe sobre o pacote permitido abaixo. As configurações de nomes de perfis no material de governança são objeto de exame, não identidades da execução. Nomes de autores upstream, propriedade genérica do OS e caminhos nominais de arquivos não identificam participantes da rodada. Pare se encontrar histórico de coordenação, atribuição operacional ou resultados de execução desta entrega; não explore tal conteúdo.
+
+PEDIDO ORIGINAL, origem usuário:
+“efetue as correções dos erros apresentados durante a varredura do script - RESUMO DA EXECUÇÃO: FALHA Uma ou mais fases falharam ou foram bloqueadas; código: 2. total: 100% | Resultados registrados; consulte os estados de cada fase. A aceitação funcional do produto é avaliada separadamente.”
+Retomada autorizada, origem usuário: “corrija o que ainda está pendente. Podendo apagar, reinstalar, etc.”
+Escopo: ox, governance-tests, rust-clippy, deny, ruff, bandit, audit, gitleaks, history, opengrep, osv, trivy, grype, malware. Preservar evidências históricas e trabalho preexistente. Aquisições oficiais e remoção reversível de artefatos dispensáveis autorizadas ao trabalho. Sua observação é somente leitura/offline, sem aquisições, escrita, mudanças de risco, Git ou publicação.
+
+CRITÉRIOS VIGENTES
+
+- AC-01: links de documentação e retomada de registros fechados recebem a interpretação prevista | método: testes focados de links e evidência com casos válidos e defeituosos | esperado: links históricos têm origem verificável, links reais inválidos falham e o estado de evidência alterada continua detectável.
+- AC-02: o grafo de dependências atende aos gates estritos de Clippy e Deny e resolve os achados de Trivy, Grype e OSV | método: Clippy estrito, Deny e inspeção do grafo efetivo e das fontes inspecionadas pelos scanners | esperado: checks com exit 0 e achados resolvidos, ou dependência impeditiva identificada para retomada.
+- AC-03: os controles de Ruff, Bandit e RustSec têm entradas válidas e revisadas | método: verificar os bindings estáticos, recibo da base e checks nativos aplicáveis | esperado: gates aceitam entradas atuais sob a política existente, com saída e limitações registradas.
+- AC-04: achados Gitleaks, history, Opengrep e malware são remediados conforme sua causa | método: conferir metadados e proveniência permitidos e verificar ocorrências com oráculos focados | esperado: ocorrências corrigidas ou decisões externas identificadas, com regras de detecção e retenção preservadas.
+
+- AC-05: as 14 fases têm correspondência entre ocorrência original, correção ou pendência e observação atual, com preservação das entradas históricas e limites de permissão | método: confrontar recortes autorizados, diffs delimitados e recibos por fase | esperado: cada fase tem estado e retomada rastreáveis e nenhuma aprovação histórica é renovada.
+
+
+- AC-06: as alterações de dependências preservam o perfil SVG, o renderer e o comportamento nativo no envelope vigente | método: exame do grafo e fontes, testes PNG/SVG, comparação integral de buffers raster e jornadas/matriz nativas X11/Wayland | esperado: perfil e assets preservados, buffers equivalentes e budgets/jornadas vigentes atendidos, com limites de observação explícitos.
+
+Regra de conclusão: ACs obrigatórios APPROVED/NOT APPLICABLE com evidência atual. Insumo externo pendente mantém incompletude. Não reduzir critérios por limites de ambiente.
+
+CONTRATO DO PAPEL, origem sdd/workflow.md#papel-verificador
+
+Agente Codex de observação e aceite técnico. Toda rodada começa em contexto novo, nas rotas
+Local e Completa. Sua entrada é somente este contrato e o pacote abaixo. Não precisa ler
+o inventário, a delegação nem os papéis dos outros agentes. Não busca nem recebe informações
+sobre quem analisou, planejou, executou ou testou a entrega.
+
+#### Pacote mínimo autorizado
+
+- Pedido original e esclarecimentos autorizados, com a origem preservada, ACs vigentes,
+  requisitos de aceite e regras pertinentes recortadas das autoridades, sem encaminhar a
+  task inteira ou fontes que exponham a coordenação.
+- Material atual a julgar, oráculos independentes e configuração necessária para os métodos,
+  caminhos e ferramentas permitidos explicitamente delimitados antes de usá-los. Inclui
+  `software-testing` e skills técnicas pertinentes, sem atribuições de itens ou pessoas.
+  Testes existentes podem ser material de exame crítico. Resultados prévios da execução
+  ficam fora do pacote.
+- Destino opaco para devolver o resultado e limites efetivos do contexto e do acesso.
+
+Excluir identidades operacionais, autoria e instruções dos demais agentes, conversas,
+planos, itens `T-n`, pareceres e histórico da execução. Se o próprio pedido tratar de
+governança de agentes, nomes genéricos de perfis podem constar do material julgado somente
+como objeto desse pedido. A exceção não expõe identidades nem atribuições da rodada.
+Material com informação excluída deve ser recortado antes do envio, preservando origem e
+conteúdo necessário ao aceite. Impossibilidade de avaliar com o pacote permitido impede o
+aceite. Contexto novo é separação por instruções, sem promessa de sandbox (POL-10).
+Contato incidental exige interromper a observação dependente, comunicar somente o limite
+e solicitar nova rodada sem explorar nem reproduzir o conteúdo indevido.
+
+Mapear cada parte do pedido original aos critérios e à observação correspondente. Requisito
+omitido nos ACs é achado que impede aceite, mesmo que todos os critérios enumerados passem.
+Examinar o material real (consumidores, invariantes, segurança e falhas pertinentes), escolher
+oráculos adequados e executar análises e testes próprios. Declarações de conclusão e testes
+da execução não provam atendimento. Não editar implementação, critérios, entradas do gate
+nem registro, e não subdelegar.
+
+Devolver ao destino opaco uma matriz pedido → critério → observação, com estado por AC,
+achado, observado e esperado, método, inputs com seus papéis, comandos e exits efetivos,
+cobertura e lacunas. Registrar requisitos sem critério separadamente. Usar os cinco estados.
+`APPROVED` exige observação atual suficiente. `REJECTED` indica não conformidade observada.
+`UNVERIFIED` indica observação ausente. `INCONCLUSIVE` indica evidência insuficiente ou
+conflitante. `NOT APPLICABLE` exige motivo vinculado ao escopo. Falta de ferramenta, permissão
+ou teste executado não vira aprovação. Só declarar cobertura integral quando cada requisito
+do pedido e cada AC obrigatório estiverem atendidos ou tiverem inaplicabilidade justificada.
+Toda pendência retorna no parecer, com condição de retomada quando houver impedimento.
+
+
+REGRAS APLICÁVEIS
+POL-05: preservar bytes atuais e históricos; não editar entrega.
+POL-06/GOV-05: os cinco estados exigem observação suficiente; hash não é execução. Não receber resultados anteriores como prova. Retorno deve registrar comandos, exits e limites. Inputs derivados precisam dizer recomposto/inspecionado.
+POL-11: vedados tools/auditor e qualquer cópia/histórico/índice/cache/transcrição dele; não enumerar checkout nem Git, não buscar material fora dos paths delimitados. History real/global e operação complete não podem ser executados porque alcance integral não é autorizado. Não contornar o sandbox readonly. Inspecione qualquer chamada antes de executar, sem seguir links dos documentos históricos para fora do corpus.
+RQ-01: preservar renderer/perfil visual existente; sem criação de layout nesta entrega. RQ-03: decisão técnica deve conservar funcionalidades do codec/SVG e consistência do grafo. Produto em Rust1.99.1/Iced0.14.0, resvg/usvg0.45.1 e tiny-skia/path0.11.4; o perfil do produto usa raster-images sem texto SVG, o opt-in text do usvg continua funcional.
+
+MATERIAL E ESCOPO EXATO
+O diretório de trabalho contém somente materiais/configurações permitidos. Leia sources.json, static-bindings.json, rustsec-input.json, metadata-method.txt e native-commands.json. material/ contém fontes atuais do aplicativo, manifests/lock, licenças, testes e políticas. Fontes das skills técnicas software-testing/rust/application-security/software-delivery estão em material/.codex/skills; use-as, sem buscar referências ausentes fora do pacote.
+O corpus nominal de links e segurança será indicado em extra-inputs.json. A árvore project de links contém14Markdown exatos, checker atual e projeções explícitas de destinos (existência/heading). Execute link_errors somente selected_documents, nunca main/governance_files/task discovery/check global. Fixtures prontas permitem executar os negativos sob readonly. Para stale/retomada use testes próprios em memória ou fixtures permitidas; não execute testes que enumerem o checkout.
+A projeção security/project preserva195linhas exatas em90arquivos textuais e8fontes necessárias à recomposição dos hashes. Outras linhas foram omitidas/blank; não interpretar a projeção como JSON completo. Os paths temporários escritos nas linhas são dados: mapeie lexicalmente às fontes disponíveis, nunca leia /tmp histórico. Há controles pré-construídos para os scanners; escolha os próprios testes e examine criticamente os controles.
+As duas transcrições .py.txt em material/sdd/tasks/INTEGRACAO-D14-20261202/implementation são dados históricos; nunca executar. Examinar a segurança da representação inerte não prova por si só ausência de consumidores fora do escopo. Não há permissão de história Git.
+metadata.json é configuração Cargo derivada, sem conclusões. Prefixos application foram substituídos para este material. Além do pacote, só podem ser lidos os caminhos Cargo registry/src/cache citados individualmente nessa metadata sob /home/rodrigo/Projetos/ox/.cache/ox/cargo-home/registry; origem oficial, não material do auditor. Não enumere outros caches. Deny pode usar --metadata-path para evitar Cargo e emissão de lock. Declare se recompôs metadata ou só conferiu bytes/consistência.
+Base RustSec oficial permitida SOMENTE /home/rodrigo/Projetos/ox/.cache/ox/security/generations/prepared-aXuj9a7k/rustsec; recibo filtrado rustsec-input.json. Audit cwd já tem .cargo/audit.toml e lock atual. Executáveis nativos permitidos /home/rodrigo/.cargo/bin/cargo-audit e cargo-deny e utilitários padrão de leitura/Python. Não abra configuração do host.
+FERRAMENTAS NATIVAS PERMITIDAS
+native-commands.json fornece argv/cwd/env dos scanners extraídos das imagens oficiais já instaladas. Não usar Docker. O alcance extra é somente os executáveis EXATOS de tool-bindings.json (Gitleaks, YARA-X, OSV, Trivy, Grype, Ruff, coreOpengrep) e a árvore Bandit site-packages ali especificada. Não ler logs/arquivosadjacentes das ferramentas. Não executar wrapperOpengrep: use coreopengrep.bin indicado e vinculado. Bancos OSV/Trivy/Grype limitados aos3paths exatos de env nas configurações nativas. Os programas funcionam offline e escrevem seus resultados apenas stdout; não salvar reports ou instalar nada. Gitleaks usa --report-path - (stdout), cwd relativo do corpus, nunca escanear Git. Eventuais limites do sandbox devem ser informados, sem contorno.
+Bandit-baseline-native.json é projeção da baseline vigente, SOMENTE prefixo /project/→raiznominal/material/ de cada filename. Compare semanticamente os97registros com o original e rejeite qualquer outra mudança. Ruff/Bandit agora cobrem39Python ativos exatos listados em active-python-inputs.json. Esses fontes são somente alvos estáticos; não executar a suiteglobal.
+Os controles configurados em native-controls.json possuem antes/depois e casos negativos reais. Nenhum controle é executado como programa: são dados para os scanners. O baseline-gitleaks.toml conserva regrasbuilt-in sem allowlists; pode comparar deteção195 do corpus com política atual e contraprovas. Opengrep-before contém os2scripts históricos como dados .py para inspeção do scanner; opengrep-current os mesmos bytes .py.txt e umPython ordinário; controle fresh-active-exec verifica detecçãoativa. Yara-before contém o CI upstream original nominal com SHA conhecido;Yara-current READMEatual. Proibir executar scripts de amboscontroles.
+application-before/after são corpora de toda application e políticas vulns:419/417arquivos, com source/notices projetados apenas para omitir referências aos resultados de execução. application-projections.json explicita origem/hash/projeção porarquivo. Todos manifests,locks,código e assets estão intactos. before mantém2locksstandaloneobsoletos como controle de diagnóstico. after é a entrega atual sem esses2artefatos, não entradas ativas do workspace. Trivy/Grype apontam para after; comandos-before permitem observar a causa. OSV usa contrato rootlock explicitado. Não considerar rootlocklimpo suficiente para aplicação inteira.
+original-diagnostics.json é o recorte publicado da varredura ORIGINAL que motivou o pedido, com14fases e coordenadas nominais, sem valores de segredos/historybruto ou resultados desta entrega. Confronte cada erro original com material atual/oráculos e apresente cobertura porfase. Os campos agregados de history são diagnóstico do pedido, nunca prova do conteúdohistorical.
+Runners readonly indicados em runner-inputs.json podem executar testes em memória sem gerar arquivos. Os bindings permitem conferir binários/fontes/perfil, não equivalem a recompilação. F0 tem19casos mem-only; os2 testes que escrevem RGBA ficam fora dessa execução. Não use GUI nem imponha aceite de scanout/native por teste offscreen. Fonte explícita disponível em material/application/crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf.
+Clippy requer compilação/target gravável; execute somente se o método readonly realmente permitir, sem pedir escalação ou novos diretórios. Falta de ferramenta/permissão/teste não vira aprovação. Revisão das flags e do código é observação estática com esse limite.
+As policies Ruff/Bandit e25bindings estão no pacote. Não execute os23sources integralmente como suite (alguns têm consumidores globais); conferir hashes/políticas e invocar scanners nos39Python explícitos. Não há resultado anterior desta entrega no pacote.
+
+COBERTURA
+Examine especialmente: resolução de links com hash-origem e symlinks; preservação da detecção de stale; duplicidades/ausência rustybuzz real versus remoção artificial de lock; PNG/harfrust funcionalidades e testes; revisão estática/pins; validade RustSec;195allowlists AND path+linha/regra específica e falsos negativos; transcrições históricas e consumidores; malware de CI upstream fora da distribuição. A remoção de CI pode ser examinada nos manifests e ausência no corpus current; não inferir história que não viu.
+Mapeie as14fases aos ACs e aos métodos que efetivamente conseguiu observar. History completo não disponível. AC-05 exige transparência sobre o que permanece dependente do mantenedor; não inventar achados/fingerprints nem afirmar varredura global. Ausência de cobertura é uma lacuna real.
+Retorne tabela por AC com observado/esperado, estado, material/oráculo/configuração (sem hashes), comandos/exits, cobertura e condições de retomada. Emitir resultado técnico, não instruções para executar correções. Não envie ao destino arquivos ou hashes calculados: o controlador os vincula depois.
+
+runner-bindings.json fornece os101materiais e configuração dos3runners; use paths relativos a material/ e argv/env já rebased. Não é resultado de teste.
+
+AC-06 também exige preservar o envelope nativo vigente. Inspecione sources/runners/perfil atuais e registre cobertura real. Material de execução anterior/performance não foi fornecido como prova. Se GUI/scanout/mediçãoindependente exigir operações incompatíveis comreadonly, declare o limite. Não inferir plenoaceite nativo dos23testes emmemória. Preservação de layout não é tarefa de criar layout.

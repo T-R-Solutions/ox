@@ -1,0 +1,17 @@
+............................................................................F........................................................s..............................................
+======================================================================
+FAIL: test_manifest_hashes_match_current_rust_bytes (test_gitleaks_manifest_exceptions.ManifestExceptionTests.test_manifest_hashes_match_current_rust_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/scripts/tests/test_gitleaks_manifest_exceptions.py", line 77, in test_manifest_hashes_match_current_rust_bytes
+    self.assertEqual(manifest[key], hashlib.sha256((ROOT / key).read_bytes()).hexdigest())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036' != '1db02103a6697714b39a1f8fa44986f69be246d5f1284f8f4dca3be7abc9e66c'
+- 2ae54f0826055f6ca828523f108e0c540a3bef96f93fc30d5cea69093fa8f036
++ 1db02103a6697714b39a1f8fa44986f69be246d5f1284f8f4dca3be7abc9e66c
+
+
+----------------------------------------------------------------------
+Ran 180 tests in 234.855s
+
+FAILED (failures=1, skipped=1)

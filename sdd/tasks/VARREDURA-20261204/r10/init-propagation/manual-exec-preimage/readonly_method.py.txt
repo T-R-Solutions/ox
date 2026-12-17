@@ -1,0 +1,40 @@
+"""Extract selected definitions and init statements; never execute a full module.
+
+The caller supplies all globals, including filesystem and child-process adapters.
+This method performs no IO and assigns no verdict to the supplied source.
+"""
+
+import ast
+import copy
+
+
+def extract(source):
+    tree = ast.parse(source)
+    functions = {
+        node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)
+    }
+    main = functions['main']
+    branch = main.body[1]
+    if not (
+        isinstance(branch, ast.If)
+        and isinstance(branch.test, ast.Compare)
+        and ast.literal_eval(branch.test.comparators[0]) == 'init'
+    ):
+        raise ValueError('Expected the init action branch')
+    init = ast.FunctionDef(
+        name='init', args=ast.arguments(
+            posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[],
+        ), body=copy.deepcopy(branch.body), decorator_list=[],
+    )
+    module = ast.Module(body=[
+        copy.deepcopy(functions['reserve_evidence']),
+        copy.deepcopy(functions['run']), init,
+    ], type_ignores=[])
+    return ast.unparse(ast.fix_missing_locations(module)) + '\n'
+
+
+def bind(source, namespace):
+    """Bind extracted code to caller-owned globals; the init body is not called."""
+    projection = extract(source)
+    exec(compile(projection, '<init-projection>', 'exec'), namespace)
+    return namespace

@@ -1,0 +1,98 @@
+{
+  "scope": "T-18 extension to the D14 preserve-lock two-phase consumer",
+  "sources": [
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+      "sha256": "d047dd1f4ee3979d3a2b97a57a93d4fcae07120036ef5469ef2387fecf578820"
+    },
+    {
+      "path": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py",
+      "sha256": "f3951a6ee38f66eb7a5623452e5ae08fd8bf68f9d22d997b6a7e87f6351ac736"
+    }
+  ],
+  "preserved_originals": [
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/oxd14-build.py.txt",
+      "sha256": "d047dd1f4ee3979d3a2b97a57a93d4fcae07120036ef5469ef2387fecf578820"
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/oxd14-preserve-lock.py.txt",
+      "sha256": "b4829dc1f1e25c80e925df80e34dbac11e4db8d90600f8ed6dad41328fdd9175"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 -B sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py --source sdd/tasks/VARREDURA-20261204/r4/d14/phase2/oxd14-preserve-lock.py.txt -v",
+      "exit": 1,
+      "log": "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/original-tests-qualified.log",
+      "summary": [
+        "Ran 11 tests in 0.354s",
+        "",
+        "FAILED (failures=13, errors=9)"
+      ]
+    },
+    {
+      "command": "python3 -B sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py -v",
+      "exit": 0,
+      "log": "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/corrected-tests-qualified.log",
+      "summary": [
+        "Ran 11 tests in 0.232s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "command": "python3 -B sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py -v",
+      "exit": 0,
+      "log": "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/builder-regression.log",
+      "summary": [
+        "Ran 8 tests in 0.062s",
+        "",
+        "OK"
+      ]
+    }
+  ],
+  "ruff": {
+    "exit": 0,
+    "report": "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/ruff-final.json",
+    "findings": 0,
+    "targets": [
+      "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+      "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-preserve-lock.py",
+      "sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py",
+      "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/test_phase_transition.py"
+    ]
+  },
+  "bandit": {
+    "exit": 1,
+    "report": "sdd/tasks/VARREDURA-20261204/r4/d14/phase2/bandit-final.json",
+    "errors": 0,
+    "by_rule": {
+      "B404": 1,
+      "B108": 3,
+      "B603": 1
+    },
+    "scope": "same four sources as Ruff, --ignore-nosec, no baseline or suppression added"
+  },
+  "preservation": [
+    "All eleven new output names and the initial binary archive directory are checked before changing the lock or initial artifacts.",
+    "The initial receipt and diff are preserved under distinct names using exclusive hard links. SHA-256 and inode identity are checked before the old canonical name is removed.",
+    "The four initial binaries are preserved into an exclusively created archive directory before the final phase changes Cargo.lock.",
+    "The final receipt retains the build-normal-freeze.json consumer name and is created exclusively.",
+    "Metadata/build failures retain initial inputs, phase logs and failure receipts. Repeated execution with the same output set refuses without replacing evidence."
+  ],
+  "recovery": [
+    "Retain the failed package unchanged, including build-resolver-lock.snapshot, build-lock-initial-resolver.diff, build-normal-initial-resolver-freeze.json and normal-initial-resolver binaries.",
+    "In a fresh qualified experimental package, restore the initial lock, diff and binary bytes from these preserved inputs. Bind new APP/OUT/FROZEN locations and re-observe the initial freeze to record the relocated paths.",
+    "Run the preserved-lock phase against that fresh package. The regression test performs this recovery after both metadata and build failures and compares every file of the failed package before and after.",
+    "The canonical historical scripts use fixed root locations. Automatic relocation or in-place resumption is not implemented, and the failed canonical package must not be silently reused."
+  ],
+  "limits": [
+    "The regression loads the real module and real consumer entry point. Import-time historical scratch mkdir/lstat operations are replaced by controlled fixture state.",
+    "Cargo commands are replaced at the builder subprocess dependency by controlled real Python children. The test adapter uses the subprocess module already exported by the builder. Cargo/toolchain/native behavior remains unobserved by this test.",
+    "Hard-link preservation requires source and archive destination on the same filesystem. Failure preserves the source and previously archived bytes.",
+    "An interrupted preservation step can retain both source and archive names or a partially populated archive directory. It is retained for recovery instead of destructively rolled back.",
+    "The implementation checks source identities and bytes before unlink. The checks do not provide an operating-system lock against arbitrary external writers replacing a path between the final check and unlink.",
+    "Independent acceptance remains pending."
+  ]
+}

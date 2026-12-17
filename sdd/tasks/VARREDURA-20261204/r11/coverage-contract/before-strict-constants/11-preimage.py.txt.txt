@@ -1,0 +1,53 @@
+@contextmanager
+def reserve_evidence(paths):
+    identities = [os.path.abspath(path) for path in paths]
+    if len(set(identities)) != len(identities):
+        raise ValueError('Evidence destinations must be lexically distinct')
+    for path in paths:
+        if os.path.lexists(path):
+            raise FileExistsError(f'Preserving existing runner output: {path}')
+    with ExitStack() as stack:
+        yield [stack.enter_context(path.open('xb')) for path in paths]
+
+def run(name, command, destination=None):
+    start = time.monotonic()
+    paths = [OUT / f'{name}.log', OUT / f'{name}.json']
+    if destination is not None:
+        paths.append(destination)
+    with reserve_evidence(paths) as streams:
+        output, receipt = streams[:2]
+        if destination is None:
+            result = subprocess.run(command, cwd=APP, env=ENV, stdout=output, stderr=subprocess.STDOUT, check=False)
+        else:
+            result = subprocess.run(command, cwd=APP, env=ENV, stdout=streams[2], stderr=output, check=False)
+        record = dict(command=command, cwd=str(APP), exit=result.returncode, elapsed_seconds=time.monotonic() - start)
+        receipt.write((json.dumps(record, indent=2) + '\n').encode())
+    print(json.dumps(dict(name=name, **record)), flush=True)
+    return result.returncode
+
+def report():
+    return run('coverage-report', ['cargo', 'llvm-cov', 'report', '--locked', '--offline', '--json', '--skip-functions'], destination=OUT / 'coverage.json')
+
+def exports():
+    for mode, output in [('text', 'coverage-changed.json'), ('lcov', 'coverage-changed.lcov')]:
+        command = [ENV['LLVM_COV'], 'export', f'-format={mode}', f"-instr-profile={target / 'application.profdata'}", '-object', str(target / 'debug/examples/f0_measure'), '-skip-functions', '--sources', filename]
+        if run(f'coverage-changed-{mode}', command, OUT / output):
+            sys.exit(1)
+
+def consume():
+    coverage = json.loads((OUT / 'coverage.json').read_text())['data'][0]
+    changed_coverage = json.loads((OUT / 'coverage-changed.json').read_text())['data'][0]
+    per_file = next((file['summary'] for file in changed_coverage['files'] if file['filename'] == filename))
+    return (coverage['totals'], per_file)
+
+def init():
+    with reserve_evidence([OUT / 'environment.json']) as environment_outputs:
+        snapshot('sources-before')
+        data = dict(platform=platform.platform(), machine=platform.machine(), cpu_model=next((line.strip() for line in Path('/proc/cpuinfo').read_text().splitlines() if line.startswith('model name'))), environment={key: ENV.get(key) for key in ['CARGO_HOME', 'CARGO_TARGET_DIR', 'RUSTFLAGS', 'RUSTDOCFLAGS', 'CARGO_BUILD_JOBS', 'CARGO_INCREMENTAL']}, build_profile='dev; debug=0; tiny-skia opt-level=3 (application/Cargo.toml)', fixture_scope='controlled local Linux direct children; no GUI')
+        environment_outputs[0].write((json.dumps(data, indent=2) + '\n').encode())
+        code = run('toolchain', ['rustc', '-Vv'])
+        if code:
+            raise SystemExit(code)
+        code = run('cargo-version', ['cargo', '-V'])
+        if code:
+            raise SystemExit(code)

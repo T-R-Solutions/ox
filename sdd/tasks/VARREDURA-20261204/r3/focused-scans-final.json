@@ -1,0 +1,73 @@
+{
+  "python_inputs": 227,
+  "secret_scan_inputs": 522,
+  "changed_inputs_during_scan": [],
+  "results": [
+    {
+      "phase": "ruff",
+      "exit_code": 0,
+      "report_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "findings": 0,
+      "by_rule": {}
+    },
+    {
+      "phase": "bandit",
+      "exit_code": 1,
+      "report_sha256": "edbf4294cdfcfd3d82b981d92acf5f8812f9b8afe75fcbe2724edc900471034a",
+      "findings": 485,
+      "errors": 0,
+      "by_rule": {
+        "B404": 66,
+        "B607": 33,
+        "B603": 107,
+        "B108": 279
+      },
+      "by_severity": {
+        "LOW": 206,
+        "MEDIUM": 279
+      },
+      "scanned_python_files": 227
+    },
+    {
+      "phase": "opengrep",
+      "exit_code": 0,
+      "report_sha256": "497631d939a4a13dfdb392ec4b5e95d5e91842e40b4b8245343d99360e500c79",
+      "findings": 0,
+      "errors": 0,
+      "scanned_python_files": 227
+    },
+    {
+      "phase": "gitleaks",
+      "exit_code": 0,
+      "report_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "findings": 0,
+      "by_rule": {}
+    },
+    {
+      "phase": "yara",
+      "exit_code": 0,
+      "report_sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "findings": 0
+    }
+  ],
+  "run_directory": "/tmp/ox-r3-final-focused-ava90sng",
+  "input_manifest_sha256": "7b69759a57df734637afa901e81f401fb193fe9730a69d6e41e72c8c8c091f4f",
+  "scan_commands": {
+    "ruff": "/tmp/ox-r3-final-focused-ava90sng/ruff.command.json",
+    "bandit": "/tmp/ox-r3-final-focused-ava90sng/bandit.command.json",
+    "opengrep": "/tmp/ox-r3-final-focused-ava90sng/opengrep.command.json",
+    "gitleaks": "/tmp/ox-r3-final-focused-ava90sng/gitleaks.command.json",
+    "yara": "/tmp/ox-r3-final-focused-ava90sng/yara.command.json"
+  },
+  "prior_observation": "sdd/tasks/VARREDURA-20261204/r3/focused-scans.json",
+  "reason": "Cinco chamadas receberam caminhos absolutos dos executáveis já contratados. Nova coleta sobre fonte estabilizada.",
+  "scope": [
+    "Python em application/tools, docs/assets, scripts/tests, sdd/tools, tools/governance e nos conjuntos de execução F0/D14/PREFLIGHT e recibos r3.",
+    "Gitleaks e YARA-X também leram transcrições originais e recibos da revisão, conforme o manifesto de entradas da coleta."
+  ],
+  "limits": [
+    "Observação de execução em um recorte definido. Nenhum acesso a conteúdo bruto do histórico nem execução integral.",
+    "Baseline do Bandit conservada, com projeção de prefixos dos caminhos na cópia. Os 485 achados ficaram visíveis nos relatórios originais.",
+    "Aceite independente e reobservação dos ensaios antigos seguem pendentes."
+  ]
+}

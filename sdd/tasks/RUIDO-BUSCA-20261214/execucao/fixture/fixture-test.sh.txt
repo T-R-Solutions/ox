@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Teste de semântica do .ignore do Ox numa fixture sintética fora do checkout.
+# Uso: fixture-test.sh <caminho do .ignore> <binário multiplexado do ripgrep>
+# O ripgrep local é o embutido no Claude Code, chamado com argv0=rg. Nenhum acesso ao
+# checkout além da cópia do .ignore.
+set -u
+src_ignore=$1
+RG_BIN=$2
+rg() { ( exec -a rg "$RG_BIN" "$@" ); }
+F=$(mktemp -d)
+trap 'rm -rf "$F"' EXIT
+cd "$F" || exit 2
+git init -q .
+mk() { mkdir -p "$(dirname "$1")"; printf 'MARCADOR %s\n' "$1" > "$1"; }
+cp "$src_ignore" .ignore
+# Deve ficar OCULTO na busca ordinária
+hidden=(
+  sdd/tasks/X-20990101/r1/validation/run.stdout
+  sdd/tasks/X-20990101/r1/session.jsonl
+  sdd/tasks/X-20990101/r4/offscreen/frame.rgba
+  sdd/tasks/X-20990101/security/report.json
+  sdd/tasks/X-20990101/notes.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210/inventory.json
+  sdd/tasks/SDD-PROPORCIONAL-20261210/sub/deep.txt
+  scripts/config/native/gitleaks/gitleaks-history.ignore
+  scripts/config/native/bandit/bandit-baseline.json
+)
+# Deve continuar VISÍVEL
+visible=(
+  sdd/tasks/X-20990101.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210/preimages/sdd__workflow.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210/baseline.json
+  sdd/constitution.md
+  sdd/specs/fluxo.md
+  sdd/tools/validate.py
+  scripts/config/native/gitleaks/gitleaks.toml
+  scripts/config/native/bandit/bandit.ini
+  scripts/config/automation.json
+  application/crates/a/src/lib.rs
+  application/sdd/tasks/Y/z.txt
+  tools/agent-telemetry/tests/fixtures/a.jsonl
+  .codex/skills/prompt/SKILL.md
+  docs/design/tokens.json
+  AGENTS.md
+)
+for p in "${hidden[@]}" "${visible[@]}"; do mk "$p"; done
+fail=0
+check() { # $1 descrição, $2 esperado (0|1 = ausente|presente), $3 caminho, $4.. comando de listagem
+  local desc=$1 want=$2 path=$3; shift 3
+  local got=0
+  if "$@" 2>/dev/null | grep -qxF "$path"; then got=1; fi
+  if [[ $got == "$want" ]]; then echo "PASS $desc: $path"; else echo "FAIL $desc: $path (esperado $want, obtido $got)"; fail=1; fi
+}
+for p in "${hidden[@]}"; do
+  check "oculto (rg --files --hidden)" 0 "$p" rg --files --hidden -g '!/.git'
+  check "oculto (busca de conteúdo)" 0 "$p" rg -l --hidden -g '!/.git' 'MARCADOR'
+  check "recuperável (--no-ignore-dot)" 1 "$p" rg -l --hidden --no-ignore-dot -g '!/.git' 'MARCADOR'
+  check "recuperável (arquivo explícito)" 1 "$p" rg -l --with-filename 'MARCADOR' "$p"
+  check "Git não afetado (untracked)" 1 "$p" git ls-files --others --exclude-standard
+done
+for p in "${visible[@]}"; do
+  check "visível (rg --files --hidden)" 1 "$p" rg --files --hidden -g '!/.git'
+  check "visível (busca de conteúdo)" 1 "$p" rg -l --hidden -g '!/.git' 'MARCADOR'
+done
+# Raiz absoluta (forma usada por ferramentas que passam o diretório de trabalho)
+for p in "${hidden[@]}"; do
+  if rg --files --hidden -g '!/.git' "$F" | sed "s#^$F/##" | grep -qxF "$p"; then echo "FAIL raiz absoluta expõe: $p"; fail=1; else echo "PASS raiz absoluta oculta: $p"; fi
+done
+# Limitação documentada: busca enraizada em subcaminho `sdd` (ripgrep não aplica padrões com barra do .ignore pai)
+n=$(rg --files sdd | grep -c '^sdd/tasks/X-20990101/' || true)
+echo "INFO subcaminho sdd: $n arquivo(s) de evidência visíveis (limitação conhecida, não falha)"
+n=$(rg --files sdd/tasks | grep -c '^sdd/tasks/X-20990101/' || true)
+echo "INFO subcaminho sdd/tasks: $n arquivo(s) de evidência visíveis"
+echo "resultado: $([[ $fail == 0 ]] && echo PASS || echo FAIL)"
+exit $fail

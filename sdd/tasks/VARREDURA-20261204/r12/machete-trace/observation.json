@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/home/rodrigo/.cargo/bin/cargo-machete",
+    "machete",
+    "--skip-target-dir",
+    "--no-ignore",
+    "."
+  ],
+  "cwd": "/tmp/ox-machete-r12-vg11orsh/machete/source/application",
+  "pid": "15404",
+  "raw_trace_sha256": "56bb014bfd41e52a0a79e3bf291526b25e6c093f3da18b634cd6bad5c355b1a0",
+  "specific_lines": [
+    "105   execve(\"/home/rodrigo/.cargo/bin/cargo-machete\", [\"/home/rodrigo/.cargo/bin/cargo-machete\", \"machete\", \"--version\"], 0x55a086b09e90 /* 109 vars */) = 0",
+    "15404 chdir(\"/tmp/ox-machete-r12-vg11orsh/machete/source/application\") = 0",
+    "15404 execve(\"/home/rodrigo/.cargo/bin/cargo-machete\", [\"/home/rodrigo/.cargo/bin/cargo-machete\", \"machete\", \"--skip-target-dir\", \"--no-ignore\", \".\"], 0x55a086bdff40 /* 109 vars */) = 0"
+  ],
+  "other_trace_lines": 2,
+  "outputs": "/tmp/ox-machete-r12-vg11orsh/machete",
+  "native_exit": 0,
+  "state": "passed",
+  "bound_files": 414,
+  "selected": 513,
+  "bindings": 415,
+  "byte_bindings": [
+    {
+      "file": "assessment.json",
+      "sha256": "af4f0462e91f4450eb93a60426039ba61e90df45a25d510c9f70c62e0f9e5959"
+    },
+    {
+      "file": "command.json",
+      "sha256": "48e73ef0f923b85551f03ae6d4fc0b9f1ced4ea3e4132849a65ba4813c37bab6"
+    },
+    {
+      "file": "tool/process.json",
+      "sha256": "d37ef95339f59f140e806f4dd6ce0b460c8614ab9c110de7a5e311cd53e71dfd"
+    },
+    {
+      "file": "selected-inputs.json",
+      "sha256": "2772a1f5766b0d184a237619953f7d53f6ccc105fcf2fb00da3412c58d59e7bf"
+    }
+  ],
+  "correction": "The first probe used cargo-subcommand dispatch without a Cargo environment; standalone --version succeeded. The first trace parser treated two unassociated strace status lines as incomplete target calls. No targeted execve/chdir line is truncated. The raw second execution remains byte-identical.",
+  "earlier_probe": {
+    "path": "/home/rodrigo/Projetos/ox/.local/tasks/VARREDURA-20261204/recovery-r4/machete-trace-r12-lhhq9fdz/preflight.command.json",
+    "sha256": "4fcfe015b066cacd11532ee8f470133cf01c4dd02c052052ac2c8c262efb759b"
+  },
+  "limits": "A nominal trace of one current authorized execution. The adapter retains argv_recorded=false, and independent integration is a separate observation."
+}

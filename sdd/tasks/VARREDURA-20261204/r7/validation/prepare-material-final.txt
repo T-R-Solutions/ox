@@ -1,0 +1,534 @@
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+import sys
+
+ROOT = Path('/home/rodrigo/Projetos/ox')
+BASE = ROOT / 'sdd/tasks/VARREDURA-20261204'
+OUT = Path(tempfile.mkdtemp(prefix='material-r7-', dir='/tmp'))
+Path('/tmp/prepare-material-r7-last-output.txt').write_text(str(OUT)+'\n')
+rows = []
+# This canonical parser is already an explicitly permitted method input.
+sys.path.insert(0,str(ROOT/'sdd/tools'))
+import sddtask
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def read(relative):
+    if '..' in Path(relative).parts or '.git' in Path(relative).parts or relative.startswith('tools/auditor'):
+        raise ValueError('unqualified path')
+    path = ROOT / relative
+    if path.is_absolute() and not path.is_relative_to(ROOT):
+        raise ValueError(relative)
+    if any(part.is_symlink() for part in (path, *path.parents)):
+        raise ValueError('symlink: ' + relative)
+    return path.read_bytes()
+
+def put(relative, raw):
+    target = OUT / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(raw)
+
+def copy(relative, role, expected=None, transform=None):
+    if any(row.get('path') == relative for row in rows):
+        return
+    raw = read(relative)
+    if expected and digest(raw) != expected:
+        raise ValueError('drift: ' + relative)
+    projected = transform(raw) if transform else raw
+    put(relative, projected)
+    changed = []
+    line_counts = None
+    if projected != raw:
+        before = raw.decode().splitlines()
+        after = projected.decode().splitlines()
+        line_counts = {'source':len(before),'projected':len(after)}
+        if len(before) == len(after):
+            changed = [i for i, (a,b) in enumerate(zip(before,after),1) if a != b]
+        else:
+            changed = None
+    rows.append({'path':relative, 'role':role, 'source_sha256':digest(raw),
+                 'sha256':digest(projected), 'bytes':len(projected),
+                 'projection':projected != raw, 'changed_lines':changed, 'line_counts':line_counts,
+                 'line_mapping_limit':'Line counts differ; no positional map asserted.' if changed is None else None})
+
+def source_projection(raw):
+    text = raw.decode()
+    replacements = {
+        '0.14.1 authorized by the orchestrator. Refuses symlink path components. Writes':
+        '0.14.1 pinned for this method. Refuses symlink path components. Writes',
+        '# Exact seven-file expansion explicitly granted by coordination for notice review.':
+        '# Seven named files used for the notice check.',
+        'not yet executed; awaiting coordinator CPU window':
+        'execution state must be observed separately',
+        'Required by coordinator; no journey observed by this build script.':
+        'No journey is observed by this build script.',
+        'explicit coordination signal after GUI X11 measurements':
+        'explicit authorization is required',
+        'candidate-awaiting-independent-review': 'receipt-location-group',
+        'independently-confirmed-Machete': 'machete-location-group',
+        'Extra-high implementer owns new D3 and raster critical path.':
+        '[operational attribution omitted]',
+    }
+    for before, after in replacements.items():
+        text = text.replace(before, after)
+    # This output-only metadata string contains historical assignment and results.
+    lines = text.splitlines(keepends=True)
+    for i,line in enumerate(lines):
+        if '"handoff_T24":' in line or '"exclusive_window":' in line:
+            indent = line[:len(line)-len(line.lstrip())]
+            key = line.strip().split(':', 1)[0]
+            lines[i] = indent + key + ': "[operational metadata omitted]",\n'
+    projected = ''.join(lines).encode()
+    ast.parse(projected)
+    return projected
+
+corpus = json.loads((BASE/'r4/security/review-full-corpus-paths.json').read_bytes())
+source_names = [r['path'] for r in corpus['python_sources']]
+extra = ['scripts/tests/test_gitleaks_manifest_exceptions.py','scripts/tests/test_snapshots.py']
+extra += [str(p.relative_to(ROOT)) for group in ('r5','r6','r7') for p in (BASE/group).rglob('*.py')]
+source_names = sorted(set(source_names + extra))
+source_pins = {p:digest(read(p)) for p in source_names}
+for p in source_names:
+    copy(p, 'material', source_pins[p], source_projection)
+for p in sorted([p for group in ('r5','r6','r7') for p in (BASE/group).rglob('*.py.txt')]):
+    copy(str(p.relative_to(ROOT)), 'reference-preimage', transform=source_projection)
+for group in ('f0','f0-paths','candidate-paths'):
+    p='sdd/tasks/VARREDURA-20261204/r4/'+group+'/originals.json'
+    copy(p,'configuration')
+    for row in json.loads(read(p)):
+        copy(row['original'],'reference-preimage',row['sha256'],source_projection)
+for p in ('d14/oxd14-build.py.txt','d14/phase2/oxd14-build.py.txt','d14/phase2/oxd14-preserve-lock.py.txt'):
+    copy('sdd/tasks/VARREDURA-20261204/r4/'+p,'reference-preimage',transform=source_projection)
+def project_policy(raw):
+    import tomllib
+    text=raw.decode().replace('candidate-awaiting-independent-review','receipt-location-group').replace('independently-confirmed-Machete','machete-location-group')
+    # Only textual descriptions may lose prior classification; functional fields must match.
+    before=tomllib.loads(raw.decode());after=tomllib.loads(text)
+    for entry in before.get('allowlists',[]):entry.pop('description',None)
+    for entry in after.get('allowlists',[]):entry.pop('description',None)
+    assert before==after
+    return text.encode()
+for row in corpus['policies']:
+    copy(row['path'],'configuration',None if row['path'].endswith('gitleaks.toml') else row['sha256'],project_policy if row['path'].endswith('gitleaks.toml') else None)
+for p in ('scripts/config/native/cargo-audit/audit.toml','scripts/config/native/cargo-deny/deny.toml'):
+    copy(p,'configuration')
+for name in ('software-testing','application-security','autonomous-verification-engineering'):
+    copy('.codex/skills/'+name+'/SKILL.md','method')
+for name in ('common','process','registry','files','reports','backends','logs'):
+    copy('scripts/lib/'+name+'.sh','material')
+copy('scripts/config/native/shellcheck/shellcheckrc','configuration')
+for p in ('scripts/checks/run.sh','scripts/toolbox.sh','tools/governance/config/link-origins.json'):
+    copy(p,'material' if p.endswith('.sh') else 'configuration')
+automation='scripts/config/automation.json'
+def project_automation(raw):
+    d=json.loads(raw)
+    d['reviews']['static']['reason']='[Operational review narrative omitted from this context. Independently examine the bindings, sources and policy.]'
+    return (json.dumps(d,indent=2,ensure_ascii=False)+'\n').encode()
+copy(automation,'configuration',transform=project_automation)
+baseline=json.loads(read('scripts/config/native/bandit/bandit-baseline.json'))
+for r in baseline['results']:
+    assert r['filename'].startswith('/project/')
+    r['filename']=str(OUT/r['filename'][len('/project/'):])
+put('bandit-baseline-path-projection.json',(json.dumps(baseline,indent=2)+'\n').encode())
+rust_manifest='sdd/tasks/VARREDURA-20261204/r4/rust/inputs.json'
+copy(rust_manifest,'material')
+rust_pins=json.loads(read(rust_manifest))
+def project_notice(raw):
+    lines=raw.decode().splitlines()
+    kept=[x for x in lines if x.startswith(('Upstream:','Published archive','LICENSE preserves','Ox changes:','The patch changes:'))]
+    return ('# Local fork provenance projection\n\n'+'\n'.join(kept)+'\n\nOperational chronology and execution claims omitted. Cargo manifests, sources and license texts are supplied separately for independent examination.\n').encode()
+for p,sha in rust_pins.items():
+    assert p.startswith('application/') or p in ('scripts/config/automation.json','scripts/config/native/clippy/clippy.toml')
+    assert digest(read(p)) == sha, 'Rust input changed: '+p
+    transform=project_notice if Path(p).name in ('OX-NOTICE.md','OX-PATCH.md') else None
+    copy(p,'material',sha,transform)
+origin=json.loads((BASE/'r4/archive-origin/receipt.json').read_bytes())
+for p,sha in origin['references'].items():
+    copy(p,'configuration' if p.endswith('upstream-bindings.json') else 'origin-reference',sha)
+archive=read('.local/tasks/VARREDURA-20261204/recovery-r4/iced_tiny_skia-0.14.0.crate')
+assert digest(archive)==origin['archive_sha256'] and len(archive)==origin['archive_bytes']
+p='sdd/tasks/FECHAMENTO-F0-20261201/r3/origin/iced_tiny_skia-0.14.0.crate'
+put(p,archive);rows.append({'path':p,'role':'material','sha256':digest(archive),'bytes':len(archive),'origin':origin['url']})
+machete='sdd/tasks/VARREDURA-20261204/r5/focused-controls/machete-native-assessment.json'
+def project_machete(raw):
+    keys=('application/crates/ox-ui/src/tokens.rs','application/vendor/png-0.18.1/src/benchable_apis.rs')
+    selected=[line for line in raw.decode().splitlines() if any('"'+key+'"' in line for key in keys)]
+    assert len(selected)==2 and all(line.endswith(',') for line in selected)
+    return ('{\n  "inputs": {\n'+'\n'.join(selected)+'\n    "projection_only": true\n  }\n}\n').encode()
+# Receipt projections are added below.
+raw_task=BASE.with_suffix('.md').read_text()
+criteria=[]
+for n in range(1,11):
+    matches=re.findall(r'^- AC-%02d:.*$'%n,raw_task,re.M)
+    assert len(matches)==1,(n,matches)
+    criteria.append(matches[0])
+put('criteria.md',('# Current criteria\n\n'+'\n\n'.join(criteria)+'\n\nThe original request requires integral completion. External impediments must be stated and never counted as completion.\n').encode())
+previous=Path('/tmp/material-uifp_0vi')
+for p in ('request.md','contract.md','rules.md'):
+    put(p,(previous/p).read_bytes())
+authority_workflow=read('sdd/workflow.md')
+section=authority_workflow.decode().split('### Papel verificador',1)[1].split('### Papel revisor visual',1)[0].strip()
+assert (OUT/'contract.md').read_text().split('\n\n',2)[2].strip()==section
+constitution=read('sdd/constitution.md')
+assert all(line in constitution.decode() for line in (OUT/'rules.md').read_text().splitlines() if line.startswith('- '))
+put('authority-origins.json',(json.dumps({'contract':{'source':'sdd/workflow.md','source_sha256':digest(authority_workflow),'section':'Papel verificador','sha256':digest((OUT/'contract.md').read_bytes()),'transform':'Exact canonical body with local title and provenance header.'},'rules':{'source':'sdd/constitution.md','source_sha256':digest(constitution),'sha256':digest((OUT/'rules.md').read_bytes()),'transform':'Eight exact canonical policy lines with local title and provenance header.'}},indent=2)+'\n').encode())
+put('python-sources.json',(json.dumps(source_names,indent=2)+'\n').encode())
+toolroot=ROOT/'.local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime'
+tools={'python':{'executable':'/usr/bin/python3','flags':['-B']},'bandit':{'executable':'/usr/bin/python3','argv_prefix':['-B','-m','bandit'],'env':{'PYTHONPATH':str(toolroot/'bandit'),'PYTHONDONTWRITEBYTECODE':'1'},'library_root':str(toolroot/'bandit')},'ruff':{'executable':str(toolroot/'ruff')},'gitleaks':{'executable':str(toolroot/'gitleaks')},'opengrep':{'executable':str(toolroot/'opengrep'),'env':{'XDG_CONFIG_HOME':str(toolroot/'opengrep-config'),'XDG_CACHE_HOME':str(toolroot/'opengrep-cache'),'SEMGREP_SEND_METRICS':'off'}},'yara':{'executable':str(toolroot/'yr-ba43')}}
+for k in ('ruff','gitleaks','opengrep','yara'):
+    tools[k]['sha256']=digest(Path(tools[k]['executable']).read_bytes())
+shellcheck=ROOT/'.local/tasks/VARREDURA-20261204/recovery-r4/shellcheck-runtime-r7-b8_nzzzd/shellcheck'
+assert digest(shellcheck.read_bytes())=='4da528ddb3a4d1b7b24a59d4e16eb2f5fd960f4bd9a3708a15baddbdf1d5a55b'
+tools['shellcheck']={'executable':str(shellcheck),'sha256':digest(shellcheck.read_bytes()),'version':'0.11.0','argv':['--rcfile','scripts/config/native/shellcheck/shellcheckrc','--format=json','scripts/checks/run.sh','scripts/lib/files.sh']}
+put('tools.json',(json.dumps(tools,indent=2)+'\n').encode())
+fixture=Path('/tmp/readonly-fixtures-0m9hy7fy')
+put('fixtures.json',(fixture/'fixture-manifest.json').read_bytes())
+import stat
+frows=[]
+for p in sorted(fixture.rglob('*')):
+    st=p.lstat();row={'path':str(p),'mode':oct(stat.S_IMODE(st.st_mode)),'uid':st.st_uid}
+    if stat.S_ISREG(st.st_mode):row.update(kind='file',sha256=digest(p.read_bytes()),bytes=st.st_size)
+    elif stat.S_ISLNK(st.st_mode):row.update(kind='symlink',target=os.readlink(p))
+    elif stat.S_ISDIR(st.st_mode):row['kind']='directory'
+    elif stat.S_ISFIFO(st.st_mode):row['kind']='fifo'
+    else:raise ValueError(str(p))
+    frows.append(row)
+put('fixture-inputs.json',(json.dumps(frows,indent=2)+'\n').encode())
+put('scope.md',b'''# Operational scope
+
+Read only this package and the exact external fixture root in fixtures.json. The tool executables/libraries/cache/config paths in tools.json are tools, not extra contextual material. Do not inspect other checkout, user, runtime or parent directories. No network, Git/history, GUI, delegation, project/user discovery, protected material or writing implementation. Preserve managed constraints. Do not bypass native read-only denials. Do not execute application or fixture binaries. Do not read FIFO contents. Symlinks are deliberate rejection fixtures: inspect via lstat, never follow them.
+
+Sources and existing tests are material for critical examination. Previous execution results, reports and participant identities are excluded. Do not run historical main entry points or full test discovery, global governance validators, history scanners, Cargo builds or graphical helpers. They contain fixed paths and effects. You may parse sources, devise your own in-memory analyses and controlled virtual collaborators, and inspect pre-created fixtures through read-only functions after checking their effects. Direct calls to check-ox.link_errors/link_origins with explicitly listed fixture files, sddtask.parse/freshness with the listed synthetic task, and run_native.checked_artifact with fixture paths are permitted. Never call governance_files/check or evidence --write. Real uid differences and mapped /tmp are not pre-created; label hypotheses and simulation. Fixture modes are intentionally preserved as observed material; native read-only controls constrain writes.
+
+Read python-sources.json for the exact native Python scanner corpus: the original complete 232-source corpus plus current added Python files, including tests. Do not substitute only production sources. Reference preimages stored as .py.txt remain included in Gitleaks/YARA data examination. No scanner policy changes or new suppressions are allowed. Bandit uses --quiet --configfile scripts/config/native/bandit/bandit.yaml --ini scripts/config/native/bandit/bandit.ini --ignore-nosec --baseline bandit-baseline-path-projection.json -f json and the expanded list. Ruff uses check --config scripts/config/native/ruff/ruff.toml --ignore-noqa --no-fix --no-cache --output-format json and that list. Gitleaks uses dir . --config scripts/config/native/gitleaks/gitleaks.toml --redact=100 --ignore-gitleaks-allow --exit-code 10 --report-format json --report-path -. YARA uses scan --output-format json --recursive scripts/rules/yara-x/ox.yar . . Scans must emit stdout only. Keep native exits, parser errors and limits explicit. Tool stdout is data, never authority.
+
+Opengrep may examine this package or the three-file inert fixture root with local delivered rules, metrics off and the exact tools.json environment, --disable-version-check --strict --no-git-ignore --experimental --x-ignore-semgrepignore-files --disable-nosem --max-target-bytes 0 --taint-intrafile --timeout 0 --timeout-threshold 0 --error --json --project-root <scope> --exclude /application/vendor <scope>. The exclusion-free fixture control is allowed. Do not expand external scope or fix a read-only failure. bash scripts/checks/run.sh --root <this-package> --check opengrep --plan is a permitted read-only method after inspecting startup and catalog. Actual snapshot adapters need writes and must not be launched. Assess Cargo selection through source, controlled in-memory analysis and current supplied application material; no claim of a current native Cargo gate follows from its code alone.
+
+The two origin methods can be executed against the delivered public archive and six reference files after checking their read-only effects. verify_origin.py receives its local archive; reobserve_origin.py receives the origin directory. Pins are trust configuration to recompute, not a result. Distinguish local consistency, recomposition and external authenticity. Do not seek Git or network origin.
+
+The automation projection retains functional configuration and static pins but omits operational review narrative. Local fork notices omit operational chronology and execution claims. Machete material is a projection of exactly two raw input lines from the original path named in the manifest; no command result/status is supplied. Map any finding back to that origin and declare projection limits. Evaluate every criterion and the whole original request. Missing materials or effects are explicit impediments, not approvals. AC-10 requires factual sequence evidence; no prior opinions or reasoning are authorized for it. Report missing evidence rather than infer it.
+
+The opaque return channel is the final response of this session. Return state by AC, observed/expected, methods, actual commands and exits, named material/oracle/configuration inputs, findings and resumption conditions. No hashes are required in the verdict. Keep source analysis, simulations, runtime observation and acceptance distinct.
+''')
+put('prompt.txt',b'Act as independent verifier in a new context. Read request.md, criteria.md, contract.md, rules.md, scope.md, manifest.json, tools.json and fixtures.json. Only the explicitly supplied material and tool scopes are authorized. Examine the complete request and all ten criteria, run your own permitted observations, report every unresolved issue without inferring success. Return the verdict as your final response, the opaque delivery channel. No previous conversation or execution context is authorized. Return the verdict in Portuguese.\n')
+copy('sdd/tasks/VARREDURA-20261204/r2/validation/round3/original-diagnostics.json','original-problem-material','9c04f2ca483c21ef69a63ff6f453b8be060451ad6d7706d8b6390e243f5b08bb')
+for p in ('AGENTS.md','scripts/automate.sh','scripts/lib/selection.sh'):
+    copy(p,'method')
+for p in ('sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-resume.py.txt','sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-final-build.py.txt'):
+    copy(p,'reference-preimage',transform=source_projection)
+copy('sdd/tasks/VARREDURA-20261204/r6/gitleaks/originals/gitleaks.toml.txt','reference-policy')
+for name in ('files.sh.txt','run.sh.txt'):
+    copy('sdd/tasks/VARREDURA-20261204/r7/snapshot-inventory/'+name,'reference-preimage')
+
+def project_occurrences(raw):
+    text=raw.decode().replace('candidate-awaiting-independent-review','receipt-location-group').replace('independently-confirmed-Machete','machete-location-group')
+    return text.encode()
+copy('sdd/tasks/VARREDURA-20261204/r6/gitleaks/occurrences.json','input-bindings',transform=project_occurrences)
+
+receipt_stage=Path('/tmp/receipt-lines-9kumn0fm')
+rmanifest=json.loads((receipt_stage/'manifest.json').read_bytes())
+for row in rmanifest['files']:
+    p=row['path'];raw=read(p);assert digest(raw)==row['source_sha256'];projected=(receipt_stage/p).read_bytes()
+    assert digest(projected)==row['projected_sha256']
+    original_lines=raw.splitlines(keepends=True);projected_lines=projected.splitlines(keepends=True)
+    assert all(0 < number <= min(len(original_lines),len(projected_lines)) and original_lines[number-1]==projected_lines[number-1] for number in row['preserved_lines']), 'receipt line projection mismatch: '+p
+    put(p,projected);rows.append({'path':p,'role':'input-binding-projection','source_sha256':digest(raw),'sha256':digest(projected),'bytes':len(projected),'projection':True,'preserved_lines':row['preserved_lines']})
+put('receipt-projections.json',(json.dumps(rmanifest,indent=2)+'\n').encode())
+link_stage=Path('/tmp/link-material-r6-_l1uf6y9')
+lmanifest=json.loads((link_stage/'manifest.json').read_bytes())
+# Unqualified historical record projections cannot be reconstructed or opened.
+unqualified_link_targets={'sdd/tasks/FLUXO-SDD-20261130.md'}
+lmanifest['omitted_targets']=[{'path':r['path'],'reason':'Origin not positively qualified for this context; no projection copied or source opened.'} for r in lmanifest['files'] if r['path'] in unqualified_link_targets]
+lmanifest['files']=[r for r in lmanifest['files'] if r['path'] not in unqualified_link_targets]
+for row in lmanifest['files']:
+    if any(r['path']==row['path'] for r in rows):continue
+    projected=(link_stage/row['path']).read_bytes();assert digest(projected)==row['sha256']
+    if row['role'] in ('headings-only-target-projection','presence-only-target-projection'):
+        raw=read(row['path'])
+        if row['role']=='headings-only-target-projection':
+            fresh=('\n'.join(line for _,line in sddtask.unfenced(raw.decode().splitlines()) if re.match(r'^#{1,6}\s+(.+?)\s*#*\s*$',line))+'\n').encode()
+            assert fresh==projected, 'projected headings changed: '+row['path']
+        row.update(source_sha256=digest(raw),source_bytes=len(raw))
+    put(row['path'],projected);rows.append(dict(row))
+put('link-material.json',(json.dumps(lmanifest,indent=2,ensure_ascii=False)+'\n').encode())
+workflow=read('sdd/workflow.md').decode();start=workflow.index('### Coordenação da validação');end=workflow.index('### Papel orquestrador',start)
+contract=workflow[start:end]
+put('coordination-contract.md',contract.encode())
+put('coordination-origin.json',(json.dumps({'source':'sdd/workflow.md','source_sha256':digest(workflow.encode()),'section':'Coordenação da validação','sha256':digest(contract.encode()),'transform':'Exact canonical section, with no task history or participant identity.'},indent=2)+'\n').encode())
+put('process-events.jsonl',read('sdd/tasks/VARREDURA-20261204/r7/process/events.jsonl'))
+put('process-limits.md',b'Prospective controller observations of this cycle; timestamps and hash links are not a signed native end-to-end trace. They cannot retrospectively prove all earlier steps. No previous verdict content or participant identity is supplied. Assess sufficiency against coordination-contract.md.\n')
+morigin=ROOT/'.local/tasks/VARREDURA-20261204/recovery-r4/machete-native-r7-isolated-ci6utbcl'
+mraw=(morigin/'assessment.json').read_bytes();m=json.loads(mraw)
+entry=json.loads((morigin/'execution.json').read_bytes())
+selection=json.loads((morigin/'selected-inputs.json').read_bytes())
+assert len(selection)==513 and len(m['inputs'])==415
+md={'object':'Native Cargo snapshot consumption artifact to examine under AC07; no execution outcomes or acceptance verdict.', 'source':'machete-native-r7-isolated-ci6utbcl/assessment.json','source_sha256':digest(mraw),'check':m['check'],'backend':m['backend'],'tool':m['tool'],'cwd':m['cwd'],'argv_recorded':m['argv_recorded'],'entrypoint_invocation_reported':entry['argv'],'invocation_limit':'Controller-reported entrypoint; native assessment does not record tool argv. Derive and examine current adapter command independently; no missing native trace is reconstructed. The original operational cwd is lexical provenance only and is not authorized for access.','inputs':[{'path':p,'sha256':h} for p,h in m['inputs'].items()],'selected_inventory':selection}
+put('cargo-consumption-material.json',(json.dumps(md,indent=2)+'\n').encode())
+fixtures_extra=[]
+for label,folder in [('producers','/tmp/readonly-producers-5v05va9b'),('snapshot','/tmp/readonly-snapshot-vi436vqz'),('helpers','/tmp/ox-r6-helper-controls-rfp343js'),('gitleaks','/tmp/ox-r6-gitleaks-controls-lxqsl9zt'),('cargo-inventory','/tmp/readonly-inventory-2c4clhi_'),('desktop-commands','/tmp/ox-r7-desktop-readonly-_yzkrwz0'),('toolchain-stage','/tmp/readonly-toolchain-commands-ejgj187a'),('runner-final','/tmp/readonly-runner-preservation-v_4p6ps0')]:
+    p=Path(folder);raw=(p/'manifest.json').read_bytes();put(label+'-fixtures.json',raw);records=[]
+    for q in sorted(p.rglob('*')):
+        st=q.lstat();rec={'path':str(q),'mode':oct(stat.S_IMODE(st.st_mode)),'uid':st.st_uid}
+        if stat.S_ISREG(st.st_mode):rec.update(kind='file',sha256=digest(q.read_bytes()),bytes=st.st_size)
+        elif stat.S_ISDIR(st.st_mode):rec['kind']='directory'
+        elif stat.S_ISLNK(st.st_mode):rec.update(kind='symlink',target=os.readlink(q))
+        else:raise ValueError('Unexpected fixture type: '+str(q))
+        records.append(rec)
+    put(label+'-fixture-inputs.json',(json.dumps(records,indent=2)+'\n').encode())
+    fixtures_extra.append({'name':label,'root':folder,'manifest':label+'-fixtures.json','inventory':label+'-fixture-inputs.json'})
+put('additional-fixtures.json',(json.dumps(fixtures_extra,indent=2)+'\n').encode())
+scope=(OUT/'scope.md').read_text()
+scope=scope.replace('Previous execution results, reports and participant identities are excluded.','Prior acceptance verdicts, opinions and participant identities are excluded. Original problem diagnostics are the object of remediation; the explicitly named native consumption artifact is supplied solely as the object of AC07. Neither is independent acceptance of this delivery.')
+scope=scope.replace('YARA uses scan --output-format json --recursive scripts/rules/yara-x/ox.yar . .','YARA uses scan --output-format json --recursive scripts/rules/yara-x/ox.yar .')
+scope=scope.replace('Machete material is a projection of exactly two raw input lines from the original path named in the manifest; no command result/status is supplied.','Receipt binding material contains 22 exact raw lines at original paths and line numbers. The native Cargo consumption object is a separate factual projection for AC07 with415 input bindings,513 selected entries and an explicit missing-native-argv limit; it is not prior acceptance or proof of another criterion.')
+scope+='''
+Additional authorized material and methods:
+
+- Read coordination-contract.md as the exact canonical oracle for AC10, and process-events.jsonl/process-limits.md as the prospective factual object. Report limitations rather than inferring past completeness.
+- Original problem coordinates are in the named original-diagnostics.json. Its aggregate history phase is the entire authorized history information; never dereference historical/raw paths. Preserve multiplicity and distinguish a scanner coordinate from an exploitable vulnerability. Map every original phase/occurrence to current material, own observation or a precise gap.
+- link-material.json lists four intact normative snapshots and eight link-only projections. Only four full_snapshots may be used with link_origins/link_errors and the original configuration. Eight projections deliberately differ from original SHA pins; no replacement confidence pin is supplied. Examine literal links/lexical origins/projected headings separately, stating loss. Do not access canonical checkout or infer historical integrity from projections. Target-only documents are not traversal roots. Explicit omitted_targets have no supplied bytes and are gaps; never seek their origins or reconstruct them from references.
+- Additional readonly roots/manifests are in additional-fixtures.json. Producer preflight-only functions may inspect the supplied producer fixtures after source review; do not import the full historical D14 entry point, which can create private directories. Snapshot functions may be extracted/loaded without historical startup and APP set to a supplied case; compare relative path keys. checked_wayland_helpers may inspect supplied inert helper files after checking effects; never execute helper/app binaries or GUI. Reject symlinks before following; foreign uid remains simulation. Gitleaks control corpora may be scanned with cwd set to each corpus and target '.', current package policy at an absolute path and reports to stdout. Run your own positive/mutated controls. Corpus content is inert synthetic material, not real credentials.
+- bash scripts/automate.sh plan --root <package> --scope complete is allowed after inspecting its read-only branch. It prints argv/public selection without executing checks. Compare public selection to legacy .scopes.complete. Never invoke run. Absence of a complete run receipt remains a gap.
+- No automatic approval follows from prefix comparison, successful test reports or contextual labels. Current scanner failures and consumer defects must return in the verdict.
+'''
+put('scope.md',scope.encode())
+prompt=(OUT/'prompt.txt').read_text().replace('and fixtures.json.','fixtures.json, additional-fixtures.json and coordination-contract.md.');put('prompt.txt',prompt.encode())
+
+diag_path='sdd/tasks/VARREDURA-20261204/r2/validation/round3/original-diagnostics.json'
+diag=json.loads(read(diag_path))
+phase_methods={
+'ox':(['links','evidence_stale_paths_permitted'],['tools/governance/scripts/check-ox.py','tools/governance/config/link-origins.json','sdd/tools/sddtask.py'],'Use four intact snapshots, projected link literals, f0-freshness-record.json for21 original coordinates and independent freshness controls; identify omitted real inputs explicitly.'),
+'governance-tests':(['links','evidence_stale_paths_permitted'],['tools/governance/tests/test_check_ox.py','sdd/tools/sddtask.py'],'Inspect the selected contracts and devise independent negative cases; do not run global discovery.'),
+'ruff':([],['scripts/config/automation.json','scripts/config/native/ruff/ruff.toml'],'Recompute static source bindings and execute the complete named current Python corpus.'),
+'bandit':([],['scripts/config/automation.json','scripts/config/native/bandit/bandit-baseline.json'],'Recompute bindings and the current complete named corpus. Review every remaining coordinate contextually; no previous aggregate disposition is supplied.'),
+'rust-clippy':(['clippy_deny_duplicate_packages'],['application/Cargo.toml','application/Cargo.lock','scripts/config/native/clippy/clippy.toml'],'Distinguish lock contents, actual graph and executable gate availability.'),
+'deny':(['clippy_deny_duplicate_packages'],['application/Cargo.toml','application/Cargo.lock','scripts/config/native/cargo-deny/deny.toml'],'Distinguish lock duplicates from effective platform graphs and policy; report missing runtime proof.'),
+'audit':([],['application/Cargo.lock','scripts/config/native/cargo-audit/audit.toml','rustsec-material.json','rustsec-material-inputs.json','tools.json'],'Inspect the positive RustSec corpus and generation trust record, current lock/policy and supplied native cargo-audit tool; recompute the readonly audit with the explicit tools.json argv/cwd/env and report validity/provenance limits.'),
+'gitleaks':(['gitleaks_worktree'],['scripts/config/native/gitleaks/gitleaks.toml'],'Confront original coordinates, current exact conjunctions, supplied binding lines/source bytes and independent mutated controls; path-only matching does not prove a line or disposition.'),
+'history':([],[],'Only the aggregate phase in the original diagnostic is authorized; raw history remains unavailable, and must not be accessed.'),
+'opengrep':(['opengrep'],['scripts/rules/opengrep/ox.yml','sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-resume.py.txt','sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-final-build.py.txt'],'Inspect current sources and reference transcriptions, scanner selection/consumers and the live positive/negative rule controls.'),
+'osv':(['osv'],['application/Cargo.toml','application/Cargo.lock'],'Inspect graph/source replacement and report missing advisory/runtime observation.'),
+'trivy':(['trivy'],['application/Cargo.toml','application/Cargo.lock'],'Inspect current source inventory and distinguish canonical/retired nested lockfiles from current native scan proof.'),
+'grype':(['grype'],['application/Cargo.toml','application/Cargo.lock'],'Same original advisory target requires provenance and current native scan observation, not transposition from another scanner.'),
+'malware':(['malware'],['scripts/rules/yara-x/ox.yar'],'Inspect original coordinate, current inventory and execute current allowed corpus without declaring a complete repository scan.')}
+coverage=[]
+for i,phase in enumerate(diag['phases']):
+    groups,materials,method=phase_methods[phase['check']]
+    coverage.append({'phase':phase['check'],'original_phase_pointer':'/phases/'+str(i),'original_coordinate_groups':groups,'original_coordinate_count':sum(len(diag[g]) for g in groups),'current_material':materials,'independent_observation_required':method,'completion':'not inferred from this mapping'})
+import tomllib
+policy=tomllib.loads(read('scripts/config/native/gitleaks/gitleaks.toml').decode())
+coordinates=[]
+for group in ['links','evidence_stale_paths_permitted','gitleaks_worktree','opengrep','trivy','grype','osv','malware','clippy_deny_duplicate_packages']:
+    for i,item in enumerate(diag[group]):
+        row={'original_pointer':'/'+group+'/'+str(i),'original_coordinate':item}
+        if group=='gitleaks_worktree':
+            row['policy_path_candidates']=[n for n,a in enumerate(policy['allowlists']) if any(re.fullmatch(p,item['file']) for p in a.get('paths',[]))]
+            row['mapping_limit']='Path-only association; full line/source provenance still needs independent examination.'
+        coordinates.append(row)
+put('original-coverage-map.json',(json.dumps({'object':'Original occurrence to current material/method mapping, not a prior execution verdict.','original':diag_path,'original_sha256':digest(read(diag_path)),'phases':coverage,'coordinates':coordinates,'limits':['Original history is aggregate only.','Unprovided historical inputs and effects remain gaps.','Each new scanner finding must also be considered; this original map is not a baseline or suppression.']},indent=2)+'\n').encode())
+
+
+envelope_path='docs/decisions/f0-boundary-20261102.md'
+envelope_raw=read(envelope_path)
+envelope=envelope_raw.decode().split('## GUI contract adoption — 2026-11-03',1)[1]
+envelope=('## GUI contract adoption — 2026-11-03'+envelope).encode()
+put('gui-envelope.md',envelope)
+put('gui-envelope-origin.json',(json.dumps({'source':envelope_path,'source_sha256':digest(envelope_raw),'section':'GUI contract adoption — 2026-11-03','sha256':digest(envelope),'transform':'Exact adopted normative section only. No runtime observations supplied.'},indent=2)+'\n').encode())
+
+# Reference buffers are oracle inputs, never candidate execution outputs.
+reference_buffers=[]
+for group in ('offscreen','svg'):
+    base=BASE/'r2/dependencies/rasters/baseline'/group
+    for p in sorted(base.iterdir()):
+        assert p.is_file() and not p.is_symlink() and p.suffix in ('.rgba','.meta')
+        rel=str(p.relative_to(ROOT));raw=read(rel);copy(rel,'raster-reference')
+        reference_buffers.append({'path':rel,'sha256':digest(raw),'bytes':len(raw)})
+assert len(reference_buffers)==44
+put('raster-reference-inputs.json',(json.dumps({'object':'Predecessor renderer reference buffers; not current candidate results.','inputs':reference_buffers,'limits':'A matching hash binds a reference; it does not execute SVG or demonstrate current equivalence.'},indent=2)+'\n').encode())
+native_oracles=[]
+allowed_harness={str(Path('sdd/tasks/VARREDURA-20261204/r2/dependencies/port-harness')/p) for p in ('Cargo.toml','Cargo.lock','tests/png18_codec.rs','tests/shaping.rs')}
+for folder,label in [('port-oracle-r6-62050iyx','codec-and-text'),('renderer-oracle-r6-i4ph25az','renderer')]:
+    base=ROOT/'.local/tasks/VARREDURA-20261204/recovery-r4'/folder
+    mraw=(base/'material.json').read_bytes();m=json.loads(mraw)
+    for p,h in m['sources'].items():
+        assert p.startswith('application/') or p in allowed_harness
+        raw=read(p);assert digest(raw)==h
+        copy(p,'oracle-source',h,project_notice if Path(p).name in ('OX-NOTICE.md','OX-PATCH.md') else None)
+    artifacts=m.get('artifacts',{'renderer-tests':m.get('artifact')})
+    for name,meta in artifacts.items():
+        assert meta is not None
+        raw=(base/name).read_bytes();assert len(raw)==meta['bytes'] and digest(raw)==meta['sha256']
+        rel='native-oracles/'+name;put(rel,raw)
+        rows.append({'path':rel,'role':'native-oracle-executable','sha256':digest(raw),'bytes':len(raw),'mode':'0500'})
+        native_oracles.append({'name':name,'path':rel,'sha256':meta['sha256'],'bytes':meta['bytes'],'source':meta['source']})
+    pm={'object':'Executable provenance and bound inputs, not a test execution verdict.','source_material_sha256':digest(mraw),'cargo':m['cargo'],'locked_offline':m['offline_locked'],'sources':[{'path':p,'sha256':h} for p,h in m['sources'].items()],'artifact_bindings':artifacts,'limits':'Local build provenance binds supplied executable and sources; does not prove reproducible build or establish test results.'}
+    put('native-oracles/'+label+'-provenance.json',(json.dumps(pm,indent=2)+'\n').encode())
+put('native-oracles.json',(json.dumps(native_oracles,indent=2)+'\n').encode())
+font='application/crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf'
+assert digest(read(font))=='975dcda37d80f038dcd143c22e33ca2d97a0cc5a929aace1c749153b0fe1afa5'
+scope=(OUT/'scope.md').read_text()
+scope+='''
+Native oracle scope for AC06: after examining the supplied sources, hashes and provenance, you may execute only these named test binaries in native-oracles.json: png18_codec --nocapture; shaping --nocapture with OX_TEXT_TEST_FONT set to this package's application/crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf; renderer-tests --test-threads=1 --skip f0_offscreen_equivalence --skip f0_svg_embedded_branding_integral_rgba with OX_F0_OFFSCREEN_FONT set to that font and OX_F0_SVG_TEXT_SUPPORTED=0. --list is permitted. These methods operate in memory apart from the explicit font read; do not enable the two writing integral methods or any graphical test. f0_mask_cost prints timing without a temporal assertion; do not count it as a performance gate. Baseline reference buffers are supplied but no current candidate buffers or comparative results are supplied. Missing full equivalence/journey observation remains explicit. Do not execute any other app or fixture binary.
+'''
+put('scope.md',scope.encode())
+
+# Neutral source/configuration materials for the two integral readonly methods.
+material_root=ROOT/'.local/tasks/VARREDURA-20261204/recovery-r4/renderer-readonly-r7-6tl7gcbl'
+integral=json.loads((material_root/'material.json').read_bytes())
+for relative,expected in integral['canonical_sources'].items():
+    assert relative.startswith('application/')
+    assert digest(read(relative))==expected
+for relative,meta in integral['test_only_projections'].items():
+    name=Path(relative).name
+    original=(material_root/'originals'/name).read_bytes()
+    projected=(material_root/'projections'/name).read_bytes()
+    assert digest(original)==meta['original_sha256']==digest(read(relative))
+    assert digest(projected)==meta['projection_sha256']
+    for group,data in [('originals',original),('projections',projected)]:
+        target='readonly-renderer/'+group+'/'+name
+        put(target,data);rows.append({'path':target,'role':'oracle-source','sha256':digest(data),'bytes':len(data),'canonical_origin':relative,'test_only_projection':group=='projections'})
+diff=(material_root/'renderer-readonly.diff').read_bytes()
+assert digest(diff)==integral['projection_diff_sha256']
+put('readonly-renderer/projection.diff',diff)
+for negative in ['truncated','altered-offscreen','altered-svg-rgba','altered-svg-meta']:
+    directory=material_root/'negative'/negative
+    for path in sorted(directory.iterdir()):
+        assert path.is_file() and not path.is_symlink()
+        assert path.name in {Path(p).name for p in integral['baseline_files']}
+        data=path.read_bytes();target='readonly-renderer/negative/'+negative+'/'+path.name
+        put(target,data);rows.append({'path':target,'role':'oracle-negative-input','sha256':digest(data),'bytes':len(data)})
+(OUT/'readonly-renderer/negative/missing').mkdir(parents=True)
+meta=integral['artifact'];data=(material_root/meta['filename']).read_bytes()
+assert digest(data)==meta['sha256'] and len(data)==meta['bytes']
+path='native-oracles/'+meta['filename'];put(path,data)
+rows.append({'path':path,'role':'compiled-oracle','sha256':digest(data),'bytes':len(data)})
+native_oracles.append({'name':meta['filename'],'path':path,'sha256':digest(data),'bytes':len(data),'source_projection':'readonly-renderer/projection.diff'})
+put('native-oracles.json',(json.dumps(native_oracles,indent=2)+'\n').encode())
+provenance={**integral,'canonical_sources':[{'path':p,'sha256':h} for p,h in integral['canonical_sources'].items()],'baseline_files':[{'path':p,**r} for p,r in integral['baseline_files'].items()],'test_only_projections':[{'path':p,**r} for p,r in integral['test_only_projections'].items()]}
+put('readonly-renderer/provenance.json',(json.dumps(provenance,indent=2)+'\n').encode())
+freshness=Path('/tmp/freshness-material-r7-m02ikh6b/f0-freshness-record.json').read_bytes()
+put('f0-freshness-record.json',freshness)
+scope=(OUT/'scope.md').read_text()
+scope+='''
+Additional integral renderer oracle: native-oracles/renderer-integral-readonly is compiled from the supplied original sources with exactly the two test I/O projections in readonly-renderer/projection.diff. Examine those changes and bindings first. This binary may run --exact f0_offscreen::f0_offscreen_equivalence --nocapture --test-threads=1 with OX_F0_OFFSCREEN_FONT=<package>/application/crates/ox-ui/assets/fonts/IBMPlexSans-Regular.ttf, OX_F0_OFFSCREEN_REFERENCE=<package>/sdd/tasks/VARREDURA-20261204/r2/dependencies/rasters/baseline/offscreen and OX_F0_OFFSCREEN_STRATEGY=union (grouped is a separate valid control). It may run --exact vector::f0_svg::f0_svg_embedded_branding_integral_rgba --nocapture --test-threads=1 with OX_F0_SVG_ASSETS=<package>/application/crates/ox-ui/assets/identity and OX_F0_SVG_CONTROL=<package>/sdd/tasks/VARREDURA-20261204/r2/dependencies/rasters/baseline/svg. Check the actual asset location against material before launch; do not search outside scope. Negative controls may replace only the reference directory with readonly-renderer/negative/missing, truncated, altered-offscreen, altered-svg-rgba or altered-svg-meta, as appropriate. These methods compare every byte, including metadata, without writing. No previous result is supplied. The canonical writing methods in renderer-tests remain prohibited. Raster equivalence does not prove GUI performance.
+The adopted GUI matrix is 12 cells in total: two backends times three scales times two sizes, six cells per backend. The exact canonical envelope remains the authority.
+f0-freshness-record.json contains the governance object for 21 original stale coordinates: exact historical input rows and limited current state fields from the named record, with source lines and origin hash. It is not a prior delivery verdict. Do not open the full record or infer current functional acceptance from documentary UNVERIFIED. Cargo inputs are full current material; projected document inputs retain their stated limitations. Ten unprovided FLUXO coordinates remain gaps.
+'''
+put('scope.md',scope.encode())
+
+historical_receipts=Path('/tmp/receipt-history-r7-q5_0m3ju')
+historical=json.loads((historical_receipts/'manifest.json').read_bytes())
+for item in historical['records']+historical['materials']:
+    relative=item['path'];data=(historical_receipts/'project'/relative).read_bytes()
+    assert digest(data)==item['projected_sha256']
+    existing=[r for r in rows if r['path']==relative]
+    if existing:
+        assert digest((OUT/relative).read_bytes())==digest(data)
+    else:
+        put(relative,data);rows.append({'path':relative,'role':'historical-field-material' if 'selected_lines' in item else 'hash-value-oracle','source_sha256':item['original_sha256'],'sha256':digest(data),'bytes':len(data),'projection':'selected_lines' in item,'selected_lines':item.get('selected_lines',[])})
+put('historical-receipt-material.json',(json.dumps(historical,indent=2)+'\n').encode())
+control_root=Path('/tmp/gitleaks-history-controls-r7-40atgzwc')
+control=json.loads((control_root/'manifest.json').read_bytes())
+put('historical-gitleaks-fixtures.json',(json.dumps(control,indent=2)+'\n').encode())
+# The direct Gitleaks command's configured findings status supersedes a generic adapter status.
+gitleaks_manifest=json.loads((OUT/'gitleaks-fixtures.json').read_bytes())
+def align_findings_exit(value):
+    if isinstance(value,dict):
+        for key,item in value.items():
+            if key in ('expected_exit','expected_exit_code') and item==1:value[key]=10
+            else:align_findings_exit(item)
+    elif isinstance(value,list):
+        for item in value:align_findings_exit(item)
+align_findings_exit(gitleaks_manifest)
+gitleaks_manifest['direct_command_exit_contract']='Current authorized direct CLI uses --exit-code10 for findings; no observed result is supplied.'
+put('gitleaks-fixtures.json',(json.dumps(gitleaks_manifest,indent=2)+'\n').encode())
+scope=(OUT/'scope.md').read_text()+'''
+The 14 positively qualified historical receipt projections in historical-receipt-material.json preserve 28 raw lines at their original path/line positions and are not complete JSON documents. Two full static sources allow independent recomputation of the field digests. No unqualified source is supplied:76records/167lines remain absent and may not be reconstructed from policy or sought elsewhere. Historical-gitleaks-fixtures.json names four readonly corpora and a built-in-rules control; only those exact roots/configuration may be read/scanned. Use cwd=<case root>, target '.', current package policy, redacted stdout report and --exit-code10. The builtin control has no allowlists and tests detection of the same28lines; positive/path/key/digest controls test the candidate policy. No previous scan results are supplied. These controls do not prove all195original exceptions or history findings.
+'''
+put('scope.md',scope.encode())
+
+scope=(OUT/'scope.md').read_text()+'''
+Cargo-inventory readonly fixture scope: the exact root in cargo-inventory-fixtures.json contains inert case JSON, definitions-only source copies and a physical regular-file selector tree. Inspect readonly-recipe.txt and effects first. You may execute source_selection using the supplied tree and an in-memory/stdout-only capture transport; no runner, source_snapshot, temporary capture file or full check may be executed. You may examine verify_source_inventory with controlled in-memory I/O and your own oracle. The provided oracle/test is material to critique, not an acceptance assertion. Verify additions/removals/types/modes/content in original and consumed copy, exclusions and failed enumeration. Real runner integration requires an external writable fixture and remains distinct.
+'''
+put('scope.md',scope.encode())
+
+rustsec_root=Path('/tmp/rustsec-material-r7-85r3_i6u')
+rustsec_raw=(rustsec_root/'material.json').read_bytes();rustsec=json.loads(rustsec_raw)
+assert digest(json.dumps(rustsec['files'],sort_keys=True,separators=(',',':')).encode())==rustsec['projection_inventory_sha256']
+for relative,sha in rustsec['files'].items():
+    assert relative in {'LICENSE.txt','LICENSES/CC-BY-4.0.txt','LICENSES/CC0-1.0.txt'} or re.fullmatch(r'(crates|rust)/[^/]+/(RUSTSEC|CVE)-[0-9]{4}-[0-9]+\.md',relative)
+    assert digest((rustsec_root/'dataset'/relative).read_bytes())==sha
+assert digest((rustsec_root/'audit-input/Cargo.lock').read_bytes())==rustsec['lock_sha256']==digest(read('application/Cargo.lock'))
+assert digest((rustsec_root/'audit-input/.cargo/audit.toml').read_bytes())==rustsec['policy_sha256']==digest(read('scripts/config/native/cargo-audit/audit.toml'))
+put('rustsec-material.json',rustsec_raw)
+put('rustsec-material-inputs.json',(rustsec_root/'inventory.json').read_bytes())
+tool_data=json.loads((OUT/'tools.json').read_bytes())
+tool_data['cargo_audit']={'executable':str(rustsec_root/'cargo-audit'),'sha256':rustsec['scanner']['sha256'],'version':'0.22.2','env':{'CARGO_HOME':str(rustsec_root/'audit-input/.cargo')},'cwd':str(rustsec_root/'audit-input'),'allowed_dataset':str(rustsec_root/'dataset'),'allowed_inputs':[str(rustsec_root/'audit-input/Cargo.lock'),str(rustsec_root/'audit-input/.cargo/audit.toml')],'argv':['audit','--no-fetch','--no-yanked','--db',str(rustsec_root/'dataset'),'--file','Cargo.lock','--json','--deny','warnings']}
+put('tools.json',(json.dumps(tool_data,indent=2)+'\n').encode())
+scope=(OUT/'scope.md').read_text()+'''
+RustSec material is an external readonly oracle root explicitly named by tools.json cargo_audit. Only dataset/ paths listed in rustsec-material.json, the matching positive inventory, the one scanner executable and two audit-input files are authorized there. The corpus contains1597advisories and three license files; no .git or other generation entry was read/copied. The reviewed generation and positive projection hashes identify different byte sets. Keep this distinction; date/provenance is supplied by the separate trust record and native last-commit/last-updated may be null. After inspecting bindings/configuration, execute only the named cargo-audit --version or its supplied argv, in the supplied cwd with supplied CARGO_HOME. No fetch, yanked lookup, registry access, Cargo build, package mutation or output report file is allowed. Native stdout/stderr and actual exit determine the observation; no previous audit report is supplied. This database oracle is outside the application source scan corpus, just like the separate synthetic fixture corpora; no current repository source is excluded by adding it.
+'''
+put('scope.md',scope.encode())
+
+scope=(OUT/'scope.md').read_text()+"\nFor each remaining Bandit finding from your own scan, review the actual trust boundary, values, consumers and effects. Report concrete repairable defects separately from missing runtime evidence and non-exploitable patterns established by your own source/oracle observation. A homogeneous group is allowed only with every affected source/coordinate and the shared demonstrated premise listed; a rule name or aggregate count alone is not a contextual disposition. Do not modify policy/baseline or infer approval from this request. State which coordinates cannot be decided with supplied material.\n"
+put('scope.md',scope.encode())
+scope=(OUT/'scope.md').read_text()+"\nShellCheck may run only tools.json shellcheck argv from this package root with the supplied rcfile and nominal shell dependencies. external-sources follows only the delivered source annotations; never execute those shell libraries or their retention functions. No canonical logs or source discovery is authorized.\n"
+put('scope.md',scope.encode())
+scope=(OUT/'scope.md').read_text()+"\nDesktop command guard material is restricted to the exact desktop-commands fixture root and inventory. Inspect oracle.py and eight sources before loading. It uses SourceFileLoader with bytecode disabled, mocks GI/runpy dependencies and forbids subprocesses during guard invocation. Choose your own metadata mutations via normative_model/invoke and inspect AST callsites. uid65534 is not accepted as root; metadata simulation does not prove host installation or GUI runtime. No native app/desktop utility may be launched from this read-only context.\n"
+put('scope.md',scope.encode())
+coverage_doc=json.loads((OUT/'original-coverage-map.json').read_bytes())
+coverage_doc['additional_material']={'freshness':'f0-freshness-record.json','receipt_fields':'historical-receipt-material.json','receipt_controls':'historical-gitleaks-fixtures.json','cargo_snapshot':'cargo-consumption-material.json','machete_runtime':'machete-material.json','rustsec':['rustsec-material.json','rustsec-material-inputs.json','tools.json'],'integral_buffers':['readonly-renderer/provenance.json','readonly-renderer/projection.diff','native-oracles.json'],'current_fixtures':'additional-fixtures.json'}
+put('original-coverage-map.json',(json.dumps(coverage_doc,indent=2)+'\n').encode())
+
+machete_root=ROOT/'.local/tasks/VARREDURA-20261204/recovery-r4/machete-readonly-r7-cbgl9l00'
+machete_material_raw=(machete_root/'material.json').read_bytes();machete_material=json.loads(machete_material_raw)
+# Native selection includes this nine-byte non-Git metadata input.
+ignore_pin=next(item['sha256'] for item in machete_material['source_files'] if item['path']=='application/.gitignore')
+copy('application/.gitignore','configuration',ignore_pin)
+bound=[]
+for item in machete_material['source_files']:
+    relative=item['path'];assert relative.startswith('application/') and '..' not in Path(relative).parts
+    canonical=read(relative);assert digest(canonical)==item['sha256']
+    delivered=(OUT/relative).read_bytes()
+    if delivered!=canonical:
+        if relative=='application/README.md':
+            link_row=next(row for row in lmanifest['files'] if row['path']==relative)
+            assert link_row['role']=='headings-only-target-projection' and link_row['sha256']==digest(delivered) and link_row['source_sha256']==digest(canonical)
+        else:
+            assert Path(relative).name in ('OX-NOTICE.md','OX-PATCH.md') and delivered==project_notice(canonical), 'unexpected projected Machete input: '+relative
+    bound.append({**item,'delivered_sha256':digest(delivered),'projection':delivered!=canonical})
+assert len(bound)==414
+machete_binary=(machete_root/'cargo-machete').read_bytes();assert digest(machete_binary)==machete_material['scanner']['sha256'] and len(machete_binary)==machete_material['scanner']['bytes']
+put('native-oracles/cargo-machete',machete_binary)
+rows.append({'path':'native-oracles/cargo-machete','role':'scanner-executable','sha256':digest(machete_binary),'bytes':len(machete_binary),'mode':'0500'})
+put('machete-material.json',(json.dumps({**machete_material,'source_material_sha256':digest(machete_material_raw),'source_files':bound,'projection_limit':'Fork notice chronology and application README narrative are projected out; README headings are retained. All other source bytes match current canonical inputs. Compare delivered hashes, not original hashes, for projected documents. This native command does not reproduce adapter inventory/finalization effects.'},indent=2)+'\n').encode())
+tool_data=json.loads((OUT/'tools.json').read_bytes());tool_data['cargo_machete']={'executable':str(OUT/'native-oracles/cargo-machete'),'sha256':digest(machete_binary),'version':'0.9.2','cwd':str(OUT/'application'),'env':{'PATH':'/usr/bin:/bin'},'argv':['--skip-target-dir','--no-ignore','.']};put('tools.json',(json.dumps(tool_data,indent=2)+'\n').encode())
+scope=(OUT/'scope.md').read_text()+"\nThe cargo_machete executable/configuration in tools.json is allowed only for --version or the exact standalone argv --skip-target-dir --no-ignore . in this package/application, with PATH=/usr/bin:/bin. No plugin token, --fix, metadata option, adapter launch, Cargo invocation or writes. Inspect machete-material.json bindings and document projections before execution. It observes the tool on delivered sources; it does not reproduce adapter copying, publication, inventory comparison or finalization. No previous outcome is supplied.\n"
+put('scope.md',scope.encode())
+
+scope=(OUT/'scope.md').read_text()+"\nToolchain-stage fixtures contain29 normative cases and a bounded intermediate source version before the subsequent receipt-preservation change; they are reference material only. Runner-final fixtures contain34 cases and current final source bytes. Bind the final source copies to this package's canonical runner_backend.py/runner_client.py before drawing current-state conclusions. The supplied oracle is a proposed model, may mirror implementation, and is not independent acceptance; derive your own expectations from the contracts. After reviewing effects you may load source or precreated AST fragments with bytecode disabled, supply chosen memory-only file/metadata collaborators and blocked subprocess callbacks, and mutate cases in memory. Do not call full main, run a native child, access literal historical/toolchain paths, create filesystem fixtures or execute any historical action. Observe source-stage limitations and distinguish memory reservation modeling from actual filesystem durability.\n"
+put('scope.md',scope.encode())
+for name in ('runner_backend.py','runner_client.py'):
+    canonical=read('sdd/tasks/FECHAMENTO-F0-20261201/'+name)
+    supplied=(Path('/tmp/readonly-runner-preservation-v_4p6ps0')/'sources'/(name+'.txt')).read_bytes()
+    assert supplied==canonical,'final readonly source mismatch: '+name
+
+for p,expected in source_pins.items():
+    if digest(read(p)) != expected:raise ValueError('source changed during package assembly: '+p)
+put('manifest.json',(json.dumps({'materials':rows,'python_sources_file':'python-sources.json','python_sources_count':len(source_names),'application_inputs':len(rust_pins),'fixture_manifest':'fixtures.json','fixture_integrity':'fixture-inputs.json','scope':'Current material, reference preimages, methods and configuration only. No previous execution outcomes.'},indent=2)+'\n').encode())
+inventory=[]
+for p in sorted(OUT.rglob('*')):
+    if p.is_file():
+        inventory.append({'path':str(p.relative_to(OUT)),'sha256':digest(p.read_bytes()),'bytes':p.stat().st_size});p.chmod(0o500 if str(p.relative_to(OUT)) in {'native-oracles/png18_codec','native-oracles/shaping','native-oracles/renderer-tests','native-oracles/renderer-integral-readonly','native-oracles/cargo-machete'} else 0o444)
+for p in sorted(OUT.rglob('*'),reverse=True):
+    if p.is_dir():p.chmod(0o555)
+OUT.chmod(0o555)
+receipt=OUT.with_name(OUT.name+'-inventory.json')
+receipt.write_text(json.dumps({'package':str(OUT),'files':inventory},indent=2)+'\n')
+print(json.dumps({'package':str(OUT),'inventory':str(receipt),'files':len(inventory),'materials':len(rows),'python_sources':len(source_names),'application_inputs':len(rust_pins),'source_drift':[],'fixtures':str(fixture)}))

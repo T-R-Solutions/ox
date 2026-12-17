@@ -1,0 +1,92 @@
+**GE-01: APPROVED exclusivamente para os bytes propostos.** A proposta é adequada para substituir a fonte canônica `scripts/tests/test_gitleaks_manifest_exceptions.py`, com SHA-256:
+
+```text
+8fad8dee02980c4b6e807e8ca269dcf5cd75b265f619c1cc201086ed1348abd2
+```
+
+A substituição não foi efetuada. **O pedido integral permanece UNVERIFIED**, sem cobertura suficiente para fechamento.
+
+Ausência de histórico, identidades, papéis ou instruções da equipe desta execução fora do pacote. A configuração factual de contexto foi fornecida pelo usuário; não houve verificação independente da infraestrutura.
+
+**Observação focal**
+
+O diff contém somente o import de `support.environment` e a inclusão de `env=environment()` na chamada de `subprocess.run`. Removidas essas duas adições da representação sintática, os ASTs original e proposto são iguais.
+
+| Requisito GE-01 | Observado | Estado |
+|---|---|---|
+| Ambiente explicitamente selecionado | Defaults do contrato preservados; somente `HOME` e `TMPDIR` herdados, inclusive vazios; variáveis não selecionadas ausentes | APPROVED |
+| Overrides explícitos de `support.environment` | Valores explícitos, inclusive vazios, prevalecem; chamadas não alteram `os.environ` nem compartilham o dicionário retornado | APPROVED |
+| Interface do subprocesso | `argv`, `cwd`, `text=True`, `capture_output=True`, `timeout=30` e `check=False` preservados | APPROVED |
+| Códigos 0 e 1 | Retornam o código e o JSON decodificado, sem transformar finding em sucesso | APPROVED |
+| Outros códigos | Códigos 2, 127 e −9 produzem `AssertionError` com código e stderr; JSON inválido não mascara esse diagnóstico | APPROVED |
+| JSON inválido | `JSONDecodeError` propagado, preservando mensagem, documento e posição | APPROVED |
+| Exceções | Timeout, falha de criação do processo, `CalledProcessError` e erro de decodificação propagados como a mesma instância | APPROVED |
+| Preparação da entrada | Caminho, conteúdo e newline preservados; falhas anteriores ao subprocesso propagadas sem acioná-lo | APPROVED |
+| Identidade canônica | Compilação com o nome canônico preserva caminhos, defaults e seleção nominal de política | APPROVED |
+
+A fonte original é **REJECTED quanto à seleção explícita de ambiente exigida por GE-01**. Isso não estabelece causa para nenhuma falha do run original.
+
+Não foi acrescentado `nosec`. Este julgamento **não dispõe B603, B108 ou a política Gitleaks**.
+
+**Inputs e integridade**
+
+Todos os sete arquivos manifestados conferiram em tamanho e SHA-256 antes dos testes e permaneceram idênticos depois deles.
+
+| Input — papel | Bytes | SHA-256 |
+|---|---:|---|
+| Fonte original — comparação e controle negativo | 5538 | `94f7093d27fac9686012933b5cc30e45807890a64bbb9700e8f24dab675b7f3b` |
+| Proposta em `r24/candidates/` — objeto do aceite | 5590 | `8fad8dee02980c4b6e807e8ca269dcf5cd75b265f619c1cc201086ed1348abd2` |
+| `scripts/tests/support.py` — contrato de seleção | 6034 | `4da516cedc3c116eb84b18eb18ff84804e9b1b2d06523892074c7b86f96c114b` |
+| `test_gitleaks_scan_environment.py` — contrato fornecido, examinado criticamente | 4684 | `146fa0381e18f058836781bc8580430689c626253d58a1edb38d3f74788931a7` |
+| Skill `software-testing` — método de testes | 6894 | `8394b2af7037522bf2417e1b9f5b714413a1a9cf07408c0dd3af90b128f97577` |
+| Skill `application-security` — avaliação da fronteira de ambiente | 6857 | `0d992c0538df30bd5e0c6be689990184ec51671225809eac0f01759cc08257c4` |
+| `review-request.txt` — integridade do pedido empacotado | 12200 | `a1ab549571e83f09283a7e7755fc847e47e801a2f53baa998840be48608c0e72` |
+
+Localizadores decisivos: proposta, linhas 18 e 47–51; original, linhas 45–49; `support.py`, linhas 34–42; contrato, linhas 33–92.
+
+**Métodos, comandos e resultados efetivos**
+
+Foram usados `cat` e `nl -ba` nos arquivos nominais, Python para hashes, `difflib` para comparação textual e AST para delimitar a alteração. Esses comandos terminaram com exit 0.
+
+O harness foi executado por `python3 -I -B -` com corpo fornecido por heredoc, sem arquivo persistido. A primeira tentativa terminou com **exit 1 antes dos testes**, porque sua proteção de E/S bloqueou a importação tardia de `tomllib`. Após carregar previamente essa biblioteca padrão, a execução corrigida terminou com **exit 0**:
+
+| Exercício | Resultado observado |
+|---|---|
+| Contrato fornecido sobre a proposta | 6 testes; zero falhas, erros ou skips |
+| Mesmo contrato sobre a original | 6 testes; 3 falhas esperadas por ausência de `env` explícito; zero erros ou skips |
+| Casos próprios de `environment` | 42 aprovados |
+| Casos próprios da fronteira `scan` | 31 aprovados |
+| Casos de identidade canônica | 3 aprovados |
+| Casos de falha na preparação da fixture | 3 aprovados |
+| Contraprovas | Original e nove mutações deliberadas rejeitadas pelos oráculos |
+
+As mutações cobriram ambiente ausente, herdado integralmente ou vazio; timeout, captura e `check` alterados; remoção de redação; perda de stderr; e descarte da decodificação JSON.
+
+Os testes próprios verificaram os argumentos do subprocesso também nos caminhos de erro, onde as assertions posteriores de `invoke` no contrato fornecido não são alcançadas.
+
+Toda E/S nominal de fixtures e todo acionamento do scanner foram substituídos por mocks em memória. Na execução corrigida, a proteção de auditoria registrou zero tentativas de operações proibidas. Não foram executados `ManifestExceptionTests`, `RealRepositoryTests`, runner global, scanner real, Git ou rede.
+
+**Matriz pedido → critério → observação**
+
+Os estados abaixo referem-se ao critério integral, distinguindo-os do aceite focal de GE-01.
+
+| Pedido / superfície | Critério | Estado | Observação, lacuna e condição de retomada |
+|---|---|---|---|
+| Ox: links e retomada de registros fechados | AC-01 | UNVERIFIED | Sem implementação ou fixtures autorizadas desses controles. Retomar com casos válidos, defeituosos e evidência alterada. |
+| rust-clippy, deny, osv, trivy e grype | AC-02 | UNVERIFIED | Grafo efetivo, fontes inspecionadas e checks nativos ausentes. Retomar com esses materiais e resultados atuais vinculados às entradas. |
+| Ruff, Bandit e RustSec/audit | AC-03 | UNVERIFIED | GE-01 não verifica bindings, recibo da base ou gates nativos. Os 445 achados B108/B603 não foram reavaliados. |
+| Gitleaks, history, Opengrep e malware | AC-04 | UNVERIFIED | Foi observada somente a fronteira simulada do helper Gitleaks. Política, ocorrências, retenção e remediações exigem recortes próprios. |
+| Rastreabilidade das 14 fases, incluindo ox e governance-tests | AC-05 | UNVERIFIED | Não há correspondência atual completa entre ocorrência, correção e recibo por fase. Os sete inputs desta rodada foram preservados. |
+| Dependências, perfil SVG, renderer e comportamento nativo | AC-06 | UNVERIFIED | Sem grafo, assets, buffers ou jornadas X11/Wayland autorizados. Retomar com os oráculos especificados no AC. |
+| Integridade Cargo em `snapshot/application` | AC-07 | UNVERIFIED | Seleção de vendor/outputs, mutações e Machete não observados. |
+| Exclusão ancorada do Opengrep | AC-08 | UNVERIFIED | Sem fixture nativa, implementação ou captura de argv desse scanner. |
+| Execução estabilizada `run --scope complete` | AC-09 | UNVERIFIED | Recibo publicado não incluído; execução global vedada nesta rodada. Retomar com recibo e vínculos de integridade autorizados. |
+| Ciclo SDD e pendências da validação | AC-10 | UNVERIFIED | Esta observação não comprova a sequência factual de análise, planejamento, execução, testes e nova validação. Retomar com os eventos recortados e configurações de contexto pertinentes. |
+| Origem dos relatórios Ox/Toolbox | AC-11 | UNVERIFIED | Documentação qualificada e tabela afirmação → fonte/localizador/hash ausentes. Não foi autenticado nenhum bruto original. |
+| Doze blobs, dois auxiliares e 211 árvores | AC-12 | UNVERIFIED | Os sete arquivos deste pacote não substituem esse conjunto. Retomar com os membros nominais, pins e oráculos offline autorizados. |
+| Pesquisa documental Ox e `dev_audit` | AC-13 | UNVERIFIED | Fontes e metadados nominais não incluídos. Nenhuma busca externa ao pacote foi realizada. |
+| Helper shell dos snapshots | AC-14 | UNVERIFIED | `support.environment` foi testado, mas faltam comparação anterior/atual do helper shell e chamadores nominais. GE-01 observa outro consumidor e não basta para aprovar AC-14. |
+
+Os nove registros stdout não reconhecidos do Ox e o relatório inválido/diagnóstico de governance-tests permanecem vinculados a AC-05, AC-09 e AC-11, com o fluxo SDD também coberto por AC-10. Não há material para diagnosticar essas ocorrências nesta rodada.
+
+Não identifiquei requisito adicional sem vínculo com os critérios apresentados. Nenhum critério integral recebeu `NOT APPLICABLE`: todos continuam pertinentes. A ausência de observação foi classificada como `UNVERIFIED`, sem renovar aprovações históricas nem inferir que GE-01 resolve o run original.

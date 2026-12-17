@@ -1,0 +1,62 @@
+{
+  "materials": [
+    {
+      "path": "upstream-compositor.rs.txt",
+      "bytes": 7379,
+      "sha256": "39c7857c67ef73994515ceb4a37aed16ff845609ce7cb89c494387770c1da46c"
+    },
+    {
+      "path": "b-reconstructed.rs.txt",
+      "bytes": 7367,
+      "sha256": "5a3ad3c01671f368effc9f18cab48fef64f976074c76a64e84fdff9bb5c20baa"
+    },
+    {
+      "path": "c-reconstructed-frozen.rs.txt",
+      "bytes": 9773,
+      "sha256": "dfc58922f7c07f6834cd8d48880ddfd1654fdc7b583240bbcd10c4396ae740a7"
+    },
+    {
+      "path": "c-reconstructed-current.rs.txt",
+      "bytes": 9923,
+      "sha256": "534cde033a1691b3ee31dac6dc8ba7b15ba73383d32d961f5ce2ac3221925037"
+    }
+  ],
+  "archive": {
+    "package_material": "sdd/tasks/FECHAMENTO-F0-20261201/r3/origin/iced_tiny_skia-0.14.0.crate",
+    "sha256": "fe0acf8b75a3bc914aff5f2329fdffc1b36eeaea29dda0e4bd232f1c62e9cc3d",
+    "member": "iced_tiny_skia-0.14.0/src/window/compositor.rs"
+  },
+  "patches": [
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/union-compositor.diff",
+      "sha256": "851596c449258809091fb711f63a34f7e5b31d60ccca10f0b8bdce5f8c10cdaf"
+    },
+    {
+      "path": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/union-compositor-final.diff",
+      "sha256": "b69a0995b360b6f68918531584afc8bfd632c5be69dbf12d2b1e5cd31b7129b7"
+    }
+  ],
+  "construction": {
+    "upstream-compositor.rs.txt": "Exact member bytes of the qualified archive.",
+    "b-reconstructed.rs.txt": "Current pinned Rustfmt formatting of upstream plus the exactly bound B hook.",
+    "c-reconstructed-frozen.rs.txt": "Qualified initial unified patch applied to upstream.",
+    "c-reconstructed-current.rs.txt": "Qualified final unified diff applied to reconstructed B."
+  },
+  "formatter": {
+    "sha256": "68cb47a2a38daa8ff2ec6d623a2374b0a165d77ec74f1f654216665018c04598",
+    "argv": [
+      "/home/rodrigo/.rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "--edition",
+      "2024",
+      "--emit",
+      "stdout",
+      "--config",
+      "skip_children=true"
+    ]
+  },
+  "limits": [
+    "Constructed references, not recovered live historical clones.",
+    "No equivalence claim for A.",
+    "No prior comparison or mutation outcomes supplied in this material provenance."
+  ]
+}

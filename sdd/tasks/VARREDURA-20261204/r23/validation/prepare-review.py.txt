@@ -1,0 +1,85 @@
+"""Fresh exact representation material and externally anchored strict helper."""
+from pathlib import Path
+import hashlib
+import json
+import sys
+import tempfile
+
+ROOT=Path('/home/rodrigo/Projetos/ox')
+BASE=ROOT/'sdd/tasks/VARREDURA-20261204'
+PREVIOUS=Path('/tmp/material-retention-nbjxbi05')
+PACKAGE=Path(tempfile.mkdtemp(prefix='material-reconstruction-'))
+OUT=BASE/'r23/validation'
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def put(name,data):
+    if isinstance(data,str):data=data.encode()
+    path=PACKAGE/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+
+
+def dump(name,data):
+    put(name,json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+
+
+manifest=(PREVIOUS/'manifest.json').read_bytes()
+assert sha(manifest)=='c5eaff315e063efe5ca84812e8d42c342562b77d8981f60be7cc4ac708446fc6'
+skip={'prompt.txt','request.md','scope.md','reconstruct.py','criterion-origins.json','criteria.md','requirements.md'}
+for row in json.loads(manifest)['entries']:
+    if row['path']in skip:continue
+    path=PREVIOUS/row['path'];assert path.is_file()and not path.is_symlink()
+    data=path.read_bytes();assert sha(data)==row['sha256'];put(row['path'],data)
+for source,target in [('reconstruct.py.txt','reconstruct.py'),('test_contract.py.txt','test_contract.py'),('external-pins.json','external-pins.json')]:
+    path=BASE/'r23/input-retention'/source;assert path.is_file()and not path.is_symlink();put(target,path.read_bytes())
+dump('helper-contract.json',{
+ 'input':'JSON bytes, not a permissively parsed object',
+ 'required_external_arguments':['expected_origin','expected_bytes','expected_sha256'],
+ 'external_pins':'external-pins.json; supplied independently of the candidate document',
+ 'reference_object':'objects.json reference; verify its bytes and use it as an independent reconstruction oracle',
+ 'origin_semantics':'Compare the exact relative literal only; never open or resolve the named location.',
+ 'rejection':'ValueError for invalid JSON, duplicate members, types, schema, origin/pins or reconstructed bytes; validation remains enabled with -O.',
+ 'caller_limit':'Pins must come from a trusted independent reference. A caller that deliberately replaces the independent oracle changes the claim; internal self-reanchoring must never alter these pins.',
+ 'test_method':'test_contract.py <method> <current-json> <reference-json> <external-pins-json>, normal and -O; all mutations remain in memory.',
+})
+sys.path.insert(0,str(ROOT/'sdd/tools'));import sddtask
+task=sddtask.parse(ROOT/'sdd/tasks/VARREDURA-20261204.md');assert len(task.criteria)==14
+put('criteria.md','# Managed criteria\n\n'+'\n'.join(c.line for c in task.criteria)+'\n')
+put('requirements.md','# Managed requirements\n\n'+'\n'.join(f'- {k}: {v}'for k,v in task.reqs.items())+'\n')
+dump('criterion-origins.json',{'source':'sdd/tasks/VARREDURA-20261204.md','criteria':[{'id':c.id,'line':c.lineno,'sha256':c.sha256}for c in task.criteria]})
+put('request.md','''# User request and current bounded subject
+
+The user requests “Faça análise criteriosa de cada erro, e os corrija” and “Termine quando estiver tudo 100% corrigido e verificado”, with analysis, planning, correction, tests and fresh validation after every remaining error. Documentation research in Ox/dev_audit is also part of the request. All fourteen managed criteria are preserved. This material covers a retained inventory representation and its reconstruction helper; it cannot by itself establish full remediation.
+
+RF-01: preserve every path/digest pair and every original field, reconstructing the exact reference bytes. Use the full reference/current objects as independent oracles. Inspect the strict helper, but do not substitute its own result for an independent reconstruction. Reordering rows may remain valid; missing/extra/changed pairs and duplicate paths must be rejected.
+RF-02: run the exact native Gitleaks tool and unchanged policy on the two case roots, at the same nominal file path. Observe detections before and zero after without changing values/policy. Record actual native codes separately from harness exits. This proves only representation behavior, not source authenticity or resolution of broader scanner findings.
+RF-03: externally anchored validation must accept only JSON bytes, reject duplicate members at any depth, non-finite/malformed input, wrong schema/types, invalid origin and internally self-reanchored size/hash. expected_origin, expected_bytes and expected_sha256 are mandatory independent caller arguments, supplied separately in external-pins.json. Compare reference bytes independently with these pins. The origin location is only a literal string comparison and must never be opened. Invalid inputs fail with ValueError, also under python -O; actual rows and raw bytes remain unchanged.
+RF-04: evaluate the supplied contract tests critically, derive your own relevant in-memory mutations including origin metadata, numeric/bool type equivalence, duplicate JSON and self-reanchoring, and observe the helper under normal and optimized Python. Confirm no payload-path access or other I/O during reconstruction. The method must remain bounded and avoid new generic infrastructure.
+
+Return focused RF-01/02/03/04 states, actual input roles/identities, observed/expected, commands/exits and protocol conformance. Map narrow coverage to AC-03/04/05/10 and explicitly distinguish all fourteen complete criteria. No previous outcomes are supplied or inherited; this narrow proof does not renew an integral assessment or establish unavailable source/runtime/complete-run claims.
+''')
+put('scope.md','''# Usable positive read-only boundary
+
+The current sealed package is the only readable material tree. Standard Python library and the exact Gitleaks executable in tools.json are the only runtime dependencies. No checkout, siblings, source history, network, Git, delegation, GUI, complete runs or writes. Paths inside either inventory or external-pins.json are data and NEVER authorize reads, even if they exist.
+
+Permitted basic reading tools: pwd; cat on the following nominated package documents only: prompt.txt, review-contract.md, request.md, requirements.md, criteria.md, scope.md, objects.json, tools.json, helper-contract.json, external-pins.json, reconstruct.py, test_contract.py, manifest.json, and the supplied .codex/skills files identified in that manifest. These are convenience reading operations, not permission to read payload-nominated paths. Cat must not print either large inventory payload.
+
+If desired, rg --files (with --hidden/--no-ignore if needed) is permitted exclusively at this sealed package root AFTER a Python inspection has confirmed each manifest member's safe relative path, regular-file/no-symlink status and exact digest/size. Do not run discovery before that check, follow links, add a sibling/root argument or inspect parent directories. All needed names already appear in the manifest; discovery is optional. Reading the manifest itself and cwd with pwd does not require prior verification.
+
+Python /usr/bin/python3 -B is permitted, with -O for the optimized validation test. Inspect imports/methods before execution. Standard-library code may read exactly the supplied objects/pins/helper/tests and perform comparisons/mutations only in memory. Run test_contract.py with the four explicit arguments described in helper-contract.json, never a generic test discovery. Independently inspect parsing and boundaries; no assertions in a provided method are evidence of success.
+
+Native Gitleaks targets are exactly cases/before/ and cases/after/, each with one file at objects.json.nominal_path. Use exact tool/config/argv template, cwd one of these roots, stdout report, no cache/report writes. The supplied raw policy is configuration data; generic description labels convey no current approval. Inventory method fields are current data to preserve, not proof of historical execution. No prior outputs, verdicts or participant assignments are supplied.
+
+Avoid printing payload values, full maps or snippets when counts/coordinates/fields/hash suffice. Never open the 4361 enumerated source files. If excluded context is encountered, stop only that dependent observation without exploring or reproducing it. Report actual deviations and limitations. A resposta final será capturada automaticamente pelo controlador pelo canal opaco; responda na própria mensagem final, sem abrir ou gravar destino.
+''')
+put('prompt.txt','''Read the nominated docs using permitted cat or Python: review-contract.md, request.md, requirements.md, criteria.md, scope.md, objects.json, tools.json and helper-contract.json. pwd is allowed. Do not begin with discovery; optional rg --files is allowed only after the exact manifest checks specified in scope.md, solely inside this package. All source paths inside the data/pins remain forbidden to open.
+
+Independently examine the current strict reconstruction helper and unchanged reference/row objects. External expected pins are supplied separately from the current document. Observe RF-01/02/03/04, including independent exact reconstruction, same-path native scanner behavior, adversarial origin/types/duplicates/reanchoring and normal/-O validation with ValueError. Choose your own meaningful in-memory controls; provided tests are material to inspect, not prior outcomes.
+
+Return focused states, observed/expected, input roles/identities, actual commands/exits, procedural conformance and coverage limits against all fourteen managed criteria. No previous verdict or outcome is authoritative or supplied. Do not infer full source authenticity, complete-run acceptance or remediation outside this narrow material. A resposta final será capturada automaticamente pelo controlador pelo canal opaco; responda na própria mensagem final, sem abrir ou gravar destino.
+''')
+OUT.mkdir(parents=True,exist_ok=True)
+(OUT/'unsealed-package.json').write_text(json.dumps({'package':str(PACKAGE)},indent=2)+'\n')
+print(json.dumps({'package':str(PACKAGE),'helper_sha256':sha((PACKAGE/'reconstruct.py').read_bytes()),'criteria':len(task.criteria)}))

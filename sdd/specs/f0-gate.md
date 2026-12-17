@@ -98,12 +98,21 @@ inputs efetivamente integrados.
 | AC | Estado | Decidido por (task) | Data |
 |---|---|---|---|
 | AC-01 | INCONCLUSIVE | modelo anterior (herdado) | ≤ 2026-11-23 |
-| AC-02 | APPROVED | [INTEGRACAO-D14-20261202](../tasks/INTEGRACAO-D14-20261202.md) | 2026-12-02 |
+| AC-02 | UNVERIFIED | [INTEGRACAO-D14-20261202, r2](../tasks/INTEGRACAO-D14-20261202.md) | 2026-12-04 |
 | AC-03 | INCONCLUSIVE | modelo anterior (herdado) | ≤ 2026-11-23 |
 | AC-04 | INCONCLUSIVE | modelo anterior (herdado) | ≤ 2026-11-23 |
-| AC-05 | APPROVED | [INTEGRACAO-D14-20261202](../tasks/INTEGRACAO-D14-20261202.md) | 2026-12-02 |
+| AC-05 | UNVERIFIED | [INTEGRACAO-D14-20261202, r2](../tasks/INTEGRACAO-D14-20261202.md) | 2026-12-04 |
 
-## Resultado operacional da integração — 2026-12-02
+## Retomada dos oráculos — 2026-12-04
+
+A correção dos scripts operacionais na [varredura r3](../tasks/VARREDURA-20261204.md)
+preservou os originais byte a byte e retomou os critérios dependentes: todos os
+22 ACs da task FECHAMENTO-F0 r7 e os cinco da INTEGRACAO-D14 r2 estão UNVERIFIED.
+Nesta spec, isso afeta AC-02 e AC-05. Os critérios herdados e as observações
+históricas permanecem intactos. A mudança de oráculo exige nova observação dos
+inputs atuais; não é uma constatação de regressão do aplicativo nem um novo aceite.
+
+## Resultado operacional histórico da integração — 2026-12-02
 
 Q08 e Q10 foram corrigidos no build dev integrado. O sucessor das vinte cláusulas,
 os pareceres independentes e os gates finais estão na

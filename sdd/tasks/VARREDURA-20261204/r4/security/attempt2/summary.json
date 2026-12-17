@@ -1,0 +1,254 @@
+{
+  "kind": "Current copied-input execution observation. Independent acceptance and complete-repository verification remain separate.",
+  "run_directory": "/tmp/ox-r4-final-focused-i2bagd06",
+  "input_count": 718,
+  "python_count": 232,
+  "baseline_native_objects": 97,
+  "baseline_other_fields_preserved": true,
+  "drift": {
+    "canonical_sources": [],
+    "policies": [],
+    "snapshot": []
+  },
+  "phases": [
+    {
+      "phase": "ruff",
+      "exit": 0,
+      "seconds": 0.018580767995445058,
+      "report": "/tmp/ox-r4-final-focused-i2bagd06/ruff.json",
+      "stderr": "/tmp/ox-r4-final-focused-i2bagd06/ruff.stderr",
+      "report_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "findings": 0
+    },
+    {
+      "phase": "bandit",
+      "exit": 1,
+      "seconds": 2.647825901978649,
+      "report": "/tmp/ox-r4-final-focused-i2bagd06/bandit.json",
+      "stderr": "/tmp/ox-r4-final-focused-i2bagd06/bandit.stderr",
+      "report_sha256": "aa8e866e607b3981a4c3f8b3d5553837df64757227248fd8147e399fce2487c2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "findings": 501,
+      "errors": 0,
+      "by_rule": {
+        "B404": 67,
+        "B108": 293,
+        "B607": 33,
+        "B603": 108
+      },
+      "by_severity": {
+        "LOW": 208,
+        "MEDIUM": 293
+      }
+    },
+    {
+      "phase": "opengrep",
+      "exit": 0,
+      "seconds": 0.564681294024922,
+      "report": "/tmp/ox-r4-final-focused-i2bagd06/opengrep.json",
+      "stderr": "/tmp/ox-r4-final-focused-i2bagd06/opengrep.stderr",
+      "report_sha256": "6583875a9c76bfb073a538651438a6f98114077a1d705de73745ba0fe458167c",
+      "stderr_sha256": "1272ccb81c74958507549caf36002ff543afede30e5ec074641217c8c845a058",
+      "findings": 0,
+      "errors": 0
+    },
+    {
+      "phase": "gitleaks",
+      "exit": 10,
+      "seconds": 0.8983122799836565,
+      "report": "/tmp/ox-r4-final-focused-i2bagd06/gitleaks.json",
+      "stderr": "/tmp/ox-r4-final-focused-i2bagd06/gitleaks.stderr",
+      "report_sha256": "340acfbe45014dfd591703386f0f406118ff476f7c68f2e1fec27dec2f7f2c4c",
+      "stderr_sha256": "b4516bba822d29d9eba08c0d9fd5c65d3dbb437a17ef1ae4e9a1045b50c1f949",
+      "findings": 2
+    },
+    {
+      "phase": "yara",
+      "exit": 0,
+      "seconds": 0.023935935023473576,
+      "report": "/tmp/ox-r4-final-focused-i2bagd06/yara.json",
+      "stderr": "/tmp/ox-r4-final-focused-i2bagd06/yara.stderr",
+      "report_sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "findings": 0
+    }
+  ],
+  "bandit": {
+    "occurrences": 501,
+    "errors": 0,
+    "by_rule": {
+      "B404": 67,
+      "B108": 293,
+      "B607": 33,
+      "B603": 108
+    },
+    "by_severity": {
+      "LOW": 208,
+      "MEDIUM": 293
+    },
+    "by_cohort": {
+      "original_residual_sources": 496,
+      "new_r4_sources": 5
+    },
+    "multiplicity": "Native array entries counted without deduplication, including column/end-column and native array index."
+  },
+  "comparison_with_attempt1": {
+    "ruff": "3 diagnostics to0 after canonical-config correction and19passing regression cases.",
+    "bandit": "501 unchanged in count, with source locations and bytes bound independently.",
+    "gitleaks": "The same2generic-api-key detections remain. Native report bytes have the same SHA256 as attempt1. Source-hash provenance is separate from independent disposition.",
+    "opengrep_yara": "Both have0findings and exit0."
+  },
+  "retained_artifacts": [
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/manifest-before.json",
+      "sha256": "a5d9cd32da390e1238504ff8a3715ae86b817d02720e1967f50417d33359f88c",
+      "bytes": 274246,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/manifest-before.json",
+      "raw_sha256": "a5d9cd32da390e1238504ff8a3715ae86b817d02720e1967f50417d33359f88c",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/results.json",
+      "sha256": "c0e348cf45fd2ac12a5a94597d8f691365fc1e46fc981c4779bcd49009a624fb",
+      "bytes": 221694,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/results.json",
+      "raw_sha256": "c0e348cf45fd2ac12a5a94597d8f691365fc1e46fc981c4779bcd49009a624fb",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/bandit-baseline.json",
+      "sha256": "279a13685726acfe79256d367108e104f3b6ccba09f4c2b5a0c626f421ab8c91",
+      "bytes": 157473,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/bandit-baseline.json",
+      "raw_sha256": "279a13685726acfe79256d367108e104f3b6ccba09f4c2b5a0c626f421ab8c91",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/ruff.command.json",
+      "sha256": "553c0495c7d5bf5d1db3aef0f817e44daef45041465a3d0ecc85c239a9ab82f2",
+      "bytes": 25094,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/ruff.command.json",
+      "raw_sha256": "553c0495c7d5bf5d1db3aef0f817e44daef45041465a3d0ecc85c239a9ab82f2",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/ruff.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bytes": 2,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/ruff.json",
+      "raw_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/ruff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/ruff.stderr",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/bandit.command.json",
+      "sha256": "4ee23fe06d0ef5c42eebb9c7769dc338153f1abd2a7193cbf20f165298fea42a",
+      "bytes": 25348,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/bandit.command.json",
+      "raw_sha256": "4ee23fe06d0ef5c42eebb9c7769dc338153f1abd2a7193cbf20f165298fea42a",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/bandit.json.gz",
+      "sha256": "8d4f68d8e9b1906751a58db6afb44f5305ccd4ea5bf2a0a92bbc7e8b60990e65",
+      "bytes": 52580,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/bandit.json",
+      "raw_sha256": "aa8e866e607b3981a4c3f8b3d5553837df64757227248fd8147e399fce2487c2",
+      "compression": {
+        "format": "gzip",
+        "original_sha256": "aa8e866e607b3981a4c3f8b3d5553837df64757227248fd8147e399fce2487c2",
+        "original_bytes": 1832291,
+        "round_trip_byte_identical": true,
+        "reason": "Native report exceeds1MiB. The raw remains untouched at the recorded /tmp path."
+      }
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/bandit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/bandit.stderr",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/opengrep.command.json",
+      "sha256": "794be8ed26196ea28db3a44190cc8406925445b4c90dc1892f1a0055e83df8f9",
+      "bytes": 898,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/opengrep.command.json",
+      "raw_sha256": "794be8ed26196ea28db3a44190cc8406925445b4c90dc1892f1a0055e83df8f9",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/opengrep.json",
+      "sha256": "6583875a9c76bfb073a538651438a6f98114077a1d705de73745ba0fe458167c",
+      "bytes": 23744,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/opengrep.json",
+      "raw_sha256": "6583875a9c76bfb073a538651438a6f98114077a1d705de73745ba0fe458167c",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/opengrep.stderr",
+      "sha256": "1272ccb81c74958507549caf36002ff543afede30e5ec074641217c8c845a058",
+      "bytes": 1017,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/opengrep.stderr",
+      "raw_sha256": "1272ccb81c74958507549caf36002ff543afede30e5ec074641217c8c845a058",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/gitleaks.command.json",
+      "sha256": "6d5b6fee8b944b2fcb6897bb8e53418ce9d1093cde09c84a623e984d89d00055",
+      "bytes": 396,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/gitleaks.command.json",
+      "raw_sha256": "6d5b6fee8b944b2fcb6897bb8e53418ce9d1093cde09c84a623e984d89d00055",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/gitleaks.json",
+      "sha256": "340acfbe45014dfd591703386f0f406118ff476f7c68f2e1fec27dec2f7f2c4c",
+      "bytes": 1187,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/gitleaks.json",
+      "raw_sha256": "340acfbe45014dfd591703386f0f406118ff476f7c68f2e1fec27dec2f7f2c4c",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/gitleaks.stderr",
+      "sha256": "b4516bba822d29d9eba08c0d9fd5c65d3dbb437a17ef1ae4e9a1045b50c1f949",
+      "bytes": 146,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/gitleaks.stderr",
+      "raw_sha256": "b4516bba822d29d9eba08c0d9fd5c65d3dbb437a17ef1ae4e9a1045b50c1f949",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/yara.command.json",
+      "sha256": "dd771cd178bd4b6dbe8cdb165b00a56e8fcfe76cdc1e88e38d24837d03b0737e",
+      "bytes": 291,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/yara.command.json",
+      "raw_sha256": "dd771cd178bd4b6dbe8cdb165b00a56e8fcfe76cdc1e88e38d24837d03b0737e",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/yara.json",
+      "sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "bytes": 42,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/yara.json",
+      "raw_sha256": "50d651cdffedc74fc6f91935814c7ca7b06485b6e0650b3e48561cca9fef9ef9",
+      "compression": null
+    },
+    {
+      "path": "sdd/tasks/VARREDURA-20261204/r4/security/attempt2/yara.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "raw_path": "/tmp/ox-r4-final-focused-i2bagd06/yara.stderr",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compression": null
+    }
+  ]
+}

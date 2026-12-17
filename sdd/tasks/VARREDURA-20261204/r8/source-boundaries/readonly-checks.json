@@ -1,0 +1,105 @@
+[
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/readonly-source-boundary-ygawokt3/observe.py",
+      "--mode",
+      "snapshot"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/readonly-source-boundary-ygawokt3/observe.py",
+      "--mode",
+      "prepare",
+      "--effect",
+      "existing",
+      "--index",
+      "16"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/readonly-source-boundary-ygawokt3/observe.py",
+      "--mode",
+      "report"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/readonly-source-boundary-ygawokt3/observe.py",
+      "--mode",
+      "snapshot",
+      "--fixture",
+      "linked-root"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/readonly-source-boundary-ygawokt3/observe.py",
+      "--mode",
+      "prepare",
+      "--version",
+      "before-sources",
+      "--effect",
+      "existing",
+      "--index",
+      "16"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/readonly-source-boundary-ygawokt3/observe.py",
+      "--mode",
+      "init",
+      "--effect",
+      "existing"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "/tmp/readonly-source-boundary-ygawokt3/observe.py",
+      "--mode",
+      "report",
+      "--version",
+      "before-outputs",
+      "--effect",
+      "existing",
+      "--index",
+      "2"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      ".local/tasks/VARREDURA-20261204/recovery-r4/scanner-runtime/ruff",
+      "check",
+      "--config",
+      "scripts/config/native/ruff/ruff.toml",
+      "--ignore-noqa",
+      "--no-cache",
+      "--no-fix",
+      "sdd/tasks/VARREDURA-20261204/r8/source-boundaries/readonly_oracle.py"
+    ],
+    "exit": 0
+  }
+]

@@ -1,0 +1,158 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+import time
+
+from PIL import Image, ImageChops
+
+root = Path.cwd()
+recovery = Path(__file__).resolve().parent
+task = root / "sdd/tasks/VARREDURA-20261204"
+f0 = root / "sdd/tasks/FECHAMENTO-F0-20261201"
+d14 = root / "sdd/tasks/INTEGRACAO-D14-20261202"
+launcher = f0 / "r3/gui/run_native.py"
+x11 = d14 / "gui/native-round.py"
+summary = f0 / "gui/summarize-wayland.py"
+
+source_manifest = task / "r7/desktop-commands/stabilized-inputs.json"
+binding = json.loads((recovery / "wayland-r6-artifact-fg7vliaf/binding.json").read_bytes())
+artifact = Path(binding["artifact_path"])
+old = json.loads((recovery / "wayland-r6-current-6lkbd39a/receipt.json").read_bytes())
+stabilized = json.loads(source_manifest.read_bytes())
+runtime = [Path("/usr/bin") / name for name in (
+    "Xwayland", "dbus-broker", "gdbus", "gst-launch-1.0", "mutter", "pipewire",
+    "pw-cli", "wireplumber", "xprop",
+)]
+
+def digest(path):
+    path = Path(path)
+    if path.resolve(strict=True) != path or not path.is_file():
+        raise ValueError(f"Unexpected input {path}")
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+expected = dict(old["inputs"])
+assert expected[str(artifact)] == binding["artifact_sha256"]
+expected.update({str(root / row["path"]): row["sha256"] for row in stabilized})
+expected[str(source_manifest)] = digest(source_manifest)
+expected[str(Path(__file__).resolve())] = digest(Path(__file__).resolve())
+expected.update({str(path): digest(path) for path in runtime})
+if any(digest(path) != value for path, value in expected.items()):
+    raise ValueError("Bound inputs changed before native launch")
+
+def running_builds():
+    check = subprocess.run(
+        ["/usr/bin/ps", "-C", "cargo", "-C", "rustc", "-o", "stat="],
+        capture_output=True, text=True, check=False,
+    )
+    return sum(not state.startswith("Z") for state in check.stdout.split())
+
+if running_builds():
+    raise RuntimeError("Concurrent compilation before native measurements")
+
+logs = Path(tempfile.mkdtemp(prefix="native-r7-window-", dir=recovery))
+scratch = Path(tempfile.mkdtemp(prefix="oxd14-r7-native-", dir="/tmp"))
+print(logs, flush=True)
+env = {"PATH": "/usr/bin:/bin", "TMPDIR": "/tmp", "PYTHONNOUSERSITE": "1"}
+py = ["/usr/bin/python3", "-B"]
+commands = {
+    "x11-matrix": [*py, str(launcher), str(artifact), str(scratch / "x11-matrix"), "x11", "matrix"],
+    "x11-journey": [*py, str(x11), "--x11-private-journeys", str(artifact), str(scratch / "x11-journey")],
+    "wayland-journey": [*py, str(launcher), str(artifact), str(scratch / "wayland-journey"), "wayland", "journey"],
+    "wayland-matrix": [*py, str(launcher), str(artifact), str(scratch / "wayland-matrix"), "wayland", "matrix"],
+    "wayland-summary": [*py, str(summary), str(scratch / "wayland-matrix/wayland-matrix")],
+}
+stop = threading.Event()
+measurements = []
+
+def observe_host():
+    with (logs / "host-samples.jsonl").open("x") as stream:
+        while not stop.is_set():
+            sample = {
+                "unix_ns": time.time_ns(),
+                "load_average": Path("/proc/loadavg").read_text().strip(),
+                "cpu_pressure": Path("/proc/pressure/cpu").read_text().splitlines()[0],
+                "compilations": running_builds(),
+            }
+            measurements.append(sample)
+            stream.write(json.dumps(sample) + "\n")
+            stream.flush()
+            stop.wait(timeout=2)
+
+def save(name, data):
+    with (logs / name).open("x") as stream:
+        json.dump(data, stream, indent=2)
+        stream.write("\n")
+
+watcher = threading.Thread(target=observe_host)
+results = {}
+watcher.start()
+try:
+    for label, argv in commands.items():
+        if running_builds():
+            results[label] = {"argv": argv, "exit": None, "reason": "Concurrent compilation before native measurements"}
+            break
+        with (logs / f"{label}.stdout").open("xb") as stdout, (logs / f"{label}.stderr").open("xb") as stderr:
+            proc = subprocess.run(argv, cwd=root, env=env, stdout=stdout, stderr=stderr, check=False)
+        results[label] = {"argv": argv, "exit": proc.returncode}
+        save(f"{label}.json", results[label])
+        print(label, proc.returncode, logs, flush=True)
+finally:
+    stop.set()
+    watcher.join()
+
+names = [
+    "x11-matrix/x11-matrix/summary.json",
+    *(f"x11-journey/{name}.log" for name in (
+        "local_task_rendered_flow", "cancel_verification_observes_oracle_exit_in_ui",
+        "keyboard_focus_activation_and_exit", "explorer_replaces_the_active_document_heading",
+        "real_window_toggle_and_exit_button", "native_close_returns_success",
+    )),
+    *(f"wayland-journey/{name}" for name in (
+        "launch.json", "pipewire.log", "gstreamer.log", "wayland-app.log",
+    )),
+    *(f"wayland-matrix/wayland-matrix/wayland-{scale}-{size}/{name}"
+      for scale in (100, 150, 200) for size in ("640x480", "900x700")
+      for name in ("samples.json", "client.log")),
+]
+retained = {}
+for name in names:
+    source = scratch / name
+    if not source.is_file():
+        continue
+    expected_digest = digest(source)
+    target = logs / name.replace("/", "--")
+    with source.open("rb") as reader, target.open("xb") as writer:
+        shutil.copyfileobj(reader, writer)
+    assert digest(target) == expected_digest
+    retained[target.name] = expected_digest
+
+x11_frames = scratch / "x11-journey/ppm"
+x11_focus = [
+    x11_frames / ("keyboard_focus_activation_and_exit--" + suffix + ".ppm")
+    for suffix in ("keyboard-before-focus", "keyboard-file-focus-backward")
+]
+detail = None
+if all(path.is_file() and not path.is_symlink() for path in x11_focus):
+    with Image.open(x11_focus[0]) as left, Image.open(x11_focus[1]) as right:
+        if left.size == right.size:
+            delta = ImageChops.difference(left.convert("RGB"), right.convert("RGB"))
+            detail = {"size": left.size, "max_channel_delta": max(hi for _, hi in delta.getextrema()),
+                      "source_hashes": [digest(path) for path in x11_focus]}
+changed = [path for path, value in expected.items() if digest(path) != value]
+concurrent = sum(sample["compilations"] > 0 for sample in measurements)
+receipt = {"results": results, "inputs": expected, "changed_inputs": changed,
+           "retained": retained, "active_compile_samples": concurrent,
+           "host_samples": len(measurements), "x11_focus": detail, "kernel": os.uname().release}
+save("receipt.json", receipt)
+print("Input drift:", len(changed), "concurrent build samples:", concurrent,
+      "X11 focus:", detail, flush=True)
+failures = any(result["exit"] != 0 for result in results.values())
+raise SystemExit(int(bool(changed or concurrent or measurements == [] or
+                          set(results) != set(commands) or failures or detail is None or
+                          detail["max_channel_delta"])))

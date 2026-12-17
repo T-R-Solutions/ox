@@ -1,0 +1,212 @@
+{
+  "esquema": "ox-agent-telemetry/1",
+  "estado": "ok",
+  "identidade": {
+    "tarefa": {
+      "estado": "AVAILABLE",
+      "valor": "TELEMETRIA-AGENTES-20261214",
+      "origem": "declarado pelo operador (--task)"
+    },
+    "papel": {
+      "estado": "AVAILABLE",
+      "valor": "exemplo",
+      "origem": "declarado pelo operador (--role)"
+    },
+    "rodada": {
+      "estado": "AVAILABLE",
+      "valor": 3,
+      "origem": "declarado pelo operador (--round)"
+    },
+    "agente": "codex-cli",
+    "versao_agente": {
+      "estado": "AVAILABLE",
+      "valor": [
+        "0.172.0"
+      ],
+      "origem": "session_meta.cli_version"
+    },
+    "modelos": {
+      "estado": "AVAILABLE",
+      "valor": [
+        "gpt-5-codex"
+      ],
+      "origem": "turn_context.model"
+    },
+    "sessoes": {
+      "estado": "AVAILABLE",
+      "valor": [
+        "0199a0b1-0000-7000-8000-0000000000aa"
+      ],
+      "origem": "session_meta.id"
+    }
+  },
+  "fonte": {
+    "formato": "codex-rollout",
+    "sha256": "7b9046eb13d82c0b9b8184995ffabb3fbe7589b3c75c0c2f07588f6de7de27fb",
+    "bytes": 3433,
+    "linhas": 16,
+    "contrato": "rollout de sessão do Codex CLI (codex-rs): event_msg/token_count.info.total_token_usage = snapshot cumulativo (vale o último); last_token_usage = última requisição; cached_input_tokens ⊂ input_tokens; reasoning_output_tokens ⊂ output_tokens. Base: formato público do codex-rs; não conferido com documentação local nem dados reais nesta onda."
+  },
+  "registros": {
+    "validos": 16,
+    "vazios": 0,
+    "json_invalido": 0,
+    "excessivos": 0,
+    "truncados": 0,
+    "duplicados": 0,
+    "conflitantes": 0,
+    "incompletos": 0,
+    "ignorados": 0,
+    "por_tipo": {
+      "compacted": 1,
+      "event_msg": 8,
+      "response_item": 5,
+      "session_meta": 1,
+      "turn_context": 1
+    }
+  },
+  "tempo": {
+    "inicio": {
+      "estado": "AVAILABLE",
+      "valor": "2026-12-14T10:00:00.000Z",
+      "origem": "mínimo dos campos timestamp"
+    },
+    "fim": {
+      "estado": "AVAILABLE",
+      "valor": "2026-12-14T10:02:31.000Z",
+      "origem": "máximo dos campos timestamp"
+    },
+    "duracao_ms": {
+      "estado": "AVAILABLE",
+      "valor": 151000,
+      "origem": "fim − início (relógio de parede, inclui espera)"
+    },
+    "duracao_fornecedor_ms": {
+      "estado": "UNAVAILABLE",
+      "causa": "não registrado no rollout"
+    },
+    "duracao_api_fornecedor_ms": {
+      "estado": "UNAVAILABLE",
+      "causa": "não registrado no rollout"
+    }
+  },
+  "tokens": {
+    "nativo": {
+      "contrato": "OpenAI: cached_input_tokens ⊂ input_tokens; reasoning_output_tokens ⊂ output_tokens; total_tokens = input_tokens + output_tokens",
+      "campos": {
+        "input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 41000,
+          "origem": "token_count.info.total_token_usage (último snapshot)"
+        },
+        "cached_input_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 33000,
+          "origem": "token_count.info.total_token_usage (último snapshot)"
+        },
+        "output_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 2600,
+          "origem": "token_count.info.total_token_usage (último snapshot)"
+        },
+        "reasoning_output_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 1100,
+          "origem": "token_count.info.total_token_usage (último snapshot)"
+        },
+        "total_tokens": {
+          "estado": "AVAILABLE",
+          "valor": 43600,
+          "origem": "token_count.info.total_token_usage (último snapshot)"
+        }
+      }
+    },
+    "normalizado": {
+      "entrada_total": {
+        "estado": "AVAILABLE",
+        "valor": 41000,
+        "origem": "token_count.info.total_token_usage (último): input_tokens (inclui cache)"
+      },
+      "entrada_sem_cache": {
+        "estado": "AVAILABLE",
+        "valor": 8000,
+        "origem": "token_count.info.total_token_usage (último): input_tokens − cached_input_tokens"
+      },
+      "cache_leitura": {
+        "estado": "AVAILABLE",
+        "valor": 33000,
+        "origem": "token_count.info.total_token_usage (último): cached_input_tokens"
+      },
+      "cache_escrita": {
+        "estado": "UNAVAILABLE",
+        "causa": "escrita de cache não reportada pelo formato"
+      },
+      "saida_total": {
+        "estado": "AVAILABLE",
+        "valor": 2600,
+        "origem": "token_count.info.total_token_usage (último): output_tokens (inclui raciocínio)"
+      },
+      "raciocinio": {
+        "estado": "AVAILABLE",
+        "valor": 1100,
+        "origem": "token_count.info.total_token_usage (último): reasoning_output_tokens (subconjunto de output_tokens)"
+      },
+      "total": {
+        "estado": "AVAILABLE",
+        "valor": 43600,
+        "origem": "token_count.info.total_token_usage (último): input_tokens + output_tokens"
+      }
+    }
+  },
+  "atividade": {
+    "turnos_externos": {
+      "estado": "AVAILABLE",
+      "valor": 2,
+      "origem": "event_msg user_message"
+    },
+    "requisicoes_internas": {
+      "estado": "UNAVAILABLE",
+      "causa": "rollout não identifica requisições; contar token_count seria inferência"
+    },
+    "chamadas_ferramentas": {
+      "estado": "AVAILABLE",
+      "valor": 2,
+      "origem": "response_item de ferramenta distintos por call_id"
+    },
+    "ferramentas_por_tipo": {
+      "apply_patch": 1,
+      "shell": 1
+    },
+    "compactacoes": {
+      "estado": "AVAILABLE",
+      "valor": 1,
+      "origem": "max(registros compacted, eventos context_compacted): a mesma compactação não é somada duas vezes"
+    },
+    "pico_contexto_tokens": {
+      "estado": "AVAILABLE",
+      "valor": 18000,
+      "origem": "máximo de last_token_usage.input_tokens (prompt de uma requisição, inclui cache, exclui saída)"
+    },
+    "janela_contexto_tokens": {
+      "estado": "AVAILABLE",
+      "valor": 272000,
+      "origem": "token_count.info.model_context_window"
+    }
+  },
+  "resultado": {
+    "estado": "AVAILABLE",
+    "valor": "concluido",
+    "origem": "último task_complete/turn_aborted"
+  },
+  "intervencoes_humanas": {
+    "estado": "AVAILABLE",
+    "valor": 1,
+    "origem": "mensagens do usuário após a inicial (event_msg user_message); aprovações não incluídas"
+  },
+  "manifesto_inputs": {
+    "estado": "UNAVAILABLE",
+    "causa": "não solicitado (--inputs ausente)"
+  },
+  "diagnosticos": [],
+  "diagnosticos_omitidos": 0
+}

@@ -1,0 +1,3918 @@
+{
+  "object": "Original occurrence to current material/method mapping, not a prior execution verdict.",
+  "original": "sdd/tasks/VARREDURA-20261204/r2/validation/round3/original-diagnostics.json",
+  "original_sha256": "9c04f2ca483c21ef69a63ff6f453b8be060451ad6d7706d8b6390e243f5b08bb",
+  "phases": [
+    {
+      "phase": "ox",
+      "original_phase_pointer": "/phases/0",
+      "original_coordinate_groups": [
+        "links",
+        "evidence_stale_paths_permitted"
+      ],
+      "original_coordinate_count": 125,
+      "current_material": [
+        "tools/governance/scripts/check-ox.py",
+        "tools/governance/config/link-origins.json",
+        "sdd/tools/sddtask.py"
+      ],
+      "independent_observation_required": "Use four intact snapshots, projected link literals, f0-freshness-record.json for21 original coordinates and fluxo-freshness-material.json for10 bounded public coordinates; distinguish exact historical inputs from captured current bindings and semantic gaps. Devise independent freshness controls.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "governance-tests",
+      "original_phase_pointer": "/phases/1",
+      "original_coordinate_groups": [
+        "links",
+        "evidence_stale_paths_permitted"
+      ],
+      "original_coordinate_count": 125,
+      "current_material": [
+        "tools/governance/tests/test_check_ox.py",
+        "sdd/tools/sddtask.py"
+      ],
+      "independent_observation_required": "Inspect the selected contracts and devise independent negative cases; do not run global discovery.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "ruff",
+      "original_phase_pointer": "/phases/2",
+      "original_coordinate_groups": [],
+      "original_coordinate_count": 0,
+      "current_material": [
+        "scripts/config/automation.json",
+        "scripts/config/native/ruff/ruff.toml"
+      ],
+      "independent_observation_required": "Recompute static source bindings and execute the complete named current Python corpus.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "rust-clippy",
+      "original_phase_pointer": "/phases/3",
+      "original_coordinate_groups": [
+        "clippy_deny_duplicate_packages"
+      ],
+      "original_coordinate_count": 4,
+      "current_material": [
+        "application/Cargo.toml",
+        "application/Cargo.lock",
+        "scripts/config/native/clippy/clippy.toml"
+      ],
+      "independent_observation_required": "Distinguish lock contents, actual graph and executable gate availability.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "deny",
+      "original_phase_pointer": "/phases/4",
+      "original_coordinate_groups": [
+        "clippy_deny_duplicate_packages"
+      ],
+      "original_coordinate_count": 4,
+      "current_material": [
+        "application/Cargo.toml",
+        "application/Cargo.lock",
+        "scripts/config/native/cargo-deny/deny.toml"
+      ],
+      "independent_observation_required": "Inspect dependency-graph metadata/provenance, manifests/lock and policies; cargo_deny is version-only. A full native gate requires qualified runtime/cache and effects unavailable here. Do not infer native success from the supplied graph.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "audit",
+      "original_phase_pointer": "/phases/5",
+      "original_coordinate_groups": [],
+      "original_coordinate_count": 0,
+      "current_material": [
+        "application/Cargo.lock",
+        "scripts/config/native/cargo-audit/audit.toml",
+        "rustsec-material.json",
+        "rustsec-material-inputs.json",
+        "tools.json"
+      ],
+      "independent_observation_required": "Inspect the positive RustSec corpus and generation trust record, current lock/policy and supplied native cargo-audit tool; recompute the readonly audit with the explicit tools.json argv/cwd/env and report validity/provenance limits.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "gitleaks",
+      "original_phase_pointer": "/phases/6",
+      "original_coordinate_groups": [
+        "gitleaks_worktree"
+      ],
+      "original_coordinate_count": 195,
+      "current_material": [
+        "scripts/config/native/gitleaks/gitleaks.toml"
+      ],
+      "independent_observation_required": "Confront original coordinates, current exact conjunctions, supplied binding lines/source bytes, expanded-receipt-material.json and independent mutated controls. The expanded four corpora are external roots explicitly inventoried; do not follow their original provenance paths. Path-only matching does not prove a line or disposition.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "history",
+      "original_phase_pointer": "/phases/7",
+      "original_coordinate_groups": [],
+      "original_coordinate_count": 0,
+      "current_material": [],
+      "independent_observation_required": "Only the aggregate phase in the original diagnostic is authorized; raw history remains unavailable, and must not be accessed.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "opengrep",
+      "original_phase_pointer": "/phases/8",
+      "original_coordinate_groups": [
+        "opengrep"
+      ],
+      "original_coordinate_count": 2,
+      "current_material": [
+        "scripts/rules/opengrep/ox.yml",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-resume.py.txt",
+        "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-final-build.py.txt"
+      ],
+      "independent_observation_required": "Inspect current sources and reference transcriptions, scanner selection/consumers and the live positive/negative rule controls.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "osv",
+      "original_phase_pointer": "/phases/9",
+      "original_coordinate_groups": [
+        "osv"
+      ],
+      "original_coordinate_count": 1,
+      "current_material": [
+        "application/Cargo.toml",
+        "application/Cargo.lock"
+      ],
+      "independent_observation_required": "Inspect graph/source replacement and report missing advisory/runtime observation.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "trivy",
+      "original_phase_pointer": "/phases/10",
+      "original_coordinate_groups": [
+        "trivy"
+      ],
+      "original_coordinate_count": 1,
+      "current_material": [
+        "application/Cargo.toml",
+        "application/Cargo.lock"
+      ],
+      "independent_observation_required": "Inspect current source inventory and distinguish canonical/retired nested lockfiles from current native scan proof.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "grype",
+      "original_phase_pointer": "/phases/11",
+      "original_coordinate_groups": [
+        "grype"
+      ],
+      "original_coordinate_count": 1,
+      "current_material": [
+        "application/Cargo.toml",
+        "application/Cargo.lock"
+      ],
+      "independent_observation_required": "Same original advisory target requires provenance and current native scan observation, not transposition from another scanner.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "bandit",
+      "original_phase_pointer": "/phases/12",
+      "original_coordinate_groups": [],
+      "original_coordinate_count": 0,
+      "current_material": [
+        "scripts/config/automation.json",
+        "scripts/config/native/bandit/bandit-baseline.json"
+      ],
+      "independent_observation_required": "Recompute bindings and the current complete named corpus. Review every remaining coordinate contextually; no previous aggregate disposition is supplied.",
+      "completion": "not inferred from this mapping"
+    },
+    {
+      "phase": "malware",
+      "original_phase_pointer": "/phases/13",
+      "original_coordinate_groups": [
+        "malware"
+      ],
+      "original_coordinate_count": 1,
+      "current_material": [
+        "scripts/rules/yara-x/ox.yar"
+      ],
+      "independent_observation_required": "Inspect original coordinate, current inventory and execute current allowed corpus without declaring a complete repository scan.",
+      "completion": "not inferred from this mapping"
+    }
+  ],
+  "coordinates": [
+    {
+      "original_pointer": "/links/0",
+      "original_coordinate": {
+        "file": "application/vendor/tiny-skia-0.11.4/README.md",
+        "target": "./benches/README.md"
+      }
+    },
+    {
+      "original_pointer": "/links/1",
+      "original_coordinate": {
+        "file": "application/vendor/tiny-skia-0.11.4/README.md",
+        "target": "./benches/README.md"
+      }
+    },
+    {
+      "original_pointer": "/links/2",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../application/README.md"
+      }
+    },
+    {
+      "original_pointer": "/links/3",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "contracts.md"
+      }
+    },
+    {
+      "original_pointer": "/links/4",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../sdd/project.md"
+      }
+    },
+    {
+      "original_pointer": "/links/5",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../assets/architecture.svg"
+      }
+    },
+    {
+      "original_pointer": "/links/6",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../assets/architecture.svg"
+      }
+    },
+    {
+      "original_pointer": "/links/7",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../assets/diagrams/architecture.mmd"
+      }
+    },
+    {
+      "original_pointer": "/links/8",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../application/Cargo.toml"
+      }
+    },
+    {
+      "original_pointer": "/links/9",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../application/Cargo.lock"
+      }
+    },
+    {
+      "original_pointer": "/links/10",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../assets/execution.svg"
+      }
+    },
+    {
+      "original_pointer": "/links/11",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../assets/execution.svg"
+      }
+    },
+    {
+      "original_pointer": "/links/12",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "contracts.md#verification-engine"
+      }
+    },
+    {
+      "original_pointer": "/links/13",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../decisions/f0-boundary-20261102.md"
+      }
+    },
+    {
+      "original_pointer": "/links/14",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../decisions/version-update-policy.md"
+      }
+    },
+    {
+      "original_pointer": "/links/15",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "context.md"
+      }
+    },
+    {
+      "original_pointer": "/links/16",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../decisions/open-questions.md"
+      }
+    },
+    {
+      "original_pointer": "/links/17",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../application/crates/ox-ui/src/desktop.rs"
+      }
+    },
+    {
+      "original_pointer": "/links/18",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../application/crates/ox-ui/src/local_task.rs"
+      }
+    },
+    {
+      "original_pointer": "/links/19",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../application/crates/ox-agent/src/runtime.rs"
+      }
+    },
+    {
+      "original_pointer": "/links/20",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../application/crates/ox-plugin/src/host.rs"
+      }
+    },
+    {
+      "original_pointer": "/links/21",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../application/crates/ox-verification/src/engine.rs"
+      }
+    },
+    {
+      "original_pointer": "/links/22",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "contracts.md"
+      }
+    },
+    {
+      "original_pointer": "/links/23",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../sdd/specs/bootstrap.md"
+      }
+    },
+    {
+      "original_pointer": "/links/24",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../sdd/specs/plugin-host.md"
+      }
+    },
+    {
+      "original_pointer": "/links/25",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../sdd/specs/agent-runtime.md"
+      }
+    },
+    {
+      "original_pointer": "/links/26",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../sdd/specs/verification-engine.md"
+      }
+    },
+    {
+      "original_pointer": "/links/27",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../../sdd/specs/local-task-ui.md"
+      }
+    },
+    {
+      "original_pointer": "/links/28",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../design/components.md"
+      }
+    },
+    {
+      "original_pointer": "/links/29",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../design/surfaces.md"
+      }
+    },
+    {
+      "original_pointer": "/links/30",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/architecture-before.md",
+        "target": "../design/reference-coverage.md"
+      }
+    },
+    {
+      "original_pointer": "/links/31",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/contract-quality-proposal.md",
+        "target": "../foundation-current-20261101/f0.md"
+      }
+    },
+    {
+      "original_pointer": "/links/32",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/contract-quality-proposal.md",
+        "target": "../../decisions/version-update-policy.md"
+      }
+    },
+    {
+      "original_pointer": "/links/33",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+        "target": "product-bootstrap.md"
+      }
+    },
+    {
+      "original_pointer": "/links/34",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+        "target": "product-bootstrap.md"
+      }
+    },
+    {
+      "original_pointer": "/links/35",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+        "target": "local-persistence-proposal.md"
+      }
+    },
+    {
+      "original_pointer": "/links/36",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+        "target": "licensing.md"
+      }
+    },
+    {
+      "original_pointer": "/links/37",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+        "target": "f0-boundary-20261102.md"
+      }
+    },
+    {
+      "original_pointer": "/links/38",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/open-questions-before.md",
+        "target": "../../sdd/specs/f0-gate.md"
+      }
+    },
+    {
+      "original_pointer": "/links/39",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/design-review/SKILL.md",
+        "target": "references/decision-communication.md"
+      }
+    },
+    {
+      "original_pointer": "/links/40",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/design-review/references/review-method.md",
+        "target": "decision-communication.md"
+      }
+    },
+    {
+      "original_pointer": "/links/41",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/target-reference.md",
+        "target": "docs/design/windows-apps-analysis.md"
+      }
+    },
+    {
+      "original_pointer": "/links/42",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/target-reference.md",
+        "target": "docs/design/surfaces.md"
+      }
+    },
+    {
+      "original_pointer": "/links/43",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r1/target-reference.md",
+        "target": "docs/design/reference-coverage.md"
+      }
+    },
+    {
+      "original_pointer": "/links/44",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/design-review/SKILL.md",
+        "target": "references/decision-communication.md"
+      }
+    },
+    {
+      "original_pointer": "/links/45",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/design-review/references/review-method.md",
+        "target": "decision-communication.md"
+      }
+    },
+    {
+      "original_pointer": "/links/46",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/target-reference.md",
+        "target": "docs/design/windows-apps-analysis.md"
+      }
+    },
+    {
+      "original_pointer": "/links/47",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/target-reference.md",
+        "target": "docs/design/surfaces.md"
+      }
+    },
+    {
+      "original_pointer": "/links/48",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/visual/packet-r2/target-reference.md",
+        "target": "docs/design/reference-coverage.md"
+      }
+    },
+    {
+      "original_pointer": "/links/49",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "product-bootstrap.md"
+      }
+    },
+    {
+      "original_pointer": "/links/50",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "product-bootstrap.md"
+      }
+    },
+    {
+      "original_pointer": "/links/51",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "local-persistence-proposal.md"
+      }
+    },
+    {
+      "original_pointer": "/links/52",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "licensing.md"
+      }
+    },
+    {
+      "original_pointer": "/links/53",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "f0-boundary-20261102.md"
+      }
+    },
+    {
+      "original_pointer": "/links/54",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "../../sdd/specs/f0-gate.md"
+      }
+    },
+    {
+      "original_pointer": "/links/55",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "../../sdd/tasks/FECHAMENTO-F0-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/56",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "../../sdd/specs/f0-gate.md"
+      }
+    },
+    {
+      "original_pointer": "/links/57",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "../../sdd/tasks/FECHAMENTO-F0-20261201/r2/dependencies/report.md"
+      }
+    },
+    {
+      "original_pointer": "/links/58",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "../../sdd/tasks/FECHAMENTO-F0-20261201/r2/origin/report.md"
+      }
+    },
+    {
+      "original_pointer": "/links/59",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "../../sdd/tasks/FECHAMENTO-F0-20261201.md#revis\u00e3o-r3--2026-12-01"
+      }
+    },
+    {
+      "original_pointer": "/links/60",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "../../sdd/tasks/FECHAMENTO-F0-20261201.md#revis\u00e3o-r4--2026-12-01"
+      }
+    },
+    {
+      "original_pointer": "/links/61",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/docs__decisions__open-questions.md",
+        "target": "../../sdd/tasks/FECHAMENTO-F0-20261201.md#revis\u00e3o-r5--2026-12-01"
+      }
+    },
+    {
+      "original_pointer": "/links/62",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "workflow.md#opera\u00e7\u00f5es-git-e-permiss\u00f5es"
+      }
+    },
+    {
+      "original_pointer": "/links/63",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "tasks/FECHAMENTO-F0-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/64",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "tasks/PREFLIGHT-PERSISTENCIA-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/65",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "decisions/coesao-governanca-separacao-instrucoes.md"
+      }
+    },
+    {
+      "original_pointer": "/links/66",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "constitution.md#integridade-evid\u00eancia-e-autoriza\u00e7\u00e3o"
+      }
+    },
+    {
+      "original_pointer": "/links/67",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "workflow.md#evid\u00eancia-e-retomada"
+      }
+    },
+    {
+      "original_pointer": "/links/68",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "../DESIGN.md"
+      }
+    },
+    {
+      "original_pointer": "/links/69",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "../docs/design/surfaces.md"
+      }
+    },
+    {
+      "original_pointer": "/links/70",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "workflow.md#papel-revisor-visual"
+      }
+    },
+    {
+      "original_pointer": "/links/71",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "specs/README.md"
+      }
+    },
+    {
+      "original_pointer": "/links/72",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "tasks/FECHAMENTO-F0-20261201.md#revis\u00e3o-r5--2026-12-01"
+      }
+    },
+    {
+      "original_pointer": "/links/73",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "tasks/PREFLIGHT-PERSISTENCIA-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/74",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "tasks/NAVEGACAO-MARCA-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/75",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "../docs/decisions/skills-agents-discovery.md"
+      }
+    },
+    {
+      "original_pointer": "/links/76",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "tasks/FLUXO-SDD-20261130.md"
+      }
+    },
+    {
+      "original_pointer": "/links/77",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "specs/fluxo-sdd.md"
+      }
+    },
+    {
+      "original_pointer": "/links/78",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "tasks/COESAO-SDD-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/79",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "workflow.md"
+      }
+    },
+    {
+      "original_pointer": "/links/80",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "workflow.md#verifica\u00e7\u00e3o-completa"
+      }
+    },
+    {
+      "original_pointer": "/links/81",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "../scripts/README.md"
+      }
+    },
+    {
+      "original_pointer": "/links/82",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__project.md",
+        "target": "../docs/decisions/open-questions.md"
+      }
+    },
+    {
+      "original_pointer": "/links/83",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/84",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../../docs/decisions/f0-boundary-20261102.md"
+      }
+    },
+    {
+      "original_pointer": "/links/85",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/86",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201.md"
+      }
+    },
+    {
+      "original_pointer": "/links/87",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201/f0-spec-before.md"
+      }
+    },
+    {
+      "original_pointer": "/links/88",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201/r2/dependencies/report.md"
+      }
+    },
+    {
+      "original_pointer": "/links/89",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201/r2/origin/report.md"
+      }
+    },
+    {
+      "original_pointer": "/links/90",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201/r3/origin/report.md"
+      }
+    },
+    {
+      "original_pointer": "/links/91",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201.md#revis\u00e3o-r3--2026-12-01"
+      }
+    },
+    {
+      "original_pointer": "/links/92",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201.md#revis\u00e3o-r4--2026-12-01"
+      }
+    },
+    {
+      "original_pointer": "/links/93",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/preflight/sdd__specs__f0-gate.md",
+        "target": "../tasks/FECHAMENTO-F0-20261201.md#revis\u00e3o-r5--2026-12-01"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/0",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-01",
+        "reported_state": "APPROVED",
+        "input": "I-37"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/1",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-01",
+        "reported_state": "APPROVED",
+        "input": "I-38"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/2",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-02",
+        "reported_state": "APPROVED",
+        "input": "I-08"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/3",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-02",
+        "reported_state": "APPROVED",
+        "input": "I-09"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/4",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-04",
+        "reported_state": "REJECTED",
+        "input": "I-08"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/5",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-04",
+        "reported_state": "REJECTED",
+        "input": "I-09"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/6",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-05",
+        "reported_state": "REJECTED",
+        "input": "I-202"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/7",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-05",
+        "reported_state": "REJECTED",
+        "input": "I-203"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/8",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-05",
+        "reported_state": "REJECTED",
+        "input": "I-204"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/9",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-10",
+        "reported_state": "REJECTED",
+        "input": "I-202"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/10",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-10",
+        "reported_state": "REJECTED",
+        "input": "I-203"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/11",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-10",
+        "reported_state": "REJECTED",
+        "input": "I-204"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/12",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-14",
+        "reported_state": "APPROVED",
+        "input": "I-202"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/13",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-14",
+        "reported_state": "APPROVED",
+        "input": "I-203"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/14",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-14",
+        "reported_state": "APPROVED",
+        "input": "I-204"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/15",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-18",
+        "reported_state": "APPROVED",
+        "input": "I-202"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/16",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-18",
+        "reported_state": "APPROVED",
+        "input": "I-203"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/17",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-18",
+        "reported_state": "APPROVED",
+        "input": "I-204"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/18",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-22",
+        "reported_state": "APPROVED",
+        "input": "I-202"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/19",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-22",
+        "reported_state": "APPROVED",
+        "input": "I-203"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/20",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201.md",
+        "criterion": "AC-22",
+        "reported_state": "APPROVED",
+        "input": "I-204"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/21",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-01",
+        "reported_state": "APPROVED",
+        "input": "I-57"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/22",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-01",
+        "reported_state": "APPROVED",
+        "input": "I-65"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/23",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-03",
+        "reported_state": "APPROVED",
+        "input": "I-55"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/24",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-03",
+        "reported_state": "APPROVED",
+        "input": "I-56"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/25",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-03",
+        "reported_state": "APPROVED",
+        "input": "I-57"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/26",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-03",
+        "reported_state": "APPROVED",
+        "input": "I-58"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/27",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-03",
+        "reported_state": "APPROVED",
+        "input": "I-59"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/28",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-03",
+        "reported_state": "APPROVED",
+        "input": "I-65"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/29",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-03",
+        "reported_state": "APPROVED",
+        "input": "I-69"
+      }
+    },
+    {
+      "original_pointer": "/evidence_stale_paths_permitted/30",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130.md",
+        "criterion": "AC-03",
+        "reported_state": "APPROVED",
+        "input": "I-72"
+      }
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/0",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/segments-clone.json",
+        "line": 37,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        0,
+        1
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/1",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/segments-clone.json",
+        "line": 152,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        0,
+        1
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/2",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/small-roi-clone.json",
+        "line": 33,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        2,
+        3
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/3",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/small-roi-clone.json",
+        "line": 148,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        2,
+        3
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/4",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-current.json",
+        "line": 71,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        4,
+        5
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/5",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-current.json",
+        "line": 144,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        4,
+        5
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/6",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-modifier-current.json",
+        "line": 71,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        6,
+        7
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/7",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-modifier-current.json",
+        "line": 144,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        6,
+        7
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/8",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/segments-source-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        8,
+        9
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/9",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/segments-source-inputs.json",
+        "line": 146,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        8,
+        9
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/10",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/clone-sources-current.json",
+        "line": 71,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        10,
+        11
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/11",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/clone-sources-current.json",
+        "line": 144,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        10,
+        11
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/12",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-bridge-current.json",
+        "line": 71,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        12,
+        13
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/13",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/sources-bridge-current.json",
+        "line": 144,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        12,
+        13
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/14",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/candidate-clone.json",
+        "line": 35,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        14,
+        15
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/15",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/candidate-clone.json",
+        "line": 150,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        14,
+        15
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/16",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/draw-clone.json",
+        "line": 73,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        16,
+        17
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/17",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/draw-clone.json",
+        "line": 146,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        16,
+        17
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/18",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/visual-clone.json",
+        "line": 33,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        18,
+        19
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/19",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/visual-clone.json",
+        "line": 148,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        18,
+        19
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/20",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/source-inputs.json",
+        "line": 71,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        20,
+        21
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/21",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/source-inputs.json",
+        "line": 144,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        20,
+        21
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/22",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/union-clone.json",
+        "line": 33,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        22,
+        23
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/23",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/client/union-clone.json",
+        "line": 148,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        22,
+        23
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/24",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-after-checks.json",
+        "line": 72,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        24,
+        25
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/25",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-after-checks.json",
+        "line": 111,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        24,
+        25
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/26",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-final.json",
+        "line": 72,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        26,
+        27
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/27",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-final.json",
+        "line": 111,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        26,
+        27
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/28",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-before.json",
+        "line": 72,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        28,
+        29
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/29",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-before.json",
+        "line": 111,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        28,
+        29
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/30",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-summary.json",
+        "line": 72,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        30,
+        31
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/31",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-summary.json",
+        "line": 111,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        30,
+        31
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/32",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-coverage.json",
+        "line": 72,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        32,
+        33
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/33",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/exec/sources-coverage.json",
+        "line": 111,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        32,
+        33
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/34",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/A-initial.json",
+        "line": 36,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        34,
+        35
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/35",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/A-initial.json",
+        "line": 151,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        34,
+        35
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/36",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/C-initial.json",
+        "line": 36,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        36,
+        37
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/37",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/C-initial.json",
+        "line": 151,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        36,
+        37
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/38",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/B-initial.json",
+        "line": 36,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        38,
+        39
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/39",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/B-initial.json",
+        "line": 151,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        38,
+        39
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/40",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/source-copy.json",
+        "line": 33,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        40,
+        41
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/41",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r3/candidate/source-copy.json",
+        "line": 148,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        40,
+        41
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/42",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-source-inputs.json",
+        "line": 33,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        42,
+        43
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/43",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/D2-source-inputs.json",
+        "line": 128,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        42,
+        43
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/44",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/post-build-bindings.json",
+        "line": 75,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        44,
+        45
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/45",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/post-build-bindings.json",
+        "line": 148,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        44,
+        45
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/46",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/pre-build-inputs.json",
+        "line": 71,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        46,
+        47
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/47",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/candidate/pre-build-inputs.json",
+        "line": 144,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        46,
+        47
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/48",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        48,
+        49
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/49",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        48,
+        49
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/50",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        50,
+        51
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/51",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D10-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        50,
+        51
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/52",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        52,
+        53
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/53",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        52,
+        53
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/54",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        54,
+        55
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/55",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        54,
+        55
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/56",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        56,
+        57
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/57",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D11-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        56,
+        57
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/58",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        58,
+        59
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/59",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        58,
+        59
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/60",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        60,
+        61
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/61",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        60,
+        61
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/62",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        62,
+        63
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/63",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D12-post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        62,
+        63
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/64",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-negative-source-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        64,
+        65
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/65",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-negative-source-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        64,
+        65
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/66",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-source-copy.json",
+        "line": 35,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        66,
+        67
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/67",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D4-source-copy.json",
+        "line": 130,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        66,
+        67
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/68",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        68,
+        69
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/69",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        68,
+        69
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/70",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        70,
+        71
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/71",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        70,
+        71
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/72",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-source-copy.json",
+        "line": 33,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        72,
+        73
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/73",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-source-copy.json",
+        "line": 128,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        72,
+        73
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/74",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        74,
+        75
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/75",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        74,
+        75
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/76",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-negative-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        76,
+        77
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/77",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-negative-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        76,
+        77
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/78",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        78,
+        79
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/79",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D5-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        78,
+        79
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/80",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        80,
+        81
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/81",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D7-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        80,
+        81
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/82",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        82,
+        83
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/83",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        82,
+        83
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/84",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/copied-inputs.json",
+        "line": 34,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        84,
+        85
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/85",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/copied-inputs.json",
+        "line": 129,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        84,
+        85
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/86",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        86,
+        87
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/87",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        86,
+        87
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/88",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-source-copy.json",
+        "line": 33,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        88,
+        89
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/89",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D6-source-copy.json",
+        "line": 128,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        88,
+        89
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/90",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        90,
+        91
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/91",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D8-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        90,
+        91
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/92",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D9-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        92,
+        93
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/93",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/D9-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        92,
+        93
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/94",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        94,
+        95
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/95",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        94,
+        95
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/96",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        96,
+        97
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/97",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r4/optimization/pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        96,
+        97
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/98",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        98,
+        99
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/99",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        98,
+        99
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/100",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-final-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        100,
+        101
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/101",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-final-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        100,
+        101
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/102",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-initial-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        102,
+        103
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/103",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-initial-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        102,
+        103
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/104",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-final-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        104,
+        105
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/105",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-final-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        104,
+        105
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/106",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        106,
+        107
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/107",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        106,
+        107
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/108",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        108,
+        109
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/109",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        108,
+        109
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/110",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        110,
+        111
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/111",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D13-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        110,
+        111
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/112",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-first-test-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        112,
+        113
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/113",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-first-test-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        112,
+        113
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/114",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-inherited-proof-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        114,
+        115
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/115",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-inherited-proof-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        114,
+        115
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/116",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-raster-negative-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        116,
+        117
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/117",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-raster-negative-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        116,
+        117
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/118",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-preparation-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        118,
+        119
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/119",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-preparation-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        118,
+        119
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/120",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        120,
+        121
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/121",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        120,
+        121
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/122",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        122,
+        123
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/123",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        122,
+        123
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/124",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/pre-build-inputs.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        124,
+        125
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/125",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/pre-build-inputs.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        124,
+        125
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/126",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/final-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        126,
+        127
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/127",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/final-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        126,
+        127
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/128",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        128,
+        129
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/129",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        128,
+        129
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/130",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        130,
+        131
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/131",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/diagnostic-post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        130,
+        131
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/132",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-source-copy.json",
+        "line": 31,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        132,
+        133
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/133",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/D14-source-copy.json",
+        "line": 126,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        132,
+        133
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/134",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/post-build-bindings.json",
+        "line": 32,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        134,
+        135
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/135",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/post-build-bindings.json",
+        "line": 127,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        134,
+        135
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/136",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/source-copy.json",
+        "line": 34,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        136,
+        137
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/137",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/r5/implementation/source-copy.json",
+        "line": 129,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        136,
+        137
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/138",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/verification/current-source-bindings.json",
+        "line": 125,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        138,
+        139
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/139",
+      "original_coordinate": {
+        "file": "sdd/tasks/FECHAMENTO-F0-20261201/verification/current-source-bindings.json",
+        "line": 191,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        138,
+        139
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/140",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-pre-inputs.json",
+        "line": 82,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        140,
+        141
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/141",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-pre-inputs.json",
+        "line": 169,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        140,
+        141
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/142",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-post-inputs.json",
+        "line": 82,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        142,
+        143
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/143",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-post-inputs.json",
+        "line": 169,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        142,
+        143
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/144",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-summary.json",
+        "line": 85,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        144,
+        145
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/145",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-summary.json",
+        "line": 173,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        144,
+        145
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/146",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-pre-inputs.json",
+        "line": 82,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        146,
+        147
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/147",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-final-pre-inputs.json",
+        "line": 169,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        146,
+        147
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/148",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-post-inputs.json",
+        "line": 69,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        148,
+        149
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/149",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-post-inputs.json",
+        "line": 182,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        148,
+        149
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/150",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-pre-inputs.json",
+        "line": 68,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        150,
+        151
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/151",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-instrumental-pre-inputs.json",
+        "line": 181,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        150,
+        151
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/152",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-frozen-tests-examples.json",
+        "line": 295,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        152,
+        153
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/153",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/checks-frozen-tests-examples.json",
+        "line": 383,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        152,
+        153
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/154",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-post-inputs.json",
+        "line": 82,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        154,
+        155
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/155",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-post-inputs.json",
+        "line": 169,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        154,
+        155
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/156",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2.json",
+        "line": 1349,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/157",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2.json",
+        "line": 1355,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/158",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2.json",
+        "line": 1358,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/159",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2.json",
+        "line": 1386,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/160",
+      "original_coordinate": {
+        "file": "sdd/tasks/FLUXO-SDD-20261130/migration-evidence-r2.json",
+        "line": 1506,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/161",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-freeze.json",
+        "line": 89,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        161,
+        162
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/162",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/build-normal-freeze.json",
+        "line": 176,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        161,
+        162
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/163",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-pre-inputs.json",
+        "line": 68,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        163,
+        164
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/164",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-pre-inputs.json",
+        "line": 182,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        163,
+        164
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/165",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-post-inputs.json",
+        "line": 69,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        165,
+        166
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/166",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-instrumental-post-inputs.json",
+        "line": 183,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        165,
+        166
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/167",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-post-inputs.json",
+        "line": 82,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        167,
+        168
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/168",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-post-inputs.json",
+        "line": 170,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        167,
+        168
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/169",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-pre-inputs.json",
+        "line": 82,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        169,
+        170
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/170",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-pre-inputs.json",
+        "line": 170,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        169,
+        170
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/171",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-control-inputs.json",
+        "line": 82,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        171,
+        172
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/172",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-control-inputs.json",
+        "line": 170,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        171,
+        172
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/173",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-after-inputs.json",
+        "line": 82,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        173,
+        174
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/174",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/raster-svg-after-inputs.json",
+        "line": 170,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        173,
+        174
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/175",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-final-bindings.json",
+        "line": 83,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        175,
+        176
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/176",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/source-final-bindings.json",
+        "line": 171,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        175,
+        176
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/177",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-freeze.json",
+        "line": 89,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        177,
+        178
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/178",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/final/build-normal-freeze.json",
+        "line": 177,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        177,
+        178
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/179",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "line": 65,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/180",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "line": 141,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/181",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "line": 147,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/182",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "line": 150,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/183",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "line": 158,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/184",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "line": 296,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/185",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "line": 369,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/186",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-ENXUTO-20261123/r5/full-verification-inputs.json",
+        "line": 504,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/187",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "line": 65,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/188",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "line": 141,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/189",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "line": 147,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/190",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "line": 150,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/191",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "line": 158,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/192",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "line": 296,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/193",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "line": 369,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/gitleaks_worktree/194",
+      "original_coordinate": {
+        "file": "sdd/tasks/SDD-AJUSTES-20261124/r4/full-verification-inputs.json",
+        "line": 504,
+        "rule": "generic-api-key"
+      },
+      "policy_path_candidates": [
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194
+      ],
+      "mapping_limit": "Path-only association; full line/source provenance still needs independent examination."
+    },
+    {
+      "original_pointer": "/opengrep/0",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-coverage-resume.py",
+        "line": 4,
+        "rule": "scripts.rules.opengrep.ox.python.dynamic-eval"
+      }
+    },
+    {
+      "original_pointer": "/opengrep/1",
+      "original_coordinate": {
+        "file": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-final-build.py",
+        "line": 18,
+        "rule": "scripts.rules.opengrep.ox.python.dynamic-eval"
+      }
+    },
+    {
+      "original_pointer": "/trivy/0",
+      "original_coordinate": {
+        "file": "application/vendor/iced_tiny_skia-0.14.0/Cargo.lock",
+        "package": "bytes",
+        "version": "1.11.0",
+        "advisory": "CVE-2026-25541"
+      }
+    },
+    {
+      "original_pointer": "/grype/0",
+      "original_coordinate": {
+        "files": [
+          "application/vendor/iced_tiny_skia-0.14.0/Cargo.lock"
+        ],
+        "package": "bytes",
+        "version": "1.11.0",
+        "advisory": "GHSA-434x-w66g-qw3r"
+      }
+    },
+    {
+      "original_pointer": "/osv/0",
+      "original_coordinate": {
+        "package": "rustybuzz",
+        "version": "0.20.1",
+        "advisory": "RUSTSEC-2026-0206"
+      }
+    },
+    {
+      "original_pointer": "/malware/0",
+      "original_coordinate": {
+        "file": "application/vendor/tiny-skia-0.11.4/.github/workflows/main.yml",
+        "rule": "download_and_execute"
+      }
+    },
+    {
+      "original_pointer": "/clippy_deny_duplicate_packages/0",
+      "original_coordinate": {
+        "name": "kurbo",
+        "version": "0.10.4"
+      }
+    },
+    {
+      "original_pointer": "/clippy_deny_duplicate_packages/1",
+      "original_coordinate": {
+        "name": "kurbo",
+        "version": "0.11.3"
+      }
+    },
+    {
+      "original_pointer": "/clippy_deny_duplicate_packages/2",
+      "original_coordinate": {
+        "name": "miniz_oxide",
+        "version": "0.8.9"
+      }
+    },
+    {
+      "original_pointer": "/clippy_deny_duplicate_packages/3",
+      "original_coordinate": {
+        "name": "miniz_oxide",
+        "version": "0.9.1"
+      }
+    }
+  ],
+  "limits": [
+    "Original history is aggregate only.",
+    "Unprovided historical inputs and effects remain gaps.",
+    "Each new scanner finding must also be considered; this original map is not a baseline or suppression."
+  ],
+  "additional_material": {
+    "freshness": "f0-freshness-record.json",
+    "receipt_fields": "historical-receipt-material.json",
+    "receipt_controls": "historical-gitleaks-fixtures.json",
+    "cargo_snapshot": "cargo-consumption-material.json",
+    "machete_runtime": "machete-material.json",
+    "rustsec": [
+      "rustsec-material.json",
+      "rustsec-material-inputs.json",
+      "tools.json"
+    ],
+    "integral_buffers": [
+      "readonly-renderer/provenance.json",
+      "readonly-renderer/projection.diff",
+      "native-oracles.json"
+    ],
+    "current_fixtures": "additional-fixtures.json",
+    "deny_graph": [
+      "dependency-graph/cargo-metadata.json",
+      "dependency-graph/provenance.json",
+      "tools.json"
+    ],
+    "remaining_fields": [
+      "remaining-field-material.json",
+      "remaining-field-coordinates.json",
+      "remaining-field-inputs.json",
+      "sdd/tasks/VARREDURA-20261204/r12/historical-lines/method.py"
+    ],
+    "native_consumer_identity": [
+      "machete-events.trace",
+      "machete-argv-parameters.json",
+      "machete-trace-material.json",
+      "machete-trace-consumption.json",
+      "sdd/tasks/VARREDURA-20261204/r12/machete-trace/method.py"
+    ],
+    "application_inventory": [
+      "application-inventory.json",
+      "rust-reference-bindings.json",
+      "sdd/tasks/VARREDURA-20261204/r11/package-inventory/inventory.py",
+      "sdd/tasks/VARREDURA-20261204/r11/package-inventory/inventory-contract.json"
+    ],
+    "coverage_consumer": [
+      "summary-consumer-fixtures.json",
+      "summary-consumer-fixture-inputs.json"
+    ],
+    "contextual_sites": [
+      "sdd/tasks/VARREDURA-20261204/r11/temp-argv-context/sites.json",
+      "sdd/tasks/VARREDURA-20261204/r11/temp-argv-context/method.py"
+    ]
+  }
+}

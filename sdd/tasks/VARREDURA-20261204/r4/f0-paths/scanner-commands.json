@@ -1,0 +1,77 @@
+{
+  "commands": [
+    {
+      "phase": "ruff",
+      "argv": [
+        "/tmp/ox-r2-native-scanners-ixbah6u0/ruff",
+        "check",
+        "--config",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/ruff/ruff.toml",
+        "--ignore-noqa",
+        "--no-fix",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py"
+      ],
+      "env_override": {},
+      "exit_code": 0,
+      "findings": 0
+    },
+    {
+      "phase": "bandit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "bandit",
+        "--quiet",
+        "--configfile",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.yaml",
+        "--ini",
+        "/home/rodrigo/Projetos/ox/scripts/config/native/bandit/bandit.ini",
+        "--ignore-nosec",
+        "-f",
+        "json",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py",
+        "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py"
+      ],
+      "env_override": {
+        "PYTHONPATH": "/tmp/ox-r2-native-scanners-ixbah6u0/bandit-runtime/opt/bandit/lib/python3.13/site-packages"
+      },
+      "exit_code": 1,
+      "findings": 8,
+      "rules": {
+        "B108": 8
+      },
+      "errors": []
+    }
+  ],
+  "inputs_before": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py": "6ed204d6c4116d4a39058e22a2c2a3b3523b0a4be1e5f04b74d39485ad611e73",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py": "d7e81f671f6caffa9ed4d75f6be1506a4a809e2f07e3305245d4d2c1e7a00745",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py": "f7e3183995920d5cb5f790be06e09937cc2464be70cd4c7386cbca1c8d400c40",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py": "2ed00008c759a85db0da39aea5e2ceea8edee95e3ccbdb3d6898a7f125a42471",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py": "fe3e9b71f605d42dda038c93fdd7a8a839f95e78aea9c5c1bc7e42c9c3b801ea",
+    "sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py": "7a177e990ab4db8cbd15647e311ae8d19c5106532ace5e07b46d8abc310f8265"
+  },
+  "inputs_after": {
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/archive_measurements.py": "6ed204d6c4116d4a39058e22a2c2a3b3523b0a4be1e5f04b74d39485ad611e73",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r3/gui/compare_pixels.py": "d7e81f671f6caffa9ed4d75f6be1506a4a809e2f07e3305245d4d2c1e7a00745",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/archive_gui.py": "f7e3183995920d5cb5f790be06e09937cc2464be70cd4c7386cbca1c8d400c40",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_x11.py": "2ed00008c759a85db0da39aea5e2ceea8edee95e3ccbdb3d6898a7f125a42471",
+    "sdd/tasks/FECHAMENTO-F0-20261201/r4/gui/probe_wayland.py": "fe3e9b71f605d42dda038c93fdd7a8a839f95e78aea9c5c1bc7e42c9c3b801ea",
+    "sdd/tasks/VARREDURA-20261204/r4/f0-paths/test_paths.py": "7a177e990ab4db8cbd15647e311ae8d19c5106532ace5e07b46d8abc310f8265"
+  },
+  "stable": true,
+  "bandit_baseline": null
+}

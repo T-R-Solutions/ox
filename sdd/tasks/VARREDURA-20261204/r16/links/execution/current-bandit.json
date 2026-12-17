@@ -1,0 +1,170 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-06T19:24:10Z",
+  "metrics": {
+    "/tmp/ox-link-r16-bandit-ey34p8mf/current/check-ox.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 299,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "/tmp/ox-link-r16-bandit-ey34p8mf/current/test_check_ox.py": {
+      "CONFIDENCE.HIGH": 3,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 3,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 362,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "_totals": {
+      "CONFIDENCE.HIGH": 3,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 3,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 3,
+      "SEVERITY.MEDIUM": 3,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 661,
+      "nosec": 0,
+      "skipped_tests": 0
+    }
+  },
+  "results": [
+    {
+      "code": "7 import json\n8 import subprocess\n9 import sys\n",
+      "col_offset": 0,
+      "end_col_offset": 17,
+      "filename": "/tmp/ox-link-r16-bandit-ey34p8mf/current/test_check_ox.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "Consider possible security implications associated with the subprocess module.",
+      "line_number": 8,
+      "line_range": [
+        8
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "test_id": "B404",
+      "test_name": "blacklist"
+    },
+    {
+      "code": "273     def test_absolute_historical_line_locator_uses_exact_counterpart(self):\n274         target = \"/tmp/frozen/source.py:2\"\n275         self.reference(f\"[source]({target})\\n\", target, \"sdd/old-source.py.txt\", \"first\\nsecond\\n\")\n",
+      "col_offset": 17,
+      "end_col_offset": 42,
+      "filename": "/tmp/ox-link-r16-bandit-ey34p8mf/current/test_check_ox.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 274,
+      "line_range": [
+        274
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "294         self.assertEqual(self.check_snapshot(), [f\"Broken/escaping link: {self.SNAPSHOT}: #absent\"])\n295         self.reference(\"[source](/tmp/source.py:3)\\n\", \"/tmp/source.py:3\",\n296                        \"sdd/source.py.txt\", \"first\\nsecond\\n\")\n297         with self.assertRaisesRegex(ValueError, \"line locator\"):\n",
+      "col_offset": 55,
+      "end_col_offset": 73,
+      "filename": "/tmp/ox-link-r16-bandit-ey34p8mf/current/test_check_ox.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 295,
+      "line_range": [
+        295,
+        296
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "357     def test_prohibited_reference_path_is_rejected_before_filesystem_access(self):\n358         for destination in (\"tools/auditor/source.md\", \".git/source.md\", \"../outside.md\", \"/tmp/source.md\",\n359                             \"tools/%61uditor/source.md\", \"tools%2Fauditor/source.md\", \"%2e%2e/outside.md\",\n360                             \"sdd/%2Foutside.md\"):\n361             with self.subTest(destination=destination), mock.patch.object(\n",
+      "col_offset": 90,
+      "end_col_offset": 106,
+      "filename": "/tmp/ox-link-r16-bandit-ey34p8mf/current/test_check_ox.py",
+      "issue_confidence": "MEDIUM",
+      "issue_cwe": {
+        "id": 377,
+        "link": "https://cwe.mitre.org/data/definitions/377.html"
+      },
+      "issue_severity": "MEDIUM",
+      "issue_text": "Probable insecure usage of temp file/directory.",
+      "line_number": 358,
+      "line_range": [
+        358,
+        359,
+        360
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b108_hardcoded_tmp_directory.html",
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory"
+    },
+    {
+      "code": "418     def run_cli(self, *args):\n419         return subprocess.run([sys.executable, \"-B\", str(SCRIPT), *args], capture_output=True, text=True, check=False)\n420 \n",
+      "col_offset": 15,
+      "end_col_offset": 118,
+      "filename": "/tmp/ox-link-r16-bandit-ey34p8mf/current/test_check_ox.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 419,
+      "line_range": [
+        419
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    },
+    {
+      "code": "431     def test_real_repository_passes(self):\n432         res = subprocess.run([sys.executable, \"-B\", str(SCRIPT)], capture_output=True, text=True, check=False)\n433         self.assertEqual(res.returncode, 0, res.stdout[-4000:] + res.stderr[-2000:])\n",
+      "col_offset": 14,
+      "end_col_offset": 110,
+      "filename": "/tmp/ox-link-r16-bandit-ey34p8mf/current/test_check_ox.py",
+      "issue_confidence": "HIGH",
+      "issue_cwe": {
+        "id": 78,
+        "link": "https://cwe.mitre.org/data/definitions/78.html"
+      },
+      "issue_severity": "LOW",
+      "issue_text": "subprocess call - check for execution of untrusted input.",
+      "line_number": 432,
+      "line_range": [
+        432
+      ],
+      "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html",
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true"
+    }
+  ]
+}

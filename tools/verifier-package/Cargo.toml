@@ -1,0 +1,22 @@
+[package]
+name = "ox-verifier-package"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-only"
+publish = false
+description = "Candidato A-4: validador determinístico do pacote de entrada do verificador do Ox"
+readme = "README.md"
+
+[[bin]]
+name = "verifier-package"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+debug = 0
+
+# Pacote isolado: não pertence ao workspace do produto em application/.
+[workspace]

@@ -1,0 +1,42 @@
+{
+  "attempts": [
+    {
+      "operation": "initial Ruff on eight sources and test",
+      "exit": 1,
+      "observed": "Three I001 blank-line findings before module constants and one B023 test closure capture",
+      "tool_output_chunk": "6bb354"
+    },
+    {
+      "operation": "Ruff --diff preview for the three spacing findings",
+      "exit": 1,
+      "observed": "Preview only, no files changed",
+      "tool_output_chunk": "e57a5a"
+    },
+    {
+      "operation": "Correct one blank line in three files and bind test closure loop value",
+      "observed": "No executable/argument/environment behaviour changed"
+    },
+    {
+      "operation": "current test suite",
+      "exit": 0,
+      "receipt": "current.receipt.json"
+    },
+    {
+      "operation": "preserved original counterproof",
+      "exit": 1,
+      "observed": "68 failing assertions; no real binary launch",
+      "receipt": "original-counterproof.receipt.json"
+    },
+    {
+      "operation": "final Ruff",
+      "exit": 0,
+      "receipt": "ruff.receipt.json"
+    },
+    {
+      "operation": "readonly generator and adapter Ruff",
+      "exit": 0,
+      "receipt": "readonly-ruff.receipt.json"
+    }
+  ],
+  "limits": "Initial Ruff outputs remain in the listed tool responses; intermediate input hashes were not frozen separately. Final source hashes and command outputs are bound in the final receipts."
+}

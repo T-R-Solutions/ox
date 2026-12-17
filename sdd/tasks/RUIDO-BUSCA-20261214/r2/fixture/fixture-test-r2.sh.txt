@@ -1,0 +1,135 @@
+#!/usr/bin/env bash
+# Teste de semântica dos .ignore do Ox (raiz e sdd/tasks/) numa fixture sintética fora do
+# checkout, com buscas iniciadas na raiz, em sdd/ e em sdd/tasks/ (revisão r2).
+# Uso: fixture-test-r2.sh <.ignore da raiz> <.ignore de sdd/tasks ou -> <binário do ripgrep>
+# O ripgrep local é o embutido no Claude Code, chamado com argv0=rg. Nenhum acesso ao
+# checkout além da leitura das duas cópias de .ignore.
+set -u
+src_root=$1; src_tasks=$2; RG_BIN=$3
+rg() { ( exec -a rg "$RG_BIN" "$@" ) </dev/null; }
+F=$(mktemp -d)
+trap 'rm -rf "$F"' EXIT
+cd "$F" || exit 2
+git init -q .
+mk() { mkdir -p "$(dirname "$1")"; printf 'MARCADOR %s\n' "$1" > "$1"; }
+cp "$src_root" .ignore
+mkdir -p sdd/tasks
+[[ $src_tasks != - ]] && cp "$src_tasks" sdd/tasks/.ignore
+# Deve ficar OCULTO na busca ordinária
+hidden=(
+  sdd/tasks/X-20990101/r1/validation/run.stdout
+  sdd/tasks/X-20990101/r1/session.jsonl
+  sdd/tasks/X-20990101/r4/offscreen/frame.rgba
+  sdd/tasks/X-20990101/security/report.json
+  sdd/tasks/X-20990101/notes.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210/metrics.json
+  sdd/tasks/SDD-PROPORCIONAL-20261210/verificacao/parecer-r1.md
+  scripts/config/native/gitleaks/gitleaks-history.ignore
+  scripts/config/native/bandit/bandit-baseline.json
+)
+# Deve continuar VISÍVEL
+visible=(
+  sdd/tasks/X-20990101.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210/preimages/sdd__workflow.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210/preimages/AGENTS.md
+  sdd/tasks/SDD-PROPORCIONAL-20261210/baseline.json
+  sdd/constitution.md
+  sdd/specs/fluxo.md
+  sdd/tools/validate.py
+  scripts/config/native/gitleaks/gitleaks.toml
+  scripts/config/native/bandit/bandit.ini
+  scripts/config/automation.json
+  application/crates/a/src/lib.rs
+  application/sdd/tasks/Y/z.txt
+  tools/agent-telemetry/tests/fixtures/a.jsonl
+  .codex/skills/prompt/SKILL.md
+  docs/design/tokens.json
+  AGENTS.md
+)
+for p in "${hidden[@]}" "${visible[@]}"; do mk "$p"; done
+fail=0; npass=0; nfail=0
+ok() { echo "PASS $*"; npass=$((npass + 1)); }
+ko() { echo "FAIL $*"; nfail=$((nfail + 1)); fail=1; }
+check() { # $1 descrição, $2 esperado (0|1 = ausente|presente), $3 caminho, $4.. comando de listagem
+  local desc=$1 want=$2 path=$3; shift 3
+  local got=0
+  if "$@" 2>/dev/null | grep -qxF "$path"; then got=1; fi
+  if [[ $got == "$want" ]]; then ok "$desc: $path"; else ko "$desc: $path (esperado $want, obtido $got)"; fi
+}
+# A. Raiz (mesmas verificações da r1)
+for p in "${hidden[@]}"; do
+  check "oculto (rg --files --hidden)" 0 "$p" rg --files --hidden -g '!/.git'
+  check "oculto (busca de conteúdo)" 0 "$p" rg -l --hidden -g '!/.git' 'MARCADOR'
+  check "recuperável (--no-ignore-dot)" 1 "$p" rg -l --hidden --no-ignore-dot -g '!/.git' 'MARCADOR'
+  check "recuperável (arquivo explícito)" 1 "$p" rg -l --with-filename 'MARCADOR' "$p"
+  check "Git não afetado (untracked)" 1 "$p" git ls-files --others --exclude-standard
+done
+for p in "${visible[@]}"; do
+  check "visível (rg --files --hidden)" 1 "$p" rg --files --hidden -g '!/.git'
+  check "visível (busca de conteúdo)" 1 "$p" rg -l --hidden -g '!/.git' 'MARCADOR'
+done
+for p in "${hidden[@]}"; do
+  if rg --files --hidden -g '!/.git' "$F" | sed "s#^$F/##" | grep -qxF "$p"; then ko "raiz absoluta expõe: $p"; else ok "raiz absoluta oculta: $p"; fi
+done
+# B. Buscas iniciadas em sdd/ e sdd/tasks/: mesma decisão da raiz para cada caminho sob o prefixo.
+# forma|cwd|argumento|prefixo devolvido pelo rg|prefixo do caminho na fixture
+forms=(
+  "arg sdd|.|sdd||sdd"
+  "arg sdd/|.|sdd/||sdd"
+  "arg ./sdd|.|./sdd|./|sdd"
+  "arg absoluto sdd|.|$F/sdd|$F/|sdd"
+  "arg sdd/tasks|.|sdd/tasks||sdd/tasks"
+  "cwd sdd sem caminho|sdd|||sdd"
+  "cwd sdd com .|sdd|.|./|sdd"
+  "cwd sdd arg tasks|sdd|tasks||sdd/tasks"
+  "cwd sdd/tasks sem caminho|sdd/tasks|||sdd/tasks"
+  "cwd sdd/tasks com .|sdd/tasks|.|./|sdd/tasks"
+)
+for spec in "${forms[@]}"; do
+  IFS='|' read -r name cwd arg strip prefix <<< "$spec"
+  for kind in files content; do
+    if [[ $kind == files ]]; then cmd=(rg --files --hidden); else cmd=(rg -l --hidden MARCADOR); fi
+    [[ -n $arg ]] && cmd+=("$arg")
+    out=$( (cd "$cwd" && "${cmd[@]}" 2>/dev/null) | sed "s#^$strip##")
+    [[ $cwd != . ]] && out=$(printf '%s\n' "$out" | sed "s#^#$cwd/#")
+    for p in "${hidden[@]}" "${visible[@]}"; do
+      [[ $p == "$prefix"/* ]] || continue
+      want=1; for h in "${hidden[@]}"; do [[ $p == "$h" ]] && want=0; done
+      got=0; printf '%s\n' "$out" | grep -qxF "$p" && got=1
+      if [[ $got == "$want" ]]; then ok "subraiz [$name] $kind: $p"; else ko "subraiz [$name] $kind: $p (esperado $want, obtido $got)"; fi
+    done
+  done
+done
+# C. Recuperação explícita a partir das subraízes
+for start in sdd sdd/tasks; do
+  for p in "${hidden[@]}"; do
+    [[ $p == "$start"/* ]] || continue
+    check "recuperável em $start (--no-ignore-dot)" 1 "$p" rg -l --hidden --no-ignore-dot MARCADOR "$start"
+  done
+done
+# D. Buscas iniciadas no diretório da moratória e em preimages/ (o .ignore de sdd/tasks passa a ser pai)
+M=sdd/tasks/SDD-PROPORCIONAL-20261210
+for start in "$M" "$M/preimages"; do
+  out=$(cd "$start" && rg --files --hidden | sed "s#^#$start/#")
+  for p in "${hidden[@]}" "${visible[@]}"; do
+    [[ $p == "$start"/* ]] || continue
+    want=1; for h in "${hidden[@]}"; do [[ $p == "$h" ]] && want=0; done
+    got=0; printf '%s\n' "$out" | grep -qxF "$p" && got=1
+    if [[ $got == "$want" ]]; then ok "cwd $start: $p"; else ko "cwd $start: $p (esperado $want, obtido $got)"; fi
+  done
+done
+# E. Limitações residuais (informativas, não falham)
+mk "$M/filho-novo.json"
+n=$(rg --files | grep -c "^$M/filho-novo.json$" || true)
+echo "INFO filho novo não listado em sdd/tasks/.ignore na moratória: visível=$n (ruído, sem perda de norma)"
+rm -f "$M/filho-novo.json"
+n=$(cd sdd/tasks/X-20990101 && rg --files | wc -l)
+echo "INFO busca iniciada dentro de sdd/tasks/X-20990101: $n arquivo(s) visíveis (escolha explícita do diretório de evidência)"
+for start in scripts scripts/config scripts/config/native scripts/config/native/gitleaks; do
+  n=$(cd "$start" && rg --files --hidden | grep -c 'gitleaks-history.ignore$' || true)
+  echo "INFO busca iniciada em $start: gitleaks-history.ignore visível=$n"
+done
+echo "contagem: $npass PASS, $nfail FAIL"
+echo "resultado: $([[ $fail == 0 ]] && echo PASS || echo FAIL)"
+exit $fail

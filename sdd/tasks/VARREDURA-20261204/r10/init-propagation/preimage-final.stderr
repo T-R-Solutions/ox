@@ -1,0 +1,51 @@
+test_first_exception_propagates_without_second_child (__main__.InitTests.test_first_exception_propagates_without_second_child) ... ok
+test_first_failure_propagates_without_second_child_or_destinations (__main__.InitTests.test_first_failure_propagates_without_second_child_or_destinations) ... FAIL
+test_memory_transport_and_repeat (__main__.InitTests.test_memory_transport_and_repeat) ... 
+  test_memory_transport_and_repeat (__main__.InitTests.test_memory_transport_and_repeat) (responses=(7, 0)) ... FAIL
+  test_memory_transport_and_repeat (__main__.InitTests.test_memory_transport_and_repeat) (responses=(0, 7)) ... FAIL
+test_only_affected_method_changed_in_regression (__main__.InitTests.test_only_affected_method_changed_in_regression) ... ok
+test_only_init_changed_in_backend (__main__.InitTests.test_only_init_changed_in_backend) ... ok
+test_second_exception_preserves_first_receipt_and_raw_second (__main__.InitTests.test_second_exception_preserves_first_receipt_and_raw_second) ... ok
+test_second_failure_propagates_after_both_receipts (__main__.InitTests.test_second_failure_propagates_after_both_receipts) ... FAIL
+test_success_both_children (__main__.InitTests.test_success_both_children) ... ok
+
+======================================================================
+FAIL: test_first_failure_propagates_without_second_child_or_destinations (__main__.InitTests.test_first_failure_propagates_without_second_child_or_destinations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_init.py", line 152, in test_first_failure_propagates_without_second_child_or_destinations
+    with self.assertRaises(SystemExit) as failure:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_memory_transport_and_repeat (__main__.InitTests.test_memory_transport_and_repeat) (responses=(7, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_init.py", line 206, in test_memory_transport_and_repeat
+    self.assertIsInstance(state.exception, SystemExit)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not an instance of <class 'SystemExit'>
+
+======================================================================
+FAIL: test_memory_transport_and_repeat (__main__.InitTests.test_memory_transport_and_repeat) (responses=(0, 7))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_init.py", line 206, in test_memory_transport_and_repeat
+    self.assertIsInstance(state.exception, SystemExit)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not an instance of <class 'SystemExit'>
+
+======================================================================
+FAIL: test_second_failure_propagates_after_both_receipts (__main__.InitTests.test_second_failure_propagates_after_both_receipts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/rodrigo/Projetos/ox/sdd/tasks/VARREDURA-20261204/r10/init-propagation/test_init.py", line 159, in test_second_failure_propagates_after_both_receipts
+    with self.assertRaises(SystemExit) as failure:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.081s
+
+FAILED (failures=4)

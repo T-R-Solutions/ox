@@ -1,0 +1,49 @@
+{
+  "scope": "T-18 output preservation for the D14 builder",
+  "source": "sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py",
+  "source_sha256": "d047dd1f4ee3979d3a2b97a57a93d4fcae07120036ef5469ef2387fecf578820",
+  "original": "sdd/tasks/VARREDURA-20261204/r4/d14/oxd14-build.py.txt",
+  "original_sha256": "f92836fd33cc55b57fe7524d762ca7a4fc8675ed930af85f8b50d2ee8c92b36b",
+  "skills_read": [
+    ".codex/skills/software-design/SKILL.md",
+    ".codex/skills/software-testing/SKILL.md"
+  ],
+  "checks": [
+    {
+      "command": "python3 -B sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py --source sdd/tasks/VARREDURA-20261204/r4/d14/oxd14-build.py.txt -v",
+      "exit": 1,
+      "log": "sdd/tasks/VARREDURA-20261204/r4/d14/original-runpy-tests.log",
+      "observed": "8 tests, 14 failing subcases and 1 directory error on the preserved original"
+    },
+    {
+      "command": "python3 -B sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py -v",
+      "exit": 0,
+      "log": "sdd/tasks/VARREDURA-20261204/r4/d14/corrected-tests.log",
+      "observed": "8 tests passed, real controlled Python children and deterministic reservation races"
+    },
+    {
+      "command": "/tmp/ox-r2-native-scanners-ixbah6u0/ruff check --output-format json sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py",
+      "exit": 0,
+      "report": "sdd/tasks/VARREDURA-20261204/r4/d14/ruff-final.json",
+      "findings": 0
+    },
+    {
+      "command": "env PYTHONPATH=/tmp/ox-r2-native-scanners-ixbah6u0/bandit-runtime/opt/bandit/lib/python3.13/site-packages /usr/bin/python3 -B -m bandit --ignore-nosec -f json sdd/tasks/INTEGRACAO-D14-20261202/implementation/oxd14-build.py sdd/tasks/VARREDURA-20261204/r4/d14/test_output_preservation.py",
+      "exit": 1,
+      "report": "sdd/tasks/VARREDURA-20261204/r4/d14/bandit-final.json",
+      "findings_by_rule": {
+        "B404": 1,
+        "B108": 3,
+        "B603": 1
+      },
+      "errors": 0
+    }
+  ],
+  "limits": [
+    "Import-time mkdir/lstat operations for historical scratch directories are replaced in the regression harness. The tested save/run functions and subprocess implementation are the real module functions.",
+    "The tests execute controlled Python child processes and do not compile or run historical application/GUI workloads.",
+    "Exclusive creation preserves competing bytes and prevents a child when any reservation collides. A partially reserved new attempt can retain empty files, and requires a fresh name instead of destructive cleanup.",
+    "save refuses replacement. The historical preserve-lock consumer calls freeze_normal a second time with the same build-normal-freeze.json name and needs integration review before reexecution.",
+    "These are implementation observations. Independent acceptance remains pending."
+  ]
+}
