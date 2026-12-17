@@ -2,10 +2,10 @@
 
 - Data de abertura: 2026-12-10
 - Rota: Completa — mudança material de governança, gates, integridade de evidência e runner
-- Revisão atual: r34
+- Revisão atual: r35
 - Rodadas de correção: 7
 - Spec(s): `sdd/specs/fluxo-sdd.md`
-- Estado: concluída — execução e verificação interna; reauditoria r3 REPROVADA, com C5 a C11 respondidos na r29 e C5, C6 e C11 decididos pelo mantenedor até a r31; task aceita pelo mantenedor na r32, apesar da r3; governança ativada na r33; commit autorizado na r34
+- Estado: concluída — execução e verificação interna; reauditoria r3 REPROVADA, com C5 a C11 respondidos na r29 e C5, C6 e C11 decididos pelo mantenedor até a r31; task aceita pelo mantenedor na r32, apesar da r3; governança ativada na r33; commit autorizado na r34; etapa 09 fechada na r35
 
 ## 1. Prompt
 
@@ -1986,3 +1986,45 @@ Decisão do mantenedor em 2026-12-16: "sim, autorizo", em resposta à pergunta: 
 Sem push, sem inspeção de `tools/auditor` e sem execução de `automate.sh`. A busca por segredos foi por padrões de texto e não abriu os arquivos compactados. O commit não prova funcionamento do produto e não altera o veredito da r3.
 
 **Autoria desta revisão e dos commits:** Claude (`claude-opus-5-5`), na mesma sessão da r29 à r33.
+
+## Revisão r35 — 2026-12-16
+
+Motivo: fechar a etapa 09, com a correção de um erro da r33 e a medição das regras ativas. Sem rodada de correção, nova observação de critério ou mudança em regra, spec, ADR ou `sdd/project.md`.
+
+### 2. Esclarecimentos
+
+Decisão do mantenedor em 2026-12-16: "pode", em resposta à pergunta: "Posso fechar a etapa 09, corrigindo o registro numa nova revisão e medindo as regras ativas, sem commit?"
+
+**Correção da r33.** O estado final da r33 diz "Etapa 09 não iniciada". Está errado: a ativação feita naquela revisão é a própria etapa 09 (A-5, resolver o regime duplo). O correto é: etapa 09 iniciada na r33, com a medição pendente. O texto da r33 fica como foi gravado; vale esta correção. As menções iguais até a r32 são anteriores à ativação e estavam certas.
+
+### 7. Execução
+
+**Medição.** Resultado em [metrics-ativacao.json](SDD-PROPORCIONAL-20261210/metrics-ativacao.json) (sha256 `052aa3f131fe70fa72ea25bf956374c551d59fa9a3a9f4df0cd0c3a709a544c3`), pelo método de `metrics.json`: bytes medidos, tokens estimados por bytes/4. `baseline.json` e `metrics.json` não mudaram. As pré-imagens dos quatro arquivos têm os mesmos hashes da linha de base.
+
+| Conjunto | Antes (bytes) | Ativo (bytes) | Diferença | Tokens estimados |
+|---|---:|---:|---:|---:|
+| `AGENTS.md` | 1.291 | 1.777 | +486 | 322 → 444 |
+| `sdd/constitution.md` | 10.128 | 11.632 | +1.504 | 2.532 → 2.908 |
+| `sdd/workflow.md` | 39.906 | 39.720 | −186 | 9.976 → 9.930 |
+| `sdd/project.md` | 11.708 | 10.770 | −938 | 2.927 → 2.692 |
+| Cadeia normativa (os quatro) | 63.033 | 63.899 | +866 (+1,4%) | 15.758 → 15.974 |
+| Leitura da rota Local (AGENTS, constituição e núcleo do workflow) | 24.301 | 24.837 | +536 (+2,2%) | 6.075 → 6.209 |
+
+**Leitura do resultado.** As regras ativas não ficaram menores que as anteriores. O que a ativação eliminou foi o regime duplo: na transição, a cadeia atual e as pré-imagens somavam 126.932 bytes; agora só a atual, de 63.899, é regra. Essa soma é o tamanho máximo, não leitura observada. Economia por tarefa continua sem medição e cabe à comparação da moratória.
+
+**ctxlab.** Não usado. Só há o código-fonte, sem binário, e compilá-lo exigiria baixar `tiktoken-rs`; a etapa proíbe downloads. Por isso não há contagem real de tokens.
+
+**Moratória.** Início, revisão inicial, linha de base e condições já constam de `sdd/project.md` e do item 7 do [ADR](../decisions/sdd-proporcional.md); nada a acrescentar.
+
+**Desvio de alcance.** Ao localizar o registro, o executor (Claude) rodou na raiz uma busca textual em arquivos `.md`, sem excluir `tools/auditor`, e listou o primeiro nível dessa pasta. A etapa proíbe as duas coisas. A saída mostrou nomes de entradas do primeiro nível; nenhum conteúdo de arquivo dali foi exibido ou usado. Depois, uma busca do ctxlab por nome de arquivo percorreu o disco inteiro, também sem excluir a pasta; não retornou nada dela. Também houve `git status` sem filtro, que lista os caminhos modificados ali.
+
+### 9. Fechamento
+
+- Documentação: este registro e `metrics-ativacao.json`
+- `sdd/project.md`: sem mudança
+- Inputs da seção 8 alterados nesta revisão: nenhum
+- Checks de governança: `validate.py --task` e `evidence --check --require-all`, exit 0
+- Pendências: as da r33, salvo o commit, feito na r34; esta revisão não foi commitada
+- Estado final: concluída, com os 24 critérios APPROVED e AC-14 NOT APPLICABLE da r33 e o mesmo selo. Reauditoria r3 REPROVADA, aceita pelo mantenedor. Etapa 09 fechada por decisão do mantenedor, sem verificação independente desta revisão; etapa 10 não iniciada
+
+**Autoria desta revisão:** Claude (`claude-opus-5-5`), em sessão diferente da que escreveu as revisões r29 a r34.

@@ -1,0 +1,167 @@
+{
+ "date": "2026-12-16",
+ "stage": "09 (A-5), medição depois da ativação",
+ "method": "o mesmo de metrics.json: linhas, palavras e bytes por arquivo, sha256, tokens = bytes/4 arredondado para baixo (estimado, POL-09)",
+ "tokenizer": "indisponível: ctxlab sem binário, e a compilação exigiria baixar tiktoken-rs; nenhuma contagem real de tokens",
+ "files": {
+  "AGENTS.md": {
+   "before": {
+    "sha256": "246c0f4a76e742d19eb49efaa75add4264edff3b94eec12d6cdafd450851ba98",
+    "lines": 27,
+    "words": 122,
+    "bytes": 1291,
+    "tokens_estimated": 322
+   },
+   "active": {
+    "sha256": "2038bad4b71e19a362b3416627a24a00907bf24bde5c4a0f45690c7a2d3956bb",
+    "lines": 38,
+    "words": 188,
+    "bytes": 1777,
+    "tokens_estimated": 444
+   }
+  },
+  "sdd/constitution.md": {
+   "before": {
+    "sha256": "b9ee05a441365324f7c6b6f4182a1c9ac2df4c55ec6a146e41ef4482bdf889ee",
+    "lines": 90,
+    "words": 1335,
+    "bytes": 10128,
+    "tokens_estimated": 2532
+   },
+   "active": {
+    "sha256": "bbf7a3707c1f388bd8013bc08b915a209c44b8b159f2e1fe9b312d445eebe860",
+    "lines": 107,
+    "words": 1537,
+    "bytes": 11632,
+    "tokens_estimated": 2908
+   }
+  },
+  "sdd/workflow.md": {
+   "before": {
+    "sha256": "65ab3c696304672f308982d1ec4281a26ca0a2ebf5c9f8f75f967eb04b173df3",
+    "lines": 569,
+    "words": 5577,
+    "bytes": 39906,
+    "tokens_estimated": 9976
+   },
+   "active": {
+    "sha256": "298f3c6afc1ac20c694b4cc1186f101571aa7170a0444ed007a8c19daaae6607",
+    "lines": 544,
+    "words": 5484,
+    "bytes": 39720,
+    "tokens_estimated": 9930
+   }
+  },
+  "sdd/project.md": {
+   "before": {
+    "sha256": "b85f19192eee965a9be698a8352ffcf1e308b55d8cfea70019cf2daecee0b2a6",
+    "lines": 158,
+    "words": 1470,
+    "bytes": 11708,
+    "tokens_estimated": 2927
+   },
+   "active": {
+    "sha256": "d5be5a8430a63dd107bb0ba451f7501a28f5514b5a33a02821d89fd0bc13f42e",
+    "lines": 151,
+    "words": 1315,
+    "bytes": 10770,
+    "tokens_estimated": 2692
+   }
+  },
+  "sdd/templates/task.md": {
+   "before": {
+    "sha256": "4e9786bb9c22fe1a553824e4b730e081b569c21840c090d6285b117b0904ebfa",
+    "lines": 106,
+    "words": 396,
+    "bytes": 2571,
+    "tokens_estimated": 642
+   },
+   "active": {
+    "sha256": "4cc54caffed075cc1d5bd1636ddaae680345a85941acf9fe84db01389c2f1cf5",
+    "lines": 68,
+    "words": 295,
+    "bytes": 1904,
+    "tokens_estimated": 476
+   }
+  },
+  "sdd/templates/task-local.md": {
+   "before": null,
+   "active": {
+    "sha256": "54412c4ba2599a81c7505ddf960097d604b08470c3f44a9a982cd24a04998301",
+    "lines": 30,
+    "words": 131,
+    "bytes": 865,
+    "tokens_estimated": 216
+   }
+  },
+  "sdd/templates/spec.md": {
+   "before": {
+    "sha256": "98d50dc1a287ca55637d6190e3ff1687f6a1ff9eefe5dc92413a6f4a1497343a",
+    "lines": 34,
+    "words": 111,
+    "bytes": 729,
+    "tokens_estimated": 182
+   },
+   "active": {
+    "sha256": "98d50dc1a287ca55637d6190e3ff1687f6a1ff9eefe5dc92413a6f4a1497343a",
+    "lines": 34,
+    "words": 111,
+    "bytes": 729,
+    "tokens_estimated": 182
+   }
+  }
+ },
+ "workflow_core": {
+  "before_lines_1_205": {
+   "lines": 205,
+   "words": 1886,
+   "bytes": 12882,
+   "tokens_estimated": 3220
+  },
+  "active_until_convergence": {
+   "last_line": 161,
+   "lines": 161,
+   "words": 1624,
+   "bytes": 11428,
+   "tokens_estimated": 2857
+  }
+ },
+ "normative_chain": {
+  "files": [
+   "AGENTS.md",
+   "sdd/constitution.md",
+   "sdd/workflow.md",
+   "sdd/project.md"
+  ],
+  "before": {
+   "bytes": 63033,
+   "tokens_estimated": 15758
+  },
+  "active": {
+   "bytes": 63899,
+   "tokens_estimated": 15974
+  },
+  "delta_bytes": 866,
+  "delta_pct": 1.4
+ },
+ "local_route_reading": {
+  "composition": "AGENTS + constituição + núcleo do workflow",
+  "before": {
+   "bytes": 24301,
+   "tokens_estimated": 6075
+  },
+  "active": {
+   "bytes": 24837,
+   "tokens_estimated": 6209
+  },
+  "delta_bytes": 536,
+  "delta_pct": 2.2
+ },
+ "transition_double_chain": {
+  "composition": "cadeia ativa + pré-imagens dos mesmos quatro arquivos; tamanho máximo, não leitura observada",
+  "bytes": 126932,
+  "tokens_estimated": 31733,
+  "removed_by_activation_bytes": 63033
+ },
+ "limits": "Tamanho de texto, não consumo por tarefa. Não prova economia; a comparação por tarefa aceita cabe à moratória."
+}
